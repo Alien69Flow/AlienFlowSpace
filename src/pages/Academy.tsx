@@ -4,6 +4,7 @@ import { Coins, Brain, Leaf, ChevronDown, Award, CircleCheck as CheckCircle2, Za
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import PartnerWall from '@/components/PartnerWall';
+import { PartnerCategory, academyPartners, aiFlow, adsFlow, cashChains, cashExchanges, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, spaceFlow } from '@/data/partners';
 
 const academyModules = [
   {
@@ -47,179 +48,45 @@ const academyModules = [
   }
 ];
 
-const partnerCategories = [
+const partnerCategories: PartnerCategory[] = [
   {
     label: 'ACADEMY PARTNERS',
-    partners: [
-      { name: "Academia", url: "https://www.academia.edu/", logo: "/lovable-uploads/Academy/Academia.svg" },
-      { name: "AulaFacil", url: "https://www.aulafacil.com/", logo: "/lovable-uploads/Academy/AulaFacil.png" },
-      { name: "Codecademy", url: "https://www.codecademy.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/6/6c/Codecademy.svg" },
-      { name: "Coursera", url: "https://www.coursera.org/", logo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg" },
-      { name: "Cursa", url: "https://cursa.app/", logo: "/lovable-uploads/Academy/Cursa.webp" },
-      { name: "edX", url: "https://www.edx.org/", logo: "/lovable-uploads/Academy/edX.png" },
-      { name: "FreeCodeCamp", url: "https://www.freecodecamp.org/", logo: "https://www.google.com/s2/favicons?sz=128&domain=freecodecamp.org" },
-      { name: "GrowGoogle", url: "https://grow.google/", logo: "/lovable-uploads/Academy/GrowGoogle.png" },
-      { name: "Harvard Online", url: "https://www.harvardonline.harvard.edu/", logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Harvard_University_coat_of_arms.svg" },
-      { name: "Hotmart", url: "https://www.hotmart.com/", logo: "/lovable-uploads/Academy/Hotmart.png" },
-      { name: "Khan Academy", url: "https://www.khanacademy.org/", logo: "https://www.google.com/s2/favicons?sz=128&domain=khanacademy.org" },
-      { name: "MasterClass", url: "https://www.masterclass.com/", logo: "/lovable-uploads/Academy/MasterClass.jpeg" },
-      { name: "MIT OCW", url: "https://ocw.mit.edu/", logo: "https://www.google.com/s2/favicons?sz=128&domain=ocw.mit.edu" },
-      { name: "Mooc", url: "https://www.mooc.org/", logo: "/lovable-uploads/Academy/Mooc.png" },
-      { name: "Pluralsight", url: "https://www.pluralsight.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=pluralsight.com" },
-      { name: "SkillShare", url: "https://www.skillshare.com/", logo: "/lovable-uploads/Academy/SkillShare.jpeg" },
-      { name: "Stanford Online", url: "https://online.stanford.edu/", logo: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Seal_of_Leland_Stanford_Junior_University.svg" },
-      { name: "Udacity", url: "https://www.udacity.com/", logo: "/lovable-uploads/Academy/Udacity.svg" },
-      { name: "UNED", url: "https://www.uned.es/", logo: "/lovable-uploads/Academy/UNED.png" }
-    ]
+    partners: academyPartners,
   },
   {
     label: 'AI FLOW',
-    partners: [
-      { name: "Bolt", url: "https://bolt.cello.so/3ULpYIYBm4L", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Bolt.new_logo.png" },
-      { name: "ChatGPT", url: "https://chatgpt.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/ChatGPT_logo.svg" },
-      { name: "Claude", url: "https://claude.ai", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg" },
-      { name: "Cursor", url: "https://cursor.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=cursor.com" },
-      { name: "DeepSeek", url: "https://www.deepseek.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=deepseek.com" },
-      { name: "ElevenLabs", url: "https://elevenlabs.io/", logo: "https://www.google.com/s2/favicons?sz=128&domain=elevenlabs.io" },
-      { name: "Freebuff", url: "https://freebuff.com/?ref=ref-60ce24f6-faf8-486e-80ef-618cc51fe963", logo: "/freebuff-logo.svg" },
-      { name: "GitHub Copilot", url: "https://github.com/features/copilot", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/GitHub_Copilot_logo.svg" },
-      { name: "Gemini", url: "https://gemini.google.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg" },
-      { name: "Grok", url: "https://grok.x.ai", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Grok_logo_without_text.svg" },
-      { name: "Hugging Face", url: "https://huggingface.co/", logo: "https://www.google.com/s2/favicons?sz=128&domain=huggingface.co" },
-      { name: "Leonardo AI", url: "https://leonardo.ai/", logo: "https://www.google.com/s2/favicons?sz=128&domain=leonardo.ai" },
-      { name: "Lovable", url: "https://lovable.dev/invite/VPTZ5JI", logo: "https://www.google.com/s2/favicons?sz=128&domain=lovable.dev" },
-      { name: "Manus", url: "https://manus.im/", logo: "https://www.google.com/s2/favicons?sz=128&domain=manus.im" },
-      { name: "Midjourney", url: "https://www.midjourney.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=midjourney.com" },
-      { name: "OpenHands", url: "https://all-hands.dev/", logo: "https://www.google.com/s2/favicons?sz=128&domain=all-hands.dev" },
-      { name: "Perplexity", url: "https://www.perplexity.ai/", logo: "https://www.google.com/s2/favicons?sz=128&domain=perplexity.ai" },
-      { name: "Replit", url: "https://replit.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=replit.com" },
-      { name: "Runway", url: "https://runwayml.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=runwayml.com" },
-      { name: "Suno", url: "https://suno.com", logo: "https://www.google.com/s2/favicons?sz=128&domain=suno.com" }
-    ]
+    partners: aiFlow,
   },
   {
     label: 'ADS FLOW',
-    partners: [
-      { name: "AADS", url: "https://aads.com/advertise/?partner=2454032", logo: "https://www.google.com/s2/favicons?sz=128&domain=aads.com" },
-      { name: "Google Ads", url: "https://ads.google.com", logo: "https://www.google.com/s2/favicons?sz=128&domain=ads.google.com" },
-      { name: "Meta Ads", url: "https://www.facebook.com/business/ads", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Meta_Platforms_Inc._logo.svg" },
-      { name: "LinkedIn Ads", url: "https://business.linkedin.com/advertise/ads", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/LinkedIn_icon_circle.svg" },
-      { name: "Reddit Ads", url: "https://ads.reddit.com", logo: "https://www.google.com/s2/favicons?sz=128&domain=reddit.com" },
-      { name: "TikTok Ads", url: "https://ads.tiktok.com", logo: "https://www.google.com/s2/favicons?sz=128&domain=ads.tiktok.com" },
-      { name: "X Ads", url: "https://ads.x.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/X_logo_2023.svg" }
-    ]
+    partners: adsFlow,
   },
   {
     label: 'CASHFLOW',
-    partners: [
-      { name: "Aragon DAO", url: "https://www.aragon.org/", logo: "/lovable-uploads/AragonDAOLogo.svg" },
-      { name: "Bitcoin", url: "https://bitcoin.org/", logo: "https://cryptologos.cc/logos/bitcoin-btc-logo.svg" },
-      { name: "Bitget", url: "https://partner.bitget.com/bg/Alien", logo: "/lovable-uploads/Clubs/Bitget.png" },
-      { name: "Binance", url: "https://binance.com/", logo: "/lovable-uploads/Clubs/Binance.svg" },
-      { name: "BingX", url: "https://bingx.com/referral-program/QCXRKM", logo: "/lovable-uploads/Clubs/BingX.png" },
-      { name: "Bybit", url: "https://www.bybit.com/invite?ref=Q15Q4M", logo: "/lovable-uploads/Clubs/Bybit.png" },
-      { name: "Coinbase", url: "https://www.coinbase.com/join/EC2PSZT?src", logo: "/lovable-uploads/Clubs/Coinbase.svg" },
-      { name: "CoinGecko", url: "https://www.coingecko.com/", logo: "/lovable-uploads/CoinGeckoLogo.svg" },
-      { name: "CoinGlass", url: "https://www.coinglass.com/", logo: "/lovable-uploads/CoinGlassLogo.jpeg" },
-      { name: "CoinMarketCap", url: "https://coinmarketcap.com/", logo: "/lovable-uploads/CoinMarketCapLogo.jpeg" },
-      { name: "Cosmos", url: "https://cosmos.network/", logo: "https://cryptologos.cc/logos/cosmos-atom-logo.svg" },
-      { name: "Crypto.com", url: "https://crypto.com/app/una5xskncn", logo: "/lovable-uploads/Clubs/Cryptocom.svg" },
-      { name: "DefiLlama", url: "https://defillama.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=defillama.com" },
-      { name: "Ethereum", url: "https://ethereum.org/", logo: "https://cryptologos.cc/logos/ethereum-eth-logo.svg" },
-      { name: "Nexo", url: "https://nexo.com/ref/x6ts3r0kb2?src", logo: "/lovable-uploads/Clubs/NexoLogo.svg" },
-      { name: "OKX", url: "https://my.okx.com/join/11556162", logo: "/lovable-uploads/Clubs/OKX.svg" },
-      { name: "PancakeSwap", url: "https://pancakeswap.finance/", logo: "https://cryptologos.cc/logos/pancakeswap-cake-logo.svg" },
-      { name: "Pionex", url: "https://www.pionex.com/es/signUp?r=0TTkucC3Gy7", logo: "/lovable-uploads/Clubs/PionexLogo.svg" },
-      { name: "Polygon", url: "https://polygon.technology/", logo: "https://cryptologos.cc/logos/polygon-matic-logo.svg" },
-      { name: "Predik", url: "https://predik.io/", logo: "https://www.google.com/s2/favicons?sz=128&domain=predik.io" },
-      { name: "pump.fun", url: "https://pump.fun/", logo: "https://www.google.com/s2/favicons?sz=128&domain=pump.fun" },
-      { name: "Tron DAO", url: "https://trondao.org/", logo: "https://cryptologos.cc/logos/tron-trx-logo.svg" },
-      { name: "Uniswap", url: "https://uniswap.org/", logo: "https://cryptologos.cc/logos/uniswap-uni-logo.svg" }
-    ]
+    partners: [...cashChains, ...cashExchanges, ...cashData],
   },
   {
     label: 'DATAFLOW',
-    partners: [
-      { name: "Alchemy", url: "https://www.alchemy.com/", logo: "/lovable-uploads/Academy/Alchemy.png" },
-      { name: "DappRadar", url: "https://dappradar.com/", logo: "/lovable-uploads/DappRadarLogo.jpeg" },
-      { name: "Dune Analytics", url: "https://dune.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=dune.com" },
-      { name: "Etherscan", url: "https://etherscan.io/", logo: "https://www.google.com/s2/favicons?sz=128&domain=etherscan.io" },
-      { name: "GitBook", url: "https://www.gitbook.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=gitbook.com" },
-      { name: "GitHub", url: "https://github.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" },
-      { name: "Glassnode", url: "https://glassnode.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=glassnode.com" },
-      { name: "HackMD", url: "https://hackmd.io/", logo: "/lovable-uploads/Academy/HackMD.svg" },
-      { name: "HackerRank", url: "https://www.hackerrank.com/", logo: "/lovable-uploads/Academy/HackerRank.svg" },
-      { name: "Kaggle", url: "https://www.kaggle.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/7/7c/Kaggle_logo.png" },
-      { name: "Messari", url: "https://messari.io/", logo: "https://www.google.com/s2/favicons?sz=128&domain=messari.io" },
-      { name: "Santiment", url: "https://santiment.net/", logo: "https://www.google.com/s2/favicons?sz=128&domain=santiment.net" }
-    ]
+    partners: dataFlow,
   },
   {
     label: 'ECOFLOW',
-    partners: [
-      { name: "ClimateReanalyzer", url: "https://climatereanalyzer.org/", logo: "/lovable-uploads/Academy/ClimateReanalyzer.svg" },
-      { name: "Explore", url: "https://explore.org/", logo: "/lovable-uploads/Academy/Explore.png" },
-      { name: "Gold Standard", url: "https://www.goldstandard.org/", logo: "https://www.google.com/s2/favicons?sz=128&domain=goldstandard.org" },
-      { name: "OEGlobal", url: "https://www.oeglobal.org/", logo: "/lovable-uploads/Academy/OEGlobal.jpeg" },
-      { name: "OpenUpEd", url: "https://www.openuped.eu/", logo: "/lovable-uploads/Academy/OpenUpEd.jpeg" },
-      { name: "Regen Network", url: "https://www.regen.network/", logo: "https://www.google.com/s2/favicons?sz=128&domain=regen.network" },
-      { name: "Tree-Nation", url: "https://tree-nation.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=tree-nation.com" },
-      { name: "UNESCO", url: "https://www.unesco.org/en/climate-change", logo: "/lovable-uploads/Academy/Unesco.svg" },
-      { name: "Verra", url: "https://verra.org/", logo: "https://www.google.com/s2/favicons?sz=128&domain=verra.org" },
-      { name: "WWF", url: "https://www.worldwildlife.org/", logo: "https://upload.wikimedia.org/wikipedia/en/2/24/WWF_logo.svg" }
-    ]
+    partners: [...ecoEdu, ...ecoReFi],
   },
   {
     label: 'GAMEFLOW',
-    partners: [
-      { name: "ArenaGG", url: "https://arenagg.com/", logo: "/lovable-uploads/Clubs/ArenaGG.png" },
-      { name: "Axie Infinity", url: "https://app.axieinfinity.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=axieinfinity.com" },
-      { name: "Battlefy", url: "https://battlefy.com/", logo: "/lovable-uploads/Clubs/Battlefy.svg" },
-      { name: "BlitzGG", url: "https://blitz.gg/", logo: "/lovable-uploads/Clubs/BlitzGG.svg" },
-      { name: "Community Gaming", url: "https://www.communitygaming.io/", logo: "https://www.google.com/s2/favicons?sz=128&domain=communitygaming.io" },
-      { name: "Decentraland", url: "https://decentraland.org/", logo: "https://www.google.com/s2/favicons?sz=128&domain=decentraland.org" },
-      { name: "ESL", url: "https://www.eslgaming.com/", logo: "/lovable-uploads/Clubs/ESL.svg" },
-      { name: "GAMEE", url: "https://www.gamee.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=gamee.com" },
-      { name: "Illuvium", url: "https://www.illuvium.io/", logo: "https://www.google.com/s2/favicons?sz=128&domain=illuvium.io" },
-      { name: "LVP", url: "https://lvp.global/", logo: "/lovable-uploads/Clubs/LVP.PNG" },
-      { name: "The Sandbox", url: "https://www.sandbox.game/", logo: "https://www.google.com/s2/favicons?sz=128&domain=sandbox.game" },
-      { name: "Unity Learn", url: "https://learn.unity.com/", logo: "/lovable-uploads/Academy/UnityLearn.svg" },
-      { name: "ZEBEDEE", url: "https://zbd.link/hcHi/invite?af_sub1=S2S7IY", logo: "/lovable-uploads/Clubs/ZBD.svg" }
-    ]
+    partners: [...gameFlow, ...gameFi, { name: 'Unity Learn', url: 'https://learn.unity.com/', logo: '/lovable-uploads/Academy/UnityLearn.svg', description: 'Game development education' }],
   },
   {
     label: 'HEALTHFLOW',
-    partners: [
-      { name: "Calm", url: "https://www.calm.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=calm.com" },
-      { name: "Fitbit", url: "https://www.fitbit.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/6/60/Fitbit_logo.svg" },
-      { name: "Headspace", url: "https://www.headspace.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=headspace.com" },
-      { name: "Meslo Ltd", url: "https://meslo.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=meslo.com" },
-      { name: "Motus DAO", url: "https://motusdao.org/", logo: "https://www.google.com/s2/favicons?sz=128&domain=motusdao.org" },
-      { name: "My DNA Bank", url: "https://mydnabank.io/", logo: "https://www.google.com/s2/favicons?sz=128&domain=mydnabank.io" },
-      { name: "MyFitnessPal", url: "https://www.myfitnesspal.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/6/6f/MyFitnessPal_logo.svg" },
-      { name: "Proton", url: "https://proton.me/", logo: "https://www.google.com/s2/favicons?sz=128&domain=proton.me" },
-      { name: "Strava", url: "https://www.strava.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Strava_Logo.svg" },
-      { name: "WHO", url: "https://www.who.int/", logo: "https://upload.wikimedia.org/wikipedia/commons/2/26/World_Health_Organization_Logo.svg" },
-      { name: "Whoop", url: "https://www.whoop.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=whoop.com" },
-      { name: "Yazio", url: "https://www.yazio.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=yazio.com" }
-    ]
+    partners: healthFlow,
   },
   {
     label: 'SPACEFLOW',
-    partners: [
-      { name: "CERN", url: "https://home.cern/", logo: "https://www.google.com/s2/favicons?sz=128&domain=home.cern" },
-      { name: "ESA", url: "https://www.esa.int/", logo: "/lovable-uploads/Academy/ESA.svg" },
-      { name: "JAXA", url: "https://www.jaxa.jp/", logo: "https://upload.wikimedia.org/wikipedia/commons/8/85/Jaxa_logo.svg" },
-      { name: "KAGRA", url: "https://gwcenter.icrr.u-tokyo.ac.jp/en/", logo: "/lovable-uploads/Academy/KAGRA.svg" },
-      { name: "LIGO", url: "https://www.ligo.org/", logo: "/lovable-uploads/Academy/LIGO.png" },
-      { name: "LSC", url: "https://www.ligo.org/", logo: "/lovable-uploads/Academy/LSC.png" },
-      { name: "NASA", url: "https://www.nasa.gov/", logo: "https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" },
-      { name: "SpaceX", url: "https://www.spacex.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/2/2e/SpaceX_logo_black.svg" },
-      { name: "UNSSC", url: "https://www.unssc.org/", logo: "/lovable-uploads/Academy/UNSSC.png" },
-      { name: "Virgo", url: "https://www.virgo-gw.eu/", logo: "/lovable-uploads/Academy/Virgo.svg" }
-    ]
-  }
+    partners: spaceFlow.filter((p) => p.name !== 'NASA Eyes'),
+  },
 ];
+
 
 const Academy = () => {
   const [expandedModule, setExpandedModule] = useState<number | null>(null);
