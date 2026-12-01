@@ -56,14 +56,20 @@ const Clubs: React.FC = () => {
       name: 'Δ AIFlow', description: 'Advancing artificial intelligence through decentralized computing, neural networks, and collaborative AI model development with the most powerful AI tools and assistants.',
       members: 11234, icon: <Zap className="h-6 w-6 text-alien-gold" />, category: 'AI', categoryColor: '', bgColor: '',
       sections: [{ title: 'AI Tools & Assistants', description: 'AI-powered platforms for app building, coding, chat, music generation, and creative workflows', icon: <Zap className="h-4 w-4" />, color: '', platforms: [
-        { name: 'Bolt', url: 'https://lovable.dev/invite/VPTZ5JI', icon: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bolt.new_logo.png', description: 'AI-powered app & website builder' },
+        { name: 'Bolt', url: 'https://bolt.cello.so/3ULpYIYBm4L', icon: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bolt.new_logo.png', description: 'AI-powered app & website builder' },
         { name: 'ChatGPT', url: 'https://chatgpt.com', icon: 'https://commons.wikimedia.org/wiki/Special:FilePath/ChatGPT_logo.svg', description: 'AI chatbot by OpenAI' },
         { name: 'Claude', url: 'https://claude.ai', icon: 'https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg', description: 'AI assistant by Anthropic' },
         { name: 'Freebuff', url: 'https://freebuff.com/?ref=ref-60ce24f6-faf8-486e-80ef-618cc51fe963', icon: '/freebuff-logo.svg', description: 'Free AI coding agent' },
         { name: 'GitHub Copilot', url: 'https://github.com/features/copilot', icon: 'https://commons.wikimedia.org/wiki/Special:FilePath/GitHub_Copilot_logo.svg', description: 'AI code completion tool' },
         { name: 'Gemini', url: 'https://gemini.google.com', icon: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg', description: 'AI assistant by Google' },
         { name: 'Grok', url: 'https://grok.x.ai', icon: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grok_logo_without_text.svg', description: 'AI by xAI' },
-        { name: 'Lovable', url: 'https://lovable.dev', icon: 'https://lovable.dev/favicon.ico', description: 'AI app builder platform' },
+        { name: 'Lovable', url: 'https://lovable.dev/invite/VPTZ5JI', icon: 'https://lovable.dev/favicon.ico', description: 'AI app builder platform' },
+        { name: 'Perplexity', url: 'https://www.perplexity.ai/', description: 'AI-powered answer engine' },
+        { name: 'Cursor', url: 'https://cursor.com/', description: 'AI code editor' },
+        { name: 'Hugging Face', url: 'https://huggingface.co/', description: 'Open AI models hub' },
+        { name: 'Replit', url: 'https://replit.com/', description: 'AI coding and hosting platform' },
+        { name: 'ElevenLabs', url: 'https://elevenlabs.io/', description: 'AI voice generation' },
+        { name: 'Runway', url: 'https://runwayml.com/', description: 'AI video generation' },
         { name: 'Suno', url: 'https://suno.com', icon: 'https://suno.com/favicon.ico', description: 'AI music generation' }
       ]}]
     },
@@ -88,7 +94,11 @@ const Clubs: React.FC = () => {
         { name: 'Sound.xyz', url: 'https://sound.xyz/', icon: '/lovable-uploads/Clubs/SoundXYZ.svg', description: 'Limited edition music NFTs and releases' },
         { name: 'SoundCloud', url: 'https://soundcloud.com/', icon: '/lovable-uploads/Clubs/Soundcloud.svg', description: 'Global music sharing and discovery platform' },
         { name: 'Spotify', url: 'https://open.spotify.com/', icon: '/lovable-uploads/Clubs/Spotify.svg', description: 'Leading music streaming service worldwide' },
-        { name: 'YouTube', url: 'https://youtube.com/', icon: '/lovable-uploads/Clubs/YouTube.svg', description: 'Video and music content sharing platform' }
+        { name: 'YouTube', url: 'https://youtube.com/', icon: '/lovable-uploads/Clubs/YouTube.svg', description: 'Video and music content sharing platform' },
+        { name: 'Foundation', url: 'https://foundation.app/', description: 'Curated digital art NFT marketplace' },
+        { name: 'SuperRare', url: 'https://superrare.com/', description: 'Fine art NFT marketplace' },
+        { name: 'OpenSea', url: 'https://opensea.io/', description: 'Largest NFT marketplace' },
+        { name: 'Manifold', url: 'https://manifold.xyz/', description: 'Self-serve NFT creation tools' }
       ]}]
     },
     {
@@ -135,10 +145,22 @@ const Clubs: React.FC = () => {
       members: 161803, icon: <Leaf className="h-6 w-6 text-alien-gold" />, category: 'DAO', categoryColor: '', bgColor: '',
       sections: [
         { title: 'Education & Academy', description: 'Sustainability courses, green certifications, and climate action training programs', icon: <Shield className="h-4 w-4" />, color: '', platforms: [
-          { name: 'Academy', url: '/academy' }, { name: 'Courses' }, { name: 'Workshops' }, { name: 'Certifications' }
+          { name: 'Climate Reanalyzer', url: 'https://climatereanalyzer.org/', icon: '/lovable-uploads/Academy/ClimateReanalyzer.svg', description: 'Climate data and analytics' },
+          { name: 'Explore', url: 'https://explore.org/', icon: '/lovable-uploads/Academy/Explore.png', description: 'Nature and wildlife live cams' },
+          { name: 'OEGlobal', url: 'https://www.oeglobal.org/', icon: '/lovable-uploads/Academy/OEGlobal.jpeg', description: 'Open education network' },
+          { name: 'OpenUpEd', url: 'https://www.openuped.eu/', icon: '/lovable-uploads/Academy/OpenUpEd.jpeg', description: 'European open MOOCs' },
+          { name: 'WWF', url: 'https://www.worldwildlife.org/', description: 'Wildlife conservation programs' },
+          { name: 'UNESCO', url: 'https://www.unesco.org/en/climate-change', description: 'UN climate and sustainability education' }
         ]},
         { title: 'Eco Products Catalog', description: 'Organic apparel, hemp products, and sustainable accessories with carbon-neutral shipping', icon: <Leaf className="h-4 w-4" />, color: '', platforms: [
           { name: 'Organic Hats' }, { name: 'Eco Jewelry' }, { name: 'Sustainable Apparel' }, { name: 'Hemp Products' }
+        ]},
+        { title: 'ReFi & Carbon Markets', description: 'Regenerative finance protocols and on-chain carbon credit platforms for climate impact', icon: <Zap className="h-4 w-4" />, color: '', platforms: [
+          { name: 'Celo', url: 'https://celo.org/', description: 'Carbon-negative blockchain' },
+          { name: 'Gitcoin', url: 'https://gitcoin.co/', description: 'Open-source public goods funding' },
+          { name: 'KlimaDAO', url: 'https://www.klimadao.finance/', description: 'Carbon offset DAO' },
+          { name: 'Moss.Earth', url: 'https://moss.earth/', description: 'Carbon credits and forest preservation' },
+          { name: 'Toucan Protocol', url: 'https://toucan.earth/', description: 'On-chain carbon credits' }
         ]}
       ]
     },
@@ -162,7 +184,7 @@ const Clubs: React.FC = () => {
           { name: 'Arena.gg', url: 'https://www.arenagg.com/', icon: '/lovable-uploads/Clubs/ArenaGG.png', description: 'Tournament hosting and team management' },
           { name: 'Battlefy', url: 'https://battlefy.com/', icon: '/lovable-uploads/Clubs/Battlefy.svg', description: 'eSports tournament organization' },
           { name: 'Blitz.gg', url: 'https://blitz.gg/', icon: '/lovable-uploads/Clubs/BlitzGG.svg', description: 'Performance analytics and coaching' },
-          { name: 'ESL Gaming', url: 'https://esl.com/', icon: '/lovable-uploads/Clubs/ESL.svg', description: "World's largest eSports company" },
+          { name: 'ESL Gaming', url: 'https://eslgaming.com/', icon: '/lovable-uploads/Clubs/ESL.svg', description: "World's largest eSports company" },
           { name: 'LVP Global', url: 'https://lvp.global/', icon: '/lovable-uploads/Clubs/LVP.PNG', description: 'Professional league management' },
           { name: 'ZEBEDEE', url: 'https://zbd.link/hcHi/invite?af_sub1=S2S7IY', icon: '/lovable-uploads/Clubs/ZBD.svg', description: 'Bitcoin gaming and rewards platform' }
         ]}
@@ -174,8 +196,8 @@ const Clubs: React.FC = () => {
       sections: [{ title: 'Cannabis Education', description: 'Medical cannabis research, strain guides, legal cultivation, and wellness applications', icon: <Leaf className="h-4 w-4" />, color: '', platforms: [
         { name: 'Leafly', url: 'https://www.leafly.com/', icon: '/lovable-uploads/Clubs/Leafly.svg', description: 'Cannabis strain database and reviews' },
         { name: 'Weedmaps', url: 'https://weedmaps.com/', icon: '/lovable-uploads/Clubs/Weedmaps.svg', description: 'Dispensary finder and education' },
-        { name: 'Cannabis Training', description: 'Professional certification courses' },
-        { name: 'Medical Research', description: 'Clinical studies and findings' }
+        { name: 'Cannabis Training University', url: 'https://cannatraininguniversity.com/', description: 'Professional certification courses' },
+        { name: 'PubMed Research', url: 'https://pubmed.ncbi.nlm.nih.gov/?term=cannabis', description: 'Clinical studies and findings' }
       ]}]
     },
     {
@@ -186,7 +208,9 @@ const Clubs: React.FC = () => {
         { name: 'OnlyFans', url: 'https://onlyfans.com/', icon: '/lovable-uploads/Clubs/OnlyFans.svg', description: 'Content creator monetization' },
         { name: 'Pornhub', url: 'https://pornhub.com/', icon: '/lovable-uploads/Clubs/Pornhub.svg', description: 'Adult video sharing platform' },
         { name: 'XHamster', url: 'https://xhamster.com/', icon: '/lovable-uploads/Clubs/XHamster.svg', description: 'Adult content community' },
-        { name: 'YouPorn', url: 'https://youporn.com/', icon: '/lovable-uploads/Clubs/YouPorn.svg', description: 'Premium adult video service' }
+        { name: 'YouPorn', url: 'https://youporn.com/', icon: '/lovable-uploads/Clubs/YouPorn.svg', description: 'Premium adult video service' },
+        { name: 'XVIDEOS', url: 'https://www.xvideos.com/', description: 'Adult video sharing platform' },
+        { name: 'Stripchat', url: 'https://stripchat.com/', description: 'Live cam platform' }
       ]}]
     }
   ];

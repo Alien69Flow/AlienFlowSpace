@@ -120,14 +120,20 @@ const CoNetWorKing: React.FC = () => {
 
   const clubsPartners = {
     aiFlow: [
-      { name: "Bolt", url: "https://lovable.dev/invite/VPTZ5JI", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Bolt.new_logo.png", description: "AI-powered app builder" },
+      { name: "Bolt", url: "https://bolt.cello.so/3ULpYIYBm4L", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Bolt.new_logo.png", description: "AI-powered app builder" },
       { name: "ChatGPT", url: "https://chatgpt.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/ChatGPT_logo.svg", description: "AI chatbot by OpenAI" },
       { name: "Claude", url: "https://claude.ai", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg", description: "AI assistant by Anthropic" },
+      { name: "Cursor", url: "https://cursor.com/", description: "AI code editor" },
+      { name: "ElevenLabs", url: "https://elevenlabs.io/", description: "AI voice generation" },
       { name: "Freebuff", url: "https://freebuff.com/?ref=ref-60ce24f6-faf8-486e-80ef-618cc51fe963", logo: "/freebuff-logo.svg", description: "Free AI coding agent" },
       { name: "GitHub Copilot", url: "https://github.com/features/copilot", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/GitHub_Copilot_logo.svg", description: "AI code completion" },
       { name: "Gemini", url: "https://gemini.google.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg", description: "AI by Google" },
       { name: "Grok", url: "https://grok.x.ai", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Grok_logo_without_text.svg", description: "AI by xAI" },
-      { name: "Lovable", url: "https://lovable.dev", logo: "https://lovable.dev/favicon.ico", description: "AI app builder" },
+      { name: "Hugging Face", url: "https://huggingface.co/", description: "Open AI models hub" },
+      { name: "Lovable", url: "https://lovable.dev/invite/VPTZ5JI", logo: "https://lovable.dev/favicon.ico", description: "AI app builder" },
+      { name: "Perplexity", url: "https://www.perplexity.ai/", description: "AI-powered answer engine" },
+      { name: "Replit", url: "https://replit.com/", description: "AI coding and hosting" },
+      { name: "Runway", url: "https://runwayml.com/", description: "AI video generation" },
       { name: "Suno", url: "https://suno.com", logo: "https://suno.com/favicon.ico", description: "AI music generation" }
     ],
     adsFlow: [
@@ -141,7 +147,14 @@ const CoNetWorKing: React.FC = () => {
     ],
     artFlow: [
       { name: "Audius", url: "https://audius.co/", logo: "/lovable-uploads/Clubs/Audius.svg", description: "Decentralized music streaming" },
-      { name: "Sound.xyz", url: "https://www.sound.xyz/", logo: "/lovable-uploads/Clubs/SoundXYZ.svg", description: "Music NFT platform" }
+      { name: "Foundation", url: "https://foundation.app/", description: "Curated digital art NFTs" },
+      { name: "Manifold", url: "https://manifold.xyz/", description: "Self-serve NFT tools" },
+      { name: "OpenSea", url: "https://opensea.io/", description: "Largest NFT marketplace" },
+      { name: "Sound.xyz", url: "https://www.sound.xyz/", logo: "/lovable-uploads/Clubs/SoundXYZ.svg", description: "Music NFT platform" },
+      { name: "SoundCloud", url: "https://soundcloud.com/", logo: "/lovable-uploads/Clubs/Soundcloud.svg", description: "Music sharing and discovery" },
+      { name: "Spotify", url: "https://open.spotify.com/", logo: "/lovable-uploads/Clubs/Spotify.svg", description: "Music streaming" },
+      { name: "SuperRare", url: "https://superrare.com/", description: "Fine art NFT marketplace" },
+      { name: "YouTube", url: "https://www.youtube.com/", logo: "/lovable-uploads/Clubs/YouTube.svg", description: "Video and music platform" }
     ],
     cashFlow: [
       { name: "Atomic Wallet", url: "https://atomicwallet.io/", logo: "/lovable-uploads/Clubs/AtomicWallet.svg", description: "Multi-crypto wallet" },
@@ -157,8 +170,8 @@ const CoNetWorKing: React.FC = () => {
       { name: "Material Bitcoin", url: "https://materialbitcoin.com/AlienFlowSpace", logo: "/lovable-uploads/Clubs/MaterialBitcoin.png", description: "Physical Bitcoin storage" },
       { name: "MetaMask", url: "https://metamask.io/", logo: "/lovable-uploads/Clubs/MetaMask.svg", description: "Web3 wallet" },
       { name: "Nexo", url: "https://nexo.com/ref/x6ts3r0kb2?src", logo: "/lovable-uploads/Clubs/NexoLogo.svg", description: "Crypto banking platform" },
-      { name: "OKX", url: "https://www.okx.com/", logo: "/lovable-uploads/Clubs/OKX.svg", description: "Global crypto exchange" },
-      { name: "Phantom", url: "https://phantom.app/", logo: "/lovable-uploads/Clubs/PhantomLogo.svg", description: "Solana wallet" },
+      { name: "OKX", url: "https://my.okx.com/join/11556162", logo: "/lovable-uploads/Clubs/OKX.svg", description: "Web3 wallet and exchange" },
+      { name: "Phantom", url: "https://phantom.com", logo: "/lovable-uploads/Clubs/PhantomLogo.svg", description: "Solana wallet" },
       { name: "Pionex", url: "https://www.pionex.com/es/signUp?r=0TTkucC3Gy7", logo: "/lovable-uploads/Clubs/PionexLogo.svg", description: "Crypto trading bot platform" },
       { name: "SafePal", url: "https://www.safepal.com/", logo: "/lovable-uploads/Clubs/SafePal.png", description: "Secure crypto wallet" },
       { name: "Tangem", url: "https://tangem.com/invite/AN85VR", logo: "/lovable-uploads/Clubs/Tangem.png", description: "NFC card hardware wallet" },
@@ -182,9 +195,21 @@ const CoNetWorKing: React.FC = () => {
       { name: "Arena.gg", url: "https://www.arenagg.com/", logo: "/lovable-uploads/Clubs/ArenaGG.png", description: "eSports tournaments" },
       { name: "Battlefy", url: "https://battlefy.com/", logo: "/lovable-uploads/Clubs/Battlefy.svg", description: "Tournament platform" },
       { name: "Blitz.gg", url: "https://blitz.gg/", logo: "/lovable-uploads/Clubs/BlitzGG.svg", description: "Gaming performance" },
-      { name: "ESL Gaming", url: "https://esl.com/", logo: "/lovable-uploads/Clubs/ESL.svg", description: "eSports organization" },
+      { name: "ESL Gaming", url: "https://eslgaming.com/", logo: "/lovable-uploads/Clubs/ESL.svg", description: "eSports organization" },
       { name: "LVP Global", url: "https://lvp.global/", logo: "/lovable-uploads/Clubs/LVP.PNG", description: "eSports leagues" },
       { name: "ZEBEDEE", url: "https://zbd.link/hcHi/invite?af_sub1=S2S7IY", logo: "/lovable-uploads/Clubs/ZBD.svg", description: "Bitcoin gaming platform" }
+    ],
+    gameFiFlow: [
+      { name: "Axie Infinity", url: "https://app.axieinfinity.com/", description: "Play-to-earn creature battling" },
+      { name: "Community Gaming", url: "https://www.communitygaming.io/", description: "Tournament platform with rewards" },
+      { name: "Decentraland", url: "https://decentraland.org/", description: "Virtual world with land NFTs" },
+      { name: "GAMEE", url: "https://www.gamee.com/", description: "Mobile gaming tournaments" },
+      { name: "GameFi.org", url: "https://gamefi.org/", description: "GameFi aggregator and launchpad" },
+      { name: "Illuvium", url: "https://www.illuvium.io/", description: "Open-world RPG with NFTs" },
+      { name: "MOBOX", url: "https://www.mobox.io/", description: "GameFi with NFT farming" },
+      { name: "The Sandbox", url: "https://www.sandbox.game/", description: "Voxel metaverse and creation" },
+      { name: "Treasure", url: "https://treasure.lol/", description: "Decentralized gaming ecosystem" },
+      { name: "Wombat", url: "https://go.getwombat.io/eN3a", description: "Multi-chain gaming wallet" }
     ],
     healthFlow: [
       { name: "Fitbit", url: "https://www.fitbit.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/6/60/Fitbit_logo.svg", description: "Fitness tracking" },
@@ -205,7 +230,7 @@ const CoNetWorKing: React.FC = () => {
     spaceFlow: [
       { name: "ESA", url: "https://www.esa.int/", logo: "/lovable-uploads/Academy/ESA.svg", description: "European Space Agency" },
       { name: "KAGRA", url: "https://gwcenter.icrr.u-tokyo.ac.jp/en/", logo: "/lovable-uploads/Academy/KAGRA.svg", description: "Japanese gravitational wave" },
-      { name: "LIGO", url: "https://www.ligo.caltech.edu/", logo: "/lovable-uploads/Academy/LIGO.png", description: "Gravitational wave research" },
+      { name: "LIGO", url: "https://www.ligo.org/", logo: "/lovable-uploads/Academy/LIGO.png", description: "Gravitational wave research" },
       { name: "LSC", url: "https://www.ligo.org/", logo: "/lovable-uploads/Academy/LSC.png", description: "LIGO Scientific Collaboration" },
       { name: "Map of the Universe", url: "https://mapoftheuniverse.net/", logo: "/lovable-uploads/Academy/Universe.jpg", description: "Interactive cosmic map" },
       { name: "NASA Eyes", url: "https://eyes.nasa.gov/apps/solar-system/#/home", logo: "https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg", description: "Solar system explorer" },
@@ -219,7 +244,9 @@ const CoNetWorKing: React.FC = () => {
       { name: "Fansly", url: "https://fansly.com/", logo: "/lovable-uploads/Clubs/Fansly.svg", description: "Creator monetization" },
       { name: "OnlyFans", url: "https://onlyfans.com/", logo: "/lovable-uploads/Clubs/OnlyFans.svg", description: "Content creator platform" },
       { name: "Pornhub", url: "https://www.pornhub.com/", logo: "/lovable-uploads/Clubs/Pornhub.svg", description: "Adult entertainment" },
+      { name: "Stripchat", url: "https://stripchat.com/", description: "Live cam platform" },
       { name: "XHamster", url: "https://xhamster.com/", logo: "/lovable-uploads/Clubs/XHamster.svg", description: "Adult content platform" },
+      { name: "XVIDEOS", url: "https://www.xvideos.com/", description: "Adult video sharing" },
       { name: "YouPorn", url: "https://www.youporn.com/", logo: "/lovable-uploads/Clubs/YouPorn.svg", description: "Adult video site" }
     ]
   };
@@ -419,6 +446,7 @@ const CoNetWorKing: React.FC = () => {
             <PartnerSection title="DataFlow" partners={clubsPartners.dataFlow} delay={0.3} />
             <PartnerSection title="EcoFlow" partners={clubsPartners.ecoFlow} icon={<Leaf className="h-5 w-5 text-alien-gold" />} delay={0.4} />
             <PartnerSection title="GameFlow" partners={clubsPartners.gameFlow} delay={0.5} />
+            <PartnerSection title="GameFi" partners={clubsPartners.gameFiFlow} icon={<Gamepad2 className="h-5 w-5 text-alien-gold" />} delay={0.55} />
             <PartnerSection title="HealthFlow" partners={clubsPartners.healthFlow} icon={<Heart className="h-5 w-5 text-alien-gold" />} delay={0.6} />
             <PartnerSection title="MetaFlow" partners={clubsPartners.metaFlow} delay={0.7} />
             <PartnerSection title="QuantumFlow" partners={clubsPartners.quantumFlow} delay={0.8} />

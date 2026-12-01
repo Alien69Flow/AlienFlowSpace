@@ -352,16 +352,17 @@
       </div>
     </div>
     <script>
-      // If this boot screen is still here after 8s, the app never mounted: the
+      // If this boot screen is still here after 15s, the app never mounted: the
       // bundle was blocked, the browser is too old or the network died. Swap the
-      // splash for the help panel instead of spinning forever.
+      // splash for the help panel instead of spinning forever. (8s produced false
+      // positives on slow connections and cold starts of the hosting platform.)
       (function () {
         window.setTimeout(function () {
           var boot = document.getElementById('af-boot');
           if (!boot || !boot.parentNode || boot.className.indexOf('af-failed') !== -1) return;
           boot.className += ' af-failed';
           boot.setAttribute('aria-busy', 'false');
-        }, 8000);
+        }, 15000);
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>

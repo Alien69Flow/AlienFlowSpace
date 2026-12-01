@@ -75,14 +75,20 @@ const partnerCategories = [
   {
     label: 'AI FLOW',
     partners: [
-      { name: "Bolt", url: "https://lovable.dev/invite/VPTZ5JI", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Bolt.new_logo.png" },
+      { name: "Bolt", url: "https://bolt.cello.so/3ULpYIYBm4L", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Bolt.new_logo.png" },
       { name: "ChatGPT", url: "https://chatgpt.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/ChatGPT_logo.svg" },
       { name: "Claude", url: "https://claude.ai", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg" },
+      { name: "Cursor", url: "https://cursor.com/" },
+      { name: "ElevenLabs", url: "https://elevenlabs.io/" },
       { name: "Freebuff", url: "https://freebuff.com/?ref=ref-60ce24f6-faf8-486e-80ef-618cc51fe963", logo: "/freebuff-logo.svg" },
       { name: "GitHub Copilot", url: "https://github.com/features/copilot", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/GitHub_Copilot_logo.svg" },
       { name: "Gemini", url: "https://gemini.google.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg" },
       { name: "Grok", url: "https://grok.x.ai", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Grok_logo_without_text.svg" },
-      { name: "Lovable", url: "https://lovable.dev", logo: "https://www.google.com/s2/favicons?sz=128&domain=lovable.dev" },
+      { name: "Hugging Face", url: "https://huggingface.co/" },
+      { name: "Lovable", url: "https://lovable.dev/invite/VPTZ5JI", logo: "https://www.google.com/s2/favicons?sz=128&domain=lovable.dev" },
+      { name: "Perplexity", url: "https://www.perplexity.ai/" },
+      { name: "Replit", url: "https://replit.com/" },
+      { name: "Runway", url: "https://runwayml.com/" },
       { name: "Suno", url: "https://suno.com", logo: "https://www.google.com/s2/favicons?sz=128&domain=suno.com" }
     ]
   },
@@ -101,13 +107,20 @@ const partnerCategories = [
   {
     label: 'CASHFLOW',
     partners: [
-      { name: "Azrael Codex", url: "https://www.bitget.com/", logo: "/lovable-uploads/Clubs/Bitget.png" },
-      { name: "Binance Academy", url: "https://academy.binance.com/", logo: "/lovable-uploads/Clubs/Binance.svg" },
+      { name: "Bitget", url: "https://partner.bitget.com/bg/Alien", logo: "/lovable-uploads/Clubs/Bitget.png" },
+      { name: "Binance", url: "https://binance.com/", logo: "/lovable-uploads/Clubs/Binance.svg" },
+      { name: "BingX", url: "https://bingx.com/referral-program/QCXRKM", logo: "/lovable-uploads/Clubs/BingX.png" },
+      { name: "Bybit", url: "https://www.bybit.com/invite?ref=Q15Q4M", logo: "/lovable-uploads/Clubs/Bybit.png" },
+      { name: "Coinbase", url: "https://www.coinbase.com/join/EC2PSZT?src", logo: "/lovable-uploads/Clubs/Coinbase.svg" },
       { name: "CoinGecko", url: "https://www.coingecko.com/", logo: "/lovable-uploads/CoinGeckoLogo.svg" },
       { name: "CoinGlass", url: "https://www.coinglass.com/", logo: "/lovable-uploads/CoinGlassLogo.jpeg" },
       { name: "CoinMarketCap", url: "https://coinmarketcap.com/", logo: "/lovable-uploads/CoinMarketCapLogo.jpeg" },
-      { name: "DefiLlama", url: "https://defillama.com/", logo: "https://www.google.com/s2/favicons?sz=128&domain=defillama.com" },
-      { name: "Predik", url: "https://predik.io/", logo: "https://www.google.com/s2/favicons?sz=128&domain=predik.io" }
+      { name: "Crypto.com", url: "https://crypto.com/app/una5xskncn", logo: "/lovable-uploads/Clubs/Cryptocom.svg" },
+      { name: "DefiLlama", url: "https://defillama.com/" },
+      { name: "Nexo", url: "https://nexo.com/ref/x6ts3r0kb2?src", logo: "/lovable-uploads/Clubs/NexoLogo.svg" },
+      { name: "OKX", url: "https://my.okx.com/join/11556162", logo: "/lovable-uploads/Clubs/OKX.svg" },
+      { name: "Pionex", url: "https://www.pionex.com/es/signUp?r=0TTkucC3Gy7", logo: "/lovable-uploads/Clubs/PionexLogo.svg" },
+      { name: "Predik", url: "https://predik.io/" }
     ]
   },
   {
