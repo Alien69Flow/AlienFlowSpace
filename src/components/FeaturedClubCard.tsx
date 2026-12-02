@@ -16,7 +16,7 @@ const joinClub = () => trackEvent('outbound_click', { partner: 'AlienFlow Commun
 interface PlatformLink {
   name: string;
   url?: string;
-  icon?: string;
+  logo?: string;
   description?: string;
 }
 interface ClubSection {
@@ -118,7 +118,7 @@ const FeaturedClubCard = ({ club }: { club: FeaturedClubProps }) => {
                   >
                     <PartnerLogo
                       name={platform.name}
-                      logo={platform.icon}
+                      logo={platform.logo}
                       url={platform.url}
                       className="w-11 h-11 mb-3"
                     />

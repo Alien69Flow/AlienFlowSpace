@@ -55,7 +55,7 @@ export const academyPartners: Platform[] = [
 /* ------------------------------------------------------------------- AI flow */
 
 export const aiFlow: Platform[] = [
-  { name: 'Bolt', url: 'https://bolt.cello.so/3ULpYIYBm4L', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bolt.new_logo.png', description: 'AI-powered app & website builder' },
+  { name: 'Bolt', url: 'https://bolt.cello.so/3ULpYIYBm4L', description: 'AI-powered app & website builder' },
   { name: 'ChatGPT', url: 'https://chatgpt.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/ChatGPT_logo.svg', description: 'AI chatbot by OpenAI' },
   { name: 'Claude', url: 'https://claude.ai', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg', description: 'AI assistant by Anthropic' },
   { name: 'Cursor', url: 'https://cursor.com/', description: 'AI code editor' },
@@ -172,13 +172,14 @@ export const dataFlow: Platform[] = [
   { name: 'DappRadar', url: 'https://dappradar.com/', logo: '/lovable-uploads/DappRadarLogo.jpeg', description: 'DApp analytics and rankings' },
   { name: 'Dune Analytics', url: 'https://dune.com/', description: 'On-chain data dashboards' },
   { name: 'Etherscan', url: 'https://etherscan.io/', description: 'Ethereum block explorer' },
-  { name: 'GitBook', url: 'https://www.gitbook.com/', description: 'Documentation platform' },
-  { name: 'GitHub', url: 'https://github.com/', description: 'Code hosting and collaboration' },
+  { name: 'GitBook', url: 'https://alienflowspace.gitbook.io/DAO', description: 'DAO documentation platform' },
+  { name: 'GitHub', url: 'https://github.com/Alien69Flow', description: 'Code hosting and collaboration' },
   { name: 'Glassnode', url: 'https://glassnode.com/', description: 'On-chain market intelligence' },
-  { name: 'HackMD', url: 'https://hackmd.io/', logo: '/lovable-uploads/Academy/HackMD.svg', description: 'Collaborative markdown' },
-  { name: 'HackerRank', url: 'https://www.hackerrank.com/', logo: '/lovable-uploads/Academy/HackerRank.svg', description: 'Coding challenges' },
+  { name: 'HackMD', url: 'https://hackmd.io/@Alien69Flow', logo: '/lovable-uploads/Academy/HackMD.svg', description: 'Collaborative markdown' },
+  { name: 'HackerRank', url: 'https://www.hackerrank.com/profile/Alien69Flow', logo: '/lovable-uploads/Academy/HackerRank.svg', description: 'Coding challenges' },
   { name: 'Kaggle', url: 'https://www.kaggle.com/', description: 'Data science competitions' },
   { name: 'Messari', url: 'https://messari.io/', description: 'Crypto research and data' },
+  { name: 'Mempool', url: 'https://mempool.space/', description: 'Bitcoin blockchain explorer' },
   { name: 'Santiment', url: 'https://santiment.net/', description: 'On-chain and social metrics' },
 ];
 
@@ -202,6 +203,7 @@ export const ecoReFi: Platform[] = [
   { name: 'KlimaDAO', url: 'https://www.klimadao.finance/', description: 'Carbon offset DAO' },
   { name: 'Moss.Earth', url: 'https://moss.earth/', description: 'Carbon credits and forest preservation' },
   { name: 'Regen Network', url: 'https://www.regen.network/', description: 'Ecological credits on-chain' },
+  { name: 'Refi DAO', url: 'https://www.refidao.com/', description: 'Regenerative finance community and research' },
   { name: 'Tree-Nation', url: 'https://tree-nation.com/', description: 'Reforestation and tree planting' },
   { name: 'Toucan Protocol', url: 'https://toucan.earth/', description: 'On-chain carbon credits' },
   { name: 'Verra', url: 'https://verra.org/', description: 'Voluntary carbon standards' },
@@ -307,8 +309,9 @@ export const bioFlow: Platform[] = [
 ];
 
 export const codeFlow: Platform[] = [
-  { name: 'GitHub', url: 'https://github.com/', description: 'Code hosting and collaboration' },
+  { name: 'GitHub', url: 'https://github.com/Alien69Flow', description: 'Code hosting and collaboration' },
   { name: 'MDN Web Docs', url: 'https://developer.mozilla.org/', description: 'Web platform documentation' },
+  { name: 'Netlify', url: 'https://www.netlify.com/', description: 'Web hosting and serverless platform' },
   { name: 'Solidity', url: 'https://soliditylang.org/', description: 'Smart contract programming language' },
   { name: 'Stack Overflow', url: 'https://stackoverflow.com/', description: 'Developer Q&A community' },
   { name: 'Vercel', url: 'https://vercel.com/', description: 'Frontend cloud and deployment' },
