@@ -4,6 +4,8 @@
  * facts from here so nothing drifts between pages.
  */
 
+import aiTorAvatar from '@/assets/ai-tor-avatar.jpg';
+
 /* --------------------------------------------------------------- dApps */
 
 export interface Dapp {
@@ -26,15 +28,17 @@ export const dapps: Dapp[] = [
       'The DAO’s own AI assistant, live on the site and in the Telegram mini app.',
     utility: 'Instant answers about the DAO, tokenomics, clubs and partners, 24/7.',
     url: 'https://aitor.alienflow.space',
-    image: '/lovable-uploads/apps/ace.png',
+    image: aiTorAvatar,
   },
+  {
+    id: 'ace',
     name: 'ACE',
     type: 'Telegram mini app',
     description:
       'The GameFi & eSports mini app on Telegram: tournaments, rewards and competitive gaming inside the DAO.',
     utility: 'Play, compete and earn token rewards from Telegram, wherever you are.',
     url: 'https://ace.alienflow.space',
-    image: '/lovable-uploads/apps/adex.png',
+    image: '/lovable-uploads/apps/ace.png',
   },
   {
     id: 'adex',
@@ -82,7 +86,7 @@ export const token = {
     },
     {
       title: 'dApp access',
-      description: 'Pay for ACE certifications, ADeX fees and ATrip missions with A₿TC.',
+      description: 'Use A₿TC across ACE, ADeX and ATrip.',
     },
     {
       title: 'Clubs & NFT perks',
@@ -90,7 +94,7 @@ export const token = {
     },
     {
       title: 'Rewards',
-      description: 'Earn A₿TC through ATrip missions and community contributions.',
+      description: 'Earn A₿TC through ACE tournaments, ATrip missions and community contributions.',
     },
   ] as TokenUtility[],
 };
@@ -148,12 +152,3 @@ export const nftCollections: NftCollection[] = [
     ],
   },
 ];
-
-/* ----------------------------------------------------------------- Icons */
-
-export const dappIcons: Record<Dapp['id'], string> = {
-  aitor: '🤖',
-  ace: '🎓',
-  adex: '🔁',
-  atrip: '🚀',
-};
