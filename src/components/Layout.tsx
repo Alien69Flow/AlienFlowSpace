@@ -77,8 +77,14 @@ const Layout: React.FC = () => {
       <ScrollProgress />
 
       <div
-        className="fixed inset-0 -z-30 pointer-events-none bg-cover bg-center bg-no-repeat bg-fixed"
+        className="fixed inset-0 -z-30 pointer-events-none bg-cover bg-center bg-no-repeat bg-fixed scale-110"
         style={{ backgroundImage: `url('${bgImage}')` }}
+      />
+      {/* Viñeta que disuelve los bordes de la imagen: el fondo se lee como una
+          escena continua, no como un cuadrado flotando tras el contenido. */}
+      <div
+        className="fixed inset-0 pointer-events-none"
+        style={{ zIndex: -25, background: 'radial-gradient(ellipse at center, transparent 42%, rgba(2,6,23,0.55) 78%, #020617 100%)' }}
       />
       <div className="fixed inset-0 -z-20 pointer-events-none bg-alien-space-dark/75" />
       <div className="fixed inset-0 -z-10 pointer-events-none depth-gradient" />

@@ -1,5 +1,6 @@
-import React, { Suspense, lazy } from 'react';
-import { Rocket, Star, Clock, ScrollText, BookOpen, PieChart } from 'lucide-react';
+import React, { Suspense, lazy, useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { Rocket, Star, Clock, ScrollText, BookOpen, PieChart, Coins, Globe, Network } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import LoadingScreen from '@/components/LoadingScreen';
@@ -9,14 +10,27 @@ import { token, tokenomics as tokenomicsData } from '@/data/ecosystem';
 const NFTGallery = lazy(() => import('@/components/NFTGallery'));
 
 const AlienTrip: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   const roadmapEvents = [
-    { quarter: "Q3 2025", title: "Genesis Launch", description: "Initial deployment of AlienFlowSpace DAO with core governance and token mechanics.", details: ["Deploy DApp and integrate Telegram Mini App for user accessibility", "Establish presence on key platforms", "Launch Social Networks"], completed: true, icon: <Rocket className="h-5 w-5" /> },
-    { quarter: "Q4 2025", title: "Ecosystem Integration Phase I", description: "First wave of ecosystem partners onboarded and interconnected within the network.", details: ["Collaborate with organizations focused on BioFi, DeFi, DePin, DeSci, IPFS, QFS, ReFi, RWA, SocialFi and TradFi", "Forming Strategic Alliances", "Address environmental emergencies and Partner with UNESCO to protect land and marine ecosystems", "Conserve and Expand Natural Heritage"], completed: false, icon: <Star className="h-5 w-5" /> },
-    { quarter: "Q1 2026", title: "Ecosystem Integration Phase II", description: "Advanced bioecosystem communication and energy efficiency improvements.", details: ["Advance Communication Bioecosystem", "Improve the Endocannabinoid System in biological systems", "Enhance Energy Efficiency & Explore Entropy Sources", "Research energy-efficient particles and neutral energy sources"], completed: false, icon: <Star className="h-5 w-5" /> },
-    { quarter: "Q2 2027", title: "CoNetWorKing Mainnet", description: "Launch of our distributed networking infrastructure connecting all ecosystems.", details: ["Distribute CrypTokens & NFTs", "Launch airdrops with valuable CrypTokens and exclusive NFTs", "Utilize tokens for liquidity pools to fund sustainable initiatives"], completed: false, icon: <Star className="h-5 w-5" /> },
-    { quarter: "Q3 2028", title: "Cross-Ecosystem Governance", description: "Implementation of universal governance mechanics for collaborative decision-making.", details: ["Deploy cross-chain governance protocols", "Establish voting mechanisms across ecosystems", "Create unified decision-making frameworks"], completed: false, icon: <Star className="h-5 w-5" /> },
-    { quarter: "Q1 2030", title: "Interplanetary Expansion", description: "Extension of AlienFlowSpace DAO to additional layer 1 blockchains and ecosystems.", details: ["Multi-chain integration across major blockchains", "Quantum-resistant infrastructure deployment", "Cosmic governance expansion"], completed: false, icon: <Star className="h-5 w-5" /> }
+    { quarter: 'March 2021', title: 'First NFT Collection', description: 'The journey begins on-chain with our genesis digital collectibles.', details: ['Alien69Flow, the first NFT collection, released on OpenSea', 'First holders community and collectible perks born'], completed: true, icon: <Coins className="h-5 w-5" /> },
+    { quarter: 'September 2022', title: 'Second NFT Collection', description: 'The collectibles line expands with new utilities for holders.', details: ['Second NFT collection released on OpenSea', 'Governance boost, holder drops and partner perks for collectors'], completed: true, icon: <Star className="h-5 w-5" /> },
+    { quarter: 'December 2023', title: 'First DAO — Aragon', description: 'The community becomes a DAO with on-chain governance on Aragon.', details: ['alienflow.space domain established as the home of the ecosystem', 'Aragon DAO deployed: proposals, treasury and voting'], completed: true, icon: <Globe className="h-5 w-5" /> },
+    { quarter: 'January 2025', title: 'Second DAO — Tron', description: 'Governance goes multi-chain with a second DAO on Tron.', details: ['Tron DAO deployed', 'A₿TC conceived as the single token unifying both DAOs'], completed: true, icon: <Network className="h-5 w-5" /> },
+    { quarter: '2025', title: 'Web Presence & Web3 Domains', description: 'The ecosystem consolidates its home across web2 and web3.', details: ['Subdomains live: aitor, ace, adex and atrip.alienflow.space', 'Web3 domain for the DAO on name services', 'Official GitBook documentation published'], completed: true, icon: <Globe className="h-5 w-5" /> },
+    { quarter: '2026', title: 'Ecosystem Integration', description: 'All four dApps interconnect with partners across BioFi, DeFi, DePin, DeSci, IPFS, ReFi, RWA and SocialFi.', details: ['ACE GameFi & eSports tournaments with token rewards', 'ATrip travel card plus all kinds of partners combined with our AI', 'ADeX swaps and liquidity pools for the community'], completed: false, icon: <Star className="h-5 w-5" /> },
+    { quarter: '2027+', title: 'Interplanetary Expansion', description: 'Cross-chain governance and expansion to additional ecosystems.', details: ['Unified cross-chain governance across both DAOs', 'Airdrops of valuable CrypTokens and exclusive NFTs', 'Quantum-resistant infrastructure deployment'], completed: false, icon: <Rocket className="h-5 w-5" /> }
   ];
+
+  // La nave recorre la línea temporal con el scroll del visitante.
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 0.75', 'end 0.35'],
+  });
+  const shipTop = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+  const shipX = useTransform(scrollYProgress, [0, 0.25, 0.5, 0.75, 1], ['0px', '14px', '-12px', '12px', '-8px']);
+  const shipRotate = useTransform(scrollYProgress, [0, 0.5, 1], [-8, 6, -8]);
 
   const tokenomics = tokenomicsData;
 
@@ -183,11 +197,20 @@ const AlienTrip: React.FC = () => {
               <p className="text-gray-300">Our mission to combine and unify the blockchain (web 3), neural intelligence networks (web 4) and quantum computation (web 5) follows this strategic path through interstellar space time.</p>
             </div>
 
-            <div className="relative">
+            <div ref={timelineRef} className="relative">
               <div className="absolute left-1/2 -translate-x-1/2 h-full w-px bg-af-border" />
-              <div className="absolute left-1/2 -translate-x-1/2 top-0 -mt-8">
-                <img src="/lovable-uploads/VC.png" alt="AlienFlowSpace DAO UFO mascot on the cosmic roadmap timeline" className="w-14 h-14 object-contain animate-bounce" />
-              </div>
+              {prefersReducedMotion ? (
+                <div className="absolute left-1/2 -translate-x-1/2 top-0 -mt-8">
+                  <img src="/lovable-uploads/VC.png" alt="AlienFlowSpace DAO UFO mascot on the cosmic roadmap timeline" className="w-14 h-14 object-contain" />
+                </div>
+              ) : (
+                <motion.img
+                  src="/lovable-uploads/VC.png"
+                  alt="AlienFlowSpace DAO UFO travelling along the roadmap timeline"
+                  className="absolute left-1/2 z-10 w-14 h-14 object-contain -ml-7 -mt-7 drop-shadow-[0_0_12px_rgba(34,197,94,0.45)]"
+                  style={{ top: shipTop, x: shipX, rotate: shipRotate }}
+                />
+              )}
 
               {roadmapEvents.map((event, index) => (
                 <div key={index} className="relative grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
@@ -212,7 +235,7 @@ const AlienTrip: React.FC = () => {
 
                   <div className="order-2 flex justify-center">
                     <div className="relative">
-                      <div className={`w-10 h-10 flex items-center justify-center z-10 ${event.completed ? 'bg-alien-gold' : 'border border-alien-gold/50 bg-af-surface'}`}>
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center z-10 ${event.completed ? 'bg-alien-gold shadow-[0_0_16px_rgba(240,216,130,0.45)]' : 'border border-alien-gold/50 bg-af-surface'}`}>
                         <span className={event.completed ? 'text-af-bg' : 'text-alien-gold'}>{event.icon}</span>
                       </div>
                     </div>

@@ -74,7 +74,7 @@ export const aiFlow: Platform[] = [
   { name: 'Perplexity', url: 'https://www.perplexity.ai/', description: 'AI-powered answer engine' },
   { name: 'Replit', url: 'https://replit.com/', description: 'AI coding and hosting platform' },
   { name: 'Runway', url: 'https://runwayml.com/', description: 'AI video generation' },
-  { name: 'Suno', url: 'https://suno.com', description: 'AI music generation' },
+  { name: 'Suno', url: 'https://suno.com/@alien69flow', description: 'AI music generation' },
 ];
 
 /* ------------------------------------------------------------------ Ads flow */

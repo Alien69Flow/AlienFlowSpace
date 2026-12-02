@@ -26,6 +26,7 @@ export interface PartnerItem {
   url?: string;
   /** Vacío si el socio no tiene logo utilizable: se pinta el monograma. */
   logo?: string;
+  description?: string;
 }
 
 export interface PartnerCategory {
@@ -122,11 +123,18 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories }) => (
                   title={partner.name}
                   className="group flex items-center gap-3 h-16 px-3 border border-af-border-hairline bg-af-surface/20 hover:border-alien-green/40 hover:bg-af-surface/50 transition-colors duration-300"
                 >
-                  <span className="h-11 w-11 flex-shrink-0 flex items-center justify-center bg-white/92 p-1.5 group-hover:bg-white transition-colors duration-300">
+                  <span className="h-11 w-11 rounded-full flex-shrink-0 flex items-center justify-center bg-white/92 p-1.5 group-hover:bg-white transition-colors duration-300 overflow-hidden">
                     <PartnerLogo partner={partner} />
                   </span>
-                  <span className="min-w-0 flex-1 text-[11px] leading-tight text-gray-300 group-hover:text-alien-gold transition-colors duration-300 line-clamp-2">
-                    {partner.name}
+                  <span className="min-w-0 flex-1 leading-tight group-hover:text-alien-gold transition-colors duration-300">
+                    <span className="block text-[11px] text-gray-200 group-hover:text-alien-gold line-clamp-1">
+                      {partner.name}
+                    </span>
+                    {partner.description && (
+                      <span className="block text-[10px] text-af-text-muted/70 line-clamp-1">
+                        {partner.description}
+                      </span>
+                    )}
                   </span>
                   <ExternalLink className="w-2.5 h-2.5 text-transparent group-hover:text-alien-green transition-colors flex-shrink-0" />
                 </a>

@@ -1,16 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Bot, GraduationCap, Repeat, Rocket } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import { trackEvent } from '@/lib/analytics';
-import { dapps, Dapp } from '@/data/ecosystem';
-
-const dappIcons: Record<Dapp['id'], React.ReactNode> = {
-  aitor: <Bot className="h-5 w-5 text-alien-gold" />,
-  ace: <GraduationCap className="h-5 w-5 text-alien-green" />,
-  adex: <Repeat className="h-5 w-5 text-alien-gold" />,
-  atrip: <Rocket className="h-5 w-5 text-alien-green" />,
-};
+import { dapps } from '@/data/ecosystem';
 
 interface OwnEcosystemSectionProps {
   /** Varies the copy and layout emphasis per page. */
@@ -72,11 +65,11 @@ const OwnEcosystemSection: React.FC<OwnEcosystemSectionProps> = ({
               className="border-r border-b border-af-border-hairline p-5 md:p-6 bg-af-surface/20 hover:bg-af-surface/40 transition-colors"
             >
               <div className="flex items-start gap-4 h-full">
-                <div className="w-14 h-14 border border-af-border flex-shrink-0 flex items-center justify-center overflow-hidden">
+                <div className="w-14 h-14 rounded-full border border-af-border bg-white/92 flex-shrink-0 flex items-center justify-center overflow-hidden p-1.5">
                   <img
                     src={dapp.image}
                     alt={`${dapp.name} — ${dapp.type} of AlienFlowSpace DAO`}
-                    className="w-full h-full object-contain p-1.5"
+                    className="w-full h-full object-contain rounded-full"
                     loading="lazy"
                   />
                 </div>

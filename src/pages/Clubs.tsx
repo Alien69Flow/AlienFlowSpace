@@ -208,6 +208,9 @@ const Clubs: React.FC = () => {
             </h1>
           </div>
 
+          {/* Member perks: our dApps — first, before clubs and partners */}
+          <OwnEcosystemSection variant="clubs" className="mb-16" />
+
           {/* Search & Filter */}
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="mb-12 space-y-4">
             <div className="relative max-w-md mx-auto">
@@ -267,8 +270,6 @@ const Clubs: React.FC = () => {
               </div>
             </section>
           )}
-
-          <OwnEcosystemSection variant="clubs" className="mb-16" />
 
           {filteredFeatured.length === 0 && filteredOther.length === 0 && (
             <div className="text-center py-20">
