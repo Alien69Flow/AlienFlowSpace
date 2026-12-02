@@ -8,9 +8,10 @@ import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
+import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
-type Partner = { name: string; url: string; logo: string; description: string };
+type Partner = { name: string; url?: string; logo?: string; description?: string };
 
 const ServiceCard = ({ service, index }: { service: ServiceProps; index: number }) => (
   <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.4, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
@@ -88,172 +89,22 @@ const CoNetWorKing: React.FC = () => {
     { title: "TradFi", description: "Bridge traditional finance with decentralized systems. Integrate conventional financial services with blockchain technology for enhanced efficiency.", icon: <Landmark className="h-6 w-6 text-alien-gold" /> }
   ];
 
-  const academyPartners = [
-    { name: "Academia", url: "https://www.academia.edu/", logo: "/lovable-uploads/Academy/Academia.svg", description: "Academic research network" },
-    { name: "Alchemy", url: "https://www.alchemy.com/", logo: "/lovable-uploads/Academy/Alchemy.png", description: "Web3 development platform" },
-    { name: "AulaFacil", url: "https://www.aulafacil.com/", logo: "/lovable-uploads/Academy/AulaFacil.png", description: "Free online courses (ES)" },
-    { name: "Climate Reanalyzer", url: "https://climatereanalyzer.org/", logo: "/lovable-uploads/Academy/ClimateReanalyzer.svg", description: "Climate data & analytics" },
-    { name: "Coursera", url: "https://www.coursera.org/", logo: "https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg", description: "Online university courses" },
-    { name: "Cursa", url: "https://cursa.app/", logo: "/lovable-uploads/Academy/Cursa.webp", description: "Free education platform" },
-    { name: "edX", url: "https://www.edx.org/", logo: "/lovable-uploads/Academy/edX.png", description: "University-level courses" },
-    { name: "Explore", url: "https://explore.org/", logo: "/lovable-uploads/Academy/Explore.png", description: "Nature & animal cams" },
-    { name: "FutureLearn", url: "https://www.futurelearn.com/", logo: "https://www.futurelearn.com/favicon.ico", description: "UK online courses" },
-    { name: "Google for Education", url: "https://edu.google.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg", description: "Educational tools" },
-    { name: "Google Growth", url: "https://grow.google/", logo: "/lovable-uploads/Academy/GrowGoogle.png", description: "Skills development" },
-    { name: "HackerRank", url: "https://www.hackerrank.com/", logo: "/lovable-uploads/Academy/HackerRank.svg", description: "Coding challenges" },
-    { name: "HackMD", url: "https://hackmd.io/", logo: "/lovable-uploads/Academy/HackMD.svg", description: "Collaborative markdown" },
-    { name: "Hotmart", url: "https://www.hotmart.com/", logo: "/lovable-uploads/Academy/Hotmart.png", description: "Digital products platform" },
-    { name: "Khan Academy", url: "https://khanacademy.org/", logo: "https://cdn.kastatic.org/images/khan-logo-dark-background.png", description: "Free world-class education" },
-    { name: "MasterClass", url: "https://masterclass.com/", logo: "/lovable-uploads/Academy/MasterClass.jpeg", description: "Learn from the best" },
-    { name: "MOOC", url: "https://mooc.org/", logo: "/lovable-uploads/Academy/Mooc.png", description: "Massive open online courses" },
-    { name: "OEGlobal", url: "https://oeglobal.org/", logo: "/lovable-uploads/OEGlobalLogo.jpeg", description: "Open education network" },
-    { name: "OpenUpEd", url: "https://openuped.eu/", logo: "/lovable-uploads/OpenUpEdLogo.jpeg", description: "European MOOCs" },
-    { name: "Skillshare", url: "https://www.skillshare.com/", logo: "/lovable-uploads/SkillShareLogo.jpeg", description: "Creative skills platform" },
-    { name: "Udacity", url: "https://www.udacity.com/", logo: "/lovable-uploads/UdacityLogo.svg", description: "Tech nanodegrees" },
-    { name: "Udemy", url: "https://www.udemy.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Udemy_logo.svg", description: "Online courses marketplace" },
-    { name: "UNED", url: "https://iedra.uned.es/", logo: "/lovable-uploads/Academy/UNED.png", description: "Spanish distance university" },
-    { name: "UNESCO", url: "https://www.unesco.org/", logo: "/lovable-uploads/UnescoLogo.svg", description: "UN education & culture" },
-    { name: "Unity Learn", url: "https://learn.unity.com/", logo: "/lovable-uploads/UnityLearnLogo.svg", description: "Game development education" },
-    { name: "Unreal Engine", url: "https://www.unrealengine.com/en-US/learn", logo: "https://upload.wikimedia.org/wikipedia/commons/d/da/Unreal_Engine_Logo.svg", description: "Game engine education" },
-    { name: "UNSSC", url: "https://unssc.org/", logo: "/lovable-uploads/UNSSCLogo.png", description: "UN staff college" }
-  ];
-
-  const clubsPartners = {
-    aiFlow: [
-      { name: "Bolt", url: "https://bolt.cello.so/3ULpYIYBm4L", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Bolt.new_logo.png", description: "AI-powered app builder" },
-      { name: "ChatGPT", url: "https://chatgpt.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/ChatGPT_logo.svg", description: "AI chatbot by OpenAI" },
-      { name: "Claude", url: "https://claude.ai", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg", description: "AI assistant by Anthropic" },
-      { name: "Cursor", url: "https://cursor.com/", description: "AI code editor" },
-      { name: "DeepSeek", url: "https://www.deepseek.com/", description: "Open-source AI reasoning models" },
-      { name: "ElevenLabs", url: "https://elevenlabs.io/", description: "AI voice generation" },
-      { name: "Freebuff", url: "https://freebuff.com/?ref=ref-60ce24f6-faf8-486e-80ef-618cc51fe963", logo: "/freebuff-logo.svg", description: "Free AI coding agent" },
-      { name: "GitHub Copilot", url: "https://github.com/features/copilot", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/GitHub_Copilot_logo.svg", description: "AI code completion" },
-      { name: "Gemini", url: "https://gemini.google.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg", description: "AI by Google" },
-      { name: "Grok", url: "https://grok.x.ai", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Grok_logo_without_text.svg", description: "AI by xAI" },
-      { name: "Hugging Face", url: "https://huggingface.co/", description: "Open AI models hub" },
-      { name: "Leonardo AI", url: "https://leonardo.ai/", description: "AI art and image generation" },
-      { name: "Lovable", url: "https://lovable.dev/invite/VPTZ5JI", logo: "https://lovable.dev/favicon.ico", description: "AI app builder" },
-      { name: "Manus", url: "https://manus.im/", description: "Autonomous AI agent" },
-      { name: "Midjourney", url: "https://www.midjourney.com/", description: "AI image generation" },
-      { name: "OpenHands", url: "https://all-hands.dev/", description: "Open-source AI software agents" },
-      { name: "Perplexity", url: "https://www.perplexity.ai/", description: "AI-powered answer engine" },
-      { name: "Replit", url: "https://replit.com/", description: "AI coding and hosting" },
-      { name: "Runway", url: "https://runwayml.com/", description: "AI video generation" },
-      { name: "Suno", url: "https://suno.com", logo: "https://suno.com/favicon.ico", description: "AI music generation" }
-    ],
-    adsFlow: [
-      { name: "AADS", url: "https://aads.com/advertise/?partner=2454032", logo: "https://aads.com/favicon.ico", description: "Ad network platform" },
-      { name: "Google Ads", url: "https://ads.google.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Google_Ads_2022.svg", description: "Search & display ads" },
-      { name: "Meta Ads", url: "https://www.facebook.com/business/ads", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Meta_Platforms_Inc._logo.svg", description: "Facebook & Instagram ads" },
-      { name: "LinkedIn Ads", url: "https://business.linkedin.com/advertise/ads", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/LinkedIn_icon_circle.svg", description: "Professional ad network" },
-      { name: "Reddit Ads", url: "https://ads.reddit.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Reddit_Logo.svg", description: "Community-based ads" },
-      { name: "TikTok Ads", url: "https://ads.tiktok.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/TikTok_logo.svg", description: "Short-video ads" },
-      { name: "X Ads", url: "https://ads.x.com", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/X_logo_2023.svg", description: "Social ads on X" }
-    ],
-    artFlow: [
-      { name: "Audius", url: "https://audius.co/", logo: "/lovable-uploads/Clubs/Audius.svg", description: "Decentralized music streaming" },
-      { name: "Foundation", url: "https://foundation.app/", description: "Curated digital art NFTs" },
-      { name: "Manifold", url: "https://manifold.xyz/", description: "Self-serve NFT tools" },
-      { name: "OpenSea", url: "https://opensea.io/", description: "Largest NFT marketplace" },
-      { name: "Sound.xyz", url: "https://www.sound.xyz/", logo: "/lovable-uploads/Clubs/SoundXYZ.svg", description: "Music NFT platform" },
-      { name: "SoundCloud", url: "https://soundcloud.com/", logo: "/lovable-uploads/Clubs/Soundcloud.svg", description: "Music sharing and discovery" },
-      { name: "Spotify", url: "https://open.spotify.com/", logo: "/lovable-uploads/Clubs/Spotify.svg", description: "Music streaming" },
-      { name: "SuperRare", url: "https://superrare.com/", description: "Fine art NFT marketplace" },
-      { name: "YouTube", url: "https://www.youtube.com/", logo: "/lovable-uploads/Clubs/YouTube.svg", description: "Video and music platform" }
-    ],
-    cashFlow: [
-      { name: "Atomic Wallet", url: "https://atomicwallet.io/", logo: "/lovable-uploads/Clubs/AtomicWallet.svg", description: "Multi-crypto wallet" },
-      { name: "Binance", url: "https://binance.com/", logo: "/lovable-uploads/Clubs/Binance.svg", description: "Leading crypto exchange" },
-      { name: "BingX", url: "https://bingx.com/referral-program/QCXRKM", logo: "/lovable-uploads/Clubs/BingX.png", description: "Crypto trading platform" },
-      { name: "Bitget", url: "https://partner.bitget.com/bg/Alien", logo: "/lovable-uploads/Clubs/Bitget.png", description: "Crypto derivatives exchange" },
-      { name: "Bybit", url: "https://www.bybit.com/invite?ref=Q15Q4M", logo: "/lovable-uploads/Clubs/Bybit.png", description: "Crypto trading platform" },
-      { name: "Coinbase", url: "https://www.coinbase.com/join/EC2PSZT?src", logo: "/lovable-uploads/Clubs/Coinbase.svg", description: "Trusted crypto exchange" },
-      { name: "Crypto.com", url: "https://crypto.com/app/una5xskncn", logo: "/lovable-uploads/Clubs/Cryptocom.svg", description: "Crypto platform with card" },
-      { name: "Exodus", url: "https://www.exodus.com/", logo: "/lovable-uploads/Clubs/Exodus.svg", description: "Beautiful crypto wallet" },
-      { name: "Kraken", url: "https://www.kraken.com/", logo: "/lovable-uploads/Clubs/Kraken.svg", description: "Secure crypto exchange" },
-      { name: "Ledger", url: "https://www.ledger.com/", logo: "/lovable-uploads/Clubs/Ledger.jpg", description: "Hardware wallet security" },
-      { name: "Material Bitcoin", url: "https://materialbitcoin.com/AlienFlowSpace", logo: "/lovable-uploads/Clubs/MaterialBitcoin.png", description: "Physical Bitcoin storage" },
-      { name: "MetaMask", url: "https://metamask.io/", logo: "/lovable-uploads/Clubs/MetaMask.svg", description: "Web3 wallet" },
-      { name: "Nexo", url: "https://nexo.com/ref/x6ts3r0kb2?src", logo: "/lovable-uploads/Clubs/NexoLogo.svg", description: "Crypto banking platform" },
-      { name: "OKX", url: "https://my.okx.com/join/11556162", logo: "/lovable-uploads/Clubs/OKX.svg", description: "Web3 wallet and exchange" },
-      { name: "Phantom", url: "https://phantom.com", logo: "/lovable-uploads/Clubs/PhantomLogo.svg", description: "Solana wallet" },
-      { name: "Pionex", url: "https://www.pionex.com/es/signUp?r=0TTkucC3Gy7", logo: "/lovable-uploads/Clubs/PionexLogo.svg", description: "Crypto trading bot platform" },
-      { name: "SafePal", url: "https://www.safepal.com/", logo: "/lovable-uploads/Clubs/SafePal.png", description: "Secure crypto wallet" },
-      { name: "Tangem", url: "https://tangem.com/invite/AN85VR", logo: "/lovable-uploads/Clubs/Tangem.png", description: "NFC card hardware wallet" },
-      { name: "Trezor", url: "https://trezor.io/", logo: "/lovable-uploads/Clubs/Trezor.svg", description: "Hardware wallet pioneer" },
-      { name: "Trust Wallet", url: "https://trustwallet.com/", logo: "/lovable-uploads/Clubs/Trust Wallet.svg", description: "Multi-chain wallet" }
-    ],
-    dataFlow: [
-      { name: "CoinGecko", url: "https://www.coingecko.com/", logo: "/lovable-uploads/CoinGeckoLogo.svg", description: "Crypto data platform" },
-      { name: "CoinGlass", url: "https://www.coinglass.com/", logo: "/lovable-uploads/CoinGlassLogo.jpeg", description: "Crypto derivatives data" },
-      { name: "CoinMarketCap", url: "https://coinmarketcap.com/", logo: "/lovable-uploads/CoinMarketCapLogo.jpeg", description: "Crypto market data" },
-      { name: "DappRadar", url: "https://dappradar.com/", logo: "/lovable-uploads/DappRadarLogo.jpeg", description: "DApp analytics" }
-    ],
-    ecoFlow: [
-      { name: "Celo", url: "https://celo.org/", logo: "https://cryptologos.cc/logos/celo-celo-logo.svg", description: "Carbon-negative blockchain" },
-      { name: "Gitcoin", url: "https://gitcoin.co/", logo: "https://s2.coinmarketcap.com/static/img/coins/200x200/5765.png", description: "Open-source funding" },
-      { name: "KlimaDAO", url: "https://www.klimadao.finance/", logo: "https://cryptologos.cc/logos/klima-dao-klima-logo.svg", description: "Carbon offset DAO" },
-      { name: "Moss.Earth", url: "https://moss.earth/", logo: "https://www.moss.earth/wp-content/uploads/2021/07/moss-logo-green.svg", description: "Carbon credits trading" },
-      { name: "Toucan Protocol", url: "https://toucan.earth/", logo: "https://assets.coingecko.com/coins/images/21176/large/download_%281%29.png", description: "On-chain carbon credits" }
-    ],
-    gameFlow: [
-      { name: "Arena.gg", url: "https://www.arenagg.com/", logo: "/lovable-uploads/Clubs/ArenaGG.png", description: "eSports tournaments" },
-      { name: "Battlefy", url: "https://battlefy.com/", logo: "/lovable-uploads/Clubs/Battlefy.svg", description: "Tournament platform" },
-      { name: "Blitz.gg", url: "https://blitz.gg/", logo: "/lovable-uploads/Clubs/BlitzGG.svg", description: "Gaming performance" },
-      { name: "ESL Gaming", url: "https://eslgaming.com/", logo: "/lovable-uploads/Clubs/ESL.svg", description: "eSports organization" },
-      { name: "LVP Global", url: "https://lvp.global/", logo: "/lovable-uploads/Clubs/LVP.PNG", description: "eSports leagues" },
-      { name: "ZEBEDEE", url: "https://zbd.link/hcHi/invite?af_sub1=S2S7IY", logo: "/lovable-uploads/Clubs/ZBD.svg", description: "Bitcoin gaming platform" }
-    ],
-    gameFiFlow: [
-      { name: "Axie Infinity", url: "https://app.axieinfinity.com/", description: "Play-to-earn creature battling" },
-      { name: "Community Gaming", url: "https://www.communitygaming.io/", description: "Tournament platform with rewards" },
-      { name: "Decentraland", url: "https://decentraland.org/", description: "Virtual world with land NFTs" },
-      { name: "GAMEE", url: "https://www.gamee.com/", description: "Mobile gaming tournaments" },
-      { name: "GameFi.org", url: "https://gamefi.org/", description: "GameFi aggregator and launchpad" },
-      { name: "Illuvium", url: "https://www.illuvium.io/", description: "Open-world RPG with NFTs" },
-      { name: "MOBOX", url: "https://www.mobox.io/", description: "GameFi with NFT farming" },
-      { name: "The Sandbox", url: "https://www.sandbox.game/", description: "Voxel metaverse and creation" },
-      { name: "Treasure", url: "https://treasure.lol/", description: "Decentralized gaming ecosystem" },
-      { name: "Wombat", url: "https://go.getwombat.io/eN3a", description: "Multi-chain gaming wallet" }
-    ],
-    healthFlow: [
-      { name: "Fitbit", url: "https://www.fitbit.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/6/60/Fitbit_logo.svg", description: "Fitness tracking" },
-      { name: "Headspace", url: "https://www.headspace.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/4/47/Headspace_app_logo.png", description: "Meditation & mindfulness" },
-      { name: "MyFitnessPal", url: "https://www.myfitnesspal.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/6/6f/MyFitnessPal_logo.svg", description: "Nutrition tracking" },
-      { name: "Strava", url: "https://www.strava.com/", logo: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Strava_Logo.svg", description: "Athletic tracking" },
-      { name: "Whoop", url: "https://www.whoop.com/", logo: "https://cdn.worldvectorlogo.com/logos/whoop-2.svg", description: "Health performance" }
-    ],
-    metaFlow: [
-      { name: "Soundcloud", url: "https://soundcloud.com/", logo: "/lovable-uploads/Clubs/Soundcloud.svg", description: "Audio distribution" },
-      { name: "Spotify", url: "https://www.spotify.com/", logo: "/lovable-uploads/Clubs/Spotify.svg", description: "Music streaming" },
-      { name: "YouTube", url: "https://www.youtube.com/", logo: "/lovable-uploads/Clubs/YouTube.svg", description: "Video streaming platform" }
-    ],
-    quantumFlow: [
-      { name: "Aragon DAO", url: "https://www.aragon.org/", logo: "/lovable-uploads/AragonDAOLogo.svg", description: "DAO governance platform" },
-      { name: "Pi Network", url: "https://minepi.com/Aitor69Alien", logo: "/lovable-uploads/Clubs/PiNetwork.svg", description: "Mobile crypto mining" }
-    ],
-    spaceFlow: [
-      { name: "ESA", url: "https://www.esa.int/", logo: "/lovable-uploads/Academy/ESA.svg", description: "European Space Agency" },
-      { name: "KAGRA", url: "https://gwcenter.icrr.u-tokyo.ac.jp/en/", logo: "/lovable-uploads/Academy/KAGRA.svg", description: "Japanese gravitational wave" },
-      { name: "LIGO", url: "https://www.ligo.org/", logo: "/lovable-uploads/Academy/LIGO.png", description: "Gravitational wave research" },
-      { name: "LSC", url: "https://www.ligo.org/", logo: "/lovable-uploads/Academy/LSC.png", description: "LIGO Scientific Collaboration" },
-      { name: "Map of the Universe", url: "https://mapoftheuniverse.net/", logo: "/lovable-uploads/Academy/Universe.jpg", description: "Interactive cosmic map" },
-      { name: "NASA Eyes", url: "https://eyes.nasa.gov/apps/solar-system/#/home", logo: "https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg", description: "Solar system explorer" },
-      { name: "Virgo", url: "https://www.virgo-gw.eu/", logo: "/lovable-uploads/Academy/Virgo.svg", description: "European gravitational wave" }
-    ],
-    weedFlow: [
-      { name: "Leafly", url: "https://www.leafly.com/", logo: "/lovable-uploads/Clubs/Leafly.svg", description: "Cannabis marketplace" },
-      { name: "Weedmaps", url: "https://weedmaps.com/", logo: "/lovable-uploads/Clubs/Weedmaps.svg", description: "Cannabis directory" }
-    ],
-    xFlow: [
-      { name: "Fansly", url: "https://fansly.com/", logo: "/lovable-uploads/Clubs/Fansly.svg", description: "Creator monetization" },
-      { name: "OnlyFans", url: "https://onlyfans.com/", logo: "/lovable-uploads/Clubs/OnlyFans.svg", description: "Content creator platform" },
-      { name: "Pornhub", url: "https://www.pornhub.com/", logo: "/lovable-uploads/Clubs/Pornhub.svg", description: "Adult entertainment" },
-      { name: "Stripchat", url: "https://stripchat.com/", description: "Live cam platform" },
-      { name: "XHamster", url: "https://xhamster.com/", logo: "/lovable-uploads/Clubs/XHamster.svg", description: "Adult content platform" },
-      { name: "XVIDEOS", url: "https://www.xvideos.com/", description: "Adult video sharing" },
-      { name: "YouPorn", url: "https://www.youporn.com/", logo: "/lovable-uploads/Clubs/YouPorn.svg", description: "Adult video site" }
-    ]
+  const clubsPartners: Record<string, Partner[]> = {
+    academy: academyPartners,
+    aiFlow,
+    adsFlow,
+    artFlow,
+    cashFlow: [...cashExchanges, ...coldWallets, ...hotWallets, ...cashData],
+    dataFlow,
+    ecoFlow: [...ecoEdu, ...ecoReFi],
+    gameFlow,
+    gameFiFlow: gameFi,
+    healthFlow,
+    metaFlow,
+    quantumFlow,
+    spaceFlow,
+    weedFlow,
+    xFlow,
   };
 
   const officialPartners = [

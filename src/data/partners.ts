@@ -15,7 +15,7 @@ export interface Platform {
   logo?: string;
 }
 
-export interface PartnerCategory {
+export type Partner = Platform;
   label: string;
   partners: Platform[];
 }
