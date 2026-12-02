@@ -7,6 +7,7 @@ import EcoProductCarousel from '@/components/EcoProductCarousel';
 import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
+import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 
 type ClubProps = {
   name: string;
@@ -266,6 +267,8 @@ const Clubs: React.FC = () => {
               </div>
             </section>
           )}
+
+          <OwnEcosystemSection variant="clubs" className="mb-16" />
 
           {filteredFeatured.length === 0 && filteredOther.length === 0 && (
             <div className="text-center py-20">

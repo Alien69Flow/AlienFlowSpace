@@ -10,6 +10,7 @@ import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
 import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import PartnerLogo from '@/components/PartnerLogo';
+import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
 
@@ -285,6 +286,9 @@ const CoNetWorKing: React.FC = () => {
             </div>
             <DAODashboard />
           </div>
+
+          {/* Own dApps */}
+          <OwnEcosystemSection variant="conetworking" className="mb-12" />
 
           {/* Partners */}
           <div className="mb-12">

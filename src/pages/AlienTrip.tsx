@@ -3,6 +3,8 @@ import { Rocket, Star, Clock, ScrollText, BookOpen, PieChart } from 'lucide-reac
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import LoadingScreen from '@/components/LoadingScreen';
+import OwnEcosystemSection from '@/components/OwnEcosystemSection';
+import { token, tokenomics as tokenomicsData } from '@/data/ecosystem';
 
 const NFTGallery = lazy(() => import('@/components/NFTGallery'));
 
@@ -16,14 +18,7 @@ const AlienTrip: React.FC = () => {
     { quarter: "Q1 2030", title: "Interplanetary Expansion", description: "Extension of AlienFlowSpace DAO to additional layer 1 blockchains and ecosystems.", details: ["Multi-chain integration across major blockchains", "Quantum-resistant infrastructure deployment", "Cosmic governance expansion"], completed: false, icon: <Star className="h-5 w-5" /> }
   ];
 
-  const tokenomics = [
-    { name: "Community Rewards", value: 15, color: "#4CAF50" },
-    { name: "Development Reserve Funds", value: 35, color: "#2196F3" },
-    { name: "Liquidity Pools", value: 20, color: "#FFC107" },
-    { name: "Founders Teams", value: 10, color: "#9C27B0" },
-    { name: "Partners", value: 10, color: "#FF5722" },
-    { name: "Marketing", value: 10, color: "#E91E63" }
-  ];
+  const tokenomics = tokenomicsData;
 
   return (
     <div className="relative flex flex-col flex-1 pb-16">
@@ -80,8 +75,8 @@ const AlienTrip: React.FC = () => {
               </div>
             </div>
             <div className="flex justify-center">
-              <AlienButton variant="primary" className="!px-8 !py-3 !text-sm">
-                Crypto Mint NFT Passport
+              <AlienButton href="https://opensea.io/es/AlienFlowSpace" variant="primary" className="!px-8 !py-3 !text-sm">
+                Mint Passport on OpenSea
               </AlienButton>
             </div>
           </div>
@@ -108,6 +103,14 @@ const AlienTrip: React.FC = () => {
               </div>
               <h2 className="text-3xl font-bold text-alien-gold font-nasalization mb-2">Tokenomics</h2>
               <p className="text-gray-300 mb-8">The A₿TC token distribution is designed to ensure sustainable ecosystem growth and balanced governance.</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-l border-t border-af-border-hairline mb-8">
+                {token.utilities.map((u, i) => (
+                  <div key={i} className="border-r border-b border-af-border-hairline p-5 bg-af-surface/10">
+                    <h3 className="font-semibold mb-1 text-base font-nasalization text-alien-gold">{u.title}</h3>
+                    <p className="text-gray-300 leading-relaxed text-sm">{u.description}</p>
+                  </div>
+                ))}
+              </div>
               <div className="flex flex-col md:flex-row items-center justify-center gap-12">
                 {/* Pie Chart */}
                 <div className="relative w-56 h-56">
@@ -166,6 +169,9 @@ const AlienTrip: React.FC = () => {
               </Suspense>
             </div>
           </div>
+
+          {/* Own dApps */}
+          <OwnEcosystemSection variant="alien-trip" className="mb-12" />
 
           {/* Roadmap */}
           <div className="mb-12">

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import AnimatedText from '@/components/AnimatedText';
 import LoadingScreen from '@/components/LoadingScreen';
 import AlienTag from '@/components/alien/AlienTag';
+import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 
 const NFTGallery = lazy(() => import('@/components/NFTGallery'));
 
@@ -119,6 +120,9 @@ const About: React.FC = () => {
               </p>
             </div>
           </div>
+
+          {/* Own products: token, NFT utilities, AI and dApps */}
+          <OwnEcosystemSection variant="about" className="mb-12" />
 
           {/* Navigation Buttons */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-l border-t border-af-border-hairline mb-12">

@@ -211,6 +211,9 @@ const Academy = () => {
         ))}
       </div>
 
+      {/* Own dApps */}
+      <OwnEcosystemSection variant="academy" className="max-w-6xl mx-auto mb-20 px-6" />
+
       {/* Master Certification */}
       <section className="max-w-6xl mx-auto px-6 mb-20">
         <div className="border border-af-border bg-af-surface/30 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -234,7 +237,6 @@ const Academy = () => {
         </div>
       </section>
 
-      {/* Partners */}
       <footer className="max-w-7xl mx-auto px-8">
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-4">

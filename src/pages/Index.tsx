@@ -7,6 +7,7 @@ import FinancialFreedomSection from '@/components/FinancialFreedomSection';
 import ExploreSpacesSection from '@/components/ExploreSpacesSection';
 import StatsSection from '@/components/StatsSection';
 import EcosystemSection from '@/components/EcosystemSection';
+import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import FeaturesSection from '@/components/FeaturesSection';
 import ParticipationSection from '@/components/ParticipationSection';
 import NewsletterSubscription from '@/components/NewsletterSubscription';
@@ -40,6 +41,9 @@ const Index: React.FC = () => {
 
       <SceneDivider label="ECOSYSTEM" />
       <EcosystemSection />
+
+      <SceneDivider label="OUR PRODUCTS" />
+      <OwnEcosystemSection variant="home" />
 
       <SceneDivider label="FEATURES" />
       <FeaturesSection />
