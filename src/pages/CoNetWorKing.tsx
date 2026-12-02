@@ -9,9 +9,9 @@ import AlienButton from '@/components/alien/AlienButton';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
 import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
+import PartnerLogo from '@/components/PartnerLogo';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
-type Partner = { name: string; url?: string; logo?: string; description?: string };
 
 const ServiceCard = ({ service, index }: { service: ServiceProps; index: number }) => (
   <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.4, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
@@ -37,7 +37,7 @@ const PartnerSection: React.FC<{ title: string; partners: Partner[]; icon?: Reac
               target="_blank"
               rel={isAffiliateUrl(partner.url) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
             >
-              <img src={partner.logo} alt={partner.name} className="w-full h-full object-contain p-1" />
+              <PartnerLogo name={partner.name} logo={partner.logo} url={partner.url} className="w-full h-full" />
             </a>
           </div>
           <a

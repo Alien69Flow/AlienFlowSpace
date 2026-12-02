@@ -12,6 +12,7 @@ import { track } from '@vercel/analytics';
 export type ConversionEvent =
   | 'cta_click'
   | 'chat_open'
+  | 'chat_message'
   | 'affiliate_click'
   | 'outbound_click'
   | 'newsletter_submit'

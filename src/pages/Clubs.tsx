@@ -1,10 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import FeaturedClubCard, { CLUB_JOIN_URL } from '@/components/FeaturedClubCard';
-import { aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashChains, ecoEdu, ecoReFi, gameFi, gameFlow, weedFlow, xFlow } from '@/data/partners';
+import { academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashChains, ecoEdu, ecoReFi, gameFi, gameFlow, weedFlow, xFlow } from '@/data/partners';
 import { trackEvent } from '@/lib/analytics';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
-import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp } from 'lucide-react';
+import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 
@@ -53,6 +53,11 @@ const Clubs: React.FC = () => {
   const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
 
   const featuredClubs = [
+    {
+      name: 'Δ Academy', description: 'Decentralized learning platform covering digital economy, blockchain, unified physics and conscious living with courses, certifications and 20+ global education partners.',
+      members: 27182, icon: <GraduationCap className="h-6 w-6 text-alien-gold" />, category: 'Academy', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Education Partners', description: 'Universities, open courseware and online learning platforms powering the Academy curriculum', icon: <GraduationCap className="h-4 w-4" />, color: '', platforms: academyPartners }]
+    },
     {
       name: 'Δ AIFlow', description: 'Advancing artificial intelligence through decentralized computing, neural networks, and collaborative AI model development with the most powerful AI tools and assistants.',
       members: 11234, icon: <Zap className="h-6 w-6 text-alien-gold" />, category: 'AI', categoryColor: '', bgColor: '',

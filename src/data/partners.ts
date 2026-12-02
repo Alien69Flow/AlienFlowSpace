@@ -16,6 +16,8 @@ export interface Platform {
 }
 
 export type Partner = Platform;
+
+export interface PartnerCategory {
   label: string;
   partners: Platform[];
 }
@@ -235,7 +237,7 @@ export const gameFi: Platform[] = [
 
 export const healthFlow: Platform[] = [
   { name: 'Calm', url: 'https://www.calm.com/', description: 'Sleep and meditation app' },
-  { name: 'Fitbit', url: 'https://www.fitbit.com/', description: 'Activity and health tracking' },
+  { name: 'Fitbit', url: 'https://www.fitbit.com/', logo: 'https://upload.wikimedia.org/wikipedia/commons/6/60/Fitbit_logo.svg', description: 'Activity and health tracking' },
   { name: 'Headspace', url: 'https://www.headspace.com/', description: 'Meditation & mindfulness' },
   { name: 'Meslo Ltd', url: 'https://meslo.com/', description: 'Health technology' },
   { name: 'Motus DAO', url: 'https://motusdao.org/', description: 'Wellness community DAO' },

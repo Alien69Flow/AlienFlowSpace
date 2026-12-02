@@ -16,14 +16,14 @@ import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
  *   oscuros como los claros, y **sin filtros**: el color es del socio, no nuestro;
  * - el nombre va siempre al lado del logo, así un logo que falle nunca deja un
  *   hueco anónimo;
- * - si la imagen no carga, se muestra un monograma con las iniciales y el enlace
- *   sigue funcionando (nada de icono de imagen rota);
+ * - si la imagen no carga, se pide el favicon oficial del dominio y, si ni eso
+ *   existe, un monograma con las iniciales (nada de icono de imagen rota);
  * - `loading="lazy"` + `decoding="async"` para no retrasar el resto de la página.
  */
 
 export interface PartnerItem {
   name: string;
-  url: string;
+  url?: string;
   /** Vacío si el socio no tiene logo utilizable: se pinta el monograma. */
   logo?: string;
 }
@@ -46,10 +46,21 @@ const initials = (name: string): string =>
     .map((word) => word[0]?.toUpperCase() ?? '')
     .join('');
 
-const PartnerLogo: React.FC<{ partner: PartnerItem }> = ({ partner }) => {
-  const [failed, setFailed] = useState(false);
+const faviconFor = (url: string): string => {
+  try {
+    const { hostname } = new URL(url);
+    return `https://www.google.com/s2/favicons?sz=128&domain=${hostname}`;
+  } catch {
+    return '';
+  }
+};
 
-  if (failed || !partner.logo) {
+const PartnerLogo: React.FC<{ partner: PartnerItem }> = ({ partner }) => {
+  const sources = [partner.logo, faviconFor(partner.url)].filter(Boolean);
+  const [attempt, setAttempt] = useState(0);
+  const src = sources[attempt];
+
+  if (!src) {
     return (
       <span
         aria-hidden="true"
@@ -62,14 +73,14 @@ const PartnerLogo: React.FC<{ partner: PartnerItem }> = ({ partner }) => {
 
   return (
     <img
-      src={partner.logo}
+      src={src}
       alt=""
       referrerPolicy="no-referrer"
       width={96}
       height={48}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => setAttempt((current) => current + 1)}
       className="max-h-full max-w-full object-contain"
     />
   );
