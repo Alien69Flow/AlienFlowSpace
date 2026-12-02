@@ -4,6 +4,7 @@ import { Coins, Brain, Leaf, ChevronDown, Award, CircleCheck as CheckCircle2, Za
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import PartnerWall from '@/components/PartnerWall';
+import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import { PartnerCategory, academyPartners, aiFlow, adsFlow, cashChains, cashExchanges, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, spaceFlow } from '@/data/partners';
 
 const academyModules = [

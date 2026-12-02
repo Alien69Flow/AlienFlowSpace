@@ -285,6 +285,12 @@ const CoNetWorKing: React.FC = () => {
               </div>
             </div>
             <DAODashboard />
+            <div className="border border-alien-gold/30 bg-af-surface/20 p-5 mt-6 text-center">
+              <p className="text-gray-300 text-sm leading-relaxed">
+                One token across chains: <span className="text-alien-gold font-nasalization">A₿TC</span> unifies
+                governance and value between the Aragon DAO and the Tron DAO — hold it once, participate everywhere.
+              </p>
+            </div>
           </div>
 
           {/* Own dApps */}
