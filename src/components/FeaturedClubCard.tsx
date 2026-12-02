@@ -10,9 +10,9 @@ import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
 
 // Clubs are run inside the community, so the only place where "joining" actually happens
 // today is the Discord invite. The CTA points there instead of doing nothing.
-export const CLUB_JOIN_URL = 'https://discord.gg/alienflowspace';
+export const CLUB_JOIN_URL = 'https://t.me/AlienFlow';
 
-const joinClub = () => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 'discord.gg', page: 'clubs' });
+const joinClub = () => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 't.me', page: 'clubs' });
 
 interface PlatformLink {
   name: string;

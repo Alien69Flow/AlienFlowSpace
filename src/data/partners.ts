@@ -294,3 +294,48 @@ export const xFlow: Platform[] = [
   { name: 'XVIDEOS', url: 'https://www.xvideos.com/', description: 'Adult video sharing platform' },
   { name: 'YouPorn', url: 'https://youporn.com/', logo: '/lovable-uploads/Clubs/YouPorn.svg', description: 'Premium adult video service' },
 ];
+
+/* --------------------------------------------------- Other clubs (now featured) */
+
+export const bioFlow: Platform[] = [
+  { name: 'NASA GeneLab', url: 'https://genelab.nasa.gov/', description: 'Space biology omics data' },
+  { name: 'Nebula Genomics', url: 'https://nebulagenomics.com/', description: 'Privacy-first genomic sequencing' },
+  { name: 'NCBI', url: 'https://www.ncbi.nlm.nih.gov/', description: 'National biotech information database' },
+  { name: 'PDB', url: 'https://www.rcsb.org/', description: '3D protein structure archive' },
+  { name: 'bioRxiv', url: 'https://www.biorxiv.org/', description: 'Biology and life-science preprints' },
+  { name: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/', description: 'Biomedical literature search' },
+];
+
+export const codeFlow: Platform[] = [
+  { name: 'GitHub', url: 'https://github.com/', description: 'Code hosting and collaboration' },
+  { name: 'MDN Web Docs', url: 'https://developer.mozilla.org/', description: 'Web platform documentation' },
+  { name: 'Solidity', url: 'https://soliditylang.org/', description: 'Smart contract programming language' },
+  { name: 'Stack Overflow', url: 'https://stackoverflow.com/', description: 'Developer Q&A community' },
+  { name: 'Vercel', url: 'https://vercel.com/', description: 'Frontend cloud and deployment' },
+  { name: 'freeCodeCamp', url: 'https://www.freecodecamp.org/', description: 'Free web development curriculum' },
+];
+
+export const deSciFlow: Platform[] = [
+  { name: 'arXiv', url: 'https://arxiv.org/', description: 'Open-access research preprints' },
+  { name: 'Dryad', url: 'https://datadryad.org/', description: 'Open research data publishing' },
+  { name: 'figshare', url: 'https://figshare.com/', description: 'Research figure and data sharing' },
+  { name: 'Open Science Framework', url: 'https://osf.io/', description: 'Open science project hosting' },
+  { name: 'ResearchGate', url: 'https://www.researchgate.net/', description: 'Researcher network and papers' },
+  { name: 'Zenodo', url: 'https://zenodo.org/', description: 'CERN open repository' },
+];
+
+export const energyFlow: Platform[] = [
+  { name: 'Electricity Maps', url: 'https://www.electricitymaps.com/', description: 'Live grid carbon intensity' },
+  { name: 'Energy Web', url: 'https://www.energyweb.org/', description: 'Decentralized energy blockchain' },
+  { name: 'IEA', url: 'https://www.iea.org/', description: 'Global energy data and analysis' },
+  { name: 'IRENA', url: 'https://www.irena.org/', description: 'Renewable energy agency' },
+  { name: 'Our World in Data', url: 'https://ourworldindata.org/energy', description: 'Energy transition statistics' },
+];
+
+export const socialFlow: Platform[] = [
+  { name: 'Bluesky', url: 'https://bsky.app/', description: 'Decentralized social network' },
+  { name: 'Farcaster', url: 'https://www.farcaster.xyz/', description: 'On-chain social protocol' },
+  { name: 'Lens Protocol', url: 'https://lens.xyz/', description: 'Ownable web3 social graph' },
+  { name: 'Mastodon', url: 'https://mastodon.social/', description: 'Federated open social network' },
+  { name: 'Nostr', url: 'https://nostr.com/', description: 'Censorship-resistant social protocol' },
+];

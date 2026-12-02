@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import FeaturedClubCard, { CLUB_JOIN_URL } from '@/components/FeaturedClubCard';
-import { academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashChains, ecoEdu, ecoReFi, gameFi, gameFlow, weedFlow, xFlow } from '@/data/partners';
+import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, socialFlow, weedFlow, xFlow } from '@/data/partners';
 import { trackEvent } from '@/lib/analytics';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
 import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap } from 'lucide-react';
@@ -40,7 +40,7 @@ const ClubCard = ({ club, index }: { club: ClubProps; index: number }) => (
         variant="outline"
         className="!text-xs"
         href={CLUB_JOIN_URL}
-        onClick={() => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 'discord.gg', page: 'clubs' })}
+        onClick={() => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 't.me', page: 'clubs' })}
       >
         Join Club
       </AlienButton>
@@ -111,20 +111,44 @@ const Clubs: React.FC = () => {
       name: 'Δ XFlow (+NSFW)', description: 'Adult-oriented digital experiences and NFT collections within a mature, consensual community framework for verified members only.',
       members: 8962, icon: <Eye className="h-6 w-6 text-alien-gold" />, category: 'Adult', categoryColor: '', bgColor: '',
       sections: [{ title: 'Adult Platforms', description: 'Age-verified creator platforms and adult NFT marketplaces (18+ only, consensual content)', icon: <Eye className="h-4 w-4" />, color: '', platforms: xFlow }]
+    },
+    {
+      name: 'Δ BioFlow', description: 'Advancing biotechnology and regenerative medicine through decentralized research, funding, and community-driven innovation.',
+      members: 6789, icon: <Dna className="h-6 w-6 text-alien-gold" />, category: 'BioTech', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Biotech & Research Platforms', description: 'Genomic databases, open research archives and biomedical literature for decentralized science', icon: <Dna className="h-4 w-4" />, color: '', platforms: bioFlow }]
+    },
+    {
+      name: 'Δ CodeFlow', description: 'Building decentralized applications, smart contracts, and blockchain solutions through collaborative coding and open-source development.',
+      members: 9234, icon: <Rocket className="h-6 w-6 text-alien-gold" />, category: 'Development', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Development Platforms', description: 'Code hosting, documentation and deployment tools for web3 builders', icon: <Rocket className="h-4 w-4" />, color: '', platforms: codeFlow }]
+    },
+    {
+      name: 'Δ DataFlow', description: 'Harnessing the power of decentralized data analytics, AI, and machine learning to create intelligent insights and predictive models.',
+      members: 7512, icon: <Database className="h-6 w-6 text-alien-gold" />, category: 'Data Science', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Data & Analytics Platforms', description: 'On-chain dashboards, market intelligence and data science resources', icon: <Database className="h-4 w-4" />, color: '', platforms: dataFlow }]
+    },
+    {
+      name: 'Δ DeSciFlow', description: 'Revolutionizing scientific research through decentralized funding, open-source data, and collaborative experimentation.',
+      members: 5921, icon: <FlaskConical className="h-6 w-6 text-alien-gold" />, category: 'Science', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Open Science Platforms', description: 'Open-access repositories, preprints and collaborative research tools', icon: <FlaskConical className="h-4 w-4" />, color: '', platforms: deSciFlow }]
+    },
+    {
+      name: 'Δ EnergyFlow', description: 'Powering the future with renewable energy, decentralized grids, and sustainable power solutions for communities worldwide.',
+      members: 8923, icon: <Zap className="h-6 w-6 text-alien-gold" />, category: 'Energy', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Energy & Grid Platforms', description: 'Renewable energy data, decentralized grids and transition statistics', icon: <Zap className="h-4 w-4" />, color: '', platforms: energyFlow }]
+    },
+    {
+      name: 'Δ SocialFlow', description: 'Empowering decentralized communities, DAOs, and social networks through blockchain-based governance, tokenized incentives, and collaborative decision-making.',
+      members: 10287, icon: <Users className="h-6 w-6 text-alien-gold" />, category: 'Social', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Decentralized Social Networks', description: 'On-chain social protocols and federated networks you truly own', icon: <Users className="h-4 w-4" />, color: '', platforms: socialFlow }]
     }
   ];
 
   const otherClubs: ClubProps[] = [
-    { name: 'Δ BioFlow', description: 'Advancing biotechnology and regenerative medicine through decentralized research, funding, and community-driven innovation.', members: 6789, icon: <Dna className="h-6 w-6 text-alien-gold" />, category: 'BioTech', categoryColor: '', bgColor: '' },
-    { name: 'Δ CodeFlow', description: 'Building decentralized applications, smart contracts, and blockchain solutions through collaborative coding and open-source development.', members: 9234, icon: <Rocket className="h-6 w-6 text-alien-gold" />, category: 'Development', categoryColor: '', bgColor: '' },
-    { name: 'Δ DataFlow', description: 'Harnessing the power of decentralized data analytics, AI, and machine learning to create intelligent insights and predictive models.', members: 7512, icon: <Database className="h-6 w-6 text-alien-gold" />, category: 'Data Science', categoryColor: '', bgColor: '' },
-    { name: 'Δ DeSciFlow', description: 'Revolutionizing scientific research through decentralized funding, open-source data, and collaborative experimentation.', members: 5921, icon: <FlaskConical className="h-6 w-6 text-alien-gold" />, category: 'Science', categoryColor: '', bgColor: '' },
-    { name: 'Δ EnergyFlow', description: 'Powering the future with renewable energy, decentralized grids, and sustainable power solutions for communities worldwide.', members: 8923, icon: <Zap className="h-6 w-6 text-alien-gold" />, category: 'Energy', categoryColor: '', bgColor: '' },
     { name: 'Δ HealthFlow', description: 'Revolutionizing healthcare through decentralized medical records, telemedicine, and community health initiatives.', members: 10456, icon: <Heart className="h-6 w-6 text-alien-gold" />, category: 'Healthcare', categoryColor: '', bgColor: '' },
     { name: 'Δ MetaFlow', description: 'Exploring virtual worlds, metaverse platforms, and immersive VR/AR experiences in decentralized digital spaces.', members: 9871, icon: <Eye className="h-6 w-6 text-alien-gold" />, category: 'Metaverse', categoryColor: '', bgColor: '' },
     { name: 'Δ QuantumFlow', description: 'Pioneering quantum computing applications, cryptography, and next-generation computational solutions for the blockchain.', members: 4567, icon: <Zap className="h-6 w-6 text-alien-gold" />, category: 'Quantum', categoryColor: '', bgColor: '' },
     { name: 'Δ ReFlow', description: 'Regenerating ecosystems and promoting sustainable practices through decentralized finance, carbon offsetting, and community-led conservation.', members: 8156, icon: <Leaf className="h-6 w-6 text-alien-gold" />, category: 'Sustainability', categoryColor: '', bgColor: '' },
-    { name: 'Δ SocialFlow', description: 'Empowering decentralized communities, DAOs, and social networks through blockchain-based governance, tokenized incentives, and collaborative decision-making.', members: 10287, icon: <Users className="h-6 w-6 text-alien-gold" />, category: 'Social', categoryColor: '', bgColor: '' },
     { name: 'Δ SpaceFlow', description: 'Advancing space exploration, satellite technology, and cosmic research through decentralized funding and collaboration.', members: 5678, icon: <Rocket className="h-6 w-6 text-alien-gold" />, category: 'Space', categoryColor: '', bgColor: '' }
   ];
 
@@ -132,7 +156,9 @@ const Clubs: React.FC = () => {
     new Set([...featuredClubs, ...otherClubs].map(c => c.category))
   ).sort();
 
-  const filteredFeatured = featuredClubs.filter(c => {
+  const sortedFeatured = [...featuredClubs].sort((a, b) => a.name.localeCompare(b.name));
+
+  const filteredFeatured = sortedFeatured.filter(c => {
     const matchesSearch = !searchQuery || c.name.toLowerCase().includes(searchQuery.toLowerCase()) || c.description.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCat = !activeCategory || c.category === activeCategory;
     return matchesSearch && matchesCat;
@@ -227,16 +253,6 @@ const Clubs: React.FC = () => {
               <p className="af-prose text-alien-gold/60 text-lg">No clubs match your search</p>
             </div>
           )}
-
-          <section id="eco-products">
-            <div className="flex items-center gap-3 mb-6">
-              <AlienTag color="green">ECO PRODUCTS</AlienTag>
-            </div>
-            <h2 className="text-2xl font-bold mb-8 font-nasalization text-alien-green af-heading-underline inline-block">
-              Eco Products
-            </h2>
-            <EcoProductCarousel />
-          </section>
         </div>
       </main>
     </div>
