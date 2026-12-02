@@ -165,7 +165,7 @@ const TermsOfService = () => {
               </p>
               <div className="mt-4 p-4 border border-af-border bg-af-surface/30">
                 <p className="af-prose text-alien-gold font-semibold">Email: contact@alienflow.space</p>
-                <p className="text-gray-300 text-sm mt-1">Discord: discord.gg/alienflowspace</p>
+                <p className="text-gray-300 text-sm mt-1">Telegram: t.me/AlienFlow</p>
               </div>
             </section>
 

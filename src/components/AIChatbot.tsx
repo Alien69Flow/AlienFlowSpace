@@ -53,7 +53,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     keywords: ['contact', 'support', 'help', 'reach', 'email contact', 'message'],
-    response: 'You can reach us at contact@alienflow.space or through any of our 14+ social channels — Discord, Telegram, X, Instagram, LinkedIn, GitHub, and more. Visit the Contact page for the full list.',
+    response: 'You can reach us at contact@alienflow.space or through any of our social channels — Telegram, X, Instagram, LinkedIn, GitHub, and more. Visit the Contact page for the full list.',
     links: [{ label: 'Contact Page', url: '/contact' }],
   },
   {

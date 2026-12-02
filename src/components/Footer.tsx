@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Facebook, Instagram, Mail, Disc, Send, Github, Linkedin, MessageSquare, BookOpen } from 'lucide-react';
+import { X, Facebook, Instagram, Mail, Send, Github, Linkedin, MessageSquare, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getCurrentChineseYear } from '@/lib/chineseCalendar';
 import { getHinduYear, getHebrewYear } from '@/lib/multiCalendar';
@@ -38,7 +38,6 @@ const Footer = () => {
   }, [chineseYear]);
 
   const socialLinks = [
-    { href: "https://discord.gg/alienflowspace", icon: Disc, label: "Discord", color: "#5865F2" },
     { href: "mailto:contact@alienflow.space", icon: Mail, label: "Email", color: "#F0D882" },
     { href: "https://www.facebook.com/Alien69Flow", icon: Facebook, label: "Facebook", color: "#1877F2" },
     { href: "https://alienflowspace.gitbook.io/DAO", icon: BookOpen, label: "GitBook", color: "#22C55E" },

@@ -8,8 +8,7 @@ import { spotlightMove } from '@/lib/spotlight';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
 
-// Clubs are run inside the community, so the only place where "joining" actually happens
-// today is the Discord invite. The CTA points there instead of doing nothing.
+// Clubs are run inside the community; the Telegram channel is where "joining" happens today.
 export const CLUB_JOIN_URL = 'https://t.me/AlienFlow';
 
 const joinClub = () => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 't.me', page: 'clubs' });
