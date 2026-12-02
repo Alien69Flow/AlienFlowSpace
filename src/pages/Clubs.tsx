@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import FeaturedClubCard, { CLUB_JOIN_URL } from '@/components/FeaturedClubCard';
-import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
+import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, quantumComputing, quantumFlow, reFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import { trackEvent } from '@/lib/analytics';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
 import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap } from 'lucide-react';
@@ -156,13 +156,20 @@ const Clubs: React.FC = () => {
       name: 'Δ SpaceFlow', description: 'Advancing space exploration, satellite technology, and cosmic research through decentralized funding and collaboration.',
       members: 5678, icon: <Rocket className="h-6 w-6 text-alien-gold" />, category: 'Space', categoryColor: '', bgColor: '',
       sections: [{ title: 'Space & Science Partners', description: 'Space agencies, gravitational wave observatories and cosmic research', icon: <Rocket className="h-4 w-4" />, color: '', platforms: spaceFlow }]
+    },
+    {
+      name: 'Δ QuantumFlow', description: 'Pioneering quantum computing applications, cryptography, and next-generation computational solutions for the blockchain.',
+      members: 4567, icon: <Zap className="h-6 w-6 text-alien-gold" />, category: 'Quantum', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Quantum Computing Platforms', description: 'Cloud quantum hardware, SDKs and post-quantum research programs', icon: <Zap className="h-4 w-4" />, color: '', platforms: quantumComputing }]
+    },
+    {
+      name: 'Δ ReFlow', description: 'Regenerating ecosystems and promoting sustainable practices through decentralized finance, carbon offsetting, and community-led conservation.',
+      members: 8156, icon: <Leaf className="h-6 w-6 text-alien-gold" />, category: 'Sustainability', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Restoration & Conservation', description: 'Reforestation, landscape restoration and conservation organizations', icon: <Leaf className="h-4 w-4" />, color: '', platforms: reFlow }]
     }
   ];
 
-  const otherClubs: ClubProps[] = [
-    { name: 'Δ QuantumFlow', description: 'Pioneering quantum computing applications, cryptography, and next-generation computational solutions for the blockchain.', members: 4567, icon: <Zap className="h-6 w-6 text-alien-gold" />, category: 'Quantum', categoryColor: '', bgColor: '' },
-    { name: 'Δ ReFlow', description: 'Regenerating ecosystems and promoting sustainable practices through decentralized finance, carbon offsetting, and community-led conservation.', members: 8156, icon: <Leaf className="h-6 w-6 text-alien-gold" />, category: 'Sustainability', categoryColor: '', bgColor: '' }
-  ];
+  const otherClubs: ClubProps[] = [];
 
   const allCategories = Array.from(
     new Set([...featuredClubs, ...otherClubs].map(c => c.category))

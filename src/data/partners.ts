@@ -266,6 +266,26 @@ export const quantumFlow: Platform[] = [
   { name: 'Pi Network', url: 'https://minepi.com/Aitor69Alien', logo: '/lovable-uploads/Clubs/PiNetwork.svg', description: 'Mobile crypto mining' },
 ];
 
+/** Computación cuántica y criptografía post-cuántica (QuantumFlow). */
+export const quantumComputing: Platform[] = [
+  { name: 'AWS Braket', url: 'https://aws.amazon.com/braket/', description: 'Cloud quantum computing service' },
+  { name: 'Google Quantum AI', url: 'https://quantumai.google/', description: 'Quantum research and tools' },
+  { name: 'IBM Quantum', url: 'https://www.ibm.com/quantum', description: 'Quantum computers and runtime' },
+  { name: 'Microsoft Azure Quantum', url: 'https://azure.microsoft.com/products/quantum', description: 'Azure quantum cloud platform' },
+  { name: 'Qiskit', url: 'https://www.qiskit.org/', description: 'Open-source quantum SDK' },
+  { name: 'Xanadu', url: 'https://www.xanadu.ai/', description: 'Photonic quantum computing' },
+];
+
+/** Regeneración de ecosistemas y conservación (ReFlow). */
+export const reFlow: Platform[] = [
+  { name: '1t.org', url: 'https://www.1t.org/', description: 'Global trillion trees platform' },
+  { name: 'Conservation International', url: 'https://www.conservation.org/', description: 'Nature protection worldwide' },
+  { name: 'Ecosia', url: 'https://www.ecosia.org/', description: 'Search engine that plants trees' },
+  { name: 'Justdiggit', url: 'https://justdiggit.org/', description: 'Landscape restoration in Africa' },
+  { name: 'Mossy Earth', url: 'https://mossy.earth/', description: 'Wilderness restoration membership' },
+  { name: 'Rainforest Alliance', url: 'https://www.rainforest-alliance.org/', description: 'Sustainable land and forests certification' },
+];
+
 export const spaceFlow: Platform[] = [
   { name: 'CERN', url: 'https://home.cern/', description: 'Particle physics research' },
   { name: 'ESA', url: 'https://www.esa.int/', logo: '/lovable-uploads/Academy/ESA.svg', description: 'European Space Agency' },
