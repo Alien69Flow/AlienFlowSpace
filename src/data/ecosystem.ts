@@ -26,17 +26,15 @@ export const dapps: Dapp[] = [
       'The DAO’s own AI assistant, live on the site and in the Telegram mini app.',
     utility: 'Instant answers about the DAO, tokenomics, clubs and partners, 24/7.',
     url: 'https://aitor.alienflow.space',
-    image: '/lovable-uploads/ALogo.png',
-  },
-  {
-    id: 'ace',
-    name: 'ACE',
-    type: 'Certification',
-    description:
-      'Certification layer of the ecosystem, backed by the Academy’s 30+ learning partners.',
-    utility: 'Proves skills and certifies projects with verifiable credentials.',
-    url: 'https://ace.alienflow.space',
     image: '/lovable-uploads/apps/ace.png',
+  },
+    name: 'ACE',
+    type: 'Telegram mini app',
+    description:
+      'The GameFi & eSports mini app on Telegram: tournaments, rewards and competitive gaming inside the DAO.',
+    utility: 'Play, compete and earn token rewards from Telegram, wherever you are.',
+    url: 'https://ace.alienflow.space',
+    image: '/lovable-uploads/apps/adex.png',
   },
   {
     id: 'adex',
@@ -51,10 +49,10 @@ export const dapps: Dapp[] = [
   {
     id: 'atrip',
     name: 'ATrip',
-    type: 'Telegram mini app',
+    type: 'Travel & AI',
     description:
-      'The DAO journey as a playable experience: missions, rewards and governance in your pocket.',
-    utility: 'Earn token rewards and vote from Telegram, wherever you are.',
+      'Everything travelers need in one place: a travel card plus all kinds of partners, combined with our AI.',
+    utility: 'Plan, book and move with the travel card and AI-curated partner perks.',
     url: 'https://atrip.alienflow.space',
     image: '/lovable-uploads/apps/atrip.png',
   },
