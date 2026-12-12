@@ -60,7 +60,7 @@ export const aiFlow: Platform[] = [
   { name: 'Claude', url: 'https://claude.ai', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg', description: 'AI assistant by Anthropic' },
   { name: 'Cursor', url: 'https://cursor.com/', description: 'AI code editor' },
   { name: 'DeepSeek', url: 'https://www.deepseek.com/', description: 'Open-source AI reasoning models' },
-  { name: 'ElevenLabs', url: 'https://try.elevenlabs.io/Alien', description: 'AI voice generation' },
+  { name: 'ElevenLabs', url: 'https://try.elevenlabs.io/Alien', logo: '/elevenlabs-logo.svg', description: 'AI voice generation' },
   { name: 'Freebuff', url: 'https://freebuff.com/?ref=ref-60ce24f6-faf8-486e-80ef-618cc51fe963', logo: '/freebuff-logo.svg', description: 'Free AI coding agent' },
   { name: 'GitHub Copilot', url: 'https://github.com/features/copilot', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/GitHub_Copilot_logo.svg', description: 'AI code completion tool' },
   { name: 'Gemini', url: 'https://gemini.google.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg', description: 'AI assistant by Google' },
