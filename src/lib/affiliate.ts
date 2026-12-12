@@ -16,6 +16,7 @@ const AFFILIATE_HOSTS = [
   'bitget.com',
   'lovable.dev',
   'freebuff.com',
+  'elevenlabs.io',
   // Shop and marketplace programmes.
   'amzn.to',
   'amazon.com',
