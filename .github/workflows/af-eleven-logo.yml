@@ -1,0 +1,46 @@
+name: AF elevenlabs logo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add logo and link it
+        run: |
+          python3 - <<'PY'
+          import io, os
+
+          svg = (
+              '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="332" '
+              'viewBox="328 272 220 332" fill="none">\n'
+              '<path d="M468 292H528V584H468V292Z" fill="black"/>\n'
+              '<path d="M348 292H408V584H348V292Z" fill="black"/>\n'
+              '</svg>\n'
+          )
+          os.makedirs('public', exist_ok=True)
+          io.open('public/elevenlabs-logo.svg', 'w', encoding='utf-8').write(svg)
+
+          path = 'src/data/partners.ts'
+          s = io.open(path, encoding='utf-8').read()
+          old = "  { name: 'ElevenLabs', url: 'https://try.elevenlabs.io/Alien', description: 'AI voice generation' },"
+          new = "  { name: 'ElevenLabs', url: 'https://try.elevenlabs.io/Alien', logo: '/elevenlabs-logo.svg', description: 'AI voice generation' },"
+          assert s.count(old) == 1, ('hits', s.count(old))
+          io.open(path, 'w', encoding='utf-8').write(s.replace(old, new))
+          print('patched')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "AlienFlow bot"
+          git config user.email "bot@alienflow.space"
+          git rm -q .github/workflows/af-eleven-logo.yml
+          git add src/data/partners.ts public/elevenlabs-logo.svg
+          git commit -m "Use the official ElevenLabs mark in the AI flow list"
+          git push origin HEAD:main
