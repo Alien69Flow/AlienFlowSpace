@@ -25,8 +25,8 @@ export const dapps: Dapp[] = [
     name: 'AiTor',
     type: 'In-house AI',
     description:
-      'The DAO’s own AI assistant, live on the site and in the Telegram mini app.',
-    utility: 'Instant answers about the DAO, tokenomics, clubs and partners, 24/7.',
+      'The DAO’s own AI terminal, with six modules: agent panel, UAP monitor, solar system, tactical globe, markets and arcade.',
+    utility: 'Ask in chat, read live markets and OSINT layers, or play the arcade — on the site and in the Telegram mini app.',
     url: 'https://aitor.alienflow.space',
     image: aiTorAvatar,
   },
