@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Search } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
+import { clubAnchorId } from '@/lib/clubAnchor';
 
 /**
- * Muro de socios de la Academy.
+ * Muro de socios de la Academy y de CoNetWorKing.
  *
  * Antes cada logo vivía en un cuadrado de 36 px con `grayscale` y hover a color:
  * los logos con relleno blanco desaparecían sobre el fondo oscuro, los de 32 px
@@ -18,7 +19,9 @@ import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
  *   hueco anónimo;
  * - si la imagen no carga, se pide el favicon oficial del dominio y, si ni eso
  *   existe, un monograma con las iniciales (nada de icono de imagen rota);
- * - `loading="lazy"` + `decoding="async"` para no retrasar el resto de la página.
+ * - `loading="lazy"` + `decoding="async"` para no retrasar el resto de la página;
+ * - buscador y filtro por categoría: Academy tiene 186 enlaces y CoNetWorKing
+ *   413, y sin filtro hay que bajar la página entera para encontrar uno.
  */
 
 export interface PartnerItem {
@@ -36,6 +39,8 @@ export interface PartnerCategory {
 
 interface PartnerWallProps {
   categories: PartnerCategory[];
+  /** Página que se manda a las estadísticas de clics. */
+  page?: string;
 }
 
 const initials = (name: string): string =>
@@ -87,64 +92,160 @@ const PartnerLogo: React.FC<{ partner: PartnerItem }> = ({ partner }) => {
   );
 };
 
-const PartnerWall: React.FC<PartnerWallProps> = ({ categories }) => (
-  <div className="space-y-10">
-    {categories.map((category) => {
-      const partners = [...category.partners].sort((a, b) => a.name.localeCompare(b.name));
+const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' }) => {
+  const [query, setQuery] = React.useState('');
+  const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
 
-      return (
-        <section key={category.label} aria-labelledby={`partners-${category.label}`}>
-          <div className="flex items-baseline justify-between gap-4 border-b border-af-border-hairline pb-3 mb-4">
-            <h3
-              id={`partners-${category.label}`}
-              className="text-[11px] font-nasalization text-alien-gold tracking-[0.25em] uppercase"
+  const term = query.trim().toLowerCase();
+  const total = categories.reduce((count, category) => count + category.partners.length, 0);
+
+  const matches = (partner: PartnerItem) =>
+    !term ||
+    partner.name.toLowerCase().includes(term) ||
+    (partner.description ?? '').toLowerCase().includes(term);
+
+  const visible = categories
+    .filter((category) => !activeCategory || category.label === activeCategory)
+    .map((category) => ({
+      ...category,
+      partners: category.partners
+        .filter(matches)
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    }))
+    .filter((category) => category.partners.length > 0);
+
+  const shown = visible.reduce((count, category) => count + category.partners.length, 0);
+
+  const clearFilters = () => {
+    setQuery('');
+    setActiveCategory(null);
+  };
+
+  return (
+    <div>
+      {/* Buscador y filtro por categoría. Sin esto hay que bajar 186 o 413
+          enlaces para llegar a un socio concreto. */}
+      <div className="mb-8 space-y-4">
+        <div className="relative max-w-xl">
+          <Search
+            aria-hidden="true"
+            className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-af-text-muted"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search partners..."
+            aria-label="Search partners"
+            className="w-full pl-11 pr-5 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
+            style={{ borderRadius: 0 }}
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveCategory(null)}
+            aria-pressed={activeCategory === null}
+            className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${
+              activeCategory === null ? 'af-pill-primary' : 'af-pill-outline'
+            }`}
+          >
+            All
+          </button>
+          {categories.map((category) => (
+            <button
+              key={category.label}
+              type="button"
+              onClick={() =>
+                setActiveCategory(activeCategory === category.label ? null : category.label)
+              }
+              aria-pressed={activeCategory === category.label}
+              className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${
+                activeCategory === category.label ? 'af-pill-primary' : 'af-pill-outline'
+              }`}
             >
               {category.label}
-            </h3>
-            <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">
-              {partners.length} socios
-            </span>
-          </div>
+            </button>
+          ))}
+        </div>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
-            {partners.map((partner) => (
-              <li key={`${category.label}-${partner.name}`}>
-                <a
-                  href={partner.url}
-                  target="_blank"
-                  rel={isAffiliateUrl(partner.url) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
-                  onClick={() =>
-                    trackEvent(isAffiliateUrl(partner.url) ? 'affiliate_click' : 'outbound_click', {
-                      partner: partner.name,
-                      host: hostLabel(partner.url),
-                      page: 'academy',
-                    })
-                  }
-                  title={partner.name}
-                  className="group flex items-center gap-3 h-16 px-3 border border-af-border-hairline bg-af-surface/20 hover:border-alien-green/40 hover:bg-af-surface/50 transition-colors duration-300"
+        <p className="text-[11px] text-af-text-muted tabular-nums" role="status" aria-live="polite">
+          {shown} of {total} partners
+          {activeCategory ? ` in ${activeCategory}` : ''}
+          {term ? ` matching “${query.trim()}”` : ''}
+        </p>
+      </div>
+
+      {visible.length === 0 ? (
+        <div className="border border-af-border-hairline bg-af-surface/20 p-8 text-center">
+          <p className="text-sm text-gray-300">No partner matches these filters.</p>
+          <button type="button" onClick={clearFilters} className="af-pill af-pill-outline !text-[11px] mt-4">
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-10">
+          {visible.map((category) => (
+            <section
+              key={category.label}
+              id={clubAnchorId(category.label)}
+              className="af-club-anchor"
+              aria-labelledby={`partners-${category.label}`}
+            >
+              <div className="flex items-baseline justify-between gap-4 border-b border-af-border-hairline pb-3 mb-4">
+                <h3
+                  id={`partners-${category.label}`}
+                  className="text-[11px] font-nasalization text-alien-gold tracking-[0.25em] uppercase"
                 >
-                  <span className="h-11 w-11 rounded-full flex-shrink-0 flex items-center justify-center bg-white/92 p-1.5 group-hover:bg-white transition-colors duration-300 overflow-hidden">
-                    <PartnerLogo partner={partner} />
-                  </span>
-                  <span className="min-w-0 flex-1 leading-tight group-hover:text-alien-gold transition-colors duration-300">
-                    <span className="block text-[11px] text-gray-200 group-hover:text-alien-gold line-clamp-1">
-                      {partner.name}
-                    </span>
-                    {partner.description && (
-                      <span className="block text-[10px] text-af-text-muted/70 line-clamp-1">
-                        {partner.description}
+                  {category.label}
+                </h3>
+                <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">
+                  {category.partners.length} socios
+                </span>
+              </div>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
+                {category.partners.map((partner) => (
+                  <li key={`${category.label}-${partner.name}`}>
+                    <a
+                      href={partner.url}
+                      target="_blank"
+                      rel={isAffiliateUrl(partner.url) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
+                      onClick={() =>
+                        trackEvent(isAffiliateUrl(partner.url) ? 'affiliate_click' : 'outbound_click', {
+                          partner: partner.name,
+                          host: hostLabel(partner.url),
+                          page,
+                        })
+                      }
+                      title={partner.name}
+                      className="group flex items-center gap-3 h-16 px-3 border border-af-border-hairline bg-af-surface/20 hover:border-alien-green/40 hover:bg-af-surface/50 transition-colors duration-300"
+                    >
+                      <span className="h-11 w-11 rounded-full flex-shrink-0 flex items-center justify-center bg-white/92 p-1.5 group-hover:bg-white transition-colors duration-300 overflow-hidden">
+                        <PartnerLogo partner={partner} />
                       </span>
-                    )}
-                  </span>
-                  <ExternalLink className="w-2.5 h-2.5 text-transparent group-hover:text-alien-green transition-colors flex-shrink-0" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      );
-    })}
-  </div>
-);
+                      <span className="min-w-0 flex-1 leading-tight group-hover:text-alien-gold transition-colors duration-300">
+                        <span className="block text-[11px] text-gray-200 group-hover:text-alien-gold line-clamp-1">
+                          {partner.name}
+                        </span>
+                        {partner.description && (
+                          <span className="block text-[10px] text-af-text-muted/70 line-clamp-1">
+                            {partner.description}
+                          </span>
+                        )}
+                      </span>
+                      <ExternalLink className="w-2.5 h-2.5 text-transparent group-hover:text-alien-green transition-colors flex-shrink-0" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export default PartnerWall;
