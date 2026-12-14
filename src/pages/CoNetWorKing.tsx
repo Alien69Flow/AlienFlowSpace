@@ -342,13 +342,13 @@ const CoNetWorKing: React.FC = () => {
                   ))}
                 </div>
                 <div className="mt-5 space-y-2">
-                  <div className="flex gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2">
                     {/* There is no proposal page yet: the two buttons say so
                         instead of doing nothing when pressed. */}
                     <Button
                       disabled
                       title="Proposals open on the DAO app. Voting is not live on this page yet."
-                      className="flex-1 bg-alien-gold text-af-bg font-nasalization text-xs h-9 opacity-60"
+                      className="flex-1 bg-alien-gold text-af-bg font-nasalization text-xs min-h-9 py-2 [white-space:normal] opacity-60"
                       style={{ borderRadius: 0 }}
                     >
                       View Proposals · Coming soon
@@ -357,7 +357,7 @@ const CoNetWorKing: React.FC = () => {
                       variant="outline"
                       disabled
                       title="Creating a proposal opens with the DAO app. It is not live on this page yet."
-                      className="flex-1 border-af-border text-alien-green font-nasalization text-xs h-9 opacity-60"
+                      className="flex-1 border-af-border text-alien-green font-nasalization text-xs min-h-9 py-2 [white-space:normal] opacity-60"
                       style={{ borderRadius: 0 }}
                     >
                       Create New · Coming soon
