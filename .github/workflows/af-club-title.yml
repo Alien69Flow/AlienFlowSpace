@@ -65,16 +65,16 @@ jobs:
           t = t.replace(old, new)
           old = "              onClick={() => onNavigate?.(item.id)}\n"
           new = """              onClick={(event) => {
-                // El ancla nativa deja el título donde caiga. Aquí se mide y
-                // se coloca justo debajo de la barra del índice.
-                event.preventDefault();
-                onNavigate?.(item.id);
-                window.history.pushState(null, '', `#${item.id}`);
-                // Abrir el club añade contenido: se espera a que se pinte.
-                requestAnimationFrame(() =>
-                  requestAnimationFrame(() => scrollToClubTitle(item.id)),
-                );
-              }}
+                          // El ancla nativa deja el título donde caiga. Aquí se mide y
+                          // se coloca justo debajo de la barra del índice.
+                          event.preventDefault();
+                          onNavigate?.(item.id);
+                          window.history.pushState(null, '', `#${item.id}`);
+                          // Abrir el club añade contenido: se espera a que se pinte.
+                          requestAnimationFrame(() =>
+                            requestAnimationFrame(() => scrollToClubTitle(item.id)),
+                          );
+                        }}
           """
           assert t.count(old) == 1
           t = t.replace(old, new)
