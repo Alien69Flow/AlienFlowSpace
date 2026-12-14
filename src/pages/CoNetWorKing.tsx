@@ -343,8 +343,25 @@ const CoNetWorKing: React.FC = () => {
                 </div>
                 <div className="mt-5 space-y-2">
                   <div className="flex gap-2">
-                    <Button className="flex-1 bg-alien-gold hover:bg-alien-gold/80 text-af-bg font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>View Proposals</Button>
-                    <Button variant="outline" className="flex-1 border-af-border text-alien-green hover:bg-alien-green/10 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>Create New</Button>
+                    {/* There is no proposal page yet: the two buttons say so
+                        instead of doing nothing when pressed. */}
+                    <Button
+                      disabled
+                      title="Proposals open on the DAO app. Voting is not live on this page yet."
+                      className="flex-1 bg-alien-gold text-af-bg font-nasalization text-xs h-9 opacity-60"
+                      style={{ borderRadius: 0 }}
+                    >
+                      View Proposals · Coming soon
+                    </Button>
+                    <Button
+                      variant="outline"
+                      disabled
+                      title="Creating a proposal opens with the DAO app. It is not live on this page yet."
+                      className="flex-1 border-af-border text-alien-green font-nasalization text-xs h-9 opacity-60"
+                      style={{ borderRadius: 0 }}
+                    >
+                      Create New · Coming soon
+                    </Button>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <a href="/alien-trip" className="flex-1"><Button className="w-full bg-af-surface/40 border border-af-border text-alien-gold hover:bg-af-surface/60 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>View on Alientrip</Button></a>
