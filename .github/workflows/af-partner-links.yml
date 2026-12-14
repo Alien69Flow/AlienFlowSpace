@@ -1,0 +1,63 @@
+name: AF partner links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fix the audited partner links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('src/data/partners.ts')
+          text = path.read_text(encoding='utf-8')
+
+          def swap(old, new):
+              global text
+              assert text.count(old) == 1, (old, text.count(old))
+              text = text.replace(old, new)
+
+          # The Sandbox was listed twice, once in GameFi and once in MetaFlow.
+          # Keep the GameFi entry and drop the MetaFlow duplicate.
+          assert text.count("name: 'The Sandbox'") == 2, text.count("name: 'The Sandbox'")
+          duplicate = "  { name: 'The Sandbox', url: 'https://www.sandbox.game/', description: 'Voxel metaverse and creation' },\n"
+          assert text.count(duplicate) == 1
+          text = text.replace(duplicate, '')
+          assert text.count("name: 'The Sandbox'") == 1
+
+          swap(
+              "{ name: 'Messari', url: 'https://messari.io/', description: 'Crypto research and data' }",
+              "{ name: 'Messari', url: 'https://app.blockworks.com/', description: 'Crypto research and data' }",
+          )
+          swap("url: 'https://www.mooc.org/'", "url: 'https://www.edx.org/'")
+          # x.ai and grok.x.ai now both land on spacexsi.com (SpaceX Super
+          # Intelligence), which is not the Grok product. grok.com is.
+          swap("url: 'https://grok.x.ai'", "url: 'https://grok.com/'")
+
+          assert 'messari.io' not in text
+          assert 'mooc.org' not in text
+          assert 'grok.x.ai' not in text
+
+          path.write_text(text, encoding='utf-8')
+          print('partners.ts patched')
+          PY
+          git diff --stat
+
+      - name: Commit, push and delete this workflow
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git rm --quiet .github/workflows/af-partner-links.yml
+          git add src/data/partners.ts
+          git commit -m "Point the audited partner links at their current homes"
+          git push origin HEAD:main
