@@ -1,16 +1,14 @@
 import React, { useEffect } from 'react';
-import { Network, TrendingUp, Shield, Coins, Sprout, Pickaxe, Layers, Dna, FlaskConical, Gamepad2, Database, Zap, Leaf, Building, Users, Landmark, Globe, Palette, Heart, Rocket } from 'lucide-react';
+import { Network, TrendingUp, Shield, Coins, Sprout, Pickaxe, Layers, Dna, FlaskConical, Gamepad2, Database, Zap, Leaf, Building, Users, Landmark, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { motion } from 'framer-motion';
 import DAODashboard from '@/components/DAODashboard';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
-import { trackEvent } from '@/lib/analytics';
-import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
 import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
-import PartnerLogo from '@/components/PartnerLogo';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
+import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
 import ClubIndex from '@/components/ClubIndex';
 import { clubAnchorId } from '@/lib/clubAnchor';
 
@@ -25,64 +23,6 @@ const ServiceCard = ({ service, index }: { service: ServiceProps; index: number 
   </motion.div>
 );
 
-const PartnerSection: React.FC<{
-  title: string;
-  partners: Partner[];
-  icon?: React.ReactNode;
-  delay?: number;
-  /** Ancla de la sección en la página (`#aiflow`). */
-  id: string;
-  /** Los partners se muestran solo cuando la sección está abierta. */
-  open: boolean;
-  onToggle: () => void;
-}> = ({ title, partners, icon, delay = 0, id, open, onToggle }) => (
-  <motion.div id={id} className="af-club-anchor mb-10" initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}>
-    <div className="flex items-center gap-3 mb-4 flex-wrap">
-      {icon}
-      <h3 className="text-lg font-bold text-alien-gold font-nasalization">{title}</h3>
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        aria-controls={`${id}-partners`}
-        className="af-pill af-pill-outline !text-xs whitespace-nowrap ml-auto"
-      >
-        {open ? 'Hide partners' : 'Show partners'}
-      </button>
-    </div>
-    <div id={`${id}-partners`} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-0 border-l border-t border-af-border-hairline" hidden={!open}>
-      {[...partners].sort((a, b) => a.name.localeCompare(b.name)).map((partner, index) => (
-        <div key={index} className="border-r border-b border-af-border-hairline p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex flex-col items-center text-center">
-          <div className="w-16 h-16 mb-3 border border-af-border-hairline overflow-hidden flex items-center justify-center">
-            <a
-              href={partner.url}
-              target="_blank"
-              rel={isAffiliateUrl(partner.url) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
-            >
-              <PartnerLogo name={partner.name} logo={partner.logo} url={partner.url} className="w-full h-full" />
-            </a>
-          </div>
-          <a
-            href={partner.url}
-            target="_blank"
-            rel={isAffiliateUrl(partner.url) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
-            onClick={() =>
-              trackEvent(
-                isAffiliateUrl(partner.url) ? 'affiliate_click' : 'outbound_click',
-                { partner: partner.name, host: hostLabel(partner.url), page: 'conetworking' },
-              )
-            }
-            className="text-alien-gold font-nasalization text-sm hover:opacity-70 transition-opacity"
-          >
-            {partner.name}
-          </a>
-          <p className="text-gray-400 text-xs mt-1">{partner.description}</p>
-        </div>
-      ))}
-    </div>
-  </motion.div>
-);
-
 const CoNetWorKing: React.FC = () => {
   useEffect(() => {
     const script = document.createElement('script');
@@ -91,16 +31,6 @@ const CoNetWorKing: React.FC = () => {
     script.async = true;
     document.head.appendChild(script);
     return () => { if (document.head.contains(script)) document.head.removeChild(script); };
-  }, []);
-
-  // Con quince secciones abiertas la página mide 29.000 px: cada una se
-  // pliega y el índice de arriba sirve para saltar.
-  const [openSections, setOpenSections] = React.useState<Record<string, boolean>>({});
-  const toggleSection = React.useCallback((id: string) => {
-    setOpenSections((current) => ({ ...current, [id]: !current[id] }));
-  }, []);
-  const openSection = React.useCallback((id: string) => {
-    setOpenSections((current) => (current[id] ? current : { ...current, [id]: true }));
   }, []);
 
   const services: ServiceProps[] = [
@@ -139,43 +69,29 @@ const CoNetWorKing: React.FC = () => {
     xFlow,
   };
 
-  const partnerSections: { title: string; partners: Partner[]; icon?: React.ReactNode; delay: number }[] = [
-    { title: 'Academy', partners: academyPartners, delay: 0 },
-    { title: 'AIFlow', partners: clubsPartners.aiFlow, icon: <Zap className="h-5 w-5 text-alien-gold" />, delay: 0.05 },
-    { title: 'AdsFlow', partners: clubsPartners.adsFlow, icon: <TrendingUp className="h-5 w-5 text-alien-gold" />, delay: 0.07 },
-    { title: 'ArtFlow', partners: clubsPartners.artFlow, icon: <Palette className="h-5 w-5 text-alien-gold" />, delay: 0.1 },
-    { title: 'CashFlow', partners: clubsPartners.cashFlow, delay: 0.2 },
-    { title: 'DataFlow', partners: clubsPartners.dataFlow, delay: 0.3 },
-    { title: 'EcoFlow', partners: clubsPartners.ecoFlow, icon: <Leaf className="h-5 w-5 text-alien-gold" />, delay: 0.4 },
-    { title: 'GameFlow', partners: clubsPartners.gameFlow, delay: 0.5 },
-    { title: 'GameFi', partners: clubsPartners.gameFiFlow, icon: <Gamepad2 className="h-5 w-5 text-alien-gold" />, delay: 0.55 },
-    { title: 'HealthFlow', partners: clubsPartners.healthFlow, icon: <Heart className="h-5 w-5 text-alien-gold" />, delay: 0.6 },
-    { title: 'MetaFlow', partners: clubsPartners.metaFlow, delay: 0.7 },
-    { title: 'QuantumFlow', partners: clubsPartners.quantumFlow, delay: 0.8 },
-    { title: 'SpaceFlow', partners: clubsPartners.spaceFlow, icon: <Rocket className="h-5 w-5 text-alien-gold" />, delay: 0.9 },
-    { title: 'WeedFlow', partners: clubsPartners.weedFlow, icon: <Leaf className="h-5 w-5 text-alien-gold" />, delay: 1.0 },
-    { title: 'XFlow', partners: clubsPartners.xFlow, delay: 1.1 },
+  // El muro de socios recibe una categoría por club, igual que la Academy.
+  const partnerCategories: PartnerCategory[] = [
+    { label: 'Academy', partners: academyPartners },
+    { label: 'AIFlow', partners: clubsPartners.aiFlow },
+    { label: 'AdsFlow', partners: clubsPartners.adsFlow },
+    { label: 'ArtFlow', partners: clubsPartners.artFlow },
+    { label: 'CashFlow', partners: clubsPartners.cashFlow },
+    { label: 'DataFlow', partners: clubsPartners.dataFlow },
+    { label: 'EcoFlow', partners: clubsPartners.ecoFlow },
+    { label: 'GameFlow', partners: clubsPartners.gameFlow },
+    { label: 'GameFi', partners: clubsPartners.gameFiFlow },
+    { label: 'HealthFlow', partners: clubsPartners.healthFlow },
+    { label: 'MetaFlow', partners: clubsPartners.metaFlow },
+    { label: 'QuantumFlow', partners: clubsPartners.quantumFlow },
+    { label: 'SpaceFlow', partners: clubsPartners.spaceFlow },
+    { label: 'WeedFlow', partners: clubsPartners.weedFlow },
+    { label: 'XFlow', partners: clubsPartners.xFlow },
   ];
 
-  const indexItems = partnerSections.map((section) => ({
-    id: clubAnchorId(section.title),
-    label: section.title,
+  const indexItems = partnerCategories.map((category) => ({
+    id: clubAnchorId(category.label),
+    label: category.label,
   }));
-
-  // Al llegar con #seccion, abre esa sección y la deja a la vista.
-  React.useEffect(() => {
-    const openFromHash = () => {
-      const id = window.location.hash.replace('#', '');
-      if (!id || !document.getElementById(id)) return;
-      openSection(id);
-      requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ block: 'start' });
-      });
-    };
-    openFromHash();
-    window.addEventListener('hashchange', openFromHash);
-    return () => window.removeEventListener('hashchange', openFromHash);
-  }, [openSection]);
 
   const officialPartners = [
     { name: "Behance", avatar: "/lovable-uploads/BehanceLogo.jpeg", role: "Creative Portfolio Platform", location: "Global", url: "https://www.behance.net/" },
@@ -382,8 +298,8 @@ const CoNetWorKing: React.FC = () => {
           {/* Own dApps */}
           <OwnEcosystemSection variant="conetworking" className="mb-12" />
 
-          {/* Índice de secciones: quince listas de partners seguidas. */}
-          <ClubIndex items={indexItems} onNavigate={openSection} />
+          {/* Índice del muro: salta a la categoría sin recorrer los 413 enlaces. */}
+          <ClubIndex items={indexItems} />
 
           {/* Partners */}
           <div className="mb-12">
@@ -393,18 +309,7 @@ const CoNetWorKing: React.FC = () => {
             <h2 className="text-3xl font-bold text-alien-gold mb-2 font-nasalization af-heading-underline inline-block">Our Partners Ecosystem</h2>
             <p className="text-gray-300 mb-8 max-w-3xl">Discover our network of partners across Academy and specialized Clubs</p>
 
-            {partnerSections.map((section) => {
-              const id = clubAnchorId(section.title);
-              return (
-                <PartnerSection
-                  key={id}
-                  {...section}
-                  id={id}
-                  open={Boolean(openSections[id])}
-                  onToggle={() => toggleSection(id)}
-                />
-              );
-            })}
+            <PartnerWall categories={partnerCategories} page="conetworking" />
           </div>
 
           {/* Global Community */}
