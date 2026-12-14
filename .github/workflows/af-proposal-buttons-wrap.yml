@@ -1,0 +1,61 @@
+name: AF proposal buttons wrap
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Let the longer labels wrap on a narrow screen
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('src/pages/CoNetWorKing.tsx')
+          text = path.read_text(encoding='utf-8')
+
+          def swap(old, new, where):
+              global text
+              assert text.count(old) == 1, (where, text.count(old))
+              text = text.replace(old, new)
+
+          swap(
+              '                  <div className="flex gap-2">\n                    {/* There is no proposal page yet',
+              '                  <div className="flex flex-col sm:flex-row gap-2">\n                    {/* There is no proposal page yet',
+              'row',
+          )
+
+          swap(
+              'className="flex-1 bg-alien-gold text-af-bg font-nasalization text-xs h-9 opacity-60"',
+              'className="flex-1 bg-alien-gold text-af-bg font-nasalization text-xs min-h-9 py-2 [white-space:normal] opacity-60"',
+              'first label',
+          )
+
+          swap(
+              'className="flex-1 border-af-border text-alien-green font-nasalization text-xs h-9 opacity-60"',
+              'className="flex-1 border-af-border text-alien-green font-nasalization text-xs min-h-9 py-2 [white-space:normal] opacity-60"',
+              'second label',
+          )
+
+          path.write_text(text, encoding='utf-8')
+          print('labels wrap now')
+          PY
+          grep -n "white-space:normal\|flex-col sm:flex-row gap-2" src/pages/CoNetWorKing.tsx
+          git diff --stat
+
+      - name: Commit, push and delete this workflow
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git rm --quiet .github/workflows/af-proposal-buttons-wrap.yml
+          git add src/pages/CoNetWorKing.tsx
+          git commit -m "Wrap the upcoming proposal labels on narrow screens"
+          git push origin HEAD:main
