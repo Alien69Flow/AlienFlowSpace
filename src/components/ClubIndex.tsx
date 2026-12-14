@@ -55,7 +55,9 @@ const ClubIndex: React.FC<{
         if (!el) continue; // club filtrado fuera de la página
         lastSeen = item.id;
         const title = el.querySelector('h1, h2, h3, h4') ?? el;
-        if (title.getBoundingClientRect().top <= line) current = item.id;
+        // 2 px de margen: el salto deja el título justo en `line` y el redondeo
+        // de píxeles puede dejarlo medio píxel por debajo.
+        if (title.getBoundingClientRect().top <= line + 2) current = item.id;
       }
 
       // Al llegar al final de la página, la última sección es la que se ve.
