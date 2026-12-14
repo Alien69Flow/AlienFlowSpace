@@ -19,7 +19,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
 
-          # 1) clubAnchor.ts: add scrollToClubTitle
+          # 1) clubAnchor.ts: scrollToClubTitle + jumpToClub
           p = Path('src/lib/clubAnchor.ts')
           t = p.read_text(encoding='utf-8')
           assert t.count('export const clubAnchorId') == 1
@@ -53,29 +53,35 @@ jobs:
             window.scrollTo({ top: Math.max(0, top) });
             return true;
           };
+
+          /**
+           * Salto desde la barra del índice: abre el club si hace falta, deja el hash en
+           * la URL y coloca el título bajo la barra cuando el contenido ya está pintado.
+           */
+          export const jumpToClub = (
+            event: { preventDefault: () => void },
+            id: string,
+            onOpen?: (id: string) => void,
+          ): void => {
+            event.preventDefault();
+            onOpen?.(id);
+            window.history.pushState(null, '', `#${id}`);
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => scrollToClubTitle(id)),
+            );
+          };
           '''
           p.write_text(t, encoding='utf-8')
 
-          # 2) ClubIndex.tsx: intercept click and scroll to the title
+          # 2) ClubIndex.tsx: click goes through jumpToClub
           p = Path('src/components/ClubIndex.tsx')
           t = p.read_text(encoding='utf-8')
           old = "import React from 'react';\n"
-          new = "import React from 'react';\nimport { scrollToClubTitle } from '@/lib/clubAnchor';\n"
+          new = "import React from 'react';\nimport { jumpToClub } from '@/lib/clubAnchor';\n"
           assert t.count(old) == 1
           t = t.replace(old, new)
           old = "              onClick={() => onNavigate?.(item.id)}\n"
-          new = """              onClick={(event) => {
-                          // El ancla nativa deja el título donde caiga. Aquí se mide y
-                          // se coloca justo debajo de la barra del índice.
-                          event.preventDefault();
-                          onNavigate?.(item.id);
-                          window.history.pushState(null, '', `#${item.id}`);
-                          // Abrir el club añade contenido: se espera a que se pinte.
-                          requestAnimationFrame(() =>
-                            requestAnimationFrame(() => scrollToClubTitle(item.id)),
-                          );
-                        }}
-          """
+          new = "              onClick={(event) => jumpToClub(event, item.id, onNavigate)}\n"
           assert t.count(old) == 1
           t = t.replace(old, new)
           p.write_text(t, encoding='utf-8')
