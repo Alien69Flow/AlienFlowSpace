@@ -55,7 +55,7 @@ export const academyPartners: Platform[] = [
 /* ------------------------------------------------------------------- AI flow */
 
 export const aiFlow: Platform[] = [
-  { name: 'Bolt', url: 'https://bolt.cello.so/3ULpYIYBm4L', description: 'AI-powered app & website builder' },
+  { name: 'Bolt', url: 'https://bolt.cello.so/3ULpYIYBm4L', logo: 'https://www.google.com/s2/favicons?sz=128&domain=bolt.new', description: 'AI-powered app & website builder' },
   { name: 'ChatGPT', url: 'https://chatgpt.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/ChatGPT_logo.svg', description: 'AI chatbot by OpenAI' },
   { name: 'Claude', url: 'https://claude.ai', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg', description: 'AI assistant by Anthropic' },
   { name: 'Cursor', url: 'https://cursor.com/', description: 'AI code editor' },
@@ -172,7 +172,7 @@ export const dataFlow: Platform[] = [
   { name: 'DappRadar', url: 'https://dappradar.com/', logo: '/lovable-uploads/DappRadarLogo.jpeg', description: 'DApp analytics and rankings' },
   { name: 'Dune Analytics', url: 'https://dune.com/', description: 'On-chain data dashboards' },
   { name: 'Etherscan', url: 'https://etherscan.io/', description: 'Ethereum block explorer' },
-  { name: 'GitBook', url: 'https://alienflowspace.gitbook.io/DAO', description: 'DAO documentation platform' },
+  { name: 'GitBook', url: 'https://alienflowspace.gitbook.io/DAO', logo: 'https://www.google.com/s2/favicons?sz=128&domain=gitbook.com', description: 'DAO documentation platform' },
   { name: 'GitHub', url: 'https://github.com/Alien69Flow', description: 'Code hosting and collaboration' },
   { name: 'Glassnode', url: 'https://glassnode.com/', description: 'On-chain market intelligence' },
   { name: 'HackMD', url: 'https://hackmd.io/@Alien69Flow', logo: '/lovable-uploads/Academy/HackMD.svg', description: 'Collaborative markdown' },
@@ -224,7 +224,7 @@ export const gameFlow: Platform[] = [
 /** GameFi: juegos play-to-earn y mundos virtuales. */
 export const gameFi: Platform[] = [
   { name: 'Axie Infinity', url: 'https://app.axieinfinity.com/', description: 'Play-to-earn creature battling game' },
-  { name: 'Community Gaming', url: 'https://www.communitygaming.io/', description: 'Tournament platform with rewards' },
+  { name: 'Challengermode', url: 'https://www.challengermode.com/', description: 'Esports tournaments with cash prizes' },
   { name: 'Decentraland', url: 'https://decentraland.org/', description: 'Virtual world with land NFTs' },
   { name: 'GAMEE', url: 'https://www.gamee.com/', description: 'Mobile gaming with Arc8 tournaments' },
   { name: 'GameFi.org', url: 'https://gamefi.org/', description: 'GameFi aggregator and launchpad' },
@@ -232,7 +232,6 @@ export const gameFi: Platform[] = [
   { name: 'MOBOX', url: 'https://www.mobox.io/', description: 'GameFi platform with NFT farming' },
   { name: 'The Sandbox', url: 'https://www.sandbox.game/', description: 'Voxel metaverse and game creation' },
   { name: 'Treasure', url: 'https://treasure.lol/', description: 'Decentralized gaming ecosystem' },
-  { name: 'Wombat', url: 'https://go.getwombat.io/eN3a', description: 'Multi-chain gaming wallet' },
 ];
 
 /* --------------------------------------------------------------- Other flows */
