@@ -8,7 +8,6 @@ import AlienButton from '@/components/alien/AlienButton';
 import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
-import ClubIndex from '@/components/ClubIndex';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
@@ -98,11 +97,6 @@ const CoNetWorKing: React.FC = () => {
     { label: 'WeedFlow', partners: clubsPartners.weedFlow },
     { label: 'XFlow', partners: clubsPartners.xFlow },
   ];
-
-  const indexItems = partnerCategories.map((category) => ({
-    id: clubAnchorId(category.label),
-    label: category.label,
-  }));
 
   const officialPartners = [
     { name: "Behance", avatar: "/lovable-uploads/BehanceLogo.jpeg", role: "Creative Portfolio Platform", location: "Global", url: "https://www.behance.net/" },
@@ -292,9 +286,6 @@ const CoNetWorKing: React.FC = () => {
 
           {/* Own dApps */}
           <OwnEcosystemSection variant="conetworking" className="mb-12" />
-
-          {/* Índice del muro: salta a la categoría sin recorrer los 413 enlaces. */}
-          <ClubIndex items={indexItems} />
 
           {/* Partners */}
           <div className="mb-12">

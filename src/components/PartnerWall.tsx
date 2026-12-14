@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ExternalLink, Search } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
-import { clubAnchorId } from '@/lib/clubAnchor';
+import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
 
 /**
  * Muro de socios de la Academy y de CoNetWorKing.
@@ -121,6 +121,25 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
     setActiveCategory(null);
   };
 
+  // En CoNetWorKing la barra JUMP TO ya no existe: el chip de categoría hace
+  // los dos trabajos. Filtra el muro y, además, deja la categoría elegida
+  // justo debajo de la cabecera.
+  const jumpToCategory = (label: string) => {
+    if (page !== 'conetworking') return;
+    const id = clubAnchorId(label);
+    window.history.pushState(null, '', `#${id}`);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => scrollToClubTitle(id)),
+    );
+  };
+
+  const clearCategoryHash = () => {
+    if (page !== 'conetworking') return;
+    if (window.location.hash) {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
   return (
     <div>
       {/* Buscador y filtro por categoría. Sin esto hay que bajar 186 o 413
@@ -145,7 +164,10 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setActiveCategory(null)}
+            onClick={() => {
+              setActiveCategory(null);
+              clearCategoryHash();
+            }}
             aria-pressed={activeCategory === null}
             className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${
               activeCategory === null ? 'af-pill-primary' : 'af-pill-outline'
@@ -157,9 +179,12 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
             <button
               key={category.label}
               type="button"
-              onClick={() =>
-                setActiveCategory(activeCategory === category.label ? null : category.label)
-              }
+              onClick={() => {
+                const next = activeCategory === category.label ? null : category.label;
+                setActiveCategory(next);
+                if (next) jumpToCategory(next);
+                else clearCategoryHash();
+              }}
               aria-pressed={activeCategory === category.label}
               className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${
                 activeCategory === category.label ? 'af-pill-primary' : 'af-pill-outline'

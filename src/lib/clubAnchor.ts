@@ -34,6 +34,19 @@ export const scrollToClubTitle = (id: string): boolean => {
   if (bar) {
     const stickyTop = parseFloat(getComputedStyle(bar).top) || 0;
     reserved = stickyTop + bar.offsetHeight;
+  } else {
+    // Sin barra del índice (CoNetWorKing ya no la tiene): el hueco es solo la
+    // cabecera fija, la regla de 7 px y la franja del ticker.
+    const header = document.querySelector('header');
+    const headerH = header
+      ? header.getBoundingClientRect().height
+      : window.innerWidth >= 1024
+        ? 64
+        : 56;
+    const tickerH =
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--af-ticker-h')) ||
+      (window.innerWidth >= 1024 ? 44 : 40);
+    reserved = headerH + 7 + tickerH;
   }
 
   const top = title.getBoundingClientRect().top + window.scrollY - reserved - 8;
