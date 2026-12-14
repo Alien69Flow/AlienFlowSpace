@@ -29,7 +29,6 @@ interface ClubSection {
 interface FeaturedClubProps {
   name: string;
   description: string;
-  members: number;
   icon: React.ReactNode;
   category: string;
   categoryColor: string;
@@ -60,11 +59,7 @@ const FeaturedClubCard = ({
         </div>
         <h3 className="text-xl font-bold text-alien-gold mb-3 font-nasalization">{club.name}</h3>
         <p className="text-gray-300 mb-4 text-sm leading-relaxed">{club.description}</p>
-        <div className="flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-alien-green" />
-            <span className="text-sm text-alien-green font-nasalization">{club.members.toLocaleString()} members</span>
-          </div>
+        <div className="flex justify-end items-center">
           <AlienButton variant="outline" className="!text-xs" href={CLUB_JOIN_URL} onClick={joinClub}>Join Club</AlienButton>
         </div>
       </div>
@@ -86,10 +81,6 @@ const FeaturedClubCard = ({
           </div>
         </div>
         <div className="flex flex-row lg:flex-col gap-3 lg:items-end flex-shrink-0">
-          <div className="flex items-center gap-2 border border-af-border-hairline px-3 py-1.5">
-            <Users className="h-4 w-4 text-alien-green" />
-            <span className="text-sm text-alien-green font-nasalization whitespace-nowrap">{club.members.toLocaleString()}</span>
-          </div>
           <AlienButton variant="outline" className="!text-xs whitespace-nowrap" href={CLUB_JOIN_URL} onClick={joinClub}>Join Club</AlienButton>
           <button
             type="button"

@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Network, TrendingUp, Shield, Coins, Sprout, Pickaxe, Layers, Dna, FlaskConical, Gamepad2, Database, Zap, Leaf, Building, Users, Landmark, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { motion } from 'framer-motion';
 import DAODashboard from '@/components/DAODashboard';
 import AlienTag from '@/components/alien/AlienTag';
@@ -101,25 +100,9 @@ const CoNetWorKing: React.FC = () => {
     { name: "Workana", avatar: "https://www.workana.com/favicon.ico", role: "Latin America Freelance", location: "LATAM", url: "https://workana.com/" }
   ];
 
-  const communityMembers = [
-    { name: "Isabella Rodriguez", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&auto=format&fit=crop", role: "Chief Technology Officer", location: "Barcelona" },
-    { name: "Emma Chen", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&h=150&auto=format&fit=crop", role: "Head of Blockchain Development", location: "Singapore" },
-    { name: "Sophia Williams", avatar: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?q=80&w=150&h=150&auto=format&fit=crop", role: "DeFi Strategy Director", location: "London" },
-    { name: "Aria Nakamura", avatar: "https://images.unsplash.com/photo-1506863530036-1efeddceb993?q=80&w=150&h=150&auto=format&fit=crop", role: "Smart Contract Lead", location: "Tokyo" },
-    { name: "Valentina Martinez", avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=150&h=150&auto=format&fit=crop", role: "NFT Creative Director", location: "Mexico City" },
-    { name: "Zoe Anderson", avatar: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=150&h=150&auto=format&fit=crop", role: "Treasury Manager", location: "New York" },
-    { name: "Yuki Tanaka", avatar: "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=150&h=150&auto=format&fit=crop", role: "Security Auditor", location: "Osaka" },
-    { name: "Luna Silva", avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=150&h=150&auto=format&fit=crop", role: "Community Manager", location: "São Paulo" },
-    { name: "Aisha Patel", avatar: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=150&h=150&auto=format&fit=crop", role: "Data Scientist", location: "Mumbai" },
-    { name: "Natasha Volkov", avatar: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=150&h=150&auto=format&fit=crop", role: "Tokenomics Specialist", location: "Dubai" },
-    { name: "Carmen Diaz", avatar: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=150&h=150&auto=format&fit=crop", role: "Marketing Director", location: "Madrid" },
-    { name: "Priya Kumar", avatar: "https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?q=80&w=150&h=150&auto=format&fit=crop", role: "Governance Coordinator", location: "Bangalore" }
-  ];
-
   const networkStats = [
     { label: "195 Countries", value: "195", change: "DAO Members", icon: Globe, isPlanet: true },
-    { label: "Data Storage", value: "161 YB", change: "Available", icon: Database },
-    { label: "Active Nodes", value: "47,293", change: "+2.8%", icon: Network }
+    { label: "Data Storage", value: "161 YB", change: "Available", icon: Database }
   ];
 
   const governanceItems = [
@@ -181,7 +164,7 @@ const CoNetWorKing: React.FC = () => {
 
           {/* Network Stats */}
           <div className="mb-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-l border-t border-af-border-hairline">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-l border-t border-af-border-hairline">
               {networkStats.map((stat, index) => {
                 const IconComponent = stat.icon;
                 return (
@@ -335,23 +318,6 @@ const CoNetWorKing: React.FC = () => {
               ))}
             </div>
 
-            {/* Community Members */}
-            <h3 className="text-xl font-bold text-alien-green mb-4 font-nasalization">Community Members</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-af-border-hairline">
-              {communityMembers.map((member, index) => (
-                <div key={index} className="border-r border-b border-af-border-hairline p-5 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex items-center gap-4">
-                  <Avatar className="w-14 h-14 border border-af-border flex-shrink-0" style={{ borderRadius: 0 }}>
-                    <AvatarImage src={member.avatar} alt={member.name} />
-                    <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <h4 className="text-alien-gold font-nasalization text-sm">{member.name}</h4>
-                    <p className="text-alien-green text-xs">{member.role}</p>
-                    <p className="text-gray-400 text-xs mt-0.5">{member.location}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           {/* CTA */}

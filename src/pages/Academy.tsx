@@ -88,6 +88,8 @@ const partnerCategories: PartnerCategory[] = [
   },
 ];
 
+/** Cuántos socios hay de verdad, para la etiqueta de la cabecera. */
+const partnerCount = partnerCategories.reduce((count, category) => count + category.partners.length, 0);
 
 const Academy = () => {
   const [expandedModule, setExpandedModule] = useState<number | null>(null);
@@ -113,7 +115,7 @@ const Academy = () => {
 
         <div className="flex items-center justify-center gap-3 mb-6 flex-wrap">
           <AlienTag color="gold">LEARN</AlienTag>
-          <AlienTag color="muted">30+ PARTNERS</AlienTag>
+          <AlienTag color="muted">{partnerCount} PARTNERS</AlienTag>
         </div>
 
         <motion.h1
