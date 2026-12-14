@@ -62,7 +62,7 @@ export const aiFlow: Platform[] = [
   { name: 'DeepSeek', url: 'https://www.deepseek.com/', description: 'Open-source AI reasoning models' },
   { name: 'ElevenLabs', url: 'https://try.elevenlabs.io/Alien', logo: '/elevenlabs-logo.svg', description: 'AI voice generation' },
   { name: 'Freebuff', url: 'https://freebuff.com/?ref=ref-60ce24f6-faf8-486e-80ef-618cc51fe963', logo: '/freebuff-logo.svg', description: 'Free AI coding agent' },
-  { name: 'GitHub Copilot', url: 'https://github.com/features/copilot', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/GitHub_Copilot_logo.svg', description: 'AI code completion tool' },
+  { name: 'GitHub Copilot', url: 'https://github.com/features/copilot', logo: '/copilot-logo.svg', description: 'AI code completion tool' },
   { name: 'Gemini', url: 'https://gemini.google.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg', description: 'AI assistant by Google' },
   { name: 'Grok', url: 'https://grok.x.ai', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grok_logo_without_text.svg', description: 'AI by xAI' },
   { name: 'Hugging Face', url: 'https://huggingface.co/', description: 'Open AI models hub' },
