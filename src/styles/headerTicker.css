@@ -75,13 +75,14 @@
 }
 
 /* Al saltar a un club, deja visible el título por debajo de la cabecera y la
-   barra del índice. */
-.af-club-anchor {
+   barra del índice. El selector va duplicado (`div[id]` en index.css gana
+   a una sola clase y dejaba el título tapado). */
+.af-club-anchor.af-club-anchor {
   scroll-margin-top: calc(3.5rem + 7px + var(--af-ticker-h, 2.5rem) + 4.5rem);
 }
 
 @media (min-width: 1024px) {
-  .af-club-anchor {
+  .af-club-anchor.af-club-anchor {
     scroll-margin-top: calc(4rem + 7px + var(--af-ticker-h, 2.75rem) + 4.5rem);
   }
 }
