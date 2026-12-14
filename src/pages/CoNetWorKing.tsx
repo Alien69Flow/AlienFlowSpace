@@ -11,6 +11,8 @@ import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
 import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import PartnerLogo from '@/components/PartnerLogo';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
+import ClubIndex from '@/components/ClubIndex';
+import { clubAnchorId } from '@/lib/clubAnchor';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
 
@@ -23,13 +25,32 @@ const ServiceCard = ({ service, index }: { service: ServiceProps; index: number 
   </motion.div>
 );
 
-const PartnerSection: React.FC<{ title: string; partners: Partner[]; icon?: React.ReactNode; delay?: number }> = ({ title, partners, icon, delay = 0 }) => (
-  <motion.div className="mb-10" initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}>
-    <div className="flex items-center gap-3 mb-4">
+const PartnerSection: React.FC<{
+  title: string;
+  partners: Partner[];
+  icon?: React.ReactNode;
+  delay?: number;
+  /** Ancla de la sección en la página (`#aiflow`). */
+  id: string;
+  /** Los partners se muestran solo cuando la sección está abierta. */
+  open: boolean;
+  onToggle: () => void;
+}> = ({ title, partners, icon, delay = 0, id, open, onToggle }) => (
+  <motion.div id={id} className="af-club-anchor mb-10" initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}>
+    <div className="flex items-center gap-3 mb-4 flex-wrap">
       {icon}
       <h3 className="text-lg font-bold text-alien-gold font-nasalization">{title}</h3>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={`${id}-partners`}
+        className="af-pill af-pill-outline !text-xs whitespace-nowrap ml-auto"
+      >
+        {open ? 'Hide partners' : 'Show partners'}
+      </button>
     </div>
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-0 border-l border-t border-af-border-hairline">
+    <div id={`${id}-partners`} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-0 border-l border-t border-af-border-hairline" hidden={!open}>
       {[...partners].sort((a, b) => a.name.localeCompare(b.name)).map((partner, index) => (
         <div key={index} className="border-r border-b border-af-border-hairline p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex flex-col items-center text-center">
           <div className="w-16 h-16 mb-3 border border-af-border-hairline overflow-hidden flex items-center justify-center">
@@ -72,6 +93,16 @@ const CoNetWorKing: React.FC = () => {
     return () => { if (document.head.contains(script)) document.head.removeChild(script); };
   }, []);
 
+  // Con quince secciones abiertas la página mide 29.000 px: cada una se
+  // pliega y el índice de arriba sirve para saltar.
+  const [openSections, setOpenSections] = React.useState<Record<string, boolean>>({});
+  const toggleSection = React.useCallback((id: string) => {
+    setOpenSections((current) => ({ ...current, [id]: !current[id] }));
+  }, []);
+  const openSection = React.useCallback((id: string) => {
+    setOpenSections((current) => (current[id] ? current : { ...current, [id]: true }));
+  }, []);
+
   const services: ServiceProps[] = [
     { title: "AMM (Automated Market Maker)", description: "Buy and sell cryptocurrencies in an automated and easy way! Facilitate exchange without the need for intermediaries with automated smart contracts using neural intelligence networks.", icon: <TrendingUp className="h-6 w-6 text-alien-gold" /> },
     { title: "BioFi", description: "Revolutionize biotechnology funding through decentralized finance. Support and invest in groundbreaking biological research and medical innovations.", icon: <Dna className="h-6 w-6 text-alien-gold" /> },
@@ -107,6 +138,44 @@ const CoNetWorKing: React.FC = () => {
     weedFlow,
     xFlow,
   };
+
+  const partnerSections: { title: string; partners: Partner[]; icon?: React.ReactNode; delay: number }[] = [
+    { title: 'Academy', partners: academyPartners, delay: 0 },
+    { title: 'AIFlow', partners: clubsPartners.aiFlow, icon: <Zap className="h-5 w-5 text-alien-gold" />, delay: 0.05 },
+    { title: 'AdsFlow', partners: clubsPartners.adsFlow, icon: <TrendingUp className="h-5 w-5 text-alien-gold" />, delay: 0.07 },
+    { title: 'ArtFlow', partners: clubsPartners.artFlow, icon: <Palette className="h-5 w-5 text-alien-gold" />, delay: 0.1 },
+    { title: 'CashFlow', partners: clubsPartners.cashFlow, delay: 0.2 },
+    { title: 'DataFlow', partners: clubsPartners.dataFlow, delay: 0.3 },
+    { title: 'EcoFlow', partners: clubsPartners.ecoFlow, icon: <Leaf className="h-5 w-5 text-alien-gold" />, delay: 0.4 },
+    { title: 'GameFlow', partners: clubsPartners.gameFlow, delay: 0.5 },
+    { title: 'GameFi', partners: clubsPartners.gameFiFlow, icon: <Gamepad2 className="h-5 w-5 text-alien-gold" />, delay: 0.55 },
+    { title: 'HealthFlow', partners: clubsPartners.healthFlow, icon: <Heart className="h-5 w-5 text-alien-gold" />, delay: 0.6 },
+    { title: 'MetaFlow', partners: clubsPartners.metaFlow, delay: 0.7 },
+    { title: 'QuantumFlow', partners: clubsPartners.quantumFlow, delay: 0.8 },
+    { title: 'SpaceFlow', partners: clubsPartners.spaceFlow, icon: <Rocket className="h-5 w-5 text-alien-gold" />, delay: 0.9 },
+    { title: 'WeedFlow', partners: clubsPartners.weedFlow, icon: <Leaf className="h-5 w-5 text-alien-gold" />, delay: 1.0 },
+    { title: 'XFlow', partners: clubsPartners.xFlow, delay: 1.1 },
+  ];
+
+  const indexItems = partnerSections.map((section) => ({
+    id: clubAnchorId(section.title),
+    label: section.title,
+  }));
+
+  // Al llegar con #seccion, abre esa sección y la deja a la vista.
+  React.useEffect(() => {
+    const openFromHash = () => {
+      const id = window.location.hash.replace('#', '');
+      if (!id || !document.getElementById(id)) return;
+      openSection(id);
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ block: 'start' });
+      });
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, [openSection]);
 
   const officialPartners = [
     { name: "Behance", avatar: "/lovable-uploads/BehanceLogo.jpeg", role: "Creative Portfolio Platform", location: "Global", url: "https://www.behance.net/" },
@@ -296,6 +365,9 @@ const CoNetWorKing: React.FC = () => {
           {/* Own dApps */}
           <OwnEcosystemSection variant="conetworking" className="mb-12" />
 
+          {/* Índice de secciones: quince listas de partners seguidas. */}
+          <ClubIndex items={indexItems} onNavigate={openSection} />
+
           {/* Partners */}
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-4">
@@ -304,21 +376,18 @@ const CoNetWorKing: React.FC = () => {
             <h2 className="text-3xl font-bold text-alien-gold mb-2 font-nasalization af-heading-underline inline-block">Our Partners Ecosystem</h2>
             <p className="text-gray-300 mb-8 max-w-3xl">Discover our network of partners across Academy and specialized Clubs</p>
 
-            <PartnerSection title="Academy" partners={academyPartners} delay={0} />
-            <PartnerSection title="AIFlow" partners={clubsPartners.aiFlow} icon={<Zap className="h-5 w-5 text-alien-gold" />} delay={0.05} />
-            <PartnerSection title="AdsFlow" partners={clubsPartners.adsFlow} icon={<TrendingUp className="h-5 w-5 text-alien-gold" />} delay={0.07} />
-            <PartnerSection title="ArtFlow" partners={clubsPartners.artFlow} icon={<Palette className="h-5 w-5 text-alien-gold" />} delay={0.1} />
-            <PartnerSection title="CashFlow" partners={clubsPartners.cashFlow} delay={0.2} />
-            <PartnerSection title="DataFlow" partners={clubsPartners.dataFlow} delay={0.3} />
-            <PartnerSection title="EcoFlow" partners={clubsPartners.ecoFlow} icon={<Leaf className="h-5 w-5 text-alien-gold" />} delay={0.4} />
-            <PartnerSection title="GameFlow" partners={clubsPartners.gameFlow} delay={0.5} />
-            <PartnerSection title="GameFi" partners={clubsPartners.gameFiFlow} icon={<Gamepad2 className="h-5 w-5 text-alien-gold" />} delay={0.55} />
-            <PartnerSection title="HealthFlow" partners={clubsPartners.healthFlow} icon={<Heart className="h-5 w-5 text-alien-gold" />} delay={0.6} />
-            <PartnerSection title="MetaFlow" partners={clubsPartners.metaFlow} delay={0.7} />
-            <PartnerSection title="QuantumFlow" partners={clubsPartners.quantumFlow} delay={0.8} />
-            <PartnerSection title="SpaceFlow" partners={clubsPartners.spaceFlow} icon={<Rocket className="h-5 w-5 text-alien-gold" />} delay={0.9} />
-            <PartnerSection title="WeedFlow" partners={clubsPartners.weedFlow} icon={<Leaf className="h-5 w-5 text-alien-gold" />} delay={1.0} />
-            <PartnerSection title="XFlow" partners={clubsPartners.xFlow} delay={1.1} />
+            {partnerSections.map((section) => {
+              const id = clubAnchorId(section.title);
+              return (
+                <PartnerSection
+                  key={id}
+                  {...section}
+                  id={id}
+                  open={Boolean(openSections[id])}
+                  onToggle={() => toggleSection(id)}
+                />
+              );
+            })}
           </div>
 
           {/* Global Community */}
