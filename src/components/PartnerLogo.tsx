@@ -53,7 +53,7 @@ const PartnerLogo: React.FC<PartnerLogoProps> = ({ name, logo, url, className = 
 
   return (
     <span
-      className={`${className} flex-shrink-0 flex items-center justify-center bg-white/92 p-1.5 overflow-hidden`}
+      className={`${className} flex-shrink-0 flex items-center justify-center bg-white/90 p-1.5 overflow-hidden`}
     >
       {src ? (
         <img
