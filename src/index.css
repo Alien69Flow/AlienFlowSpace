@@ -112,7 +112,12 @@
   }
 
   body {
-    @apply bg-transparent text-foreground overflow-x-hidden;
+    /* `clip` recorta igual que `hidden`, pero no convierte el body en
+       contenedor de scroll: con `overflow-x: hidden` en el body,
+       `position: sticky` deja de pegarse al viewport y por eso el
+       índice de Clubs se iba con la página. */
+    @apply bg-transparent text-foreground;
+    overflow-x: clip;
     scroll-behavior: smooth;
   }
 
@@ -373,7 +378,7 @@ html, body {
   background-color: transparent;
   /* Body copy is light, not gold: gold is reserved for headings, labels and data. */
   color: var(--af-text-body);
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: 'Exo', sans-serif;
   scroll-behavior: smooth;
 }
