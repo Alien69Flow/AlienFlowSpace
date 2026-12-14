@@ -1,0 +1,125 @@
+name: AF cow collapsible wall
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Foldable categories on CoNetWorKing
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def fix(path, pairs):
+              p = Path(path)
+              t = p.read_text(encoding='utf-8')
+              for old, new in pairs:
+                  assert t.count(old) == 1, (path, t.count(old), old[:40])
+                  t = t.replace(old, new)
+              p.write_text(t, encoding='utf-8')
+
+          N = '\n'
+          L = lambda *xs: N.join(xs) + N
+
+          pw = 'src/components/PartnerWall.tsx'
+          fix(pw, [
+              (L('  page?: string;', '}'),
+               L('  page?: string;', '  /** Cada categoría se pliega y se abre con su propio botón (CoNetWorKing). */', '  collapsible?: boolean;', '}')),
+              ("const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' }) => {" + N +
+               "  const [query, setQuery] = React.useState('');" + N +
+               "  const [activeCategory, setActiveCategory] = React.useState<string | null>(null);" + N,
+               L('const PartnerWall: React.FC<PartnerWallProps> = ({', '  categories,', "  page = 'academy',", '  collapsible = false,', '}) => {',
+                 "  const [query, setQuery] = React.useState('');",
+                 "  const [activeCategory, setActiveCategory] = React.useState<string | null>(null);",
+                 '  const [openCategories, setOpenCategories] = React.useState<Record<string, boolean>>({});',
+                 '  const categoriesRef = React.useRef(categories);',
+                 '  categoriesRef.current = categories;')),
+              ('    .filter((category) => !activeCategory || category.label === activeCategory)' + N,
+               '    .filter((category) => collapsible || !activeCategory || category.label === activeCategory)' + N),
+              ("  const clearFilters = () => {" + N + "    setQuery('');" + N + '    setActiveCategory(null);' + N + '  };' + N,
+               L("  const clearFilters = () => {", "    setQuery('');", '    setActiveCategory(null);', '    setOpenCategories({});', '  };', '',
+                 '  // Con las secciones plegadas, el buscador abre las categorías que tienen',
+                 '  // coincidencias para que el resultado se vea sin pulsar nada.',
+                 '  const isOpen = (label: string) => (term ? true : Boolean(openCategories[label]));', '',
+                 '  const toggleCategory = (label: string) => {',
+                 '    setOpenCategories((current) => ({ ...current, [label]: !current[label] }));', '  };', '',
+                 '  const openCategory = (label: string) => {',
+                 '    setOpenCategories((current) => ({ ...current, [label]: true }));',
+                 '    const id = clubAnchorId(label);',
+                 "    window.history.pushState(null, '', `#${id}`);",
+                 '    requestAnimationFrame(() =>',
+                 '      requestAnimationFrame(() => scrollToClubTitle(id)),', '    );', '  };', '',
+                 '  const closeAllCategories = () => {', '    setOpenCategories({});',
+                 '    if (window.location.hash) {',
+                 "      window.history.pushState(null, '', window.location.pathname + window.location.search);", '    }', '  };', '',
+                 '  // Llegar con #categoria abre esa sección, aunque venga cerrada.',
+                 '  React.useEffect(() => {', '    if (!collapsible) return;',
+                 '    const openFromHash = () => {', "      const id = window.location.hash.replace('#', '');", '      if (!id) return;',
+                 '      const match = categoriesRef.current.find((category) => clubAnchorId(category.label) === id);',
+                 '      if (match) setOpenCategories((current) => ({ ...current, [match.label]: true }));', '    };',
+                 '    openFromHash();', "    window.addEventListener('hashchange', openFromHash);",
+                 "    return () => window.removeEventListener('hashchange', openFromHash);", '  }, [collapsible]);')),
+              (L('            onClick={() => {', '              setActiveCategory(null);', '              clearCategoryHash();', '            }}', '            aria-pressed={activeCategory === null}'),
+               L('            onClick={() => {', '              if (collapsible) {', '                closeAllCategories();', '                return;', '              }',
+                 '              setActiveCategory(null);', '              clearCategoryHash();', '            }}',
+                 '            aria-pressed={collapsible ? undefined : activeCategory === null}')),
+              ("              activeCategory === null ? 'af-pill-primary' : 'af-pill-outline'" + N,
+               L('              (collapsible ? Object.keys(openCategories).length === 0 : activeCategory === null)',
+                 "                ? 'af-pill-primary'", "                : 'af-pill-outline'")),
+              (L('              onClick={() => {', '                const next = activeCategory === category.label ? null : category.label;', '                setActiveCategory(next);', '                if (next) jumpToCategory(next);', '                else clearCategoryHash();', '              }}', '              aria-pressed={activeCategory === category.label}'),
+               L('              onClick={() => {', '                if (collapsible) {', '                  openCategory(category.label);', '                  return;', '                }',
+                 '                const next = activeCategory === category.label ? null : category.label;', '                setActiveCategory(next);',
+                 '                if (next) jumpToCategory(next);', '                else clearCategoryHash();', '              }}',
+                 '              aria-pressed={collapsible ? undefined : activeCategory === category.label}',
+                 '              aria-expanded={collapsible ? isOpen(category.label) : undefined}',
+                 '              aria-controls={collapsible ? `${clubAnchorId(category.label)}-partners` : undefined}')),
+              ("                activeCategory === category.label ? 'af-pill-primary' : 'af-pill-outline'" + N,
+               L('                (collapsible ? isOpen(category.label) : activeCategory === category.label)',
+                 "                  ? 'af-pill-primary'", "                  : 'af-pill-outline'")),
+              ("          {activeCategory ? ` in ${activeCategory}` : ''}" + N,
+               "          {!collapsible && activeCategory ? ` in ${activeCategory}` : ''}" + N),
+              ('              <div className="flex items-baseline justify-between gap-4 border-b border-af-border-hairline pb-3 mb-4">' + N,
+               '              <div className="flex items-center justify-between gap-4 border-b border-af-border-hairline pb-3 mb-4">' + N),
+              ("                <span className=\"text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap\">" + N +
+               '                  {category.partners.length} socios' + N + '                </span>' + N + '              </div>' + N,
+               L('                <div className="flex items-center gap-3">',
+                 '                  <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">',
+                 '                    {category.partners.length} socios', '                  </span>', '                  {collapsible && (',
+                 '                    <button', '                      type="button"', '                      onClick={() => toggleCategory(category.label)}',
+                 '                      aria-expanded={isOpen(category.label)}',
+                 '                      aria-controls={`${clubAnchorId(category.label)}-partners`}',
+                 '                      className="af-pill af-pill-outline !text-[11px] !py-1 !px-2.5 whitespace-nowrap"', '                    >',
+                 "                      {isOpen(category.label) ? 'Hide partners' : 'Show partners'}", '                    </button>', '                  )}',
+                 '                </div>', '              </div>')),
+              ('              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">' + N,
+               L('              <div', '                id={`${clubAnchorId(category.label)}-partners`}',
+                 '                hidden={collapsible && !isOpen(category.label)}', '              >',
+                 '              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">')),
+              ('              </ul>' + N + '            </section>' + N,
+               L('              </ul>', '              </div>', '            </section>')),
+          ])
+
+          fix('src/pages/CoNetWorKing.tsx', [
+              ('            <PartnerWall categories={partnerCategories} page="conetworking" />' + N,
+               '            <PartnerWall categories={partnerCategories} page="conetworking" collapsible />' + N),
+          ])
+          print('ok')
+          PY
+          git diff --stat
+
+      - name: Commit and push
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git add src/components/PartnerWall.tsx src/pages/CoNetWorKing.tsx
+          git commit -m "CoNetWorKing: secciones de categoria plegables con su boton"
+          git push origin HEAD:main
