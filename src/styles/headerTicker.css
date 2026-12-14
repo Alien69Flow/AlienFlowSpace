@@ -86,3 +86,9 @@
     scroll-margin-top: calc(4rem + 7px + var(--af-ticker-h, 2.75rem) + 4.5rem);
   }
 }
+
+/* En una rejilla, `hidden` no pliega nada: `display: grid` de Tailwind gana al
+   estilo del navegador y la sección seguiría ocupando su alto. */
+.af-club-anchor [hidden] {
+  display: none;
+}
