@@ -40,7 +40,7 @@ export const academyPartners: Platform[] = [
   { name: 'Khan Academy', url: 'https://www.khanacademy.org/', description: 'Free world-class education' },
   { name: 'MasterClass', url: 'https://www.masterclass.com/', logo: '/lovable-uploads/Academy/MasterClass.jpeg', description: 'Learn from the best' },
   { name: 'MIT OCW', url: 'https://ocw.mit.edu/', description: 'Open courseware from MIT' },
-  { name: 'MOOC', url: 'https://www.mooc.org/', logo: '/lovable-uploads/Academy/Mooc.png', description: 'Massive open online courses' },
+  { name: 'MOOC', url: 'https://www.edx.org/', logo: '/lovable-uploads/Academy/Mooc.png', description: 'Massive open online courses' },
   { name: 'Pluralsight', url: 'https://www.pluralsight.com/', description: 'Tech skills platform' },
   { name: 'Skillshare', url: 'https://www.skillshare.com/', description: 'Creative skills platform' },
   { name: 'Stanford Online', url: 'https://online.stanford.edu/', description: 'Stanford online programs' },
@@ -64,7 +64,7 @@ export const aiFlow: Platform[] = [
   { name: 'Freebuff', url: 'https://freebuff.com/?ref=ref-60ce24f6-faf8-486e-80ef-618cc51fe963', logo: '/freebuff-logo.svg', description: 'Free AI coding agent' },
   { name: 'GitHub Copilot', url: 'https://github.com/features/copilot', logo: '/copilot-logo.svg', description: 'AI code completion tool' },
   { name: 'Gemini', url: 'https://gemini.google.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg', description: 'AI assistant by Google' },
-  { name: 'Grok', url: 'https://grok.x.ai', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grok_logo_without_text.svg', description: 'AI by xAI' },
+  { name: 'Grok', url: 'https://grok.com/', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grok_logo_without_text.svg', description: 'AI by xAI' },
   { name: 'Hugging Face', url: 'https://huggingface.co/', description: 'Open AI models hub' },
   { name: 'Leonardo AI', url: 'https://leonardo.ai/', description: 'AI art and image generation' },
   { name: 'Lovable', url: 'https://lovable.dev/invite/VPTZ5JI', description: 'AI app builder platform' },
@@ -178,7 +178,7 @@ export const dataFlow: Platform[] = [
   { name: 'HackMD', url: 'https://hackmd.io/@Alien69Flow', logo: '/lovable-uploads/Academy/HackMD.svg', description: 'Collaborative markdown' },
   { name: 'HackerRank', url: 'https://www.hackerrank.com/profile/Alien69Flow', logo: '/lovable-uploads/Academy/HackerRank.svg', description: 'Coding challenges' },
   { name: 'Kaggle', url: 'https://www.kaggle.com/', description: 'Data science competitions' },
-  { name: 'Messari', url: 'https://messari.io/', description: 'Crypto research and data' },
+  { name: 'Messari', url: 'https://app.blockworks.com/', description: 'Crypto research and data' },
   { name: 'Mempool', url: 'https://mempool.space/', description: 'Bitcoin blockchain explorer' },
   { name: 'Santiment', url: 'https://santiment.net/', description: 'On-chain and social metrics' },
 ];
@@ -258,7 +258,6 @@ export const metaFlow: Platform[] = [
   { name: 'Ready Player Me', url: 'https://readyplayer.me/', description: 'Cross-platform avatars' },
   { name: 'Somnium Space', url: 'https://somniumspace.com/', description: 'VR metaverse world' },
   { name: 'Spatial', url: 'https://www.spatial.io/', description: 'Immersive 3D collaboration spaces' },
-  { name: 'The Sandbox', url: 'https://www.sandbox.game/', description: 'Voxel metaverse and creation' },
 ];
 
 export const quantumFlow: Platform[] = [
