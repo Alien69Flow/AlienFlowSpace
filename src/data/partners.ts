@@ -40,7 +40,7 @@ export const academyPartners: Platform[] = [
   { name: 'Khan Academy', url: 'https://www.khanacademy.org/', description: 'Free world-class education' },
   { name: 'MasterClass', url: 'https://www.masterclass.com/', logo: '/lovable-uploads/Academy/MasterClass.jpeg', description: 'Learn from the best' },
   { name: 'MIT OCW', url: 'https://ocw.mit.edu/', description: 'Open courseware from MIT' },
-  { name: 'MOOC', url: 'https://www.classcentral.com/', logo: '/lovable-uploads/Academy/Mooc.png', description: 'MOOC catalogue and search' },
+  { name: 'Class Central', url: 'https://www.classcentral.com/', description: 'MOOC catalogue and search' },
   { name: 'Pluralsight', url: 'https://www.pluralsight.com/', description: 'Tech skills platform' },
   { name: 'Skillshare', url: 'https://www.skillshare.com/', description: 'Creative skills platform' },
   { name: 'Stanford Online', url: 'https://online.stanford.edu/', description: 'Stanford online programs' },
