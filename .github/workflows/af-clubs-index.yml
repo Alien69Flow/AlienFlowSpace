@@ -1,0 +1,31 @@
+name: AF clubs index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Apply the clubs index and the collapsible cards
+        run: |
+          test -s src/components/ClubIndex.tsx
+          test -s src/lib/clubAnchor.ts
+          python3 .github/af-clubs-index.py
+          git diff --stat
+
+      - name: Commit, push and delete the workflow with its script
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git rm --quiet .github/workflows/af-clubs-index.yml .github/af-clubs-index.py
+          git add src/pages/Clubs.tsx src/components/FeaturedClubCard.tsx src/styles/headerTicker.css
+          git commit -m "Add a sticky index and collapsible clubs to Clubs"
+          git push origin HEAD:main
