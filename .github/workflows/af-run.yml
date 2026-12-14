@@ -1,0 +1,32 @@
+name: af-run
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ejecuta el parche
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          lines = Path('af-menu.yml').read_text().splitlines()
+          start = next(i for i, l in enumerate(lines) if l.strip() == 'run: |') + 1
+          end = next(i for i, l in enumerate(lines) if l.strip() == '- name: Commit')
+          block = lines[start:end]
+          dedented = [l[10:] if l.startswith(' ' * 10) else l.strip() for l in block]
+          Path('/tmp/patch.sh').write_text('\n'.join(dedented) + '\n')
+          print('extracted', len(dedented), 'lines')
+          PY
+          bash -e /tmp/patch.sh
+          git status --short
+      - name: Commit
+        run: |
+          git config user.name "af-menu-bot"
+          git config user.email "af-menu-bot@users.noreply.github.com"
+          git add -A src
+          git commit -m "Mejora el menu en movil y escritorio: panel a pantalla completa, areas a la vista y navegacion coherente"
+          git push origin HEAD:main
