@@ -1,0 +1,53 @@
+name: AF anchor offset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Let the club anchor win over the global id rule
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('src/styles/headerTicker.css')
+          text = path.read_text(encoding='utf-8')
+
+          old = "/* Al saltar a un club, deja visible el título por debajo de la cabecera y la\n   barra del índice. */\n.af-club-anchor {"
+          new = (
+              "/* Al saltar a un club, deja visible el título por debajo de la cabecera y la\n"
+              "   barra del índice. El selector va duplicado (`div[id]` en index.css gana\n"
+              "   a una sola clase y dejaba el título tapado). */\n"
+              ".af-club-anchor.af-club-anchor {"
+          )
+          assert text.count(old) == 1, text.count(old)
+          text = text.replace(old, new)
+
+          old_media = "@media (min-width: 1024px) {\n  .af-club-anchor {"
+          new_media = "@media (min-width: 1024px) {\n  .af-club-anchor.af-club-anchor {"
+          assert text.count(old_media) == 1, text.count(old_media)
+          text = text.replace(old_media, new_media)
+
+          path.write_text(text, encoding='utf-8')
+          print('headerTicker.css patched')
+          PY
+          grep -n "af-club-anchor" src/styles/headerTicker.css
+          git diff --stat
+
+      - name: Commit, push and delete this workflow
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git rm --quiet .github/workflows/af-anchor-offset.yml
+          git add src/styles/headerTicker.css
+          git commit -m "Give the club anchor its own scroll offset"
+          git push origin HEAD:main
