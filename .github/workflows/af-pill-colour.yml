@@ -1,0 +1,40 @@
+name: AF pill colour
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Give the logo pill a real background
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          for name in ('src/components/PartnerLogo.tsx', 'src/components/PartnerWall.tsx'):
+              path = Path(name)
+              text = path.read_text(encoding='utf-8')
+              count = text.count('bg-white/92')
+              assert count == 1, (name, count)
+              path.write_text(text.replace('bg-white/92', 'bg-white/90'), encoding='utf-8')
+              print(name, 'patched')
+          PY
+          git diff --stat
+          grep -rn "bg-white/9" src/components/PartnerLogo.tsx src/components/PartnerWall.tsx
+
+      - name: Commit, push and delete this workflow
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git rm --quiet .github/workflows/af-pill-colour.yml
+          git add src/components/PartnerLogo.tsx src/components/PartnerWall.tsx
+          git commit -m "Use a real white for the partner logo pill"
+          git push origin HEAD:main
