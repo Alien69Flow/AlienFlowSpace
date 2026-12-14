@@ -8,6 +8,8 @@ import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
+import ClubIndex from '@/components/ClubIndex';
+import { clubAnchorId } from '@/lib/clubAnchor';
 
 type ClubProps = {
   name: string;
@@ -52,6 +54,15 @@ const ClubCard = ({ club, index }: { club: ClubProps; index: number }) => (
 const Clubs: React.FC = () => {
   const [searchQuery, setSearchQuery] = React.useState('');
   const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
+  // Un club plegado ocupa una tarjeta en vez de cuatro secciones con sus
+  // plataformas, así la página se puede recorrer y el índice sirve de algo.
+  const [openClubs, setOpenClubs] = React.useState<Record<string, boolean>>({});
+  const toggleClub = React.useCallback((id: string) => {
+    setOpenClubs((current) => ({ ...current, [id]: !current[id] }));
+  }, []);
+  const openClub = React.useCallback((id: string) => {
+    setOpenClubs((current) => (current[id] ? current : { ...current, [id]: true }));
+  }, []);
 
   const featuredClubs = [
     {
@@ -178,6 +189,27 @@ const Clubs: React.FC = () => {
 
   const sortedFeatured = [...featuredClubs].sort((a, b) => a.name.localeCompare(b.name));
 
+  const indexItems = sortedFeatured.map((club) => ({
+    id: clubAnchorId(club.name),
+    label: club.name.replace(/^Δ\s*/, ''),
+  }));
+
+  // Al llegar con #club (desde el índice o un enlace compartido), abre ese
+  // club y lo deja a la vista. Solo lee el hash: no repite scroll en cada render.
+  React.useEffect(() => {
+    const openFromHash = () => {
+      const id = window.location.hash.replace('#', '');
+      if (!id || !document.getElementById(id)) return;
+      openClub(id);
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ block: 'start' });
+      });
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, [openClub]);
+
   const filteredFeatured = sortedFeatured.filter(c => {
     const matchesSearch = !searchQuery || c.name.toLowerCase().includes(searchQuery.toLowerCase()) || c.description.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCat = !activeCategory || c.category === activeCategory;
@@ -207,6 +239,8 @@ const Clubs: React.FC = () => {
               Clubs
             </h1>
           </div>
+
+          <ClubIndex items={indexItems} onNavigate={openClub} />
 
           {/* Member perks: our dApps — first, before clubs and partners */}
           <OwnEcosystemSection variant="clubs" className="mb-16" />
@@ -252,7 +286,18 @@ const Clubs: React.FC = () => {
                 Featured Clubs
               </h2>
               <div className="space-y-6">
-                {filteredFeatured.map((club, index) => <FeaturedClubCard key={index} club={club} />)}
+                {filteredFeatured.map((club) => {
+                  const id = clubAnchorId(club.name);
+                  return (
+                    <FeaturedClubCard
+                      key={id}
+                      club={club}
+                      id={id}
+                      open={Boolean(openClubs[id])}
+                      onToggle={() => toggleClub(id)}
+                    />
+                  );
+                })}
               </div>
             </section>
           )}

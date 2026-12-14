@@ -37,11 +37,23 @@ interface FeaturedClubProps {
   sections?: ClubSection[];
 }
 
-const FeaturedClubCard = ({ club }: { club: FeaturedClubProps }) => {
+const FeaturedClubCard = ({
+  club,
+  id,
+  open,
+  onToggle,
+}: {
+  club: FeaturedClubProps;
+  /** Ancla del club en la página (`#aiflow`). */
+  id: string;
+  /** Las plataformas se muestran solo cuando el club está abierto. */
+  open: boolean;
+  onToggle: () => void;
+}) => {
   if (!club.sections) {
     return (
-      <div onMouseMove={spotlightMove}
-              className="af-spotlight border border-af-border bg-af-surface/20 hover:bg-af-surface/40 transition-colors p-6">
+      <div id={id} onMouseMove={spotlightMove}
+              className="af-club-anchor af-spotlight border border-af-border bg-af-surface/20 hover:bg-af-surface/40 transition-colors p-6">
         <div className="flex justify-between items-start mb-4">
           <div className="p-3 border border-af-border">{club.icon}</div>
           <AlienTag color="muted">{club.category}</AlienTag>
@@ -60,7 +72,7 @@ const FeaturedClubCard = ({ club }: { club: FeaturedClubProps }) => {
   }
 
   return (
-    <div className="border border-af-border bg-af-surface/20 hover:bg-af-surface/30 transition-colors p-6 lg:p-8">
+    <div id={id} className="af-club-anchor border border-af-border bg-af-surface/20 hover:bg-af-surface/30 transition-colors p-6 lg:p-8">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-6 pb-6 border-b border-af-border-hairline">
         <div className="flex-1 flex flex-col sm:flex-row gap-4">
@@ -79,11 +91,21 @@ const FeaturedClubCard = ({ club }: { club: FeaturedClubProps }) => {
             <span className="text-sm text-alien-green font-nasalization whitespace-nowrap">{club.members.toLocaleString()}</span>
           </div>
           <AlienButton variant="outline" className="!text-xs whitespace-nowrap" href={CLUB_JOIN_URL} onClick={joinClub}>Join Club</AlienButton>
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={`${id}-platforms`}
+            className="af-pill af-pill-outline !text-xs whitespace-nowrap"
+          >
+            {open ? 'Hide platforms' : 'Show platforms'}
+          </button>
         </div>
       </div>
 
-      {/* Sections */}
-      <div className="space-y-4">
+      {/* Secciones. `hidden` las deja en el HTML (para buscadores) y solo las
+          saca del flujo cuando el club está plegado. */}
+      <div id={`${id}-platforms`} className="space-y-4" hidden={!open}>
         {club.sections.map((section, index) => (
           <div key={index} className="border border-af-border-hairline bg-af-surface/10 p-5 hover:border-af-border transition-colors">
             <div className="flex items-center text-alien-gold text-sm font-nasalization mb-2">

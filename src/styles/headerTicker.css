@@ -59,3 +59,29 @@
     padding-top: calc(4rem + 7px + var(--af-ticker-h, 2.75rem) + 1rem);
   }
 }
+
+/* Índice de clubs: se queda pegado bajo la cabecera fija. El hueco es el mismo
+   que reserva `<main>`: barra + regla + franja del ticker medida. */
+.af-club-index {
+  position: sticky;
+  top: calc(3.5rem + 7px + var(--af-ticker-h, 2.5rem));
+  z-index: 30;
+}
+
+@media (min-width: 1024px) {
+  .af-club-index {
+    top: calc(4rem + 7px + var(--af-ticker-h, 2.75rem));
+  }
+}
+
+/* Al saltar a un club, deja visible el título por debajo de la cabecera y la
+   barra del índice. */
+.af-club-anchor {
+  scroll-margin-top: calc(3.5rem + 7px + var(--af-ticker-h, 2.5rem) + 4.5rem);
+}
+
+@media (min-width: 1024px) {
+  .af-club-anchor {
+    scroll-margin-top: calc(4rem + 7px + var(--af-ticker-h, 2.75rem) + 4.5rem);
+  }
+}
