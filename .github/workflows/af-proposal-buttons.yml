@@ -1,0 +1,67 @@
+name: AF proposal buttons
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Mark the proposal buttons as upcoming
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('src/pages/CoNetWorKing.tsx')
+          text = path.read_text(encoding='utf-8')
+
+          old = (
+              '                    <Button className="flex-1 bg-alien-gold hover:bg-alien-gold/80 text-af-bg font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>View Proposals</Button>\n'
+              '                    <Button variant="outline" className="flex-1 border-af-border text-alien-green hover:bg-alien-green/10 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>Create New</Button>'
+          )
+          assert text.count(old) == 1, text.count(old)
+
+          new = [
+              '                    {/* There is no proposal page yet: the two buttons say so',
+              '                        instead of doing nothing when pressed. */}',
+              '                    <Button',
+              '                      disabled',
+              '                      title="Proposals open on the DAO app. Voting is not live on this page yet."',
+              '                      className="flex-1 bg-alien-gold text-af-bg font-nasalization text-xs h-9 opacity-60"',
+              '                      style={{ borderRadius: 0 }}',
+              '                    >',
+              '                      View Proposals · Coming soon',
+              '                    </Button>',
+              '                    <Button',
+              '                      variant="outline"',
+              '                      disabled',
+              '                      title="Creating a proposal opens with the DAO app. It is not live on this page yet."',
+              '                      className="flex-1 border-af-border text-alien-green font-nasalization text-xs h-9 opacity-60"',
+              '                      style={{ borderRadius: 0 }}',
+              '                    >',
+              '                      Create New · Coming soon',
+              '                    </Button>',
+          ]
+          text = text.replace(old, '\n'.join(new))
+
+          path.write_text(text, encoding='utf-8')
+          print('proposal buttons patched')
+          PY
+          grep -n -A2 "Coming soon" src/pages/CoNetWorKing.tsx | head -20
+          git diff --stat
+
+      - name: Commit, push and delete this workflow
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git rm --quiet .github/workflows/af-proposal-buttons.yml
+          git add src/pages/CoNetWorKing.tsx
+          git commit -m "Mark the proposal buttons as upcoming instead of dead"
+          git push origin HEAD:main
