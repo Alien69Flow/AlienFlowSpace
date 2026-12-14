@@ -1,0 +1,109 @@
+name: AF partner wall conetworking
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Point CoNetWorKing at the shared partner wall
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('src/pages/CoNetWorKing.tsx')
+          text = path.read_text(encoding='utf-8')
+
+          def swap(old, new, where):
+              global text
+              assert text.count(old) == 1, (where, text.count(old))
+              text = text.replace(old, new)
+
+          old_imp = "import OwnEcosystemSection from '@/components/OwnEcosystemSection';"
+          swap(old_imp, old_imp + "\nimport PartnerWall, { PartnerCategory } from '@/components/PartnerWall';", 'import')
+
+          start = text.index('const PartnerSection: React.FC<{')
+          end = text.index('const CoNetWorKing: React.FC = () => {')
+          text = text[:start] + text[end:]
+
+          start = text.index('  // Con quince secciones abiertas')
+          end = text.index('  const services: ServiceProps[] = [')
+          text = text[:start] + text[end:]
+
+          start = text.index('  const partnerSections:')
+          end = text.index('  const officialPartners = [')
+          categories = (
+              "  // El muro de socios recibe una categoría por club, igual que la Academy.\n"
+              "  const partnerCategories: PartnerCategory[] = [\n"
+              "    { label: 'Academy', partners: academyPartners },\n"
+              "    { label: 'AIFlow', partners: clubsPartners.aiFlow },\n"
+              "    { label: 'AdsFlow', partners: clubsPartners.adsFlow },\n"
+              "    { label: 'ArtFlow', partners: clubsPartners.artFlow },\n"
+              "    { label: 'CashFlow', partners: clubsPartners.cashFlow },\n"
+              "    { label: 'DataFlow', partners: clubsPartners.dataFlow },\n"
+              "    { label: 'EcoFlow', partners: clubsPartners.ecoFlow },\n"
+              "    { label: 'GameFlow', partners: clubsPartners.gameFlow },\n"
+              "    { label: 'GameFi', partners: clubsPartners.gameFiFlow },\n"
+              "    { label: 'HealthFlow', partners: clubsPartners.healthFlow },\n"
+              "    { label: 'MetaFlow', partners: clubsPartners.metaFlow },\n"
+              "    { label: 'QuantumFlow', partners: clubsPartners.quantumFlow },\n"
+              "    { label: 'SpaceFlow', partners: clubsPartners.spaceFlow },\n"
+              "    { label: 'WeedFlow', partners: clubsPartners.weedFlow },\n"
+              "    { label: 'XFlow', partners: clubsPartners.xFlow },\n"
+              "  ];\n\n"
+              "  const indexItems = partnerCategories.map((category) => ({\n"
+              "    id: clubAnchorId(category.label),\n"
+              "    label: category.label,\n"
+              "  }));\n\n"
+          )
+          text = text[:start] + categories + text[end:]
+
+          start = text.index('            {partnerSections.map((section) => {')
+          end = text.index('            })}\n', start) + len('            })}\n')
+          text = text[:start] + '            <PartnerWall categories={partnerCategories} page="conetworking" />\n' + text[end:]
+
+          swap('<ClubIndex items={indexItems} onNavigate={openSection} />', '<ClubIndex items={indexItems} />', 'index')
+
+          affiliate = "import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';\n"
+          if text.count('isAffiliateUrl') == 1 and text.count('hostLabel') == 1:
+              swap(affiliate, '', 'affiliate import')
+
+          analytics = "import { trackEvent } from '@/lib/analytics';\n"
+          if text.count('trackEvent') == 1:
+              swap(analytics, '', 'analytics import')
+
+          logo = "import PartnerLogo from '@/components/PartnerLogo';\n"
+          if text.count('PartnerLogo') == 2 and text.count(logo) == 1:
+              swap(logo, '', 'logo import')
+
+          icon_line = "import { Network, TrendingUp, Shield, Coins, Sprout, Pickaxe, Layers, Dna, FlaskConical, Gamepad2, Database, Zap, Leaf, Building, Users, Landmark, Globe, Palette, Heart, Rocket } from 'lucide-react';"
+          if text.count(icon_line) == 1:
+              names = icon_line.split('{ ')[1].split(' }')[0].split(', ')
+              kept = [name for name in names if text.count(name) > 1]
+              text = text.replace(icon_line, "import { %s } from 'lucide-react';" % ', '.join(kept))
+
+          old_comment = '          {/* Índice de secciones: quince listas de partners seguidas. */}'
+          new_comment = '          {/* Índice del muro: salta a la categoría sin recorrer los 413 enlaces. */}'
+          swap(old_comment, new_comment, 'comment')
+
+          path.write_text(text, encoding='utf-8')
+          print('CoNetWorKing now uses PartnerWall')
+          PY
+          git diff --stat
+
+      - name: Commit, push and delete this workflow
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git rm --quiet .github/workflows/af-partner-wall.yml
+          git add src/pages/CoNetWorKing.tsx
+          git commit -m "Use the shared partner wall in CoNetWorKing"
+          git push origin HEAD:main
