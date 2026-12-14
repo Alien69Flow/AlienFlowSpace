@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
-import { Globe, ChevronDown, Sparkles } from 'lucide-react';
+import { ChevronDown, Sparkles } from 'lucide-react';
 import ConnectButton from '@/components/Header/ConnectButton';
 import SoundToggle from '@/components/SoundToggle';
-import { useLanguage } from '@/i18n/LanguageContext';
 import { spacesByAlpha } from '@/data/spaces';
-import type { SupportedLang } from '@/lib/seo';
 
 interface MobileNavProps {
   isMenuOpen: boolean;
@@ -20,7 +18,6 @@ interface MobileNavProps {
  */
 const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
   const [spacesExpanded, setSpacesExpanded] = useState(false);
-  const [languageExpanded, setLanguageExpanded] = useState(false);
 
   const navLinks = [
     { to: "/about", label: "About" },
@@ -29,18 +26,6 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
   ];
 
   const spaceLinks = spacesByAlpha.map((s) => ({ to: s.link, label: s.title, desc: s.short }));
-
-  const { setLang, lang: activeLang } = useLanguage();
-
-  const languages: Array<{ code: string; name: string; lang: SupportedLang }> = [
-    { code: 'us', name: 'English', lang: 'en' },
-    { code: 'es', name: 'Espanol', lang: 'es' },
-    { code: 'fr', name: 'Francais', lang: 'fr' },
-    { code: 'pt', name: 'Portugues', lang: 'pt' },
-    { code: 'cn', name: '汉语', lang: 'zh' },
-    { code: 'in', name: 'हिन्दी', lang: 'hi' },
-    { code: 'jp', name: '日本語', lang: 'ja' }
-  ];
 
   return (
     <>
@@ -117,45 +102,6 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
-
-          <div className="mt-5">
-            <p className="af-menu-label mb-1">Language</p>
-            <button
-              type="button"
-              onClick={() => setLanguageExpanded(!languageExpanded)}
-              className="af-sheet-row text-af-text-dim text-[12px] tracking-[0.14em] uppercase"
-              aria-expanded={languageExpanded}
-            >
-              <span className="flex items-center gap-2">
-                <Globe size={15} aria-hidden="true" />
-                Select language
-              </span>
-              <ChevronDown
-                size={16}
-                className={`transition-transform ${languageExpanded ? 'rotate-180' : ''}`}
-                aria-hidden="true"
-              />
-            </button>
-
-            {languageExpanded && (
-              <div className="grid grid-cols-2 gap-2 mt-3">
-                {languages.map((lang) => (
-                  <button
-                    key={lang.code}
-                    type="button"
-                    onClick={() => {
-                      setLang(lang.lang);
-                      setIsMenuOpen(false);
-                    }}
-                    className={`flex items-center gap-2.5 border p-2 transition-colors ${lang.lang === activeLang ? 'border-alien-green/60 bg-alien-green/10' : 'border-af-border-hairline hover:border-alien-green/40 hover:bg-alien-green/10'}`}
-                  >
-                    <img src={`https://flagcdn.com/w20/${lang.code}.png`} className="w-4 h-auto rounded-sm" alt="" />
-                    <span className="text-[11px] text-alien-gold uppercase">{lang.name}</span>
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
 
           {/* Interface sound — inside the menu, as requested. */}
