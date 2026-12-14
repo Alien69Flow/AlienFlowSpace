@@ -1,0 +1,57 @@
+name: AF Gemini labels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Tell the two Gemini entries apart
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('src/data/partners.ts')
+          text = path.read_text(encoding='utf-8')
+
+          def swap(old, new):
+              global text
+              assert text.count(old) == 1, (old, text.count(old))
+              text = text.replace(old, new)
+
+          swap(
+              "{ name: 'Gemini', url: 'https://gemini.google.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg', description: 'AI assistant by Google' }",
+              "{ name: 'Gemini AI', url: 'https://gemini.google.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg', description: 'AI assistant by Google' }",
+          )
+          swap(
+              "{ name: 'Gemini', url: 'https://www.gemini.com/', description: 'Regulated exchange with credit card' }",
+              "{ name: 'Gemini Exchange', url: 'https://www.gemini.com/', description: 'Regulated crypto exchange with credit card' }",
+          )
+
+          assert "name: 'Gemini'," not in text
+          assert text.count("name: 'Gemini AI'") == 1
+          assert text.count("name: 'Gemini Exchange'") == 1
+          assert text.count('https://gemini.google.com') == 1
+          assert text.count('https://www.gemini.com/') == 1
+
+          path.write_text(text, encoding='utf-8')
+          print('partners.ts patched')
+          PY
+          grep -n "Gemini" src/data/partners.ts
+
+      - name: Commit, push and delete this workflow
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git rm --quiet .github/workflows/af-gemini-labels.yml
+          git add src/data/partners.ts
+          git commit -m "Give the two Gemini entries distinct labels"
+          git push origin HEAD:main
