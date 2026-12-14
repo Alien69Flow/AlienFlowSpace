@@ -1,0 +1,30 @@
+name: af-classcentral
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renombra la tarjeta MOOC a Class Central
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('src/data/partners.ts')
+          t = p.read_text(encoding='utf-8')
+          old = "  { name: 'MOOC', url: 'https://www.classcentral.com/', logo: '/lovable-uploads/Academy/Mooc.png', description: 'MOOC catalogue and search' },"
+          new = "  { name: 'Class Central', url: 'https://www.classcentral.com/', description: 'MOOC catalogue and search' },"
+          assert t.count(old) == 1, t.count(old)
+          p.write_text(t.replace(old, new), encoding='utf-8')
+          print('renamed')
+          PY
+          grep -n "name: 'Class Central'\|name: 'MOOC'" src/data/partners.ts
+          grep -c "edx.org" src/data/partners.ts
+      - name: Commit
+        run: |
+          git config user.name "af-mooc-bot"
+          git config user.email "af-mooc-bot@users.noreply.github.com"
+          git add src/data/partners.ts
+          git commit -m "Renombra la tarjeta MOOC a Class Central, que es el sitio al que enlaza"
+          git push origin HEAD:main
