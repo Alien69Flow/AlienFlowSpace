@@ -23,6 +23,7 @@ const Header = () => {
   const prefersReducedMotion = useReducedMotion();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const location = useLocation();
+  const headerRef = React.useRef<HTMLElement>(null);
   const showPriceTicker = showsPriceTicker(location.pathname);
 
   // A sheet left open would hide the page after navigating.
@@ -50,8 +51,27 @@ const Header = () => {
     };
   }, [isMenuOpen]);
 
+  // El panel móvil empieza donde acaba la cabecera. La altura cambia al
+  // hacer scroll y cuando entra el ticker, así que se mide y se guarda en
+  // `--af-sheet-top`, que usa `.af-sheet` como `top`.
+  React.useEffect(() => {
+    const element = headerRef.current;
+    if (!element) return;
+    const apply = () => {
+      element.style.setProperty(
+        '--af-sheet-top',
+        `${Math.round(element.getBoundingClientRect().height)}px`,
+      );
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 left-0 w-full z-50 af-header ${
         isScrolled ? 'af-header--scrolled' : ''
       }`}
@@ -69,7 +89,7 @@ const Header = () => {
           <button
             type="button"
             onClick={() => setIsMenuOpen((open) => !open)}
-            className="af-icon-btn lg:hidden"
+            className="af-icon-btn af-burger"
             aria-label={isMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"

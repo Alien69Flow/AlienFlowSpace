@@ -31,12 +31,24 @@ const DesktopNav = () => {
 
   return (
     <nav className="hidden lg:flex items-stretch af-nav" aria-label="Primary">
+      {/* Las tres áreas, a un clic cuando la barra tiene ancho para ellas. */}
+      {spaceLinks.map((link) => (
+        <span key={link.to} className="hidden xl:contents">
+          <NavLink to={link.to} className="af-nav-cell">
+            {link.label}
+          </NavLink>
+        </span>
+      ))}
+
       {navLinks.map((link) => (
         <NavLink key={link.to} to={link.to} className="af-nav-cell">
           {link.label}
         </NavLink>
       ))}
 
+      {/* En pantallas estrechas las tres áreas no caben: el desplegable las
+          recoge y desaparece cuando ya están a la vista. */}
+      <div className="flex xl:hidden">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button
@@ -46,7 +58,7 @@ const DesktopNav = () => {
           >
             <Sparkles className="w-3 h-3 text-alien-gold" aria-hidden="true" />
             {/* The text label only appears when there is room for it. */}
-            <span className="hidden xl:inline">Explore spaces</span>
+            <span>Spaces</span>
             <ChevronDown
               className="ml-1 h-3 w-3 opacity-60 transition-transform data-[state=open]:rotate-180"
               aria-hidden="true"
@@ -95,6 +107,7 @@ const DesktopNav = () => {
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
+      </div>
 
       {/* Interface sound — inside the menu, as requested. */}
       <SoundToggle className="af-nav-cell af-nav-cell--icon" />

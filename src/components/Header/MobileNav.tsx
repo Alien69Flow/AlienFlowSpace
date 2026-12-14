@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
-import { ChevronDown, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
 import ConnectButton from '@/components/Header/ConnectButton';
 import SoundToggle from '@/components/SoundToggle';
 import { spacesByAlpha } from '@/data/spaces';
@@ -12,20 +12,37 @@ interface MobileNavProps {
 }
 
 /**
- * Mobile navigation sheet: an opaque full-height panel under the bar, with a
- * dimming scrim over the page. The page behind it is scroll-locked by the
- * Header. Interface sound lives here too, so the menu holds every control.
+ * Menú móvil: panel a pantalla completa debajo de la barra.
+ *
+ * Antes era una tarjeta corta: terminaba a media pantalla, dejaba ver la
+ * página por debajo, escondía Academy, Clubs y CoNetWorKing dentro de
+ * "Explore spaces", y no dejaba hueco para el área segura del iPhone. Ahora:
+ * - va del borde inferior de la cabecera al borde inferior de la pantalla;
+ *   `--af-sheet-top` lo mide el Header, así el ticker cuenta;
+ * - las tres áreas principales están siempre a la vista, con icono y resumen;
+ * - la cabecera y el pie del panel se quedan fijos y solo se desplaza el
+ *   cuerpo, así "Apps & wallet" nunca se pierde;
+ * - Escape cierra el panel y el foco entra en él al abrir.
  */
 const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
-  const [spacesExpanded, setSpacesExpanded] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    closeRef.current?.focus();
+    return () => document.removeEventListener('keydown', onKey);
+  }, [setIsMenuOpen]);
+
+  const close = () => setIsMenuOpen(false);
 
   const navLinks = [
-    { to: "/about", label: "About" },
-    { to: "/alien-trip", label: "AlienTrip" },
-    { to: "/contact", label: "Contact" }
+    { to: '/about', label: 'About' },
+    { to: '/alien-trip', label: 'AlienTrip' },
+    { to: '/contact', label: 'Contact' },
   ];
-
-  const spaceLinks = spacesByAlpha.map((s) => ({ to: s.link, label: s.title, desc: s.short }));
 
   return (
     <>
@@ -36,84 +53,73 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.18 }}
         className="fixed inset-0 z-40 af-sheet-scrim lg:hidden"
-        onClick={() => setIsMenuOpen(false)}
+        onClick={close}
         aria-hidden="true"
       />
 
       <motion.div
         id="mobile-menu"
-        initial={{ opacity: 0, y: -10 }}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-        className="absolute top-full left-0 w-full z-50 af-sheet lg:hidden max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
+        exit={{ opacity: 0, y: -12 }}
+        transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
+        className="af-sheet lg:hidden"
       >
-        <nav className="container mx-auto px-4 py-5" aria-label="Mobile">
-          <p className="af-menu-label mb-1">Navigate</p>
+        <div className="af-sheet__head">
+          <p className="af-menu-label">Menu</p>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={close}
+            className="af-icon-btn"
+            aria-label="Close menu"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
 
+        <nav className="af-sheet__body" aria-label="Mobile">
+          <p className="af-menu-label">Spaces</p>
+          <div className="af-sheet__group">
+            {spacesByAlpha.map((space) => (
+              <NavLink
+                key={space.link}
+                to={space.link}
+                onClick={close}
+                className="af-sheet-space"
+              >
+                <img src={space.icon} alt="" aria-hidden="true" width={36} height={36} />
+                <span className="af-sheet-space__text">
+                  <span className="af-sheet-space__name">{space.title}</span>
+                  <span className="af-sheet-space__desc">{space.short}</span>
+                </span>
+              </NavLink>
+            ))}
+          </div>
+
+          <p className="af-menu-label af-sheet__label">Navigate</p>
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               className="af-sheet-link"
-              onClick={() => setIsMenuOpen(false)}
+              onClick={close}
             >
               {link.label}
             </NavLink>
           ))}
 
-          <div className="mt-5">
-            <p className="af-menu-label mb-1">Spaces</p>
-            <button
-              type="button"
-              onClick={() => setSpacesExpanded(!spacesExpanded)}
-              className="af-sheet-row text-alien-green text-[12px] tracking-[0.14em] uppercase"
-              aria-expanded={spacesExpanded}
-            >
-              <span className="flex items-center gap-2">
-                <Sparkles size={15} className="text-alien-gold" aria-hidden="true" />
-                Explore spaces
-              </span>
-              <motion.span animate={{ rotate: spacesExpanded ? 180 : 0 }} className="flex">
-                <ChevronDown size={16} aria-hidden="true" />
-              </motion.span>
-            </button>
-
-            <AnimatePresence initial={false}>
-              {spacesExpanded && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="overflow-hidden bg-white/[0.02]"
-                >
-                  {spaceLinks.map((link) => (
-                    <NavLink
-                      key={link.to}
-                      to={link.to}
-                      className="block px-3 py-3 border-b border-af-border-hairline last:border-0"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      <h4 className="text-alien-gold text-sm">{link.label}</h4>
-                      <p className="text-[11px] text-af-text-muted mt-1">{link.desc}</p>
-                    </NavLink>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Interface sound — inside the menu, as requested. */}
-          <div className="mt-5">
-            <p className="af-menu-label mb-1">Interface</p>
-            <SoundToggle showLabel className="af-sheet-toggle-row" />
-          </div>
-
-          <div className="mt-5 pt-4 border-t border-af-border-hairline flex justify-center">
-            <ConnectButton />
-          </div>
+          <p className="af-menu-label af-sheet__label">Preferences</p>
+          <SoundToggle showLabel className="af-sheet-toggle-row" />
         </nav>
+
+        <div className="af-sheet__foot">
+          <p className="af-menu-label mb-3">Apps &amp; wallet</p>
+          <ConnectButton />
+        </div>
       </motion.div>
     </>
   );

@@ -792,3 +792,141 @@ section[id], div[id] {
   color: var(--af-secondary);
   box-shadow: inset 2px 0 0 var(--af-secondary);
 }
+
+/* ------------------------------------------------------------------
+   Menú: mismo corte de 1024 px para la navegación, el botón de menú y
+   el panel móvil. Estas reglas van al final del archivo a propósito:
+   index.css se carga detrás de `@tailwind utilities`, así que un
+   `display` aquí gana a `hidden`/`lg:hidden`. Al ir al final, también
+   ganan a las reglas de arriba.
+   ------------------------------------------------------------------ */
+.af-nav {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .af-nav {
+    display: flex;
+  }
+}
+
+/* Botón de menú móvil: dos clases para ganar a `.af-icon-btn`. */
+@media (min-width: 1024px) {
+  .af-icon-btn.af-burger {
+    display: none;
+  }
+}
+
+/* Panel móvil: ocupa de la cabecera al borde inferior de la pantalla.
+   `top` lo pone el Header en `--af-sheet-top` (alto real de la barra,
+   la regla y el ticker), y así nunca tapa ni se mete debajo de ella. */
+.af-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--af-sheet-top, 3.5rem);
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--af-chrome);
+  border-top: 1px solid var(--af-chrome-line);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (min-width: 1024px) {
+  .af-sheet {
+    display: none;
+  }
+}
+
+/* Cabecera y pie fijos: el cuerpo es lo único que se desplaza. */
+.af-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: 0 0 auto;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--af-border-hairline);
+}
+
+.af-sheet__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem 1rem 1.25rem;
+}
+
+.af-sheet__label {
+  margin-top: 1.1rem;
+}
+
+.af-sheet__group {
+  border-bottom: 1px solid var(--af-border-hairline);
+}
+
+.af-sheet__foot {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--af-chrome-line);
+  background: var(--af-chrome);
+}
+
+/* Áreas principales: icono, nombre y resumen en una fila de 52 px mínimo. */
+.af-sheet-space {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid var(--af-border-hairline);
+  text-decoration: none;
+}
+.af-sheet-space:last-child {
+  border-bottom: 0;
+}
+.af-sheet-space img {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+  padding: 0.2rem;
+  border: 1px solid var(--af-border-hairline);
+  background: rgba(255, 255, 255, 0.03);
+}
+.af-sheet-space__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.af-sheet-space__name {
+  font-family: 'Nasalization', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--af-primary);
+}
+.af-sheet-space__desc {
+  margin-top: 0.15rem;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--af-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.af-sheet-space:hover,
+.af-sheet-space:focus-visible {
+  background: rgba(240, 216, 130, 0.05);
+}
+.af-sheet-space:hover .af-sheet-space__name,
+.af-sheet-space:focus-visible .af-sheet-space__name {
+  color: var(--af-secondary);
+}
+.af-sheet-space[aria-current='page'] {
+  box-shadow: inset 2px 0 0 var(--af-secondary);
+}
