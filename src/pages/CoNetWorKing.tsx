@@ -295,7 +295,7 @@ const CoNetWorKing: React.FC = () => {
             <h2 className="text-3xl font-bold text-alien-gold mb-2 font-nasalization af-heading-underline inline-block">Our Partners Ecosystem</h2>
             <p className="text-gray-300 mb-8 max-w-3xl">Discover our network of partners across Academy and specialized Clubs</p>
 
-            <PartnerWall categories={partnerCategories} page="conetworking" />
+            <PartnerWall categories={partnerCategories} page="conetworking" collapsible />
           </div>
 
           {/* Global Community */}

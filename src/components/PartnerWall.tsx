@@ -41,6 +41,8 @@ interface PartnerWallProps {
   categories: PartnerCategory[];
   /** Página que se manda a las estadísticas de clics. */
   page?: string;
+  /** Cada categoría se pliega y se abre con su propio botón (CoNetWorKing). */
+  collapsible?: boolean;
 }
 
 const initials = (name: string): string =>
@@ -92,9 +94,16 @@ const PartnerLogo: React.FC<{ partner: PartnerItem }> = ({ partner }) => {
   );
 };
 
-const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' }) => {
+const PartnerWall: React.FC<PartnerWallProps> = ({
+  categories,
+  page = 'academy',
+  collapsible = false,
+}) => {
   const [query, setQuery] = React.useState('');
   const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
+  const [openCategories, setOpenCategories] = React.useState<Record<string, boolean>>({});
+  const categoriesRef = React.useRef(categories);
+  categoriesRef.current = categories;
 
   const term = query.trim().toLowerCase();
   const total = categories.reduce((count, category) => count + category.partners.length, 0);
@@ -105,7 +114,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
     (partner.description ?? '').toLowerCase().includes(term);
 
   const visible = categories
-    .filter((category) => !activeCategory || category.label === activeCategory)
+    .filter((category) => collapsible || !activeCategory || category.label === activeCategory)
     .map((category) => ({
       ...category,
       partners: category.partners
@@ -119,7 +128,46 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
   const clearFilters = () => {
     setQuery('');
     setActiveCategory(null);
+    setOpenCategories({});
   };
+
+  // Con las secciones plegadas, el buscador abre las categorías que tienen
+  // coincidencias para que el resultado se vea sin pulsar nada.
+  const isOpen = (label: string) => (term ? true : Boolean(openCategories[label]));
+
+  const toggleCategory = (label: string) => {
+    setOpenCategories((current) => ({ ...current, [label]: !current[label] }));
+  };
+
+  const openCategory = (label: string) => {
+    setOpenCategories((current) => ({ ...current, [label]: true }));
+    const id = clubAnchorId(label);
+    window.history.pushState(null, '', `#${id}`);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => scrollToClubTitle(id)),
+    );
+  };
+
+  const closeAllCategories = () => {
+    setOpenCategories({});
+    if (window.location.hash) {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
+  // Llegar con #categoria abre esa sección, aunque venga cerrada.
+  React.useEffect(() => {
+    if (!collapsible) return;
+    const openFromHash = () => {
+      const id = window.location.hash.replace('#', '');
+      if (!id) return;
+      const match = categoriesRef.current.find((category) => clubAnchorId(category.label) === id);
+      if (match) setOpenCategories((current) => ({ ...current, [match.label]: true }));
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, [collapsible]);
 
   // En CoNetWorKing la barra JUMP TO ya no existe: el chip de categoría hace
   // los dos trabajos. Filtra el muro y, además, deja la categoría elegida
@@ -165,12 +213,18 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
           <button
             type="button"
             onClick={() => {
+              if (collapsible) {
+                closeAllCategories();
+                return;
+              }
               setActiveCategory(null);
               clearCategoryHash();
             }}
-            aria-pressed={activeCategory === null}
+            aria-pressed={collapsible ? undefined : activeCategory === null}
             className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${
-              activeCategory === null ? 'af-pill-primary' : 'af-pill-outline'
+              (collapsible ? Object.keys(openCategories).length === 0 : activeCategory === null)
+                ? 'af-pill-primary'
+                : 'af-pill-outline'
             }`}
           >
             All
@@ -180,14 +234,22 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
               key={category.label}
               type="button"
               onClick={() => {
+                if (collapsible) {
+                  openCategory(category.label);
+                  return;
+                }
                 const next = activeCategory === category.label ? null : category.label;
                 setActiveCategory(next);
                 if (next) jumpToCategory(next);
                 else clearCategoryHash();
               }}
-              aria-pressed={activeCategory === category.label}
+              aria-pressed={collapsible ? undefined : activeCategory === category.label}
+              aria-expanded={collapsible ? isOpen(category.label) : undefined}
+              aria-controls={collapsible ? `${clubAnchorId(category.label)}-partners` : undefined}
               className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${
-                activeCategory === category.label ? 'af-pill-primary' : 'af-pill-outline'
+                (collapsible ? isOpen(category.label) : activeCategory === category.label)
+                  ? 'af-pill-primary'
+                  : 'af-pill-outline'
               }`}
             >
               {category.label}
@@ -197,7 +259,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
 
         <p className="text-[11px] text-af-text-muted tabular-nums" role="status" aria-live="polite">
           {shown} of {total} partners
-          {activeCategory ? ` in ${activeCategory}` : ''}
+          {!collapsible && activeCategory ? ` in ${activeCategory}` : ''}
           {term ? ` matching “${query.trim()}”` : ''}
         </p>
       </div>
@@ -218,18 +280,35 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
               className="af-club-anchor"
               aria-labelledby={`partners-${category.label}`}
             >
-              <div className="flex items-baseline justify-between gap-4 border-b border-af-border-hairline pb-3 mb-4">
+              <div className="flex items-center justify-between gap-4 border-b border-af-border-hairline pb-3 mb-4">
                 <h3
                   id={`partners-${category.label}`}
                   className="text-[11px] font-nasalization text-alien-gold tracking-[0.25em] uppercase"
                 >
                   {category.label}
                 </h3>
-                <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">
-                  {category.partners.length} socios
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">
+                    {category.partners.length} socios
+                  </span>
+                  {collapsible && (
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory(category.label)}
+                      aria-expanded={isOpen(category.label)}
+                      aria-controls={`${clubAnchorId(category.label)}-partners`}
+                      className="af-pill af-pill-outline !text-[11px] !py-1 !px-2.5 whitespace-nowrap"
+                    >
+                      {isOpen(category.label) ? 'Hide partners' : 'Show partners'}
+                    </button>
+                  )}
+                </div>
               </div>
 
+              <div
+                id={`${clubAnchorId(category.label)}-partners`}
+                hidden={collapsible && !isOpen(category.label)}
+              >
               <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
                 {category.partners.map((partner) => (
                   <li key={`${category.label}-${partner.name}`}>
@@ -265,6 +344,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({ categories, page = 'academy' 
                   </li>
                 ))}
               </ul>
+              </div>
             </section>
           ))}
         </div>
