@@ -1,0 +1,357 @@
+name: af-menu
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Escribe los archivos
+        run: |
+          cat > src/components/Header/MobileNav.tsx <<'NAVEOF'
+          import { useEffect, useRef } from 'react';
+          import { motion } from 'framer-motion';
+          import { NavLink } from 'react-router-dom';
+          import { X } from 'lucide-react';
+          import ConnectButton from '@/components/Header/ConnectButton';
+          import SoundToggle from '@/components/SoundToggle';
+          import { spacesByAlpha } from '@/data/spaces';
+
+          interface MobileNavProps {
+            isMenuOpen: boolean;
+            setIsMenuOpen: (isOpen: boolean) => void;
+          }
+
+          /**
+           * Menú móvil: panel a pantalla completa debajo de la barra.
+           *
+           * Antes era una tarjeta corta: terminaba a media pantalla, dejaba ver la
+           * página por debajo, escondía Academy, Clubs y CoNetWorKing dentro de
+           * "Explore spaces", y no dejaba hueco para el área segura del iPhone. Ahora:
+           * - va del borde inferior de la cabecera al borde inferior de la pantalla;
+           *   `--af-sheet-top` lo mide el Header, así el ticker cuenta;
+           * - las tres áreas principales están siempre a la vista, con icono y resumen;
+           * - la cabecera y el pie del panel se quedan fijos y solo se desplaza el
+           *   cuerpo, así "Apps & wallet" nunca se pierde;
+           * - Escape cierra el panel y el foco entra en él al abrir.
+           */
+          const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
+            const closeRef = useRef<HTMLButtonElement>(null);
+
+            useEffect(() => {
+              const onKey = (event: KeyboardEvent) => {
+                if (event.key === 'Escape') setIsMenuOpen(false);
+              };
+              document.addEventListener('keydown', onKey);
+              closeRef.current?.focus();
+              return () => document.removeEventListener('keydown', onKey);
+            }, [setIsMenuOpen]);
+
+            const close = () => setIsMenuOpen(false);
+
+            const navLinks = [
+              { to: '/about', label: 'About' },
+              { to: '/alien-trip', label: 'AlienTrip' },
+              { to: '/contact', label: 'Contact' },
+            ];
+
+            return (
+              <>
+                {/* Scrim: dims the page and closes the sheet on tap. */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="fixed inset-0 z-40 af-sheet-scrim lg:hidden"
+                  onClick={close}
+                  aria-hidden="true"
+                />
+
+                <motion.div
+                  id="mobile-menu"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Menu"
+                  initial={{ opacity: 0, y: -12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
+                  className="af-sheet lg:hidden"
+                >
+                  <div className="af-sheet__head">
+                    <p className="af-menu-label">Menu</p>
+                    <button
+                      ref={closeRef}
+                      type="button"
+                      onClick={close}
+                      className="af-icon-btn"
+                      aria-label="Close menu"
+                    >
+                      <X size={20} aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <nav className="af-sheet__body" aria-label="Mobile">
+                    <p className="af-menu-label">Spaces</p>
+                    <div className="af-sheet__group">
+                      {spacesByAlpha.map((space) => (
+                        <NavLink
+                          key={space.link}
+                          to={space.link}
+                          onClick={close}
+                          className="af-sheet-space"
+                        >
+                          <img src={space.icon} alt="" aria-hidden="true" width={36} height={36} />
+                          <span className="af-sheet-space__text">
+                            <span className="af-sheet-space__name">{space.title}</span>
+                            <span className="af-sheet-space__desc">{space.short}</span>
+                          </span>
+                        </NavLink>
+                      ))}
+                    </div>
+
+                    <p className="af-menu-label af-sheet__label">Navigate</p>
+                    {navLinks.map((link) => (
+                      <NavLink
+                        key={link.to}
+                        to={link.to}
+                        className="af-sheet-link"
+                        onClick={close}
+                      >
+                        {link.label}
+                      </NavLink>
+                    ))}
+
+                    <p className="af-menu-label af-sheet__label">Preferences</p>
+                    <SoundToggle showLabel className="af-sheet-toggle-row" />
+                  </nav>
+
+                  <div className="af-sheet__foot">
+                    <p className="af-menu-label mb-3">Apps &amp; wallet</p>
+                    <ConnectButton />
+                  </div>
+                </motion.div>
+              </>
+            );
+          };
+
+          export default MobileNav;
+          NAVEOF
+          cat >> src/index.css <<'CSSEOF'
+
+          /* ------------------------------------------------------------------
+             Menú: mismo corte de 1024 px para la navegación, el botón de menú y
+             el panel móvil. Estas reglas van al final del archivo a propósito:
+             index.css se carga detrás de `@tailwind utilities`, así que un
+             `display` aquí gana a `hidden`/`lg:hidden`. Al ir al final, también
+             ganan a las reglas de arriba.
+             ------------------------------------------------------------------ */
+          .af-nav {
+            display: none;
+          }
+          @media (min-width: 1024px) {
+            .af-nav {
+              display: flex;
+            }
+          }
+
+          /* Botón de menú móvil: dos clases para ganar a `.af-icon-btn`. */
+          @media (min-width: 1024px) {
+            .af-icon-btn.af-burger {
+              display: none;
+            }
+          }
+
+          /* Panel móvil: ocupa de la cabecera al borde inferior de la pantalla.
+             `top` lo pone el Header en `--af-sheet-top` (alto real de la barra,
+             la regla y el ticker), y así nunca tapa ni se mete debajo de ella. */
+          .af-sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: var(--af-sheet-top, 3.5rem);
+            bottom: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            background: var(--af-chrome);
+            border-top: 1px solid var(--af-chrome-line);
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: env(safe-area-inset-bottom);
+          }
+          @media (min-width: 1024px) {
+            .af-sheet {
+              display: none;
+            }
+          }
+
+          /* Cabecera y pie fijos: el cuerpo es lo único que se desplaza. */
+          .af-sheet__head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex: 0 0 auto;
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid var(--af-border-hairline);
+          }
+
+          .af-sheet__body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            padding: 1rem 1rem 1.25rem;
+          }
+
+          .af-sheet__label {
+            margin-top: 1.1rem;
+          }
+
+          .af-sheet__group {
+            border-bottom: 1px solid var(--af-border-hairline);
+          }
+
+          .af-sheet__foot {
+            flex: 0 0 auto;
+            padding: 0.75rem 1rem;
+            border-top: 1px solid var(--af-chrome-line);
+            background: var(--af-chrome);
+          }
+
+          /* Áreas principales: icono, nombre y resumen en una fila de 52 px mínimo. */
+          .af-sheet-space {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            min-height: 3.25rem;
+            padding: 0.55rem 0.25rem;
+            border-bottom: 1px solid var(--af-border-hairline);
+            text-decoration: none;
+          }
+          .af-sheet-space:last-child {
+            border-bottom: 0;
+          }
+          .af-sheet-space img {
+            width: 2.25rem;
+            height: 2.25rem;
+            flex: 0 0 auto;
+            object-fit: contain;
+            padding: 0.2rem;
+            border: 1px solid var(--af-border-hairline);
+            background: rgba(255, 255, 255, 0.03);
+          }
+          .af-sheet-space__text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+          }
+          .af-sheet-space__name {
+            font-family: 'Nasalization', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--af-primary);
+          }
+          .af-sheet-space__desc {
+            margin-top: 0.15rem;
+            font-size: 11px;
+            line-height: 1.35;
+            color: var(--af-text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+          .af-sheet-space:hover,
+          .af-sheet-space:focus-visible {
+            background: rgba(240, 216, 130, 0.05);
+          }
+          .af-sheet-space:hover .af-sheet-space__name,
+          .af-sheet-space:focus-visible .af-sheet-space__name {
+            color: var(--af-secondary);
+          }
+          .af-sheet-space[aria-current='page'] {
+            box-shadow: inset 2px 0 0 var(--af-secondary);
+          }
+          CSSEOF
+          python3 - <<'PYEOF'
+          from pathlib import Path
+
+          def swap(path, old, new):
+              p = Path(path)
+              t = p.read_text(encoding='utf-8')
+              assert t.count(old) == 1, (path, t.count(old))
+              p.write_text(t.replace(old, new), encoding='utf-8')
+
+          H = 'src/components/Header/index.tsx'
+          swap(H, "  const location = useLocation();\n",
+                  "  const location = useLocation();\n  const headerRef = React.useRef<HTMLElement>(null);\n")
+
+          swap(H, "  return (\n    <header\n      className={`fixed top-0 left-0 w-full z-50 af-header ${",
+                  "  // El panel móvil empieza donde acaba la cabecera. La altura cambia al\n"
+                  "  // hacer scroll y cuando entra el ticker, así que se mide y se guarda en\n"
+                  "  // `--af-sheet-top`, que usa `.af-sheet` como `top`.\n"
+                  "  React.useEffect(() => {\n"
+                  "    const element = headerRef.current;\n"
+                  "    if (!element) return;\n"
+                  "    const apply = () => {\n"
+                  "      element.style.setProperty(\n"
+                  "        '--af-sheet-top',\n"
+                  "        `${Math.round(element.getBoundingClientRect().height)}px`,\n"
+                  "      );\n"
+                  "    };\n"
+                  "    apply();\n"
+                  "    const observer = new ResizeObserver(apply);\n"
+                  "    observer.observe(element);\n"
+                  "    return () => observer.disconnect();\n"
+                  "  }, []);\n\n"
+                  "  return (\n    <header\n      ref={headerRef}\n      className={`fixed top-0 left-0 w-full z-50 af-header ${")
+
+          swap(H, 'className="af-icon-btn lg:hidden"', 'className="af-icon-btn af-burger"')
+
+          D = 'src/components/Header/DesktopNav.tsx'
+          swap(D, '<span className="hidden xl:inline">Explore spaces</span>', '<span>Spaces</span>')
+
+          cells = (
+              '      {/* Las tres áreas, a un clic cuando la barra tiene ancho para ellas. */}\n'
+              '      {spaceLinks.map((link) => (\n'
+              '        <span key={link.to} className="hidden xl:contents">\n'
+              '          <NavLink to={link.to} className="af-nav-cell">\n'
+              '            {link.label}\n'
+              '          </NavLink>\n'
+              '        </span>\n'
+              '      ))}\n\n'
+          )
+          swap(D, '    <nav className="hidden lg:flex items-stretch af-nav" aria-label="Primary">\n      {navLinks.map((link) => (',
+                  '    <nav className="hidden lg:flex items-stretch af-nav" aria-label="Primary">\n'
+                  + cells +
+                  '      {navLinks.map((link) => (')
+
+          swap(D, '      <DropdownMenu>\n        <DropdownMenuTrigger asChild>',
+                  '      {/* En pantallas estrechas las tres áreas no caben: el desplegable las\n'
+                  '          recoge y desaparece cuando ya están a la vista. */}\n'
+                  '      <div className="flex xl:hidden">\n'
+                  '      <DropdownMenu>\n        <DropdownMenuTrigger asChild>')
+
+          swap(D, '      </DropdownMenu>\n\n      {/* Interface sound',
+                  '      </DropdownMenu>\n      </div>\n\n      {/* Interface sound')
+
+          print('menu patch ok')
+          PYEOF
+          grep -c "af-sheet-space" src/index.css
+      - name: Commit
+        run: |
+          git config user.name "af-menu-bot"
+          git config user.email "af-menu-bot@users.noreply.github.com"
+          git add -A src
+          git commit -m "Mejora el menu en movil y escritorio: panel a pantalla completa, areas a la vista y navegacion coherente"
+          git rm --quiet af-menu.yml
+          git commit -m "Borra el workflow temporal af-menu"
+          git push origin HEAD:main
