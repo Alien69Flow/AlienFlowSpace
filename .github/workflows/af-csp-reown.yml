@@ -1,0 +1,59 @@
+name: AF CSP reown fonts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Allow the Reown font in the CSP
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path('vercel.json')
+          text = path.read_text(encoding='utf-8')
+
+          old_style = "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com;"
+          new_style = "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://fonts.reown.com;"
+          old_font = "font-src 'self' data: https://fonts.gstatic.com;"
+          new_font = "font-src 'self' data: https://fonts.gstatic.com https://fonts.reown.com;"
+
+          assert text.count(old_style) == 1, text.count(old_style)
+          assert text.count(old_font) == 1, text.count(old_font)
+
+          text = text.replace(old_style, new_style).replace(old_font, new_font)
+          assert new_style in text and new_font in text
+
+          path.write_text(text, encoding='utf-8')
+
+          data = json.loads(text)
+          csp = next(
+              h['value']
+              for h in data['headers'][0]['headers']
+              if h['key'] == 'Content-Security-Policy'
+          )
+          style_src = csp.split('style-src')[1].split(';')[0]
+          font_src = csp.split('font-src')[1].split(';')[0]
+          assert 'https://fonts.reown.com' in style_src, style_src
+          assert 'https://fonts.reown.com' in font_src, font_src
+          print('vercel.json patched')
+          PY
+
+      - name: Commit, push and delete this workflow
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git rm --quiet .github/workflows/af-csp-reown.yml
+          git add vercel.json
+          git commit -m "Allow fonts.reown.com in the CSP for the wallet modal"
+          git push origin HEAD:main
