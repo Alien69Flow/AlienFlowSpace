@@ -81,21 +81,21 @@ const CoNetWorKing: React.FC = () => {
 
   // El muro de socios recibe una categoría por club, igual que la Academy.
   const partnerCategories: PartnerCategory[] = [
-    { label: 'Academy', partners: academyPartners },
-    { label: 'AIFlow', partners: clubsPartners.aiFlow },
-    { label: 'AdsFlow', partners: clubsPartners.adsFlow },
-    { label: 'ArtFlow', partners: clubsPartners.artFlow },
-    { label: 'CashFlow', partners: clubsPartners.cashFlow },
-    { label: 'DataFlow', partners: clubsPartners.dataFlow },
-    { label: 'EcoFlow', partners: clubsPartners.ecoFlow },
-    { label: 'GameFlow', partners: clubsPartners.gameFlow },
-    { label: 'GameFi', partners: clubsPartners.gameFiFlow },
-    { label: 'HealthFlow', partners: clubsPartners.healthFlow },
-    { label: 'MetaFlow', partners: clubsPartners.metaFlow },
-    { label: 'QuantumFlow', partners: clubsPartners.quantumFlow },
-    { label: 'SpaceFlow', partners: clubsPartners.spaceFlow },
-    { label: 'WeedFlow', partners: clubsPartners.weedFlow },
-    { label: 'XFlow', partners: clubsPartners.xFlow },
+    { label: 'Academy', summary: 'Courses, universities, coding schools and learning platforms.', partners: academyPartners },
+    { label: 'AIFlow', summary: 'AI assistants, image and video generators, and audio tools.', partners: clubsPartners.aiFlow },
+    { label: 'AdsFlow', summary: 'Ad networks, traffic sources and monetisation tools.', partners: clubsPartners.adsFlow },
+    { label: 'ArtFlow', summary: 'Art, music and NFT marketplaces, plus creative tools.', partners: clubsPartners.artFlow },
+    { label: 'CashFlow', summary: 'Exchanges, wallets, chains and payment services.', partners: clubsPartners.cashFlow },
+    { label: 'DataFlow', summary: 'Data analytics, research and market intelligence.', partners: clubsPartners.dataFlow },
+    { label: 'EcoFlow', summary: 'Sustainable living, eco commerce and climate projects.', partners: clubsPartners.ecoFlow },
+    { label: 'GameFlow', summary: 'Game engines, stores and services for developers and players.', partners: clubsPartners.gameFlow },
+    { label: 'GameFi', summary: 'Play-to-earn games, esports and tournaments.', partners: clubsPartners.gameFiFlow },
+    { label: 'HealthFlow', summary: 'Fitness, sleep, mindfulness and health tracking.', partners: clubsPartners.healthFlow },
+    { label: 'MetaFlow', summary: 'Virtual worlds, avatars and metaverse platforms.', partners: clubsPartners.metaFlow },
+    { label: 'QuantumFlow', summary: 'Quantum computing and post-quantum security.', partners: clubsPartners.quantumFlow },
+    { label: 'SpaceFlow', summary: 'Space research, astronomy and exploration.', partners: clubsPartners.spaceFlow },
+    { label: 'WeedFlow', summary: 'Cannabis education, strain data and legal resources.', partners: clubsPartners.weedFlow },
+    { label: 'XFlow', summary: 'Adult content platforms and creator sites.', partners: clubsPartners.xFlow },
   ];
 
   const officialPartners = [

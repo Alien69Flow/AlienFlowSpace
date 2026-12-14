@@ -35,6 +35,8 @@ export interface PartnerItem {
 export interface PartnerCategory {
   label: string;
   partners: PartnerItem[];
+  /** Resumen de una linea que se ve con la seccion cerrada. */
+  summary?: string;
 }
 
 interface PartnerWallProps {
@@ -104,6 +106,49 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   const [openCategories, setOpenCategories] = React.useState<Record<string, boolean>>({});
   const categoriesRef = React.useRef(categories);
   categoriesRef.current = categories;
+  const stripRef = React.useRef<HTMLDivElement | null>(null);
+  const [edges, setEdges] = React.useState({ left: false, right: false });
+
+  // Flechas del carril de categorias: se activan solo si hay contenido en
+  // ese lado, para que se vea que la barra se puede mover.
+  const updateEdges = React.useCallback(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const left = strip.scrollLeft > 4;
+    const right = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4;
+    setEdges((current) => (current.left === left && current.right === right ? current : { left, right }));
+  }, []);
+
+  React.useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    updateEdges();
+    strip.addEventListener('scroll', updateEdges, { passive: true });
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(strip);
+    window.addEventListener('resize', updateEdges);
+    return () => {
+      strip.removeEventListener('scroll', updateEdges);
+      observer.disconnect();
+      window.removeEventListener('resize', updateEdges);
+    };
+  }, [updateEdges]);
+
+  const scrollStrip = (direction: number) => {
+    stripRef.current?.scrollBy({ left: direction * 240, behavior: 'smooth' });
+  };
+
+  const revealChip = (chip: HTMLElement | null) => {
+    const strip = stripRef.current;
+    if (!strip || !chip) return;
+    const box = strip.getBoundingClientRect();
+    const rect = chip.getBoundingClientRect();
+    if (rect.left < box.left + 8) {
+      strip.scrollBy({ left: rect.left - box.left - 8, behavior: 'smooth' });
+    } else if (rect.right > box.right - 8) {
+      strip.scrollBy({ left: rect.right - box.right + 8, behavior: 'smooth' });
+    }
+  };
 
   const term = query.trim().toLowerCase();
   const total = categories.reduce((count, category) => count + category.partners.length, 0);
@@ -209,10 +254,25 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
           />
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => {
+            aria-label="Scroll categories left"
+            onClick={() => scrollStrip(-1)}
+            disabled={!edges.left}
+            className="af-pill af-pill-outline !text-[11px] !py-1.5 !px-2.5 shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
+            style={{ borderRadius: 0 }}
+          >
+            ‹
+          </button>
+          <div
+            ref={stripRef}
+            className="flex flex-1 min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+          <button
+            type="button"
+            onClick={(event) => {
+              revealChip(event.currentTarget);
               if (collapsible) {
                 closeAllCategories();
                 return;
@@ -221,7 +281,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               clearCategoryHash();
             }}
             aria-pressed={collapsible ? undefined : activeCategory === null}
-            className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${
+            className={`af-pill !text-[11px] !py-1.5 !px-3 shrink-0 transition-all ${
               (collapsible ? Object.keys(openCategories).length === 0 : activeCategory === null)
                 ? 'af-pill-primary'
                 : 'af-pill-outline'
@@ -233,7 +293,8 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
             <button
               key={category.label}
               type="button"
-              onClick={() => {
+              onClick={(event) => {
+                revealChip(event.currentTarget);
                 if (collapsible) {
                   openCategory(category.label);
                   return;
@@ -246,7 +307,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               aria-pressed={collapsible ? undefined : activeCategory === category.label}
               aria-expanded={collapsible ? isOpen(category.label) : undefined}
               aria-controls={collapsible ? `${clubAnchorId(category.label)}-partners` : undefined}
-              className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${
+              className={`af-pill !text-[11px] !py-1.5 !px-3 shrink-0 transition-all ${
                 (collapsible ? isOpen(category.label) : activeCategory === category.label)
                   ? 'af-pill-primary'
                   : 'af-pill-outline'
@@ -255,6 +316,17 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               {category.label}
             </button>
           ))}
+          </div>
+          <button
+            type="button"
+            aria-label="Scroll categories right"
+            onClick={() => scrollStrip(1)}
+            disabled={!edges.right}
+            className="af-pill af-pill-outline !text-[11px] !py-1.5 !px-2.5 shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
+            style={{ borderRadius: 0 }}
+          >
+            ›
+          </button>
         </div>
 
         <p className="text-[11px] text-af-text-muted tabular-nums" role="status" aria-live="polite">
@@ -280,29 +352,34 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               className="af-club-anchor"
               aria-labelledby={`partners-${category.label}`}
             >
-              <div className="flex items-center justify-between gap-4 border-b border-af-border-hairline pb-3 mb-4">
-                <h3
-                  id={`partners-${category.label}`}
-                  className="text-[11px] font-nasalization text-alien-gold tracking-[0.25em] uppercase"
-                >
-                  {category.label}
-                </h3>
-                <div className="flex items-center gap-3">
-                  <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">
-                    {category.partners.length} socios
-                  </span>
-                  {collapsible && (
-                    <button
-                      type="button"
-                      onClick={() => toggleCategory(category.label)}
-                      aria-expanded={isOpen(category.label)}
-                      aria-controls={`${clubAnchorId(category.label)}-partners`}
-                      className="af-pill af-pill-outline !text-[11px] !py-1 !px-2.5 whitespace-nowrap"
-                    >
-                      {isOpen(category.label) ? 'Hide partners' : 'Show partners'}
-                    </button>
-                  )}
+              <div className="border-b border-af-border-hairline pb-3 mb-4">
+                <div className="flex items-center justify-between gap-4">
+                  <h3
+                    id={`partners-${category.label}`}
+                    className="text-[11px] font-nasalization text-alien-gold tracking-[0.25em] uppercase"
+                  >
+                    {category.label}
+                  </h3>
+                  <div className="flex items-center gap-3">
+                    <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">
+                      {category.partners.length} socios
+                    </span>
+                    {collapsible && (
+                      <button
+                        type="button"
+                        onClick={() => toggleCategory(category.label)}
+                        aria-expanded={isOpen(category.label)}
+                        aria-controls={`${clubAnchorId(category.label)}-partners`}
+                        className="af-pill af-pill-outline !text-[11px] !py-1 !px-2.5 whitespace-nowrap"
+                      >
+                        {isOpen(category.label) ? 'Hide partners' : 'Show partners'}
+                      </button>
+                    )}
+                  </div>
                 </div>
+                {category.summary && (
+                  <p className="mt-2 text-xs text-gray-400 leading-relaxed">{category.summary}</p>
+                )}
               </div>
 
               <div
