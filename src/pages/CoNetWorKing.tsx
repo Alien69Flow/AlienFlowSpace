@@ -9,7 +9,7 @@ import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, cold
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
 import ClubIndex from '@/components/ClubIndex';
-import { clubAnchorId } from '@/lib/clubAnchor';
+import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
 
@@ -30,6 +30,18 @@ const CoNetWorKing: React.FC = () => {
     script.async = true;
     document.head.appendChild(script);
     return () => { if (document.head.contains(script)) document.head.removeChild(script); };
+  }, []);
+
+  // Llegar con #categoria (enlace compartido, botón atrás) deja el título
+  // justo debajo de la barra del índice, igual que al pulsar el índice.
+  useEffect(() => {
+    const jumpToHash = () => {
+      const id = window.location.hash.replace('#', '');
+      if (id) requestAnimationFrame(() => scrollToClubTitle(id));
+    };
+    jumpToHash();
+    window.addEventListener('hashchange', jumpToHash);
+    return () => window.removeEventListener('hashchange', jumpToHash);
   }, []);
 
   const services: ServiceProps[] = [

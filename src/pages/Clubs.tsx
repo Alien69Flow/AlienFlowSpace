@@ -9,7 +9,7 @@ import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import ClubIndex from '@/components/ClubIndex';
-import { clubAnchorId } from '@/lib/clubAnchor';
+import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
 
 type ClubProps = {
   name: string;
@@ -199,7 +199,7 @@ const Clubs: React.FC = () => {
       if (!id || !document.getElementById(id)) return;
       openClub(id);
       requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ block: 'start' });
+        scrollToClubTitle(id);
       });
     };
     openFromHash();

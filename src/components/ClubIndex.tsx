@@ -1,4 +1,5 @@
 import React from 'react';
+import { jumpToClub } from '@/lib/clubAnchor';
 
 /**
  * Índice de clubs: una barra fija con un enlace por club.
@@ -32,7 +33,7 @@ const ClubIndex: React.FC<{
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              onClick={() => onNavigate?.(item.id)}
+              onClick={(event) => jumpToClub(event, item.id, onNavigate)}
               className="af-pill af-pill-outline whitespace-nowrap !px-2.5 !py-1 !text-[11px]"
             >
               {item.label}

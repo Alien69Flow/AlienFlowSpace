@@ -12,3 +12,48 @@ export const clubAnchorId = (name: string): string =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+
+/**
+ * Lleva la vista al título del club, justo debajo de la barra fija del índice.
+ *
+ * El hueco de arriba no es constante: la cabecera es más alta en escritorio, el
+ * ticker cambia de alto con el ancho, y dentro de cada tarjeta el título está a
+ * distinta distancia del borde (Clubs pone el icono encima en móvil;
+ * CoNetWorKing empieza por el propio título). Por eso se miden en vivo la barra
+ * y el título, en vez de fijar un número en CSS.
+ *
+ * Devuelve `false` si el club no está en la página (por ejemplo, filtrado).
+ */
+export const scrollToClubTitle = (id: string): boolean => {
+  const anchor = document.getElementById(id);
+  if (!anchor) return false;
+  const title = anchor.querySelector<HTMLElement>('h1, h2, h3, h4') ?? anchor;
+  const bar = document.querySelector<HTMLElement>('.af-club-index');
+
+  let reserved = 0;
+  if (bar) {
+    const stickyTop = parseFloat(getComputedStyle(bar).top) || 0;
+    reserved = stickyTop + bar.offsetHeight;
+  }
+
+  const top = title.getBoundingClientRect().top + window.scrollY - reserved - 8;
+  window.scrollTo({ top: Math.max(0, top) });
+  return true;
+};
+
+/**
+ * Salto desde la barra del índice: abre el club si hace falta, deja el hash en
+ * la URL y coloca el título bajo la barra cuando el contenido ya está pintado.
+ */
+export const jumpToClub = (
+  event: { preventDefault: () => void },
+  id: string,
+  onOpen?: (id: string) => void,
+): void => {
+  event.preventDefault();
+  onOpen?.(id);
+  window.history.pushState(null, '', `#${id}`);
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => scrollToClubTitle(id)),
+  );
+};
