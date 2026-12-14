@@ -1,0 +1,35 @@
+name: af-csp
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quita fonts.reown.com de style-src
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('vercel.json')
+          raw = p.read_text(encoding='utf-8')
+          old = "https://www.gstatic.com https://fonts.reown.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.reown.com;"
+          new = "https://www.gstatic.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.reown.com;"
+          assert raw.count(old) == 1, raw.count(old)
+          p.write_text(raw.replace(old, new), encoding='utf-8')
+          csp = [h['value'] for e in json.loads(p.read_text())['headers'] for h in e['headers'] if h['key'] == 'Content-Security-Policy'][0]
+          style = csp.split('style-src ')[1].split(';')[0]
+          font = csp.split('font-src ')[1].split(';')[0]
+          print('style-src:', style)
+          print('font-src :', font)
+          assert 'fonts.reown.com' not in style
+          assert 'fonts.reown.com' in font
+          PY
+      - name: Commit
+        run: |
+          git config user.name "af-csp-bot"
+          git config user.email "af-csp-bot@users.noreply.github.com"
+          git add vercel.json
+          git commit -m "Deja fonts.reown.com solo en font-src, que es quien carga la fuente"
+          git push origin HEAD:main
