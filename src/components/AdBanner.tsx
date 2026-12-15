@@ -64,6 +64,13 @@ const AdBanner: React.FC<AdBannerProps> = ({ slot, className = '' }) => {
     trackEvent('ad_impression', { network: 'adsense', slot });
   }, [adsenseReady, consent, slot]);
 
+  // Un patrocinador propio también cuenta: sin impresiones no hay cifra que
+  // enseñar al vender el espacio.
+  useEffect(() => {
+    if (!sponsor) return;
+    trackEvent('ad_impression', { network: 'sponsor', sponsor: sponsor.id, slot });
+  }, [sponsor, slot]);
+
   if (sponsor) {
     return (
       <aside
