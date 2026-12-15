@@ -1,10 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import FeaturedClubCard, { CLUB_JOIN_URL } from '@/components/FeaturedClubCard';
-import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, quantumComputing, quantumFlow, reFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
+import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, quantumComputing, quantumFlow, reFlow, rwaFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import { trackEvent } from '@/lib/analytics';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
-import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap } from 'lucide-react';
+import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap, Landmark } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
@@ -173,7 +173,12 @@ const Clubs: React.FC = () => {
       name: 'Δ ReFlow', description: 'Regenerating ecosystems and promoting sustainable practices through decentralized finance, carbon offsetting, and community-led conservation.',
       icon: <Leaf className="h-6 w-6 text-alien-gold" />, category: 'Sustainability', categoryColor: '', bgColor: '',
       sections: [{ title: 'Restoration & Conservation', description: 'Reforestation, landscape restoration and conservation organizations', icon: <Leaf className="h-4 w-4" />, color: '', platforms: reFlow }]
-    }
+    },
+    {
+      name: 'Δ RWAFlow', description: 'Tokenizing real-world assets onchain: treasuries, private credit, real estate and commodities through regulated, yield-bearing instruments.',
+      icon: <Landmark className="h-6 w-6 text-alien-gold" />, category: 'RWA', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Tokenized Real-World Assets', description: 'Platforms issuing and trading tokenized treasuries, credit, real estate and commodities', icon: <Landmark className="h-4 w-4" />, color: '', platforms: rwaFlow }]
+    },
   ];
 
   const otherClubs: ClubProps[] = [];
