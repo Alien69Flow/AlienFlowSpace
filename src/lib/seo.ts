@@ -225,24 +225,33 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
   },
 };
 
+const LANG_PREFIX_RE = /^\/(en|es|pt|fr|zh|hi|ja)(\/|$)/;
+
+const cleanLangPath = (path: string): string => {
+  const cleaned = path.replace(LANG_PREFIX_RE, '/');
+  return cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+};
+
 export const getSeoMeta = (path: string): SeoPageMeta | undefined => {
-  const clean = path.replace(/^\/(en|es|pt|fr|zh|hi|ja)\//, '/') || '/';
+  const clean = cleanLangPath(path);
   return SEO_PAGES[clean] || SEO_PAGES['/'];
 };
 
 export const buildCanonical = (path: string, lang: SupportedLang = DEFAULT_LANG): string => {
-  const clean = path === '/' ? '' : path.replace(/^\/(en|es|pt|fr|zh|hi|ja)\//, '/');
+  const clean = cleanLangPath(path);
+  const suffix = clean === '/' ? '' : clean;
   return lang === DEFAULT_LANG
-    ? `${SITE_URL}${clean || '/'}`
-    : `${SITE_URL}/${lang}${clean || '/'}`;
+    ? `${SITE_URL}${suffix || '/'}`
+    : `${SITE_URL}/${lang}${suffix || ''}`;
 };
 
 export const buildHreflangAlternates = (path: string): Array<{ lang: SupportedLang; href: string }> => {
-  const clean = path === '/' ? '' : path.replace(/^\/(en|es|pt|fr|zh|hi|ja)\//, '/');
+  const clean = cleanLangPath(path);
+  const suffix = clean === '/' ? '' : clean;
   return SUPPORTED_LANGS.map((lang) => ({
     lang,
     href: lang === DEFAULT_LANG
-      ? `${SITE_URL}${clean || '/'}`
-      : `${SITE_URL}/${lang}${clean || '/'}`,
+      ? `${SITE_URL}${suffix || '/'}`
+      : `${SITE_URL}/${lang}${suffix || ''}`,
   }));
 };

@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { X, Check } from 'lucide-react';
 import ConnectButton from '@/components/Header/ConnectButton';
 import SoundToggle from '@/components/SoundToggle';
 import { spacesByAlpha } from '@/data/spaces';
+import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
 
 interface MobileNavProps {
   isMenuOpen: boolean;
@@ -14,18 +15,18 @@ interface MobileNavProps {
 /**
  * Menú móvil: panel a pantalla completa debajo de la barra.
  *
- * Antes era una tarjeta corta: terminaba a media pantalla, dejaba ver la
- * página por debajo, escondía Academy, Clubs y CoNetWorKing dentro de
- * "Explore spaces", y no dejaba hueco para el área segura del iPhone. Ahora:
  * - va del borde inferior de la cabecera al borde inferior de la pantalla;
  *   `--af-sheet-top` lo mide el Header, así el ticker cuenta;
  * - las tres áreas principales están siempre a la vista, con icono y resumen;
  * - la cabecera y el pie del panel se quedan fijos y solo se desplaza el
  *   cuerpo, así "Apps & wallet" nunca se pierde;
+ * - el selector de idioma muestra las siete banderas (SVG locales) y cierra
+ *   el panel al elegir;
  * - Escape cierra el panel y el foco entra en él al abrir.
  */
 const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -39,9 +40,9 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
   const close = () => setIsMenuOpen(false);
 
   const navLinks = [
-    { to: '/about', label: 'About' },
-    { to: '/alien-trip', label: 'AlienTrip' },
-    { to: '/contact', label: 'Contact' },
+    { to: '/about', label: t('nav.about') },
+    { to: '/alien-trip', label: t('nav.alienTrip') },
+    { to: '/contact', label: t('nav.contact') },
   ];
 
   return (
@@ -61,7 +62,7 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
-        aria-label="Menu"
+        aria-label={t('menu.menu')}
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -12 }}
@@ -69,20 +70,20 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
         className="af-sheet lg:hidden"
       >
         <div className="af-sheet__head">
-          <p className="af-menu-label">Menu</p>
+          <p className="af-menu-label">{t('menu.menu')}</p>
           <button
             ref={closeRef}
             type="button"
             onClick={close}
             className="af-icon-btn"
-            aria-label="Close menu"
+            aria-label={t('menu.closeMenu')}
           >
             <X size={20} aria-hidden="true" />
           </button>
         </div>
 
         <nav className="af-sheet__body" aria-label="Mobile">
-          <p className="af-menu-label">Spaces</p>
+          <p className="af-menu-label">{t('menu.spaces')}</p>
           <div className="af-sheet__group">
             {spacesByAlpha.map((space) => (
               <NavLink
@@ -93,14 +94,14 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
               >
                 <img src={space.icon} alt="" aria-hidden="true" width={36} height={36} />
                 <span className="af-sheet-space__text">
-                  <span className="af-sheet-space__name">{space.title}</span>
-                  <span className="af-sheet-space__desc">{space.short}</span>
+                  <span className="af-sheet-space__name">{t(`nav.${space.id}`)}</span>
+                  <span className="af-sheet-space__desc">{t(`space.${space.id}.short`)}</span>
                 </span>
               </NavLink>
             ))}
           </div>
 
-          <p className="af-menu-label af-sheet__label">Navigate</p>
+          <p className="af-menu-label af-sheet__label">{t('menu.navigate')}</p>
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
@@ -112,12 +113,45 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
             </NavLink>
           ))}
 
-          <p className="af-menu-label af-sheet__label">Preferences</p>
+          <p className="af-menu-label af-sheet__label">{t('menu.language')}</p>
+          <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('menu.selectLanguage')}>
+            {LANGUAGES.map((option) => {
+              const active = option.lang === lang;
+              return (
+                <button
+                  key={option.lang}
+                  type="button"
+                  onClick={() => {
+                    setLang(option.lang);
+                    close();
+                  }}
+                  aria-pressed={active}
+                  className={`flex items-center gap-2.5 border p-2 transition-colors ${
+                    active
+                      ? 'border-alien-green/60 bg-alien-green/10'
+                      : 'border-af-border-hairline hover:border-alien-green/40 hover:bg-alien-green/10'
+                  }`}
+                >
+                  <img
+                    src={option.flag}
+                    className="w-5 h-3.5 object-cover rounded-sm border border-af-border-hairline shrink-0"
+                    alt=""
+                    width={20}
+                    height={14}
+                  />
+                  <span className="text-[11px] text-alien-gold uppercase flex-1 text-left">{option.name}</span>
+                  {active && <Check size={13} className="text-alien-green shrink-0" aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="af-menu-label af-sheet__label">{t('menu.preferences')}</p>
           <SoundToggle showLabel className="af-sheet-toggle-row" />
         </nav>
 
         <div className="af-sheet__foot">
-          <p className="af-menu-label mb-3">Apps &amp; wallet</p>
+          <p className="af-menu-label mb-3">{t('menu.appsWallet')}</p>
           <ConnectButton />
         </div>
       </motion.div>

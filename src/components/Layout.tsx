@@ -18,7 +18,8 @@ import { useLanguage } from '@/i18n/LanguageContext';
 const Layout: React.FC = () => {
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
-  const { lang } = useLanguage();
+  const { lang, cleanPath } = useLanguage();
+  const path = cleanPath(location.pathname);
 
   useSeo({ lang });
   // Capture the outlet element itself. AnimatePresence keeps the previous child
@@ -57,18 +58,18 @@ const Layout: React.FC = () => {
     '/conetworking': "/lovable-uploads/CoNetWorKingBG.png",
   };
 
-  const bgImage = bgMap[location.pathname] || "/lovable-uploads/EMWBack.png";
+  const bgImage = bgMap[path] || "/lovable-uploads/EMWBack.png";
 
   // En Clubs y CoNetWorKing el header fijo crece con la franja del ticker. La
   // clase reserva barra + regla + la altura medida del widget (--af-ticker-h).
-  const hasPriceTicker = showsPriceTicker(location.pathname);
+  const hasPriceTicker = showsPriceTicker(path);
 
   // Un solo espacio patrocinado, solo en las dos páginas comerciales y después
   // del contenido: nunca interrumpe la lectura ni aparece en Academy o AlienTrip.
   const sponsorSlot: SponsorSlotName | null =
-    location.pathname === '/clubs'
+    path === '/clubs'
       ? 'clubs'
-      : location.pathname === '/conetworking'
+      : path === '/conetworking'
         ? 'conetworking'
         : null;
 

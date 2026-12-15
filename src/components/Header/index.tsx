@@ -9,6 +9,7 @@ import MobileNav from '@/components/Header/MobileNav';
 import ConnectButton from '@/components/Header/ConnectButton';
 import PriceTicker from '@/components/PriceTicker';
 import { showsPriceTicker } from '@/lib/priceTicker';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /**
  * The hamburger switches at the same breakpoint as the desktop nav (`lg`), and
@@ -20,11 +21,12 @@ const DESKTOP_QUERY = '(min-width: 1024px)';
 
 const Header = () => {
   const isScrolled = useScroll();
+  const { t, cleanPath } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const location = useLocation();
   const headerRef = React.useRef<HTMLElement>(null);
-  const showPriceTicker = showsPriceTicker(location.pathname);
+  const showPriceTicker = showsPriceTicker(cleanPath(location.pathname));
 
   // A sheet left open would hide the page after navigating.
   React.useEffect(() => {
@@ -90,7 +92,7 @@ const Header = () => {
             type="button"
             onClick={() => setIsMenuOpen((open) => !open)}
             className="af-icon-btn af-burger"
-            aria-label={isMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+            aria-label={isMenuOpen ? t('menu.closeMenu') : t('menu.openMenu')}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
           >

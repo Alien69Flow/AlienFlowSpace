@@ -5,6 +5,7 @@ import { getCurrentChineseYear } from '@/lib/chineseCalendar';
 import { getHinduYear, getHebrewYear } from '@/lib/multiCalendar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
 import PartnerLogo from './PartnerLogo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const cnyDates: Record<number, string> = {
   2025: '2025-01-29', 2026: '2026-02-17', 2027: '2027-02-06',
@@ -12,6 +13,7 @@ const cnyDates: Record<number, string> = {
 };
 
 const Footer = () => {
+  const { t } = useLanguage();
   const [chineseYear, setChineseYear] = useState(getCurrentChineseYear());
   const currentYear = new Date().getFullYear();
   const hinduYear = getHinduYear();
@@ -52,13 +54,13 @@ const Footer = () => {
   ].sort((a, b) => a.label.localeCompare(b.label));
 
   const navLinks = [
-    { to: "/about", label: "About" },
-    { to: "/academy", label: "Academy" },
-    { to: "/alien-trip", label: "AlienTrip" },
-    { to: "/clubs", label: "Clubs" },
-    { to: "/conetworking", label: "CoNetWorKing" },
-    { to: "/contact", label: "Contact" },
-    { to: "/", label: "Home" }
+    { to: "/about", label: t('nav.about') },
+    { to: "/academy", label: t('nav.academy') },
+    { to: "/alien-trip", label: t('nav.alienTrip') },
+    { to: "/clubs", label: t('nav.clubs') },
+    { to: "/conetworking", label: t('nav.conetworking') },
+    { to: "/contact", label: t('nav.contact') },
+    { to: "/", label: t('nav.home') }
   ].sort((a, b) => a.label.localeCompare(b.label));
 
   const poweredBy = [
@@ -87,8 +89,7 @@ const Footer = () => {
               <span className="text-xl font-bold font-nasalization text-alien-green">AlienFlowSpace DAO</span>
             </div>
             <p className="af-prose text-alien-green/80 text-sm leading-relaxed max-w-md">
-              Uniting diverse blockchain domains under a cosmic governance structure.
-              Building the future of decentralized finance across the multiverse.
+              {t('footer.tagline')}
             </p>
             <TooltipProvider delayDuration={200}>
               <div className="flex gap-2 pt-2 flex-wrap">
@@ -116,7 +117,7 @@ const Footer = () => {
 
           {/* Navigation */}
           <div>
-            <h4 className="text-alien-gold font-nasalization font-bold mb-4 text-xs tracking-[0.2em] uppercase">Navigation</h4>
+            <h4 className="text-alien-gold font-nasalization font-bold mb-4 text-xs tracking-[0.2em] uppercase">{t('footer.navigation')}</h4>
             <ul className="space-y-2">
               {navLinks.map((link, i) => (
                 <li key={i}>
@@ -130,18 +131,18 @@ const Footer = () => {
 
           {/* Resources */}
           <div>
-            <h4 className="text-alien-gold font-nasalization font-bold mb-4 text-xs tracking-[0.2em] uppercase">Resources</h4>
+            <h4 className="text-alien-gold font-nasalization font-bold mb-4 text-xs tracking-[0.2em] uppercase">{t('footer.resources')}</h4>
             <ul className="space-y-2">
-              <li><a href="https://alienflowspace.gitbook.io/DAO" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">Documentation</a></li>
-              <li><Link to="/privacy-policy" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms-of-service" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">Terms of Service</Link></li>
+              <li><a href="https://alienflowspace.gitbook.io/DAO" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">{t('footer.documentation')}</a></li>
+              <li><Link to="/privacy-policy" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">{t('footer.privacy')}</Link></li>
+              <li><Link to="/terms-of-service" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">{t('footer.terms')}</Link></li>
             </ul>
           </div>
         </div>
 
         {/* Powered By */}
         <div className="mt-8 pt-6 border-t border-af-border-hairline">
-          <p className="font-nasalization text-center text-xs mb-4 uppercase tracking-widest text-af-text-muted">Powered By</p>
+          <p className="font-nasalization text-center text-xs mb-4 uppercase tracking-widest text-af-text-muted">{t('footer.poweredBy')}</p>
           <div className="flex justify-center items-center gap-6 flex-wrap">
             {poweredBy.map((tech) => (
               <a
@@ -167,7 +168,7 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="border-t border-af-border-hairline mt-6 pt-6 flex flex-col lg:flex-row justify-between items-center gap-4">
           <p className="af-prose af-prose-dim text-xs">
-            © {currentYear} AlienFlowSpace DAO • Cosmic Governance Enabled
+            © {currentYear} AlienFlowSpace DAO • {t('footer.rights')}
           </p>
 
           <div className="flex items-center gap-2 flex-wrap justify-center">

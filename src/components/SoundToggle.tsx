@@ -1,6 +1,7 @@
 import React, { useSyncExternalStore } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { isSoundEnabled, setSoundEnabled, sfx, subscribeSound } from '@/lib/sound';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 interface SoundToggleProps {
   /**
@@ -24,8 +25,9 @@ const DEFAULT_CLASS =
  */
 const SoundToggle: React.FC<SoundToggleProps> = ({ className, showLabel = false }) => {
   const enabled = useSyncExternalStore(subscribeSound, isSoundEnabled, () => false);
+  const { t } = useLanguage();
 
-  const label = enabled ? 'Turn interface sound off' : 'Turn interface sound on';
+  const label = enabled ? t('sound.off') : t('sound.on');
 
   return (
     <button
@@ -44,7 +46,7 @@ const SoundToggle: React.FC<SoundToggleProps> = ({ className, showLabel = false 
     >
       {enabled ? <Volume2 size={showLabel ? 16 : 18} /> : <VolumeX size={showLabel ? 16 : 18} />}
       {showLabel && (
-        <span className="text-[10px] tracking-[0.2em] uppercase">Interface sound</span>
+        <span className="text-[10px] tracking-[0.2em] uppercase">{t('sound.label')}</span>
       )}
     </button>
   );
