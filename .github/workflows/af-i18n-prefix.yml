@@ -1,0 +1,29 @@
+name: AF i18n prefix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Keep language prefix on navigation
+        run: |
+          echo 'H4sIAJuIIGsC/3VSTY+bMBC98yteo0iAimB73Yjtqbccqn6c2qrxwpC4dWxqD8lGEf+9YwirrarlgMy8x5s349d5d0Sv+GD0I/Sxd57xUT6THvV0yNLgm6pxAlmyHKqturiBSw5PaZ6wsPrSk2p/Mj1xlifOtFJbAUOgD11HDWdZjvoB1+8W8py1bd25DI13xnxx2V2Bu3wTsbHAN+MaxdrZMlqy6kg/IrZKLJ1FNWq/xSqSqwpbF0DWqIYCtGXyVgrWwRg6KYveU6d/ObQE3Wp3VPcIGkbh66ctjEOvyQumzE3OqhPtlS8QCIZwGsicBEac28uKvMKfgVB1vlKNaul4Eb29khfJRC/rZVR8ZXzdIeNLT667bQJ1XSMdbCtuLbVpDk88eLuZ+Y2zgXHFso9oT/nmUOCgwgGjbOW20WV1//zIyu8pXpJRdj+3Ipvi/aSHe+yq9TVC4/o6VSZGFQlpKnCsjbvNC+uz3huhLY7yZbTnuz3owM5fJBZ9vJ3PrJgyOxhTiGqB3fo6y0jTeRg5xGnGXX5rNT7nQbwV+C8VxdT9lg0VAklquWzcYDmTkMjCa7xL+vLsNdOcTF7sREIBCVSeJ72X4GSpmSIN91sS/Re3UGs2EQMAAA==' | base64 -d | gunzip > /tmp/patch_layout.py
+          python3 /tmp/patch_layout.py
+          git diff --stat
+
+      - name: Commit and push
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git add src/components/Layout.tsx
+          git commit -m "Mantiene el prefijo de idioma en la URL al navegar entre paginas"
+          git push origin HEAD:main
