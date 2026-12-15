@@ -291,7 +291,7 @@ export const reFlow: Platform[] = [
   { name: 'Ecosia', url: 'https://www.ecosia.org/', domain: 'ecosia.org', description: 'Search engine that plants trees' },
   { name: 'Justdiggit', url: 'https://justdiggit.org/', domain: 'justdiggit.org', description: 'Landscape restoration in Africa' },
   { name: 'Mossy Earth', url: 'https://mossy.earth/', domain: 'mossy.earth', description: 'Wilderness restoration membership' },
-  { name: 'Rainforest Alliance', url: 'https://www.rainforest-alliance.org/', domain: 'rainforest-alliance.org', description: 'Sustainable land and forests certification' },
+  { name: 'Rainforest Alliance', url: 'https://www.rainforest-alliance.org/', domain: 'rainforest-alliance.org', description: 'Rainforest certification' },
 ];
 
 export const spaceFlow: Platform[] = [
@@ -313,6 +313,20 @@ export const weedFlow: Platform[] = [
   { name: 'Leafly', url: 'https://www.leafly.com/', domain: 'leafly.com', logo: '/lovable-uploads/Clubs/Leafly.svg', description: 'Cannabis strain database and reviews' },
   { name: 'PubMed Research', url: 'https://pubmed.ncbi.nlm.nih.gov/?term=cannabis', domain: 'pubmed.ncbi.nlm.nih.gov', description: 'Clinical studies and findings' },
   { name: 'Weedmaps', url: 'https://weedmaps.com/', domain: 'weedmaps.com', logo: '/lovable-uploads/Clubs/Weedmaps.svg', description: 'Dispensary finder and education' },
+];
+
+/** Tokenización de activos del mundo real (RWAFlow). */
+export const rwaFlow: Platform[] = [
+  { name: 'Ondo', url: 'https://ondo.finance/', domain: 'ondo.finance', description: 'Institutional-grade tokenized treasuries and funds' },
+  { name: 'Maple', url: 'https://maple.finance/', domain: 'maple.finance', description: 'Onchain asset management and private credit' },
+  { name: 'Goldfinch', url: 'https://goldfinch.finance/', domain: 'goldfinch.finance', description: 'Private credit funds onchain' },
+  { name: 'Backed', url: 'https://backed.fi/', domain: 'backed.fi', description: 'Tokenized real-world assets' },
+  { name: 'Tangible', url: 'https://tangible.store/', domain: 'tangible.store', description: 'Tokenization protocol for real assets' },
+  { name: 'TrueFi', url: 'https://truefi.io/', domain: 'truefi.io', description: 'Uncollateralized lending and credit markets' },
+  { name: 'RealT', url: 'https://realt.com/', domain: 'realt.com', description: 'Tokenized real estate properties' },
+  { name: 'Lofty', url: 'https://lofty.ai/', domain: 'lofty.ai', description: 'Fractional real estate investing' },
+  { name: 'Plume', url: 'https://plume.org/', domain: 'plume.org', description: 'Open finance for institutional assets' },
+  { name: 'Swarm', url: 'https://swarm.com/', domain: 'swarm.com', description: 'Tokenized stocks and bonds' },
 ];
 
 export const xFlow: Platform[] = [
