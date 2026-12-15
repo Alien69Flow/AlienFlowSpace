@@ -98,6 +98,17 @@ const CoNetWorKing: React.FC = () => {
     { label: 'XFlow', summary: 'Adult content platforms and creator sites.', partners: clubsPartners.xFlow },
   ];
 
+  const partnerCount = partnerCategories.reduce((count, category) => count + category.partners.length, 0);
+
+  const communityRoles = [
+    { icon: <Layers className="h-5 w-5 text-alien-green" />, title: "Builders", text: "Developers who ship dApps, smart contracts and open tools." },
+    { icon: <Zap className="h-5 w-5 text-alien-green" />, title: "Creators", text: "Artists, musicians and writers who publish in the ecosystem." },
+    { icon: <FlaskConical className="h-5 w-5 text-alien-green" />, title: "Researchers", text: "Analysts who study DeFi, BioFi, ReFi and new technology." },
+    { icon: <Globe className="h-5 w-5 text-alien-green" />, title: "Translators", text: "Members who open the ecosystem to more languages." },
+    { icon: <Shield className="h-5 w-5 text-alien-green" />, title: "Moderators", text: "People who keep the clubs useful, safe and on topic." },
+    { icon: <Building className="h-5 w-5 text-alien-green" />, title: "Partners", text: "Projects that bring platforms, audiences and resources." }
+  ];
+
   const officialPartners = [
     { name: "Behance", avatar: "/lovable-uploads/BehanceLogo.jpeg", role: "Creative Portfolio Platform", location: "Global", url: "https://www.behance.net/" },
     { name: "Fiverr", avatar: "/lovable-uploads/FiverrLogo.png", role: "Freelance Services", location: "Global", url: "https://fiverr.com/" },
@@ -108,7 +119,8 @@ const CoNetWorKing: React.FC = () => {
 
   const networkStats = [
     { label: "195 Countries", value: "195", change: "DAO Members", icon: Globe, isPlanet: true },
-    { label: "Data Storage", value: "161 YB", change: "Available", icon: Database }
+    { label: "Data Storage", value: "161 YB", change: "Available", icon: Database },
+    { label: "Partner Platforms", value: partnerCount.toLocaleString(), change: `${partnerCategories.length} categories`, icon: Layers }
   ];
 
   const governanceItems = [
@@ -170,7 +182,7 @@ const CoNetWorKing: React.FC = () => {
 
           {/* Network Stats */}
           <div className="mb-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-l border-t border-af-border-hairline">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-l border-t border-af-border-hairline">
               {networkStats.map((stat, index) => {
                 const IconComponent = stat.icon;
                 return (
@@ -319,6 +331,24 @@ const CoNetWorKing: React.FC = () => {
                   <p className="text-gray-400 text-xs mt-1">{partner.location}</p>
                 </div>
               ))}
+            </div>
+
+            {/* Community roles: real ways to take part, no invented profiles. */}
+            <h3 className="text-xl font-bold text-alien-green mb-2 font-nasalization">Community Roles</h3>
+            <p className="text-gray-400 text-sm mb-4 max-w-3xl">Pick how you contribute. These roles are open to members of the network.</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-af-border-hairline mb-6">
+              {communityRoles.map((role, index) => (
+                <div key={index} className="border-r border-b border-af-border-hairline p-5 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex items-start gap-4">
+                  <div className="p-2 border border-af-border flex-shrink-0">{role.icon}</div>
+                  <div>
+                    <h4 className="text-alien-gold font-nasalization text-sm">{role.title}</h4>
+                    <p className="text-gray-400 text-xs mt-1 leading-relaxed">{role.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex justify-center mb-8">
+              <AlienButton variant="outline" href="https://t.me/AlienFlow" className="!text-xs">Join the community</AlienButton>
             </div>
 
           </motion.div>

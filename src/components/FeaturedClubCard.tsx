@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
@@ -49,6 +49,8 @@ const FeaturedClubCard = ({
   open: boolean;
   onToggle: () => void;
 }) => {
+  const platformCount = club.sections?.reduce((count, section) => count + section.platforms.length, 0) ?? 0;
+
   if (!club.sections) {
     return (
       <div id={id} onMouseMove={spotlightMove}
@@ -78,6 +80,10 @@ const FeaturedClubCard = ({
               <AlienTag color="muted">{club.category}</AlienTag>
             </div>
             <p className="text-gray-300 text-sm lg:text-base leading-relaxed">{club.description}</p>
+            <div className="flex items-center gap-2 mt-2 text-alien-green">
+              <Layers className="h-4 w-4" />
+              <span className="text-xs font-nasalization">{platformCount} platforms</span>
+            </div>
           </div>
         </div>
         <div className="flex flex-row lg:flex-col gap-3 lg:items-end flex-shrink-0">
