@@ -187,7 +187,6 @@ export const dataFlow: Platform[] = [
   { name: 'Dune Analytics', url: 'https://dune.com/', domain: 'dune.com', description: 'On-chain data dashboards' },
   { name: 'Etherscan', url: 'https://etherscan.io/', domain: 'etherscan.io', description: 'Ethereum block explorer' },
   { name: 'GitBook', url: 'https://alienflowspace.gitbook.io/DAO', domain: 'alienflowspace.gitbook.io', logo: 'https://www.google.com/s2/favicons?sz=128&domain=gitbook.com', description: 'DAO documentation platform' },
-  { name: 'GitHub', url: 'https://github.com/Alien69Flow', domain: 'github.com', description: 'Code hosting and collaboration' },
   { name: 'Glassnode', url: 'https://glassnode.com/', domain: 'glassnode.com', description: 'On-chain market intelligence' },
   { name: 'HackMD', url: 'https://hackmd.io/@Alien69Flow', domain: 'hackmd.io', logo: '/lovable-uploads/Academy/HackMD.svg', description: 'Collaborative markdown' },
   { name: 'HackerRank', url: 'https://www.hackerrank.com/profile/Alien69Flow', domain: 'hackerrank.com', logo: '/lovable-uploads/Academy/HackerRank.svg', description: 'Coding challenges' },
@@ -239,7 +238,6 @@ export const gameFlow: Platform[] = [
 export const gameFi: Platform[] = [
   { name: 'Axie Infinity', url: 'https://app.axieinfinity.com/', domain: 'app.axieinfinity.com', description: 'Play-to-earn creature battling game' },
   { name: 'Challengermode', url: 'https://www.challengermode.com/', domain: 'challengermode.com', description: 'Esports tournaments with cash prizes' },
-  { name: 'Decentraland', url: 'https://decentraland.org/', domain: 'decentraland.org', description: 'Virtual world with land NFTs' },
   { name: 'GAMEE', url: 'https://www.gamee.com/', domain: 'gamee.com', description: 'Mobile gaming with Arc8 tournaments' },
   { name: 'GameFi.org', url: 'https://gamefi.org/', domain: 'gamefi.org', description: 'GameFi aggregator and launchpad' },
   { name: 'Illuvium', url: 'https://www.illuvium.io/', domain: 'illuvium.io', description: 'Open-world RPG with NFT creatures' },
@@ -274,8 +272,6 @@ export const metaFlow: Platform[] = [
 ];
 
 export const quantumFlow: Platform[] = [
-  { name: 'Aragon DAO', url: 'https://www.aragon.org/', domain: 'aragon.org', logo: '/lovable-uploads/AragonDAOLogo.svg', description: 'DAO governance platform' },
-  { name: 'Pi Network', url: 'https://minepi.com/Aitor69Alien', domain: 'minepi.com', logo: '/lovable-uploads/Clubs/PiNetwork.svg', description: 'Mobile crypto mining' },
 ];
 
 /** Computación cuántica y criptografía post-cuántica (QuantumFlow). */
@@ -347,7 +343,6 @@ export const codeFlow: Platform[] = [
   { name: 'Solidity', url: 'https://soliditylang.org/', domain: 'soliditylang.org', description: 'Smart contract programming language' },
   { name: 'Stack Overflow', url: 'https://stackoverflow.com/', domain: 'stackoverflow.com', description: 'Developer Q&A community' },
   { name: 'Vercel', url: 'https://vercel.com/', domain: 'vercel.com', description: 'Frontend cloud and deployment' },
-  { name: 'freeCodeCamp', url: 'https://www.freecodecamp.org/', domain: 'freecodecamp.org', description: 'Free web development curriculum' },
 ];
 
 export const deSciFlow: Platform[] = [

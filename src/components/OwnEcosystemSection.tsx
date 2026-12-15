@@ -87,7 +87,7 @@ const OwnEcosystemSection: React.FC<OwnEcosystemSectionProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() =>
-                      trackEvent('outbound_click', { partner: dapp.name, host: 'alienflow.space', page: variant })
+                      trackEvent('outbound_click', { partner: dapp.name, host: 'alienflow.space', page: variant, source: 'ecosystem' })
                     }
                     className="inline-flex items-center gap-1 text-[11px] font-nasalization uppercase tracking-wider text-af-text-muted hover:text-alien-green transition-colors"
                   >

@@ -38,7 +38,7 @@ const ClubCard = ({ club, index }: { club: ClubProps; index: number }) => (
         variant="outline"
         className="!text-xs"
         href={CLUB_JOIN_URL}
-        onClick={() => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 't.me', page: 'clubs' })}
+        onClick={() => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 't.me', page: 'clubs', source: 'community' })}
       >
         Join Club
       </AlienButton>

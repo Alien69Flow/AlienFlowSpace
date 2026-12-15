@@ -49,7 +49,7 @@ const EcoProductCarousel = () => {
   const onBuy = () => {
     trackEvent('merch_click', { product: product.id, store: product.store ?? 'unknown' });
     if (isAffiliateUrl(href)) {
-      trackEvent('affiliate_click', { partner: product.store ?? 'unknown', product: product.id });
+      trackEvent('affiliate_click', { partner: product.store ?? 'unknown', product: product.id, club: 'Δ EcoFlow', source: 'merch' });
     }
   };
 
@@ -167,7 +167,7 @@ const EcoProductCarousel = () => {
                   onClick={() => {
                     trackEvent('merch_click', { collection: collection.id });
                     if (isAffiliateUrl(url)) {
-                      trackEvent('affiliate_click', { partner: collection.id, collection: collection.id });
+                      trackEvent('affiliate_click', { partner: collection.id, collection: collection.id, club: 'Δ EcoFlow', source: 'merch' });
                     }
                   }}
                   className="text-alien-green hover:text-alien-gold transition-colors"

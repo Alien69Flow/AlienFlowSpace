@@ -403,6 +403,8 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                           partner: partner.name,
                           host: hostLabel(href),
                           page,
+                          club: category.label,
+                          source: 'partner',
                         })
                       }
                       title={partner.name}

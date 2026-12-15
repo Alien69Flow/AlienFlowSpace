@@ -11,7 +11,7 @@ import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 // Clubs are run inside the community; the Telegram channel is where "joining" happens today.
 export const CLUB_JOIN_URL = 'https://t.me/AlienFlow';
 
-const joinClub = () => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 't.me', page: 'clubs' });
+const joinClub = () => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 't.me', page: 'clubs', source: 'community' });
 
 interface PlatformLink {
   name: string;
@@ -133,7 +133,7 @@ const FeaturedClubCard = ({
                         ? () =>
                             trackEvent(
                               affiliate ? 'affiliate_click' : 'outbound_click',
-                              { partner: platform.name, host: hostLabel(href), page: 'clubs' },
+                              { partner: platform.name, host: hostLabel(href), page: 'clubs', club: club.name, source: 'partner' },
                             )
                         : undefined
                     }
