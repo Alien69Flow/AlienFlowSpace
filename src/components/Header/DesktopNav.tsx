@@ -140,7 +140,7 @@ const DesktopNav = () => {
             <DropdownMenuItem
               key={option.lang}
               onClick={() => setLang(option.lang)}
-              className={`af-panel__row flex items-center gap-3 p-2.5 ${option.lang === lang ? 'bg-af-surface/40' : ''}`}
+              className={`flex items-center gap-3 p-2.5 border-b border-af-border-hairline last:border-0 cursor-pointer hover:bg-af-surface/40 ${option.lang === lang ? 'bg-af-surface/40' : ''}`}
             >
               <img
                 src={option.flag}
