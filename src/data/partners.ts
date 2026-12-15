@@ -292,7 +292,7 @@ export const spaceFlow: Platform[] = [
   { name: 'JAXA', url: 'https://www.jaxa.jp/', description: 'Japanese space agency' },
   { name: 'KAGRA', url: 'https://gwcenter.icrr.u-tokyo.ac.jp/en/', logo: '/lovable-uploads/Academy/KAGRA.svg', description: 'Japanese gravitational wave detector' },
   { name: 'LIGO', url: 'https://www.ligo.org/', logo: '/lovable-uploads/Academy/LIGO.png', description: 'Gravitational wave research' },
-  { name: 'LSC', url: 'https://www.ligo.org/', logo: '/lovable-uploads/Academy/LSC.png', description: 'LIGO Scientific Collaboration' },
+  { name: 'LSC Canfranc', url: 'https://lsc-canfranc.es/', description: 'Canfranc Underground Laboratory' },
   { name: 'Map of the Universe', url: 'https://mapoftheuniverse.net/', logo: '/lovable-uploads/Academy/Universe.jpg', description: 'Interactive cosmic map' },
   { name: 'NASA', url: 'https://www.nasa.gov/', description: 'US space agency' },
   { name: 'NASA Eyes', url: 'https://eyes.nasa.gov/apps/solar-system/#/home', description: 'Solar system explorer' },
