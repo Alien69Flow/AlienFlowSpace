@@ -608,12 +608,24 @@ section[id], div[id] {
   opacity: 0.5;
 }
 
-/* Nav: a clean, borderless strip. No boxes — just spaced labels with subtle hover. */
+/* ------------------------------------------------------------------
+   Menú: navegación de escritorio, controles de icono, panel móvil y sus
+   variantes compactas. Todas las reglas del menú viven aquí, al final
+   del archivo: index.css se carga detrás de `@tailwind utilities`, así
+   que estos `display` ganan a `hidden`/`lg:hidden` del markup. Cada
+   clase del menú se define una sola vez.
+   ------------------------------------------------------------------ */
+
 .af-nav {
-  display: flex;
+  display: none;
   align-items: stretch;
   border: none;
   background: transparent;
+}
+@media (min-width: 1024px) {
+  .af-nav {
+    display: flex;
+  }
 }
 
 .af-nav-cell {
@@ -736,11 +748,37 @@ section[id], div[id] {
   color: var(--af-text-muted);
 }
 
-/* Mobile sheet: opaque, full-height, scroll-locked. */
-.af-sheet {
-  background: var(--af-chrome);
-  border-top: 1px solid var(--af-border-hairline);
+/* Botón de menú móvil: dos clases para ganar a `.af-icon-btn`. */
+@media (min-width: 1024px) {
+  .af-icon-btn.af-burger {
+    display: none;
+  }
 }
+
+/* Panel móvil: ocupa de la cabecera al borde inferior de la pantalla.
+   `top` lo pone el Header en `--af-sheet-top` (alto real de la barra,
+   la regla y el ticker), y así nunca tapa ni se mete debajo de ella. */
+.af-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--af-sheet-top, 3.5rem);
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--af-chrome);
+  border-top: 1px solid var(--af-chrome-line);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (min-width: 1024px) {
+  .af-sheet {
+    display: none;
+  }
+}
+
 .af-sheet-scrim {
   background: rgba(3, 3, 10, 0.74);
 }
@@ -791,53 +829,6 @@ section[id], div[id] {
 .af-sheet-link[aria-current='page'] {
   color: var(--af-secondary);
   box-shadow: inset 2px 0 0 var(--af-secondary);
-}
-
-/* ------------------------------------------------------------------
-   Menú: mismo corte de 1024 px para la navegación, el botón de menú y
-   el panel móvil. Estas reglas van al final del archivo a propósito:
-   index.css se carga detrás de `@tailwind utilities`, así que un
-   `display` aquí gana a `hidden`/`lg:hidden`. Al ir al final, también
-   ganan a las reglas de arriba.
-   ------------------------------------------------------------------ */
-.af-nav {
-  display: none;
-}
-@media (min-width: 1024px) {
-  .af-nav {
-    display: flex;
-  }
-}
-
-/* Botón de menú móvil: dos clases para ganar a `.af-icon-btn`. */
-@media (min-width: 1024px) {
-  .af-icon-btn.af-burger {
-    display: none;
-  }
-}
-
-/* Panel móvil: ocupa de la cabecera al borde inferior de la pantalla.
-   `top` lo pone el Header en `--af-sheet-top` (alto real de la barra,
-   la regla y el ticker), y así nunca tapa ni se mete debajo de ella. */
-.af-sheet {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: var(--af-sheet-top, 3.5rem);
-  bottom: 0;
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  background: var(--af-chrome);
-  border-top: 1px solid var(--af-chrome-line);
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-@media (min-width: 1024px) {
-  .af-sheet {
-    display: none;
-  }
 }
 
 /* Cabecera y pie fijos: el cuerpo es lo único que se desplaza. */
