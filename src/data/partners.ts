@@ -13,6 +13,8 @@ export interface Platform {
   url?: string;
   description?: string;
   logo?: string;
+  /** Logo claro sobre fondo transparente: en el muro va sobre pastilla oscura. */
+  dark?: boolean;
 }
 
 export type Partner = Platform;
@@ -55,7 +57,7 @@ export const academyPartners: Platform[] = [
 /* ------------------------------------------------------------------- AI flow */
 
 export const aiFlow: Platform[] = [
-  { name: 'Bolt', url: 'https://bolt.cello.so/3ULpYIYBm4L', logo: 'https://www.google.com/s2/favicons?sz=128&domain=bolt.new', description: 'AI-powered app & website builder' },
+  { name: 'Bolt', url: 'https://bolt.cello.so/3ULpYIYBm4L', logo: 'https://www.google.com/s2/favicons?sz=128&domain=bolt.new', description: 'AI-powered app & website builder', dark: true },
   { name: 'ChatGPT', url: 'https://chatgpt.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/ChatGPT_logo.svg', description: 'AI chatbot by OpenAI' },
   { name: 'Claude', url: 'https://claude.ai', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg', description: 'AI assistant by Anthropic' },
   { name: 'Cursor', url: 'https://cursor.com/', description: 'AI code editor' },
@@ -69,7 +71,7 @@ export const aiFlow: Platform[] = [
   { name: 'Leonardo AI', url: 'https://leonardo.ai/', description: 'AI art and image generation' },
   { name: 'Lovable', url: 'https://lovable.dev/invite/VPTZ5JI', description: 'AI app builder platform' },
   { name: 'Manus', url: 'https://manus.im/', description: 'Autonomous AI agent' },
-  { name: 'Midjourney', url: 'https://www.midjourney.com/', description: 'AI image generation' },
+  { name: 'Midjourney', url: 'https://www.midjourney.com/', description: 'AI image generation', dark: true },
   { name: 'OpenHands', url: 'https://all-hands.dev/', description: 'Open-source AI software agents' },
   { name: 'Perplexity', url: 'https://www.perplexity.ai/', description: 'AI-powered answer engine' },
   { name: 'Replit', url: 'https://replit.com/', description: 'AI coding and hosting platform' },

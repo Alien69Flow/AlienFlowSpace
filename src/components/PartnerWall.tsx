@@ -30,6 +30,8 @@ export interface PartnerItem {
   /** Vacío si el socio no tiene logo utilizable: se pinta el monograma. */
   logo?: string;
   description?: string;
+  /** Logo claro sobre fondo transparente: necesita pastilla oscura para leerse. */
+  dark?: boolean;
 }
 
 export interface PartnerCategory {
@@ -403,7 +405,13 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                       title={partner.name}
                       className="group flex items-center gap-3 h-16 px-3 border border-af-border-hairline bg-af-surface/20 hover:border-alien-green/40 hover:bg-af-surface/50 transition-colors duration-300"
                     >
-                      <span className="h-11 w-11 rounded-full flex-shrink-0 flex items-center justify-center bg-white/90 p-1.5 group-hover:bg-white transition-colors duration-300 overflow-hidden">
+                      <span
+                        className={`h-11 w-11 rounded-full flex-shrink-0 flex items-center justify-center p-1.5 transition-colors duration-300 overflow-hidden ${
+                          partner.dark
+                            ? 'bg-neutral-900 ring-1 ring-white/15 group-hover:bg-neutral-800'
+                            : 'bg-white/90 group-hover:bg-white'
+                        }`}
+                      >
                         <PartnerLogo partner={partner} />
                       </span>
                       <span className="min-w-0 flex-1 leading-tight group-hover:text-alien-gold transition-colors duration-300">
