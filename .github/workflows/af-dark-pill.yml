@@ -1,0 +1,29 @@
+name: AF dark pills
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Add dark pill flag
+        run: |
+          echo 'H4sIADeWIGsC/9VWXW8TOxB9z68YRYhNqv1I4CJKLqGCN6SC+sJFCCFw1rMbU6/Hsr3dQtWfxK/gjzHeTUtaEgTS/dD1w0a2z55zZsaeTeWoASvCWqsVqMaSC3DC09FIYgUoVZjE3ZQxyvnpYgQ8LCx7UL817ZcCL9ncoZDvA56HCZqSpDL1MmlDlR0mA6oiB6RlCgY7UGYgHTjjEN4j64e8pNaECSOnsFzCPIWNie2dNDK9XTycvZteE0QXgV1YLUqcXCkN+zbvnAo42Asp7HZonWL+hE6TFIboRn0SEu/KoiROkEETfHEiXDDoXgut8+DPGf22f38yHo8BioMD+EuUX78QeAWowVOpCAxBUGgQNNUEbVBafRYrjQvwCJaFRcQ2ZKh2ohE5HBRMGsFHDAlsrf6TFyT60ikbFJmt9UtWTodM/GceBtXjyFxq4ViZVg657EayrBPGW+E4f6xmsESvWM0Kzya0APJl6+KcHxrRedyIS+FOWWRFpFGYIdJpupXuXeMxS5nowvuXosHleJ3N59DFh+MzJFFmVas1VBrPM79m/6fZrJ8Bn5LGZ2X06eBjy/aqT1fTVZ11awYUj2Zgs3n+AGqms9maztAtrnaHWFXMTlaSJudBcmz9/P5sBhFcaeqytZISzfjJrdrtDWgEe8b3QC8+/D2RDtH9XiBw52KvQ4iVjXcmj/X8CQzgCBLOpMGW1XX2iHXi8crmw8+Q//kPmb/CH85myU/pFz39dRl3FXA/weWHyz17T4Zj+e5Gy5AiiGITuOdOcaNR4Hnfb1XMd8UdC060CNwjG4hpNFzN7avVOv1LV/DWXb3ZF/4Vyd9oA3xmYrtpGXQmNrhbHeFXugDAxcZ88ox04CyzdZ6sQ7B+URQrXsxL1JpyT8X9V8f2zfM3z5o/jhkZzW9Bu67La6JaI39smsLfKypxpkoy/sh/Xs7vHd6V1Ahllj0nf16YYisvzPT0eWapQ4cShLVwFzpc+dgVVq3SEl0Cl+l1Sf5fztO+DAsuYosxil0FeKHkR2qdwU8/BBMdNtfbvcsdHvh/iKgRav5KDa1mX8L+AaUdAfKF/gYfC8wCJgkAAA==' | base64 -d | gunzip > /tmp/patch_dark_final.py
+          python3 /tmp/patch_dark_final.py
+          git diff --stat
+
+      - name: Commit and push
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git add src/components/PartnerWall.tsx src/data/partners.ts
+          git commit -m "Muro de socios: pastilla oscura para Bolt y Midjourney"
+          git push origin HEAD:main
