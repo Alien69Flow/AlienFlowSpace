@@ -1,0 +1,33 @@
+name: Link check
+
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Partner link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check every partner URL
+        run: node scripts/check-links.mjs
+
+      - name: Upload the link report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-check
+          path: link-check-report.txt
+          retention-days: 30
