@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import DAODashboard from '@/components/DAODashboard';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
-import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
+import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, rwaFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
@@ -75,6 +75,7 @@ const CoNetWorKing: React.FC = () => {
     healthFlow,
     metaFlow,
     quantumFlow,
+    rwaFlow,
     spaceFlow,
     weedFlow,
     xFlow,
@@ -94,6 +95,7 @@ const CoNetWorKing: React.FC = () => {
     { label: 'HealthFlow', summary: 'Fitness, sleep, mindfulness and health tracking.', partners: clubsPartners.healthFlow },
     { label: 'MetaFlow', summary: 'Virtual worlds, avatars and metaverse platforms.', partners: clubsPartners.metaFlow },
     { label: 'QuantumFlow', summary: 'Quantum computing and post-quantum security.', partners: clubsPartners.quantumFlow },
+    { label: 'RWAFlow', summary: 'Tokenized real-world assets, credit and real estate.', partners: clubsPartners.rwaFlow },
     { label: 'SpaceFlow', summary: 'Space research, astronomy and exploration.', partners: clubsPartners.spaceFlow },
     { label: 'WeedFlow', summary: 'Cannabis education, strain data and legal resources.', partners: clubsPartners.weedFlow },
     { label: 'XFlow', summary: 'Adult content platforms and creator sites.', partners: clubsPartners.xFlow },
