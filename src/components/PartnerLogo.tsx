@@ -72,7 +72,7 @@ const PartnerLogo: React.FC<PartnerLogoProps> = ({ name, logo, url, className = 
           className="max-h-full max-w-full object-contain"
         />
       ) : (
-        <span aria-hidden="true" className="text-[11px] font-nasalization tracking-widest text-neutral-800">
+        <span aria-hidden="true" className={`text-[11px] font-nasalization tracking-widest ${dark ? 'text-white/90' : 'text-neutral-800'}`}>
           {initials(name) || '·'}
         </span>
       )}

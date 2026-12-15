@@ -71,7 +71,7 @@ export const aiFlow: Platform[] = [
   { name: 'Leonardo AI', url: 'https://leonardo.ai/', description: 'AI art and image generation' },
   { name: 'Lovable', url: 'https://lovable.dev/invite/VPTZ5JI', description: 'AI app builder platform' },
   { name: 'Manus', url: 'https://manus.im/', description: 'Autonomous AI agent' },
-  { name: 'Midjourney', url: 'https://www.midjourney.com/', description: 'AI image generation', dark: true },
+  { name: 'Midjourney', url: 'https://www.midjourney.com/', logo: '/midjourney-logo.svg', description: 'AI image generation', dark: true },
   { name: 'OpenHands', url: 'https://all-hands.dev/', description: 'Open-source AI software agents' },
   { name: 'Perplexity', url: 'https://www.perplexity.ai/', description: 'AI-powered answer engine' },
   { name: 'Replit', url: 'https://replit.com/', description: 'AI coding and hosting platform' },
