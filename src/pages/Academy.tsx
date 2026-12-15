@@ -5,7 +5,7 @@ import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import PartnerWall from '@/components/PartnerWall';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
-import { PartnerCategory, academyPartners, aiFlow, adsFlow, cashChains, cashExchanges, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, spaceFlow } from '@/data/partners';
+import { PartnerCategory, academyPartners, aiFlow, adsFlow, cashChains, cashExchanges, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, rwaFlow, spaceFlow } from '@/data/partners';
 
 const academyModules = [
   {
@@ -81,6 +81,10 @@ const partnerCategories: PartnerCategory[] = [
   {
     label: 'HEALTHFLOW',
     partners: healthFlow,
+  },
+  {
+    label: 'RWAFLOW',
+    partners: rwaFlow,
   },
   {
     label: 'SPACEFLOW',
