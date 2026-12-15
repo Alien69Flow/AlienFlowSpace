@@ -922,10 +922,11 @@ section[id], div[id] {
   box-shadow: inset 2px 0 0 var(--af-secondary);
 }
 
-/* Pantallas bajas (640-720 px de alto): el panel se aprieta para que el
-   interruptor de sonido entre sin desplazar el cuerpo. El selector de idioma
-   pasa a una fila de banderas; el nombre sigue en aria-label y title. */
-@media (max-width: 1023px) and (max-height: 760px) {
+/* Pantallas de móvil de hasta 1020 px de alto: el panel se aprieta para que
+   la etiqueta de preferencias y el interruptor de sonido entren juntos, sin
+   desplazar el cuerpo. El selector de idioma pasa a una fila de banderas; el
+   nombre sigue en aria-label y title. */
+@media (max-width: 1023px) and (max-height: 1020px) {
   .af-sheet__head {
     padding: 0.35rem 1rem;
   }
