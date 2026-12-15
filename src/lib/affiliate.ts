@@ -17,6 +17,17 @@ const AFFILIATE_HOSTS = [
   'lovable.dev',
   'freebuff.com',
   'elevenlabs.io',
+  'bingx.com',
+  'bybit.com',
+  'coinbase.com',
+  'nexo.com',
+  'pionex.com',
+  'tangem.com',
+  'newshare.bwb.global',
+  'okx.com',
+  'zbd.link',
+  'minepi.com',
+  'materialbitcoin.com',
   // Shop and marketplace programmes.
   'amzn.to',
   'amazon.com',
@@ -38,13 +49,42 @@ const AFFILIATE_HOSTS = [
   'ebay.es',
 ];
 
+const AFFILIATE_PATH_PATTERNS = [
+  // Crypto.com referral links live under `/app/`; `/onchain` is a normal product page.
+  /^crypto\.com\/app\//,
+];
+
 export const isAffiliateUrl = (url?: string): boolean => {
   if (!url) return false;
   try {
-    const hostname = new URL(url).hostname.replace(/^www\./, '');
-    return AFFILIATE_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`));
+    const parsed = new URL(url);
+    const hostname = parsed.hostname.replace(/^www\./, '');
+    if (AFFILIATE_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`))) {
+      return true;
+    }
+    const path = `${hostname}${parsed.pathname}`;
+    return AFFILIATE_PATH_PATTERNS.some((pattern) => pattern.test(path));
   } catch {
     return false;
+  }
+};
+
+const amazonTag = (import.meta.env.VITE_AMAZON_TAG as string | undefined)?.trim() || '';
+
+/** Adds the Amazon associate tag to Amazon links; leaves every other URL untouched. */
+export const withAffiliate = (url?: string): string | undefined => {
+  if (!url) return undefined;
+  try {
+    const parsed = new URL(url);
+    if (/^amazon\./.test(parsed.hostname.replace(/^www\./, '')) && amazonTag) {
+      if (!parsed.searchParams.get('tag')) {
+        parsed.searchParams.set('tag', amazonTag);
+        return parsed.toString();
+      }
+    }
+    return url;
+  } catch {
+    return url;
   }
 };
 

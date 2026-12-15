@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ExternalLink, Search } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
-import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
+import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
 
 /**
@@ -389,16 +389,19 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                 hidden={collapsible && !isOpen(category.label)}
               >
               <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
-                {category.partners.map((partner) => (
+                {category.partners.map((partner) => {
+                  const href = withAffiliate(partner.url);
+                  const affiliate = isAffiliateUrl(href);
+                  return (
                   <li key={`${category.label}-${partner.name}`}>
                     <a
-                      href={partner.url}
+                      href={href}
                       target="_blank"
-                      rel={isAffiliateUrl(partner.url) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
+                      rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
                       onClick={() =>
-                        trackEvent(isAffiliateUrl(partner.url) ? 'affiliate_click' : 'outbound_click', {
+                        trackEvent(affiliate ? 'affiliate_click' : 'outbound_click', {
                           partner: partner.name,
-                          host: hostLabel(partner.url),
+                          host: hostLabel(href),
                           page,
                         })
                       }
@@ -427,7 +430,8 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                       <ExternalLink className="w-2.5 h-2.5 text-transparent group-hover:text-alien-green transition-colors flex-shrink-0" />
                     </a>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
               </div>
             </section>

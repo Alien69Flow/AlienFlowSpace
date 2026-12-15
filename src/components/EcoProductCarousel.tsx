@@ -6,11 +6,10 @@ import {
   merchCollections,
   formatPrice,
   isPurchasable,
-  withAffiliate,
   hasShopLinks,
   STORE_LABEL,
 } from '@/data/merch';
-import { isAffiliateUrl } from '@/lib/affiliate';
+import { isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
 import { trackEvent } from '@/lib/analytics';
 
 /**

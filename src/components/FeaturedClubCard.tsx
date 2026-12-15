@@ -6,7 +6,7 @@ import EcoProductCarousel from '@/components/EcoProductCarousel';
 import PartnerLogo from '@/components/PartnerLogo';
 import { spotlightMove } from '@/lib/spotlight';
 import { trackEvent } from '@/lib/analytics';
-import { isAffiliateUrl, hostLabel } from '@/lib/affiliate';
+import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 
 // Clubs are run inside the community; the Telegram channel is where "joining" happens today.
 export const CLUB_JOIN_URL = 'https://t.me/AlienFlow';
@@ -119,18 +119,21 @@ const FeaturedClubCard = ({
                 {/* A real anchor, not a clickable div: it opens in a new tab, is reachable by
                     keyboard and, when the link pays, it can be disclosed as sponsored.
                     window.open was also leaking window.opener. */}
-                {[...section.platforms].sort((a, b) => a.name.localeCompare(b.name)).map((platform, pIndex) => (
+                {[...section.platforms].sort((a, b) => a.name.localeCompare(b.name)).map((platform, pIndex) => {
+                  const href = withAffiliate(platform.url);
+                  const affiliate = isAffiliateUrl(href);
+                  return (
                   <a
                     key={pIndex}
-                    href={platform.url || undefined}
-                    target={platform.url ? '_blank' : undefined}
-                    rel={platform.url ? (isAffiliateUrl(platform.url) ? 'noopener noreferrer sponsored' : 'noopener noreferrer') : undefined}
+                    href={href || undefined}
+                    target={href ? '_blank' : undefined}
+                    rel={href ? (affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer') : undefined}
                     onClick={
-                      platform.url
+                      href
                         ? () =>
                             trackEvent(
-                              isAffiliateUrl(platform.url) ? 'affiliate_click' : 'outbound_click',
-                              { partner: platform.name, host: hostLabel(platform.url), page: 'clubs' },
+                              affiliate ? 'affiliate_click' : 'outbound_click',
+                              { partner: platform.name, host: hostLabel(href), page: 'clubs' },
                             )
                         : undefined
                     }
@@ -148,7 +151,8 @@ const FeaturedClubCard = ({
                       {platform.description || 'Crypto platform partner'}
                     </p>
                   </a>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

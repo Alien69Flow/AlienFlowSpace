@@ -32,21 +32,7 @@ export interface MerchProduct {
   detail?: string;
 }
 
-const amazonTag = (import.meta.env.VITE_AMAZON_TAG as string | undefined)?.trim() || '';
-
-/** Añade la etiqueta de Amazon si el enlace es de Amazon y no la trae ya. */
-export const withAffiliate = (url?: string): string | undefined => {
-  if (!url) return undefined;
-  try {
-    const parsed = new URL(url);
-    if (/^amazon\./.test(parsed.hostname.replace(/^www\./, '')) && amazonTag) {
-      if (!parsed.searchParams.get('tag')) parsed.searchParams.set('tag', amazonTag);
-    }
-    return parsed.toString();
-  } catch {
-    return url;
-  }
-};
+export { withAffiliate } from '@/lib/affiliate';
 
 export const STORE_LABEL: Record<StoreId, string> = {
   printify: 'Printify',

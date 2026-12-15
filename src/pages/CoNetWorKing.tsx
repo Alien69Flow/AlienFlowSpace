@@ -9,6 +9,7 @@ import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, cold
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
+import { isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
 
@@ -322,11 +323,11 @@ const CoNetWorKing: React.FC = () => {
               {officialPartners.map((partner, index) => (
                 <div key={index} className="border-r border-b border-af-border-hairline p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex flex-col items-center text-center">
                   <div className="w-14 h-14 mb-3 border border-af-border overflow-hidden bg-white/5">
-                    <a href={partner.url} target="_blank" rel="noopener noreferrer">
+                    <a href={withAffiliate(partner.url)} target="_blank" rel={isAffiliateUrl(withAffiliate(partner.url)) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}>
                       <img src={partner.avatar} alt={partner.name} className="w-full h-full object-contain p-1" />
                     </a>
                   </div>
-                  <a href={partner.url} target="_blank" rel="noopener noreferrer" className="text-alien-gold font-nasalization text-sm">{partner.name}</a>
+                  <a href={withAffiliate(partner.url)} target="_blank" rel={isAffiliateUrl(withAffiliate(partner.url)) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'} className="text-alien-gold font-nasalization text-sm">{partner.name}</a>
                   <p className="text-alien-green text-xs mt-1">{partner.role}</p>
                   <p className="text-gray-400 text-xs mt-1">{partner.location}</p>
                 </div>
