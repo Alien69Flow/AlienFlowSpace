@@ -65,7 +65,7 @@ const OwnEcosystemSection: React.FC<OwnEcosystemSectionProps> = ({
               className="border-r border-b border-af-border-hairline p-5 md:p-6 bg-af-surface/20 hover:bg-af-surface/40 transition-colors"
             >
               <div className="flex items-start gap-4 h-full">
-                <div className="w-14 h-14 rounded-full border border-af-border bg-white/90 flex-shrink-0 flex items-center justify-center overflow-hidden p-1.5">
+                <div className="w-14 h-14 rounded-full border border-af-border bg-white flex-shrink-0 flex items-center justify-center overflow-hidden p-1.5">
                   <img
                     src={dapp.image}
                     alt={`${dapp.name} — ${dapp.type} of AlienFlowSpace DAO`}
