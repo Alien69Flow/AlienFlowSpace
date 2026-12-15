@@ -1,0 +1,22 @@
+name: af-platform-fields
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: python3 .github/af_platform_fields.py
+      - name: Commit and push
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git add -A
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "Amplía Platform con dominio, categoría, etiquetas, idioma, precio y fecha"
+          git push origin HEAD:main
