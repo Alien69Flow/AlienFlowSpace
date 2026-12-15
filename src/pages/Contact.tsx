@@ -9,7 +9,7 @@ import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 
 const BrandLogos = {
-  Discord: () => (<svg viewBox="0 0 24 24" fill="#5865F2" className="w-5 h-5"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>),
+  Discord: () => (<svg viewBox="0 0 24 24" fill="#5865F2" className="w-5 h-5"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.076 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>),
   DoraHacks: () => (<svg viewBox="0 0 200 200" className="w-5 h-5"><defs><linearGradient id="dh-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#00D4AA"/><stop offset="50%" stopColor="#00B4D8"/><stop offset="100%" stopColor="#7B2CBF"/></linearGradient></defs><path fill="url(#dh-g)" d="M100 0L183.3 50v100L100 200L16.7 150V50L100 0zm0 20L33.3 60v80L100 180l66.7-40V60L100 20zm0 30l40 24v48l-40 24-40-24V74l40-24z"/></svg>),
   Facebook: () => (<svg viewBox="0 0 24 24" fill="#1877F2" className="w-5 h-5"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>),
   Farcaster: () => (<svg viewBox="0 0 1000 1000" className="w-5 h-5"><defs><linearGradient id="fc-g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#8B5CF6"/><stop offset="100%" stopColor="#6366F1"/></linearGradient></defs><path fill="url(#fc-g)" d="M257.778 155.556H742.222V844.444H671.111V528.889H670.414C662.554 441.677 589.258 373.333 500 373.333C410.742 373.333 337.446 441.677 329.586 528.889H328.889V844.444H257.778V155.556Z"/><path fill="url(#fc-g)" d="M128.889 253.333L157.778 351.111H182.222V746.667C169.949 746.667 160 756.616 160 768.889V795.556H155.556C143.283 795.556 133.333 805.505 133.333 817.778V844.444H382.222V817.778C382.222 805.505 372.273 795.556 360 795.556H355.556V768.889C355.556 756.616 345.606 746.667 333.333 746.667H306.667V351.111H331.111L360 253.333H128.889Z"/><path fill="url(#fc-g)" d="M640 253.333L668.889 351.111H693.333V746.667C681.06 746.667 671.111 756.616 671.111 768.889V795.556H666.667C654.394 795.556 644.444 805.505 644.444 817.778V844.444H893.333V817.778C893.333 805.505 883.384 795.556 871.111 795.556H866.667V768.889C866.667 756.616 856.717 746.667 844.444 746.667H817.778V351.111H842.222L871.111 253.333H640Z"/></svg>),
@@ -38,7 +38,7 @@ const Contact: React.FC = () => {
 
   const [terminalHistory, setTerminalHistory] = useState([
     { type: 'ai', text: '>>> [SYS]: Ai Tor ΔlieπFlΦw $pac€ DAO Link Established.' },
-    { type: 'ai', text: '>>> [AiTor]: Neural connection active. Ready to assist.' }
+    { type: 'ai', text: '>>> [AiTor]: Neural connection active. Ready to assist. Type help to see the six modules.' }
   ]);
 
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -75,21 +75,15 @@ const Contact: React.FC = () => {
     setIsTyping(true);
     setTimeout(() => {
       const lower = input.toLowerCase();
-      let res = ">>> [AiTor]: I can help with that. Try: help, dao, academy, clubs, conetworking, tokenomics, roadmap, newsletter, nft, tesla, contact";
-      if (lower.includes('help')) res = ">>> [AiTor]: Available topics: help, dao, academy, clubs, conetworking, tokenomics, roadmap, newsletter, nft, tesla, 369, contact, wallet, eco";
-      else if (lower.includes('dao')) res = ">>> [AiTor]: AlienFlowSpace DAO — decentralized governance powered by Aragon. Token holders create proposals, vote, and shape the ecosystem. Every voice matters.";
-      else if (lower.includes('academy') || lower.includes('learn') || lower.includes('course')) res = ">>> [AiTor]: Academy has 143 learning platforms — edX, Hotmart, SkillShare, MasterClass, UNED and more. Blockchain, DeFi, sustainability courses available.";
-      else if (lower.includes('club')) res = ">>> [AiTor]: Clubs are specialized communities — crypto, gaming, music, and more. 18+ partner communities to find your tribe.";
-      else if (lower.includes('conetwork') || lower.includes('network') || lower.includes('collaborate')) res = ">>> [AiTor]: CoNetWorKing connects you with 80+ aligned people and projects. Find co-founders, freelancers, and strategic partners.";
-      else if (lower.includes('tokenomics') || lower.includes('token') || lower.includes('economy')) res = ">>> [AiTor]: Tokenomics designed for sustainability — community rewards, DAO governance rights, ecosystem utility. Full docs on GitBook.";
-      else if (lower.includes('roadmap') || lower.includes('future') || lower.includes('plan')) res = ">>> [AiTor]: Roadmap: expanding Academy, new Club partnerships, CoNetWorKing growth, new NFT drops. DAO votes on major milestones.";
-      else if (lower.includes('newsletter') || lower.includes('subscribe') || lower.includes('updates')) res = ">>> [AiTor]: Subscribe on the Contact page for updates, drops, bonuses and discounts. No spam, ever. Unsubscribe anytime.";
-      else if (lower.includes('nft') || lower.includes('opensea')) res = ">>> [AiTor]: NFT collection on OpenSea — collectibles that unlock exclusive clubs, DAO voting power, and special rewards.";
-      else if (lower.includes('tesla') || lower.includes('369') || lower.includes('frequency')) res = ">>> [AiTor]: Tesla's 3-6-9 frequency principle guides our cosmic philosophy. Unifying science, community, and decentralized tech at universal frequency.";
-      else if (lower.includes('contact') || lower.includes('support') || lower.includes('reach')) res = ">>> [AiTor]: Reach us at contact@alienflow.space or through 14+ social channels. See the Official Channels section above.";
-      else if (lower.includes('wallet') || lower.includes('metamask') || lower.includes('connect')) res = ">>> [AiTor]: Connect your wallet via the header button. Supports MetaMask, WalletConnect, and major Web3 wallets.";
-      else if (lower.includes('eco') || lower.includes('sustain') || lower.includes('merch')) res = ">>> [AiTor]: Eco-friendly merch line — sustainable caps, hats, and accessories with cosmic aesthetics. Check the merch section!";
-      else if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey')) res = ">>> [AiTor]: Greetings, cosmic traveler! How can I assist you today? Type 'help' for available topics.";
+      let res = ">>> [AiTor]: I can help with that. Try: help, agents, alien, cosmos, globe, markets, games";
+      if (lower.includes('help')) res = ">>> [AiTor]: Modules: agents, alien, cosmos, globe, markets, games. Type one to see what it does.";
+      else if (lower.includes('agent')) res = ">>> [AiTor]: Agents — multi-model chat with oracle selector, agent sidebar, reasoning blocks and MCP tools.";
+      else if (lower.includes('alien') || lower.includes('uap')) res = ">>> [AiTor]: Alien — UAP monitor with anomaly records from three sources, severity filters and a live camera wall.";
+      else if (lower.includes('cosmos') || lower.includes('solar')) res = ">>> [AiTor]: Cosmos — embedded explorer with three sources: NASA Eyes, Sentry and Valhovey.";
+      else if (lower.includes('globe')) res = ">>> [AiTor]: Globe — tactical globe on Cesium and globe.gl, with a layer catalog by groups, altitude shells and system spheres.";
+      else if (lower.includes('market') || lower.includes('signal')) res = ">>> [AiTor]: Markets — eight sub-tabs: Alerts, Feed, Markets, Monitor, Movers, Portfolio, Predictions and Signals.";
+      else if (lower.includes('game') || lower.includes('arcade')) res = ">>> [AiTor]: Games — fifteen browser games, a reproducible daily challenge, a server season league and ecosystem GameFi.";
+      else if (/\b(hello|hi|hey)\b/.test(lower)) res = ">>> [AiTor]: Greetings, cosmic traveler! Type 'help' to see the six modules.";
       setTerminalHistory(prev => [...prev, { type: 'ai', text: res }]);
       setIsTyping(false);
     }, 600 + Math.random() * 400);
