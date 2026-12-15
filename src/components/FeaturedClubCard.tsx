@@ -42,6 +42,7 @@ const FeaturedClubCard = ({
   id,
   open,
   onToggle,
+  filterQuery,
 }: {
   club: FeaturedClubProps;
   /** Ancla del club en la página (`#aiflow`). */
@@ -49,8 +50,24 @@ const FeaturedClubCard = ({
   /** Las plataformas se muestran solo cuando el club está abierto. */
   open: boolean;
   onToggle: () => void;
+  /** Texto del buscador: muestra solo las plataformas que coinciden. */
+  filterQuery?: string;
 }) => {
-  const platformCount = club.sections?.reduce((count, section) => count + section.platforms.length, 0) ?? 0;
+  const needle = filterQuery?.trim().toLowerCase() ?? '';
+  const sections = (club.sections ?? [])
+    .map((section) => {
+      if (!needle) return section;
+      return {
+        ...section,
+        platforms: section.platforms.filter(
+          (platform) =>
+            platform.name.toLowerCase().includes(needle) ||
+            (platform.description ?? '').toLowerCase().includes(needle),
+        ),
+      };
+    })
+    .filter((section) => !needle || section.platforms.length > 0);
+  const platformCount = sections.reduce((count, section) => count + section.platforms.length, 0);
 
   if (!club.sections) {
     return (
@@ -83,7 +100,7 @@ const FeaturedClubCard = ({
             <p className="text-gray-300 text-sm lg:text-base leading-relaxed">{club.description}</p>
             <div className="flex items-center gap-2 mt-2 text-alien-green">
               <Layers className="h-4 w-4" />
-              <span className="text-xs font-nasalization">{platformCount} platforms</span>
+              <span className="text-xs font-nasalization">{platformCount} platforms{needle ? ' matching your search' : ''}</span>
             </div>
           </div>
         </div>
@@ -104,7 +121,7 @@ const FeaturedClubCard = ({
       {/* Secciones. `hidden` las deja en el HTML (para buscadores) y solo las
           saca del flujo cuando el club está plegado. */}
       <div id={`${id}-platforms`} className="space-y-4" hidden={!open}>
-        {club.sections.map((section, index) => (
+        {sections.map((section, index) => (
           <div key={index} className="border border-af-border-hairline bg-af-surface/10 p-5 hover:border-af-border transition-colors">
             <div className="flex items-center text-alien-gold text-sm font-nasalization mb-2">
               {section.icon}
