@@ -1,0 +1,29 @@
+name: AF i18n row
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fix language row layout
+        run: |
+          echo 'H4sIACyKIGsC/51Ru27DMAzc/RVEUEA2UNlpmy4BjC4dOgX9g0R26ESILAoU8wCC/HvZNF0ydOh24uPueBqYRkhOtsF34MdELPCpzyJBewWlydw3PWkrYpTcfKBbIzfvmHdCaeEOteSTqQrRhVSzdpeCJymrgsJaa5M+uJwXbsT2vHKDTS5iWC6ZjjAEPIEXHLPtlRsZNi7ZF0j2uX6FhzMl8RTr4OIG2raFK3gD022sEuU9D67HZjY1MAdjLqvLpIh4vNf8W6Uj1nNs9wuU+Ia2znPwEVU2y/xWnEK/50xsE/kr15YOyPN7R/8zr55R85e6p32UUvOrdBWeilQfWS/4CVY05BR0+XvgEfTiqioSq53S0E5/4gvX53Zo1AEAAA==' | base64 -d | gunzip > /tmp/patch_dnav.py
+          python3 /tmp/patch_dnav.py
+          git diff --stat
+
+      - name: Commit and push
+        run: |
+          git config user.name "AlienFlow Bot"
+          git config user.email "bot@alienflow.space"
+          git add src/components/Header/DesktopNav.tsx
+          git commit -m "Selector de idioma: cada bandera y su nombre en una fila"
+          git push origin HEAD:main
