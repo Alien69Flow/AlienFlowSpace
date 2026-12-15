@@ -32,6 +32,17 @@ const Layout: React.FC = () => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
+  // Los enlaces internos no llevan prefijo de idioma: si la URL lo pierde al
+  // navegar, se le vuelve a poner para que /fr/academy siga siendo /fr/academy.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const { pathname, search, hash } = window.location;
+    const target = lang === 'en' ? path : `/${lang}${path === '/' ? '' : path}`;
+    if (target !== pathname) {
+      window.history.replaceState(null, '', `${target}${search}${hash}`);
+    }
+  }, [lang, location.pathname, path]);
+
   // One pair of delegated listeners gives every link, pill, button and card its
   // hover/click cue — components stay untouched.
   useEffect(() => attachGlobalSfx(), []);
