@@ -79,7 +79,7 @@ export const aiFlow: Platform[] = [
   { name: 'GitHub Copilot', url: 'https://github.com/features/copilot', domain: 'github.com', logo: '/copilot-logo.svg', description: 'AI code completion tool' },
   { name: 'Gemini AI', url: 'https://gemini.google.com', domain: 'gemini.google.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google_Gemini_icon_2025.svg', description: 'AI assistant by Google' },
   { name: 'Grok', url: 'https://grok.com/', domain: 'grok.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grok_logo_without_text.svg', description: 'AI by xAI' },
-  { name: 'Hugging Face', url: 'https://huggingface.co/', domain: 'huggingface.co', description: 'Open AI models hub' },
+  { name: 'Hugging Face', url: 'https://huggingface.co/', domain: 'huggingface.co', description: 'Open AI models hub', dark: true },
   { name: 'Leonardo AI', url: 'https://leonardo.ai/', domain: 'leonardo.ai', description: 'AI art and image generation' },
   { name: 'Lovable', url: 'https://lovable.dev/invite/VPTZ5JI', domain: 'lovable.dev', description: 'AI app builder platform' },
   { name: 'Manus', url: 'https://manus.im/', domain: 'manus.im', description: 'Autonomous AI agent' },
