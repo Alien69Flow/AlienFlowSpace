@@ -10,7 +10,7 @@ partners.write_text(text.replace(old, new), encoding='utf-8')
 logo = Path('src/components/PartnerLogo.tsx')
 text = logo.read_text(encoding='utf-8')
 old = '<span aria-hidden="true" className="text-[11px] font-nasalization tracking-widest text-neutral-800">'
-new = '<span aria-hidden="true" className={`text-[11px] font-nasalization tracking-widest ${dark ? 'text-white/90' : 'text-neutral-800'}`}>'
+new = """<span aria-hidden="true" className={`text-[11px] font-nasalization tracking-widest ${dark ? 'text-white/90' : 'text-neutral-800'}`}>"""
 assert text.count(old) == 1, text.count(old)
 logo.write_text(text.replace(old, new), encoding='utf-8')
 
