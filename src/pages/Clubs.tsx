@@ -52,8 +52,8 @@ const Clubs: React.FC = () => {
   // Un club plegado ocupa una tarjeta en vez de cuatro secciones con sus
   // plataformas, así la página se puede recorrer y el índice sirve de algo.
   const [openClubs, setOpenClubs] = React.useState<Record<string, boolean>>({});
-  const toggleClub = React.useCallback((id: string) => {
-    setOpenClubs((current) => ({ ...current, [id]: !current[id] }));
+  const toggleClub = React.useCallback((id: string, open: boolean) => {
+    setOpenClubs((current) => ({ ...current, [id]: !open }));
   }, []);
   const openClub = React.useCallback((id: string) => {
     setOpenClubs((current) => (current[id] ? current : { ...current, [id]: true }));
@@ -207,14 +207,42 @@ const Clubs: React.FC = () => {
     return () => window.removeEventListener('hashchange', openFromHash);
   }, [openClub]);
 
-  const filteredFeatured = sortedFeatured.filter(c => {
-    const matchesSearch = !searchQuery || c.name.toLowerCase().includes(searchQuery.toLowerCase()) || c.description.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCat = !activeCategory || c.category === activeCategory;
-    return matchesSearch && matchesCat;
-  });
+  const query = searchQuery.trim().toLowerCase();
+
+  /** Un club entra si coincide su nombre/descripción o el de una de sus plataformas. */
+  const platformMatches = (club: { sections?: { platforms: { name: string; description?: string }[] }[] }) =>
+    query && club.sections
+      ? club.sections.reduce(
+          (count, section) =>
+            count +
+            section.platforms.filter(
+              (platform) =>
+                platform.name.toLowerCase().includes(query) ||
+                (platform.description ?? '').toLowerCase().includes(query),
+            ).length,
+          0,
+        )
+      : 0;
+
+  const filteredFeatured = sortedFeatured
+    .map((club) => {
+      const textMatch =
+        !query ||
+        club.name.toLowerCase().includes(query) ||
+        club.description.toLowerCase().includes(query);
+      const matches = platformMatches(club);
+      return {
+        club,
+        // Con texto en el buscador, si solo coinciden plataformas se abre el club
+        // y se muestran solo esas plataformas.
+        onlyPlatforms: Boolean(query) && !textMatch && matches > 0,
+        visible: (textMatch || matches > 0) && (!activeCategory || club.category === activeCategory),
+      };
+    })
+    .filter((entry) => entry.visible);
 
   const filteredOther = otherClubs.filter(c => {
-    const matchesSearch = !searchQuery || c.name.toLowerCase().includes(searchQuery.toLowerCase()) || c.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = !query || c.name.toLowerCase().includes(query) || c.description.toLowerCase().includes(query);
     const matchesCat = !activeCategory || c.category === activeCategory;
     return matchesSearch && matchesCat;
   });
@@ -248,7 +276,7 @@ const Clubs: React.FC = () => {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-alien-gold/50" />
               <input
                 type="text"
-                placeholder="Search clubs..."
+                placeholder="Search clubs or platforms..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-11 pr-5 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
@@ -283,15 +311,17 @@ const Clubs: React.FC = () => {
                 Featured Clubs
               </h2>
               <div className="space-y-6">
-                {filteredFeatured.map((club) => {
+                {filteredFeatured.map(({ club, onlyPlatforms }) => {
                   const id = clubAnchorId(club.name);
+                  const open = openClubs[id] ?? onlyPlatforms;
                   return (
                     <FeaturedClubCard
                       key={id}
                       club={club}
                       id={id}
-                      open={Boolean(openClubs[id])}
-                      onToggle={() => toggleClub(id)}
+                      open={open}
+                      onToggle={() => toggleClub(id, open)}
+                      filterQuery={onlyPlatforms ? query : ''}
                     />
                   );
                 })}
