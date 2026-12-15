@@ -114,7 +114,7 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
           ))}
 
           <p className="af-menu-label af-sheet__label">{t('menu.language')}</p>
-          <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('menu.selectLanguage')}>
+          <div className="af-sheet__lang grid grid-cols-2 gap-2" role="group" aria-label={t('menu.selectLanguage')}>
             {LANGUAGES.map((option) => {
               const active = option.lang === lang;
               return (
@@ -126,6 +126,8 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
                     close();
                   }}
                   aria-pressed={active}
+                  aria-label={option.name}
+                  title={option.name}
                   className={`flex items-center gap-2.5 border p-2 transition-colors ${
                     active
                       ? 'border-alien-green/60 bg-alien-green/10'
@@ -139,7 +141,7 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
                     width={20}
                     height={14}
                   />
-                  <span className="text-[11px] text-alien-gold uppercase flex-1 text-left">{option.name}</span>
+                  <span className="af-sheet__lang-name text-[11px] text-alien-gold uppercase flex-1 text-left">{option.name}</span>
                   {active && <Check size={13} className="text-alien-green shrink-0" aria-hidden="true" />}
                 </button>
               );
