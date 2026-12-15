@@ -50,12 +50,12 @@ const courseData = (lang: SupportedLang) => ({
   name: 'AlienFlowSpace Academy',
   url: `${SITE_URL}/academy`,
   description: lang === 'es'
-    ? 'Academia descentralizada con 142 plataformas asociadas. Aprende blockchain, DeFi, IA, permacultura y sostenibilidad.'
+    ? 'Academia descentralizada con 143 plataformas asociadas. Aprende blockchain, DeFi, IA, permacultura y sostenibilidad.'
     : lang === 'pt'
-      ? 'Academia descentralizada com 142 plataformas parceiras. Aprenda blockchain, DeFi, IA, permacultura e sustentabilidade.'
+      ? 'Academia descentralizada com 143 plataformas parceiras. Aprenda blockchain, DeFi, IA, permacultura e sustentabilidade.'
       : lang === 'fr'
-        ? 'Academie decentralisee avec 142 plateformes partenaires. Apprenez blockchain, DeFi, IA, permaculture et durabilite.'
-        : 'Decentralized learning academy with 142 partner platforms. Master blockchain, DeFi, AI, permaculture and sustainability.',
+        ? 'Academie decentralisee avec 143 plateformes partenaires. Apprenez blockchain, DeFi, IA, permaculture et durabilite.'
+        : 'Decentralized learning academy with 143 partner platforms. Master blockchain, DeFi, AI, permaculture and sustainability.',
   parentOrganization: {
     '@type': 'Organization',
     name: 'AlienFlowSpace DAO',

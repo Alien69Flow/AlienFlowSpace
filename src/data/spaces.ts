@@ -22,11 +22,11 @@ export const spaces: SpaceInfo[] = [
     id: 'academy',
     title: 'Academy',
     verb: 'LEARN',
-    short: 'Master blockchain, DeFi and sustainability with 142 learning platforms',
+    short: 'Master blockchain, DeFi and sustainability with 143 learning platforms',
     long: 'Unlock cosmic knowledge through comprehensive educational resources, courses, and tutorials in blockchain, finance, and sustainability.',
     icon: '/lovable-uploads/AcademyLogo.png',
     link: '/academy',
-    partners: 142,
+    partners: 143,
   },
   {
     id: 'clubs',

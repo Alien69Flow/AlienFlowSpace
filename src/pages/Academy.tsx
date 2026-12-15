@@ -84,7 +84,7 @@ const partnerCategories: PartnerCategory[] = [
   },
   {
     label: 'SPACEFLOW',
-    partners: spaceFlow.filter((p) => p.name !== 'NASA Eyes'),
+    partners: spaceFlow,
   },
 ];
 

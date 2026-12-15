@@ -61,7 +61,7 @@ const Clubs: React.FC = () => {
 
   const featuredClubs = [
     {
-      name: 'Δ Academy', description: 'Decentralized learning platform covering digital economy, blockchain, unified physics and conscious living with courses, certifications and 142 global education partners.',
+      name: 'Δ Academy', description: 'Decentralized learning platform covering digital economy, blockchain, unified physics and conscious living with courses, certifications and 143 global education partners.',
       icon: <GraduationCap className="h-6 w-6 text-alien-gold" />, category: 'Academy', categoryColor: '', bgColor: '',
       sections: [{ title: 'Education Partners', description: 'Universities, open courseware and online learning platforms powering the Academy curriculum', icon: <GraduationCap className="h-4 w-4" />, color: '', platforms: academyPartners }]
     },

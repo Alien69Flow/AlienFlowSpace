@@ -78,7 +78,7 @@ const Contact: React.FC = () => {
       let res = ">>> [AiTor]: I can help with that. Try: help, dao, academy, clubs, conetworking, tokenomics, roadmap, newsletter, nft, tesla, contact";
       if (lower.includes('help')) res = ">>> [AiTor]: Available topics: help, dao, academy, clubs, conetworking, tokenomics, roadmap, newsletter, nft, tesla, 369, contact, wallet, eco";
       else if (lower.includes('dao')) res = ">>> [AiTor]: AlienFlowSpace DAO — decentralized governance powered by Aragon. Token holders create proposals, vote, and shape the ecosystem. Every voice matters.";
-      else if (lower.includes('academy') || lower.includes('learn') || lower.includes('course')) res = ">>> [AiTor]: Academy has 142 learning platforms — edX, Hotmart, SkillShare, MasterClass, UNED and more. Blockchain, DeFi, sustainability courses available.";
+      else if (lower.includes('academy') || lower.includes('learn') || lower.includes('course')) res = ">>> [AiTor]: Academy has 143 learning platforms — edX, Hotmart, SkillShare, MasterClass, UNED and more. Blockchain, DeFi, sustainability courses available.";
       else if (lower.includes('club')) res = ">>> [AiTor]: Clubs are specialized communities — crypto, gaming, music, and more. 18+ partner communities to find your tribe.";
       else if (lower.includes('conetwork') || lower.includes('network') || lower.includes('collaborate')) res = ">>> [AiTor]: CoNetWorKing connects you with 80+ aligned people and projects. Find co-founders, freelancers, and strategic partners.";
       else if (lower.includes('tokenomics') || lower.includes('token') || lower.includes('economy')) res = ">>> [AiTor]: Tokenomics designed for sustainability — community rewards, DAO governance rights, ecosystem utility. Full docs on GitBook.";
