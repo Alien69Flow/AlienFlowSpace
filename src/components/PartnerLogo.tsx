@@ -22,6 +22,8 @@ export interface PartnerLogoProps {
   url?: string;
   /** Tamaño y márgenes de la pastilla. */
   className?: string;
+  /** Logo claro sobre fondo transparente: usa pastilla oscura. */
+  dark?: boolean;
 }
 
 const initials = (name: string): string =>
@@ -46,14 +48,16 @@ const faviconFor = (url?: string): string | null => {
   }
 };
 
-const PartnerLogo: React.FC<PartnerLogoProps> = ({ name, logo, url, className = 'w-10 h-10' }) => {
+const PartnerLogo: React.FC<PartnerLogoProps> = ({ name, logo, url, className = 'w-10 h-10', dark = false }) => {
   const sources = [logo, faviconFor(url)].filter((source): source is string => Boolean(source));
   const [attempt, setAttempt] = useState(0);
   const src = sources[attempt];
 
   return (
     <span
-      className={`${className} flex-shrink-0 flex items-center justify-center bg-white/90 p-1.5 overflow-hidden`}
+      className={`${className} flex-shrink-0 flex items-center justify-center p-1.5 overflow-hidden ${
+        dark ? 'bg-neutral-900 ring-1 ring-white/15' : 'bg-white/90'
+      }`}
     >
       {src ? (
         <img

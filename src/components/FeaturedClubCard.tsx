@@ -18,6 +18,7 @@ interface PlatformLink {
   url?: string;
   logo?: string;
   description?: string;
+  dark?: boolean;
 }
 interface ClubSection {
   title: string;
@@ -140,6 +141,7 @@ const FeaturedClubCard = ({
                       logo={platform.logo}
                       url={platform.url}
                       className="w-11 h-11 mb-3"
+                      dark={platform.dark}
                     />
                     <h4 className="text-alien-gold font-semibold text-sm mb-1 line-clamp-1">{platform.name}</h4>
                     <p className="text-gray-400 text-xs line-clamp-2 leading-relaxed min-h-[2.5rem]">
