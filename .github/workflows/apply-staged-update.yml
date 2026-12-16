@@ -1,0 +1,28 @@
+name: Apply staged toaster
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.event.head_commit.message == 'Stage toaster workflow'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download and verify staged files
+        run: |
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/toaster.tar.gz "https://tmpfiles.org/dl/1797440609.3bbf6070b8b62345/wMAj2tOAspFL/af-toaster.tar.gz"
+          echo "4d99fc66f0e865c587e869ca95caf41d99204c36826790e23a7012abf854a1a4  /tmp/toaster.tar.gz" | sha256sum -c -
+      - name: Apply, commit and push
+        run: |
+          tar -xzf /tmp/toaster.tar.gz -C .
+          git config user.name "Alien69Flow"
+          git config user.email "contact@alienflow.space"
+          git add src/components/Layout.tsx
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Mount the toast area so contact feedback is visible"
+          git push
