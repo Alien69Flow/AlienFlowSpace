@@ -9,7 +9,7 @@ import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import ClubIndex from '@/components/ClubIndex';
-import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
+import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
 
 type ClubProps = {
   name: string;
@@ -205,12 +205,7 @@ const Clubs: React.FC = () => {
   // club y lo deja a la vista. Solo lee el hash: no repite scroll en cada render.
   React.useEffect(() => {
     const openFromHash = () => {
-      const id = window.location.hash.replace('#', '');
-      if (!id || !document.getElementById(id)) return;
-      openClub(id);
-      requestAnimationFrame(() => {
-        scrollToClubTitle(id);
-      });
+      jumpToClubFromHash(openClub);
     };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);

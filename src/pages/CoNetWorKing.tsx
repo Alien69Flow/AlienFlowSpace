@@ -9,7 +9,7 @@ import AlienButton from '@/components/alien/AlienButton';
 import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, rwaFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
-import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
+import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
 import { hostLabel, isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
 import { trackEvent } from '@/lib/analytics';
 
@@ -29,8 +29,7 @@ const CoNetWorKing: React.FC = () => {
   // justo debajo de la barra del índice, igual que al pulsar el índice.
   useEffect(() => {
     const jumpToHash = () => {
-      const id = window.location.hash.replace('#', '');
-      if (id) requestAnimationFrame(() => scrollToClubTitle(id));
+      jumpToClubFromHash();
     };
     jumpToHash();
     window.addEventListener('hashchange', jumpToHash);

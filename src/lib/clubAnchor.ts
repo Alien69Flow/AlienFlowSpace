@@ -68,6 +68,19 @@ export const jumpToClubById = (id: string, onOpen?: (id: string) => void): void 
   );
 };
 
+/**
+ * Salta al club que indica el hash actual, si existe en la página. Se usa al
+ * cargar la página y en `hashchange`; `onOpen` permite abrir la tarjeta antes
+ * de medirla (Clubs).
+ */
+export const jumpToClubFromHash = (onOpen?: (id: string) => void): boolean => {
+  const id = window.location.hash.replace(/^#/, '');
+  if (!id || !document.getElementById(id)) return false;
+  onOpen?.(id);
+  requestAnimationFrame(() => scrollToClubTitle(id));
+  return true;
+};
+
 /** Salto desde un enlace del índice: anula la navegación nativa y salta al club. */
 export const jumpToClub = (
   event: { preventDefault: () => void },
