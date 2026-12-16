@@ -7,6 +7,7 @@ import CookieConsent from './CookieConsent';
 import ScrollToTop from './ScrollToTop';
 import ScrollProgress from './ScrollProgress';
 import AIChatbot from './AIChatbot';
+import { Toaster } from 'sonner';
 import GlobalSearch from './GlobalSearch';
 import ErrorBoundary from './ErrorBoundary';
 import { showsPriceTicker } from '@/lib/priceTicker';
@@ -181,6 +182,7 @@ const Layout: React.FC = () => {
       <ScrollToTop />
       <GlobalSearch />
       <AIChatbot />
+      <Toaster theme="dark" position="bottom-center" richColors closeButton />
     </div>
   );
 };
