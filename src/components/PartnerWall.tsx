@@ -229,6 +229,11 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
       if (match && match.partners.length > 0) {
         setActiveCategory(match.label);
         setOpenCategories((current) => ({ ...current, [match.label]: true }));
+        // El filtro quita las demás categorías y cambia la altura de la página:
+        // se vuelve a medir el título cuando el DOM ya está filtrado.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => scrollToClubTitle(id)),
+        );
       }
     };
     openFromHash();
