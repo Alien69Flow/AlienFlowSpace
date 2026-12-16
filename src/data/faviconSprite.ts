@@ -224,6 +224,7 @@ export const FAVICON_SPRITE_ORDER = [
   'tokeny.com',
   'torproject.org',
   'toucan.earth',
+  'tradingview.com',
   'treasure.lol',
   'tree-nation.com',
   'trezor.io',

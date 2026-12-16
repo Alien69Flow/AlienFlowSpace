@@ -198,6 +198,7 @@ export const dataFlow: Platform[] = [
   { name: 'Messari', url: 'https://app.blockworks.com/', domain: 'app.blockworks.com', description: 'Crypto research and data' },
   { name: 'Mempool', url: 'https://mempool.space/', domain: 'mempool.space', description: 'Bitcoin blockchain explorer' },
   { name: 'Santiment', url: 'https://santiment.net/', domain: 'santiment.net', description: 'On-chain and social metrics' },
+  { name: 'TradingView', url: 'https://www.tradingview.com/', domain: 'tradingview.com', description: 'Market charts, indicators and trading analysis' },
 ];
 
 /* ------------------------------------------------------------------ Eco flow */

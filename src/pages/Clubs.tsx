@@ -10,6 +10,7 @@ import AlienButton from '@/components/alien/AlienButton';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import ClubIndex from '@/components/ClubIndex';
 import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
+import { countPlatformMatches, matchesQuery } from '@/lib/clubSearch';
 
 type ClubProps = {
   name: string;
@@ -212,49 +213,54 @@ const Clubs: React.FC = () => {
     return () => window.removeEventListener('hashchange', openFromHash);
   }, [openClub]);
 
-  const query = searchQuery.trim().toLowerCase();
+  const query = searchQuery.trim();
 
-  /** Un club entra si coincide su nombre/descripción o el de una de sus plataformas. */
-  const platformMatches = (club: { sections?: { platforms: { name: string; description?: string }[] }[] }) =>
-    query && club.sections
-      ? club.sections.reduce(
-          (count, section) =>
-            count +
-            section.platforms.filter(
-              (platform) =>
-                platform.name.toLowerCase().includes(query) ||
-                (platform.description ?? '').toLowerCase().includes(query),
-            ).length,
-          0,
-        )
-      : 0;
+  // Si la búsqueda coincide con un socio, el club se abre aunque antes se
+  // hubiera cerrado (por ejemplo con Close all): se limpia su estado manual
+  // para que vuelva a mandar la coincidencia actual.
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    if (!value.trim()) return;
+    setOpenClubs((current) => {
+      let changed = false;
+      const next = { ...current };
+      for (const club of featuredClubs) {
+        if (countPlatformMatches(club, value) > 0) {
+          const id = clubAnchorId(club.name);
+          if (id in next) {
+            delete next[id];
+            changed = true;
+          }
+        }
+      }
+      return changed ? next : current;
+    });
+  };
 
   const filteredFeatured = sortedFeatured
     .map((club) => {
-      const textMatch =
-        !query ||
-        club.name.toLowerCase().includes(query) ||
-        club.description.toLowerCase().includes(query);
-      const matches = platformMatches(club);
+      const textMatch = !query || matchesQuery(query, club.name, club.description);
+      const matches = countPlatformMatches(club, query);
       return {
         club,
-        // Con texto en el buscador, si solo coinciden plataformas se abre el club
-        // y se muestran solo esas plataformas.
+        // Con texto en el buscador, si solo coinciden socios se muestran solo
+        // esos socios; el club se abre siempre que coincida alguno.
         onlyPlatforms: Boolean(query) && !textMatch && matches > 0,
+        partnerMatch: Boolean(query) && matches > 0,
         visible: (textMatch || matches > 0) && (!activeCategory || club.category === activeCategory),
       };
     })
     .filter((entry) => entry.visible);
 
   const filteredOther = otherClubs.filter(c => {
-    const matchesSearch = !query || c.name.toLowerCase().includes(query) || c.description.toLowerCase().includes(query);
+    const matchesText = !query || matchesQuery(query, c.name, c.description);
     const matchesCat = !activeCategory || c.category === activeCategory;
-    return matchesSearch && matchesCat;
+    return matchesText && matchesCat;
   });
 
-  const visibleClubs = filteredFeatured.map(({ club, onlyPlatforms }) => ({
+  const visibleClubs = filteredFeatured.map(({ club, partnerMatch }) => ({
     id: clubAnchorId(club.name),
-    open: openClubs[clubAnchorId(club.name)] ?? onlyPlatforms,
+    open: openClubs[clubAnchorId(club.name)] ?? partnerMatch,
   }));
   const allVisibleOpen = visibleClubs.length > 0 && visibleClubs.every((club) => club.open);
 
@@ -302,7 +308,7 @@ const Clubs: React.FC = () => {
                   placeholder="Search clubs..."
                   aria-label="Search clubs or platforms"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => handleSearchChange(e.target.value)}
                   className="w-full pl-11 pr-5 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
                   style={{ borderRadius: 0 }}
                 />
@@ -350,9 +356,9 @@ const Clubs: React.FC = () => {
                 Featured Clubs
               </h2>
               <div className="space-y-6">
-                {filteredFeatured.map(({ club, onlyPlatforms }) => {
+                {filteredFeatured.map(({ club, onlyPlatforms, partnerMatch }) => {
                   const id = clubAnchorId(club.name);
-                  const open = openClubs[id] ?? onlyPlatforms;
+                  const open = openClubs[id] ?? partnerMatch;
                   return (
                     <FeaturedClubCard
                       key={id}

@@ -8,6 +8,7 @@ import PartnerLogo from '@/components/PartnerLogo';
 import { spotlightMove } from '@/lib/spotlight';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
+import { platformMatches } from '@/lib/clubSearch';
 
 // Clubs are run inside the community; the Telegram channel is where "joining" happens today.
 export const CLUB_JOIN_URL = 'https://t.me/AlienFlow';
@@ -55,17 +56,13 @@ const FeaturedClubCard = ({
   /** Texto del buscador: muestra solo las plataformas que coinciden. */
   filterQuery?: string;
 }) => {
-  const needle = filterQuery?.trim().toLowerCase() ?? '';
+  const needle = filterQuery?.trim() ?? '';
   const sections = (club.sections ?? [])
     .map((section) => {
       if (!needle) return section;
       return {
         ...section,
-        platforms: section.platforms.filter(
-          (platform) =>
-            platform.name.toLowerCase().includes(needle) ||
-            (platform.description ?? '').toLowerCase().includes(needle),
-        ),
+        platforms: section.platforms.filter((platform) => platformMatches(platform, needle)),
       };
     })
     .filter((section) => !needle || section.platforms.length > 0);
