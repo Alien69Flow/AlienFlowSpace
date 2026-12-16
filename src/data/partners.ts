@@ -146,7 +146,7 @@ export const coldWallets: Platform[] = [
 export const hotWallets: Platform[] = [
   { name: 'Atomic Wallet', url: 'https://atomicwallet.io/', domain: 'atomicwallet.io', logo: '/lovable-uploads/Clubs/AtomicWallet.svg', description: 'Non-custodial multi-chain wallet' },
   { name: 'Base', url: 'https://www.base.org/', domain: 'base.org', description: 'Coinbase L2 for low-cost transactions' },
-  { name: 'Bitget Wallet', url: 'https://newshare.bwb.global/es_es/referralLanding?inviteCode=cmR3qk&utm_source=newInviteRebate&type=card', domain: 'newshare.bwb.global', description: 'Multi-chain DeFi wallet' },
+  { name: 'Bitget Wallet', url: 'https://newshare.bwb.global/es_es/referralLanding?inviteCode=cmR3qk&utm_source=newInviteRebate&type=card', domain: 'newshare.bwb.global', logo: 'https://www.google.com/s2/favicons?sz=128&domain=web3.bitget.com', description: 'Multi-chain DeFi wallet' },
   { name: 'Crypto Onchain', url: 'https://crypto.com/onchain', domain: 'crypto.com', description: 'Crypto.com self-custody wallet' },
   { name: 'Exodus', url: 'https://www.exodus.com/', domain: 'exodus.com', logo: '/lovable-uploads/Clubs/Exodus.svg', description: 'Beautiful desktop and mobile wallet' },
   { name: 'Kraken Wallet', url: 'https://www.kraken.com/wallet', domain: 'kraken.com', description: 'Self-custody with DeFi access' },
