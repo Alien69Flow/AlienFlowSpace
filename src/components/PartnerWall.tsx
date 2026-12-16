@@ -155,8 +155,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     partner.name.toLowerCase().includes(term) ||
     (partner.description ?? '').toLowerCase().includes(term);
 
-  const visible = categories
-    .filter((category) => collapsible || !activeCategory || category.label === activeCategory)
+  const searched = categories
     .map((category) => ({
       ...category,
       partners: category.partners
@@ -164,6 +163,22 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
         .sort((a, b) => a.name.localeCompare(b.name)),
     }))
     .filter((category) => category.partners.length > 0);
+  const searchedLabels = new Set(searched.map((category) => category.label));
+
+  // El índice y el filtro son la misma fila: al elegir una categoría se filtra
+  // el muro y se salta a su sección. En CoNetWorKing solo se pintan píldoras
+  // de categorías con socios que pasan el filtro actual, para que ninguna
+  // apunte a una sección oculta.
+  const visible = searched.filter(
+    (category) => !activeCategory || category.label === activeCategory,
+  );
+  const pillCategories = collapsible
+    ? categories.filter(
+        (category) =>
+          category.partners.length > 0 &&
+          (category.label === activeCategory || searchedLabels.has(category.label)),
+      )
+    : categories;
 
   const shown = visible.reduce((count, category) => count + category.partners.length, 0);
 
@@ -171,6 +186,9 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     setQuery('');
     setActiveCategory(null);
     setOpenCategories({});
+    if (page === 'conetworking' && window.location.hash) {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    }
   };
 
   // Con las secciones plegadas, el buscador abre las categorías que tienen
@@ -182,6 +200,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   };
 
   const openCategory = (label: string) => {
+    setActiveCategory(label);
     setOpenCategories((current) => ({ ...current, [label]: true }));
     const id = clubAnchorId(label);
     window.history.pushState(null, '', `#${id}`);
@@ -197,14 +216,20 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     }
   };
 
-  // Llegar con #categoria abre esa sección, aunque venga cerrada.
+  // Llegar con #categoria filtra el muro a esa categoría y abre su sección.
   React.useEffect(() => {
     if (!collapsible) return;
     const openFromHash = () => {
       const id = window.location.hash.replace('#', '');
-      if (!id) return;
+      if (!id) {
+        setActiveCategory(null);
+        return;
+      }
       const match = categoriesRef.current.find((category) => clubAnchorId(category.label) === id);
-      if (match) setOpenCategories((current) => ({ ...current, [match.label]: true }));
+      if (match && match.partners.length > 0) {
+        setActiveCategory(match.label);
+        setOpenCategories((current) => ({ ...current, [match.label]: true }));
+      }
     };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
@@ -271,28 +296,32 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
             onClick={(event) => {
               revealChip(event.currentTarget);
               if (collapsible) {
+                setActiveCategory(null);
                 closeAllCategories();
                 return;
               }
               setActiveCategory(null);
               clearCategoryHash();
             }}
-            aria-pressed={collapsible ? undefined : activeCategory === null}
+            aria-pressed={activeCategory === null}
             className={`af-pill !text-[11px] !py-1.5 !px-3 shrink-0 transition-all ${
-              (collapsible ? Object.keys(openCategories).length === 0 : activeCategory === null)
-                ? 'af-pill-primary'
-                : 'af-pill-outline'
+              activeCategory === null ? 'af-pill-primary' : 'af-pill-outline'
             }`}
           >
             All
           </button>
-          {categories.map((category) => (
+          {pillCategories.map((category) => (
             <button
               key={category.label}
               type="button"
               onClick={(event) => {
                 revealChip(event.currentTarget);
                 if (collapsible) {
+                  if (activeCategory === category.label) {
+                    setActiveCategory(null);
+                    clearCategoryHash();
+                    return;
+                  }
                   openCategory(category.label);
                   return;
                 }
@@ -301,13 +330,9 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                 if (next) jumpToCategory(next);
                 else clearCategoryHash();
               }}
-              aria-pressed={collapsible ? undefined : activeCategory === category.label}
-              aria-expanded={collapsible ? isOpen(category.label) : undefined}
-              aria-controls={collapsible ? `${clubAnchorId(category.label)}-partners` : undefined}
+              aria-pressed={activeCategory === category.label}
               className={`af-pill !text-[11px] !py-1.5 !px-3 shrink-0 transition-all ${
-                (collapsible ? isOpen(category.label) : activeCategory === category.label)
-                  ? 'af-pill-primary'
-                  : 'af-pill-outline'
+                activeCategory === category.label ? 'af-pill-primary' : 'af-pill-outline'
               }`}
             >
               {category.label}
@@ -328,7 +353,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
 
         <p className="text-[11px] text-af-text-muted tabular-nums" role="status" aria-live="polite">
           {shown} of {total} partners
-          {!collapsible && activeCategory ? ` in ${activeCategory}` : ''}
+          {activeCategory ? ` in ${activeCategory}` : ''}
           {term ? ` matching “${query.trim()}”` : ''}
         </p>
       </div>
