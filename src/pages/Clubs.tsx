@@ -299,7 +299,8 @@ const Clubs: React.FC = () => {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-alien-gold/50" />
                 <input
                   type="text"
-                  placeholder="Search clubs or platforms..."
+                  placeholder="Search clubs..."
+                  aria-label="Search clubs or platforms"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-11 pr-5 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
@@ -311,7 +312,7 @@ const Clubs: React.FC = () => {
                 onClick={toggleAllClubs}
                 disabled={visibleClubs.length === 0}
                 aria-label={allVisibleOpen ? 'Close all visible clubs' : 'Open all visible clubs'}
-                className="af-pill af-pill-outline inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap !px-3 !py-3 !text-[11px] disabled:cursor-not-allowed disabled:opacity-40"
+                className="af-pill af-pill-outline inline-flex min-w-[7.75rem] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap !px-3 !py-3 !text-[11px] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {allVisibleOpen ? (
                   <ChevronsUp className="h-4 w-4" aria-hidden="true" />
