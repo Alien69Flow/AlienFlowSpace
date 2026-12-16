@@ -166,3 +166,21 @@ test('periodic link check covers partners.ts and alerts on failures', () => {
   assert.match(script, /link-check-failures\.md/);
   assert.match(script, /process\.exitCode = 1/);
 });
+
+test('CoNetWorKing shows live market data without the blocked CoinMarketCap widget', () => {
+  const page = read('src/pages/CoNetWorKing.tsx');
+  assert.doesNotMatch(page, /files\.coinmarketcap\.com/);
+  assert.doesNotMatch(page, /coinmarketcap-currency-widget/);
+  assert.match(page, /<MarketDashboard \/>/);
+  assert.ok(!page.includes('<main'), 'CoNetWorKing must not nest a second <main> inside the layout main');
+  const dashboard = read('src/components/MarketDashboard.tsx');
+  assert.match(dashboard, /loadMarketSnapshot/);
+  assert.match(dashboard, /aria-label="Refresh market data"/);
+  assert.match(dashboard, /FearGreedGauge/);
+  const data = read('src/lib/marketData.ts');
+  assert.match(data, /api\.coingecko\.com/);
+  assert.match(data, /api\.alternative\.me/);
+  assert.match(data, /api\.gold-api\.com/);
+  assert.match(data, /open\.er-api\.com/);
+  assert.match(data, /api\.coinlore\.net/);
+});

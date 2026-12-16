@@ -3,6 +3,7 @@ import { Network, TrendingUp, Shield, Coins, Sprout, Pickaxe, Layers, Dna, Flask
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import DAODashboard from '@/components/DAODashboard';
+import MarketDashboard from '@/components/MarketDashboard';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumFlow, rwaFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
@@ -24,15 +25,6 @@ const ServiceCard = ({ service, index }: { service: ServiceProps; index: number 
 );
 
 const CoNetWorKing: React.FC = () => {
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.type = 'text/javascript';
-    script.src = 'https://files.coinmarketcap.com/static/widget/currency.js';
-    script.async = true;
-    document.head.appendChild(script);
-    return () => { if (document.head.contains(script)) document.head.removeChild(script); };
-  }, []);
-
   // Llegar con #categoria (enlace compartido, botón atrás) deja el título
   // justo debajo de la barra del índice, igual que al pulsar el índice.
   useEffect(() => {
@@ -143,7 +135,7 @@ const CoNetWorKing: React.FC = () => {
 
   return (
     <div className="min-h-screen pb-16">
-      <main className="container mx-auto px-4 pt-12 relative z-10">
+      <div className="container mx-auto px-4 pt-12 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Hero */}
           <div className="text-center mb-12">
@@ -158,31 +150,7 @@ const CoNetWorKing: React.FC = () => {
             <p className="text-xl text-alien-gold max-w-3xl mx-auto leading-relaxed">Connect with the future of decentralized finance through our comprehensive suite of blockchain services</p>
           </div>
 
-          {/* Bitcoin & Market Data */}
-          <div className="mb-12">
-            <div className="border border-af-border bg-af-surface/20 p-6 md:p-8">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 space-y-4">
-                  <div className="flex items-center gap-3 mb-4 pb-4 border-b border-af-border-hairline">
-                    <div className="p-2 border border-af-border"><Coins className="h-6 w-6 text-alien-gold" /></div>
-                    <h3 className="font-nasalization text-base text-alien-green">Bitcoin Rank Real-Time Price | Market Cap & Volume</h3>
-                  </div>
-                  <div className="border border-af-border-hairline p-4">
-                    <div className="coinmarketcap-currency-widget" data-currencyid="1" data-base="USD" data-secondary="BTC" data-ticker="true" data-rank="true" data-marketcap="true" data-volume="true" data-statsticker="true" data-stats="USD" />
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3 mb-4 pb-4 border-b border-af-border-hairline">
-                    <div className="p-2 border border-af-border"><TrendingUp className="h-6 w-6 text-alien-green" /></div>
-                    <h3 className="font-nasalization text-base text-alien-green">Market Sentiment</h3>
-                  </div>
-                  <div className="border border-af-border-hairline p-3">
-                    <img src="https://alternative.me/crypto/fear-and-greed-index.png" alt="Latest Crypto Fear & Greed Index" className="w-full" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <MarketDashboard />
 
           {/* Network Stats */}
           <div className="mb-12">
@@ -380,7 +348,7 @@ const CoNetWorKing: React.FC = () => {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };
