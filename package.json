@@ -119,6 +119,8 @@
     "@walletconnect/jsonrpc-ws-connection": {
       "ws": "^7.5.13"
     },
-    "follow-redirects": "^1.16.2"
+    "follow-redirects": "^1.16.2",
+    "bitcoinjs-lib": "^6.1.8",
+    "cross-spawn": "^7.1.1"
   }
 }
