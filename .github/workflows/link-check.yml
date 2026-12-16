@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   links:
@@ -22,12 +23,60 @@ jobs:
           node-version: "22"
 
       - name: Check every partner URL
+        id: check
         run: node scripts/check-links.mjs
+        continue-on-error: true
+
+      - name: Write the job summary
+        if: always()
+        run: |
+          if [ -f link-check-failures.md ]; then
+            cat link-check-failures.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The link checker did not produce a report." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload the link report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: link-check
-          path: link-check-report.txt
+          path: |
+            link-check-report.txt
+            link-check-failures.md
           retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Open or update the broken-links issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          {
+            echo "Automated check from [workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) on $(date -u +%Y-%m-%dT%H:%M:%SZ)."
+            echo
+            cat link-check-failures.md
+          } > /tmp/link-check-issue.md
+          number=$(gh issue list --state open --search 'Broken partner links in:title' --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file /tmp/link-check-issue.md
+            gh issue comment "$number" --body "New failure in [run $GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          else
+            gh issue create --title "Broken partner links" --body-file /tmp/link-check-issue.md
+          fi
+
+      - name: Close the issue when all links pass
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          number=$(gh issue list --state open --search 'Broken partner links in:title' --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "All checked links pass again in [run $GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          fi
+
+      - name: Fail the workflow when links fail
+        if: steps.check.outcome == 'failure'
+        run: exit 1
