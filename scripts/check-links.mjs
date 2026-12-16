@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Opens every outbound URL found in src/data/*.ts and reports dead links.
+ * Opens every outbound URL found in src/data/*.ts (including every URL in
+ * src/data/partners.ts) and reports dead links.
  *
  * Run manually: npm run check:links
  * Try a few:    npm run check:links -- --limit 5
@@ -10,6 +11,9 @@
  * dead. Network errors, 404/410 and 5xx are failures. A 200 page whose <title>
  * looks like a phishing or impersonation warning is reported as SUSPICIOUS and
  * counted as a failure too.
+ *
+ * Writes link-check-report.txt (full log) and link-check-failures.md (summary
+ * used by the workflow to open or update the "Broken partner links" issue).
  */
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';
@@ -145,5 +149,32 @@ const report = [
 ].join('\n');
 
 await writeFile(path.join(root, 'link-check-report.txt'), `${report}\n`);
-console.log(`\n${ok.length} OK, ${blocked.length} blocked, ${failures.length} failed, ${suspicious.length} suspicious. Report: link-check-report.txt`);
+
+const failureLines = [
+  '# Partner link check',
+  '',
+  `Checked ${results.length} URLs from ${dataFiles.join(', ')}.`,
+  `OK: ${ok.length} · Blocked: ${blocked.length} · Failed: ${failures.length} · Suspicious: ${suspicious.length}`,
+  '',
+];
+if (failures.length > 0) {
+  failureLines.push('## Failed links', '');
+  for (const result of failures) {
+    failureLines.push(`- ${result.url} — ${result.status || 'ERR'}${result.error ? ` (${result.error})` : ''}`);
+  }
+  failureLines.push('');
+}
+if (suspicious.length > 0) {
+  failureLines.push('## Suspicious pages', '');
+  for (const result of suspicious) {
+    failureLines.push(`- ${result.url} — ${result.suspicious}`);
+  }
+  failureLines.push('');
+}
+if (failures.length === 0 && suspicious.length === 0) {
+  failureLines.push('All checked links pass. Blocked sites (401/403/405/406/429/999) are not counted as dead.');
+}
+await writeFile(path.join(root, 'link-check-failures.md'), `${failureLines.join('\n')}\n`);
+
+console.log(`\n${ok.length} OK, ${blocked.length} blocked, ${failures.length} failed, ${suspicious.length} suspicious. Reports: link-check-report.txt, link-check-failures.md`);
 if (failures.length > 0 || suspicious.length > 0) process.exitCode = 1;

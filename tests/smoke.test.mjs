@@ -149,3 +149,20 @@ test('CI runs the test suite', () => {
   assert.equal(pkg.scripts.test, 'node --test tests/*.test.mjs');
   assert.match(read('.github/workflows/ci.yml'), /npm test/);
 });
+
+test('periodic link check covers partners.ts and alerts on failures', () => {
+  const workflow = read('.github/workflows/link-check.yml');
+  assert.match(workflow, /schedule:/);
+  assert.match(workflow, /cron:/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /issues: write/);
+  assert.match(workflow, /node scripts\/check-links\.mjs/);
+  assert.match(workflow, /link-check-failures\.md/);
+  assert.match(workflow, /gh issue create/);
+  assert.match(workflow, /gh issue edit/);
+  assert.match(workflow, /gh issue close/);
+  const script = read('scripts/check-links.mjs');
+  assert.match(script, /src\/data/);
+  assert.match(script, /link-check-failures\.md/);
+  assert.match(script, /process\.exitCode = 1/);
+});

@@ -104,10 +104,16 @@ o cobrar.
 
 ## Comprobador de enlaces
 
-`npm run check:links` abre todas las URL de `src/data/*.ts` (socios, merch, ecosistema) y
-escribe `link-check-report.txt`. El workflow mensual `link-check.yml` lo ejecuta sin
-límite. Los 401/403/405/406/429/999 cuentan como bloqueados (no muertos); los 404/410/5xx,
-los errores de red y las páginas con título de suplantación o phishing cuentan como fallo.
+`npm run check:links` abre todas las URL de `src/data/partners.ts` y del resto de
+`src/data/*.ts`, y escribe `link-check-report.txt` y `link-check-failures.md`. El workflow
+mensual `link-check.yml` (día 1 a las 06:00 UTC, o a mano con `workflow_dispatch`) lo
+ejecuta sin límite. Los 401/403/405/406/429/999 cuentan como bloqueados (no muertos); los
+404/410/5xx, los errores de red y las páginas con título de suplantación o phishing
+cuentan como fallo.
+
+Si hay fallos, el workflow falla y abre o actualiza la incidencia `Broken partner links`
+con la lista y el enlace a la ejecución; cuando todo vuelve a pasar, la cierra. El informe
+completo queda además como artefacto `link-check` durante 30 días.
 
 ## Qué falta, y es tuyo
 
