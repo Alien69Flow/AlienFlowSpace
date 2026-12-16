@@ -56,18 +56,24 @@ export const scrollToClubTitle = (id: string): boolean => {
 };
 
 /**
- * Salto desde la barra del índice: abre el club si hace falta, deja el hash en
- * la URL y coloca el título bajo la barra cuando el contenido ya está pintado.
+ * Salto a un club por su id: abre la tarjeta si hace falta, deja el hash en la
+ * URL y coloca el título bajo la barra cuando el contenido ya está pintado.
+ * Lo usan tanto los enlaces del índice como los botones anterior/siguiente.
  */
+export const jumpToClubById = (id: string, onOpen?: (id: string) => void): void => {
+  onOpen?.(id);
+  window.history.pushState(null, '', `#${id}`);
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => scrollToClubTitle(id)),
+  );
+};
+
+/** Salto desde un enlace del índice: anula la navegación nativa y salta al club. */
 export const jumpToClub = (
   event: { preventDefault: () => void },
   id: string,
   onOpen?: (id: string) => void,
 ): void => {
   event.preventDefault();
-  onOpen?.(id);
-  window.history.pushState(null, '', `#${id}`);
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => scrollToClubTitle(id)),
-  );
+  jumpToClubById(id, onOpen);
 };

@@ -4,11 +4,11 @@ import { Mail, Send, CheckCircle, AlertTriangle } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import { sfx } from '@/lib/sound';
 import { trackEvent } from '@/lib/analytics';
-import { supabase } from '@/integrations/supabase/client';
 import {
   isValidEmail,
   buildMailtoUrl,
   contactEmail,
+  submitNewsletter,
 } from '@/lib/newsletter';
 
 type Status = 'idle' | 'submitting' | 'subscribed' | 'confirmEmail' | 'error';
@@ -18,6 +18,8 @@ const NewsletterSubscription: React.FC = () => {
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState('');
   const [alreadySubscribed, setAlreadySubscribed] = useState(false);
+  const [confirmationSent, setConfirmationSent] = useState(false);
+  const [fallbackMailto, setFallbackMailto] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,66 +34,39 @@ const NewsletterSubscription: React.FC = () => {
 
     setStatus('submitting');
     setMessage('');
-    trackEvent('newsletter_submit', { source: 'supabase' });
+    setEmail(trimmed);
+    trackEvent('newsletter_submit', { source: 'brevo' });
 
-    try {
-      const { data: existing } = await supabase
-        .from('newsletter_subscribers')
-        .select('id, status')
-        .eq('email', trimmed)
-        .maybeSingle();
+    const result = await submitNewsletter(trimmed);
 
-      if (existing) {
-        if (existing.status === 'active') {
-          sfx.success();
-          trackEvent('newsletter_success', { mode: 'already' });
-          setAlreadySubscribed(true);
-          setStatus('subscribed');
-          return;
-        }
-
-        const { error: updateErr } = await supabase
-          .from('newsletter_subscribers')
-          .update({ status: 'active', subscribed_at: new Date().toISOString(), updated_at: new Date().toISOString() })
-          .eq('id', existing.id);
-
-        if (updateErr) throw updateErr;
-        sfx.success();
-        trackEvent('newsletter_success', { mode: 'reactivated' });
-        setAlreadySubscribed(false);
-        setStatus('subscribed');
-        return;
-      }
-
-      const { error: insertErr } = await supabase
-        .from('newsletter_subscribers')
-        .insert({
-          email: trimmed,
-          source: 'alienflow.space',
-          status: 'active',
-        });
-
-      if (insertErr) {
-        if (insertErr.code === '23505') {
-          sfx.success();
-          trackEvent('newsletter_success', { mode: 'already' });
-          setAlreadySubscribed(true);
-          setStatus('subscribed');
-          return;
-        }
-        throw insertErr;
-      }
-
+    if (result.status === 'ok') {
       sfx.success();
-      trackEvent('newsletter_success', { mode: 'new' });
-      setAlreadySubscribed(false);
+      setAlreadySubscribed(result.alreadySubscribed);
+      setConfirmationSent(result.confirmationSent);
+      if (result.alreadySubscribed) {
+        trackEvent('newsletter_success', { mode: 'already' });
+      } else if (result.confirmationSent) {
+        trackEvent('newsletter_success', { mode: 'confirm' });
+      } else {
+        trackEvent('newsletter_success', { mode: 'new' });
+      }
       setStatus('subscribed');
-    } catch {
-      sfx.error();
-      trackEvent('newsletter_error');
-      setStatus('error');
-      setMessage('We could not save your address just now. Please try again in a moment.');
+      return;
     }
+
+    if (result.status === 'fallback') {
+      // El servidor no está configurado: no fingimos un alta. Se ofrece el
+      // mensaje listo para enviar desde el correo del visitante.
+      setFallbackMailto(result.mailto);
+      trackEvent('newsletter_fallback');
+      setStatus('confirmEmail');
+      return;
+    }
+
+    sfx.error();
+    trackEvent('newsletter_error', { reason: result.status });
+    setStatus('error');
+    setMessage(result.message);
   };
 
   if (status === 'subscribed') {
@@ -104,12 +79,23 @@ const NewsletterSubscription: React.FC = () => {
         aria-live="polite"
       >
         <CheckCircle className="w-12 h-12 text-alien-green mx-auto mb-4" />
-        <h3 className="text-xl font-nasalization text-alien-green mb-2">You're on the list</h3>
+        <h3 className="text-xl font-nasalization text-alien-green mb-2">
+          {alreadySubscribed
+            ? "You're already on the list"
+            : confirmationSent
+              ? 'One last step'
+              : "You're on the list"}
+        </h3>
         <p className="text-sm text-af-text-muted">
           {alreadySubscribed ? (
             <>
               <span className="text-foreground">{email.trim()}</span> was already on the list —
               there is nothing else to do.
+            </>
+          ) : confirmationSent ? (
+            <>
+              We sent a confirmation email to <span className="text-foreground">{email.trim()}</span>.
+              Open it and confirm to join the list.
             </>
           ) : (
             <>
@@ -136,14 +122,14 @@ const NewsletterSubscription: React.FC = () => {
           <h3 className="text-lg font-nasalization text-alien-gold">One last step</h3>
         </div>
         <p className="af-prose af-prose-dim text-sm mb-4">
-          We opened your email app with a message ready to send. Press <strong>send</strong> and the
-          team will add you. Nothing was stored yet.
+          We could not save your address automatically, so nothing was stored yet. Open the
+          ready-made message and press <strong>send</strong>; the team will add you by hand.
         </p>
         <a
-          href={buildMailtoUrl(email)}
+          href={fallbackMailto || buildMailtoUrl(email)}
           className="af-pill af-pill-primary !py-3 !justify-center w-full"
         >
-          <Send className="w-4 h-4" /> Open email app again
+          <Send className="w-4 h-4" /> Open email app
         </a>
         <p className="text-xs text-af-text-muted mt-4 text-center">
           Or write to <span className="text-foreground">{contactEmail}</span>

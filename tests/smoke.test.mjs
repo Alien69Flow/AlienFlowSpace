@@ -167,6 +167,30 @@ test('periodic link check covers partners.ts and alerts on failures', () => {
   assert.match(script, /process\.exitCode = 1/);
 });
 
+
+test('club index lets visitors step through all clubs', () => {
+  const index = read('src/components/ClubIndex.tsx');
+  assert.match(index, /jumpToClubById/);
+  assert.match(index, /Previous club/);
+  assert.match(index, /Next club/);
+  assert.match(read('src/lib/clubAnchor.ts'), /export const jumpToClubById/);
+});
+
+test('newsletter uses the same-origin endpoint without bundling Supabase', () => {
+  const newsletter = read('src/components/NewsletterSubscription.tsx');
+  assert.doesNotMatch(newsletter, /integrations\/supabase|@supabase/);
+  assert.match(newsletter, /submitNewsletter/);
+  assert.match(newsletter, /newsletter_fallback/);
+  assert.match(read('src/lib/newsletter.ts'), /\/api\/newsletter/);
+});
+
+test('pages do not nest a second <main> inside the layout main', () => {
+  const pages = readdirSync(path.join(root, 'src/pages')).filter((file) => file.endsWith('.tsx'));
+  for (const page of pages) {
+    assert.ok(!read(`src/pages/${page}`).includes('<main'), `${page} must not nest a second <main>`);
+  }
+});
+
 test('CoNetWorKing shows live market data without the blocked CoinMarketCap widget', () => {
   const page = read('src/pages/CoNetWorKing.tsx');
   assert.doesNotMatch(page, /files\.coinmarketcap\.com/);

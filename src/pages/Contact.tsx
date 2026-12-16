@@ -108,7 +108,7 @@ const Contact: React.FC = () => {
 
   return (
     <div className="min-h-screen pb-20 overflow-x-hidden">
-      <main className="max-w-7xl mx-auto px-4 pt-12">
+      <div className="max-w-7xl mx-auto px-4 pt-12">
         {/* Hero */}
         <motion.section initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-12 py-8">
           <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
@@ -299,7 +299,7 @@ const Contact: React.FC = () => {
             <NewsletterSubscription />
           </div>
         </motion.section>
-      </main>
+      </div>
     </div>
   );
 };

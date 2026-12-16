@@ -259,7 +259,7 @@ const Clubs: React.FC = () => {
 
   return (
     <div className="relative flex flex-col flex-1 pb-20">
-      <main className="relative z-10 flex-grow container mx-auto px-4 pt-8 pb-8">
+      <div className="relative z-10 flex-grow container mx-auto px-4 pt-8 pb-8">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           <div className="text-center mb-8">
@@ -359,7 +359,7 @@ const Clubs: React.FC = () => {
             </div>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 };

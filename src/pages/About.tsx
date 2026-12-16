@@ -33,7 +33,7 @@ const About: React.FC = () => {
 
   return (
     <div className="relative flex flex-col flex-1 min-h-screen pb-16">
-      <main className="relative z-10 flex-grow container mx-auto px-4 pt-8">
+      <div className="relative z-10 flex-grow container mx-auto px-4 pt-8">
         <div className="max-w-6xl mx-auto">
           {/* Hero */}
           <motion.div className="text-center mb-12" initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
@@ -178,7 +178,7 @@ const About: React.FC = () => {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };

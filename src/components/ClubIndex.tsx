@@ -1,5 +1,6 @@
 import React from 'react';
-import { jumpToClub } from '@/lib/clubAnchor';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { jumpToClub, jumpToClubById } from '@/lib/clubAnchor';
 
 /**
  * Índice de clubs: una barra fija con un enlace por club.
@@ -9,6 +10,10 @@ import { jumpToClub } from '@/lib/clubAnchor';
  * `.af-club-index` en `headerTicker.css`, que ya conoce la altura de la barra,
  * la regla y la franja del ticker) y se desplaza en horizontal cuando no caben
  * todos los clubs.
+ *
+ * Los botones de los extremos pasan al club anterior o siguiente en orden y
+ * envuelven al llegar al final, para recorrer los 22 clubs sin buscar cada
+ * píldora en el carril. El carril se sigue pudiendo arrastrar a mano.
  *
  * La píldora del club que se está viendo se pinta rellena (`.af-pill-primary`)
  * y lleva `aria-current`. La línea de corte es el borde inferior de la barra
@@ -23,6 +28,10 @@ export interface ClubIndexItem {
 
 /** Tiempo sin escuchar al scroll tras un salto, para no marcar clubes de paso. */
 const JUMP_LOCK_MS = 900;
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ClubIndex: React.FC<{
   items: ClubIndexItem[];
@@ -84,7 +93,8 @@ const ClubIndex: React.FC<{
     };
   }, []);
 
-  // En móvil solo caben unas pocas píldoras: la marcada se deja a la vista.
+  // En móvil caben pocas píldoras: la activa se centra en el carril para que se
+  // vea el club al que se ha saltado y queden a la vista los clubs vecinos.
   React.useEffect(() => {
     if (!activeId) return;
     const strip = stripRef.current;
@@ -92,13 +102,34 @@ const ClubIndex: React.FC<{
     if (!strip || !link) return;
     const linkRect = link.getBoundingClientRect();
     const stripRect = strip.getBoundingClientRect();
-    const pad = 16;
-    if (linkRect.left < stripRect.left + pad) {
-      strip.scrollBy({ left: linkRect.left - stripRect.left - pad, behavior: 'smooth' });
-    } else if (linkRect.right > stripRect.right - pad) {
-      strip.scrollBy({ left: linkRect.right - stripRect.right + pad, behavior: 'smooth' });
-    }
+    const max = strip.scrollWidth - strip.clientWidth;
+    const target =
+      strip.scrollLeft +
+      (linkRect.left + linkRect.width / 2) -
+      (stripRect.left + stripRect.width / 2);
+    const left = Math.max(0, Math.min(max, target));
+    if (Math.abs(left - strip.scrollLeft) < 1) return;
+    strip.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }, [activeId]);
+
+  const total = items.length;
+  const activeIndex = activeId ? items.findIndex((item) => item.id === activeId) : -1;
+  const previous = total ? items[activeIndex <= 0 ? total - 1 : activeIndex - 1] : null;
+  const next = total
+    ? items[activeIndex === -1 || activeIndex === total - 1 ? 0 : activeIndex + 1]
+    : null;
+
+  const stepClub = (direction: -1 | 1) => {
+    if (!total) return;
+    const target =
+      direction > 0
+        ? items[activeIndex === -1 ? 0 : (activeIndex + 1) % total]
+        : items[activeIndex === -1 ? total - 1 : (activeIndex - 1 + total) % total];
+    if (!target) return;
+    lockUntilRef.current = Date.now() + JUMP_LOCK_MS;
+    setActiveId(target.id);
+    jumpToClubById(target.id, onNavigate);
+  };
 
   return (
     <nav
@@ -106,36 +137,60 @@ const ClubIndex: React.FC<{
       aria-label="Clubs index"
       className="af-club-index mb-10 border-y border-af-border bg-alien-space-dark/95 backdrop-blur"
     >
-      <div
-        ref={stripRef}
-        className="flex items-center gap-2 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <span className="whitespace-nowrap pr-1 text-[10px] uppercase tracking-[0.2em] text-af-text-muted">
+      <div className="flex items-center gap-2 px-3 py-2">
+        <span className="hidden whitespace-nowrap pr-1 text-[10px] uppercase tracking-[0.2em] text-af-text-muted sm:inline">
           Jump to
         </span>
-        <ul className="flex items-center gap-1.5">
-          {items.map((item) => {
-            const isActive = item.id === activeId;
-            return (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  aria-current={isActive ? 'location' : undefined}
-                  onClick={(event) => {
-                    lockUntilRef.current = Date.now() + JUMP_LOCK_MS;
-                    setActiveId(item.id);
-                    jumpToClub(event, item.id, onNavigate);
-                  }}
-                  className={`af-pill whitespace-nowrap !px-2.5 !py-1 !text-[11px] ${
-                    isActive ? 'af-pill-primary' : 'af-pill-outline'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        {total > 0 && (
+          <button
+            type="button"
+            onClick={() => stepClub(-1)}
+            aria-label={previous ? `Previous club: ${previous.label}` : 'Previous club'}
+            title={previous ? `Previous club: ${previous.label}` : 'Previous club'}
+            className="af-pill af-pill-outline inline-flex shrink-0 items-center justify-center !px-2 !py-1.5 disabled:opacity-30"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+        <div
+          ref={stripRef}
+          className="flex min-w-0 flex-1 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <ul className="flex items-center gap-1.5">
+            {items.map((item) => {
+              const isActive = item.id === activeId;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(event) => {
+                      lockUntilRef.current = Date.now() + JUMP_LOCK_MS;
+                      setActiveId(item.id);
+                      jumpToClub(event, item.id, onNavigate);
+                    }}
+                    className={`af-pill whitespace-nowrap !px-2.5 !py-1 !text-[11px] ${
+                      isActive ? 'af-pill-primary' : 'af-pill-outline'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        {total > 0 && (
+          <button
+            type="button"
+            onClick={() => stepClub(1)}
+            aria-label={next ? `Next club: ${next.label}` : 'Next club'}
+            title={next ? `Next club: ${next.label}` : 'Next club'}
+            className="af-pill af-pill-outline inline-flex shrink-0 items-center justify-center !px-2 !py-1.5 disabled:opacity-30"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
       </div>
     </nav>
   );

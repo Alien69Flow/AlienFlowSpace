@@ -36,7 +36,7 @@ const AlienTrip: React.FC = () => {
 
   return (
     <div className="relative flex flex-col flex-1 pb-16">
-      <main className="relative z-10 flex-grow container mx-auto px-4 pt-12">
+      <div className="relative z-10 flex-grow container mx-auto px-4 pt-12">
         <div className="max-w-4xl mx-auto">
           {/* Hero */}
           <div className="text-center mb-12 py-8">
@@ -264,7 +264,7 @@ const AlienTrip: React.FC = () => {
             </AlienButton>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };
