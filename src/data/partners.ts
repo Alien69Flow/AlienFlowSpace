@@ -330,12 +330,14 @@ export const rwaFlow: Platform[] = [
   { name: 'Reental', url: 'https://www.reental.co/', domain: 'reental.co', description: 'Tokenized real estate investment platform (ES)' },
   { name: 'Tether Gold', url: 'https://gold.tether.to/', domain: 'gold.tether.to', description: 'Gold-backed token (XAUt) redeemable for physical gold' },
   { name: 'PAX Gold', url: 'https://www.paxos.com/assets/paxg', domain: 'paxos.com', description: 'Regulated gold-backed token (PAXG)' },
-  { name: 'Kinesis', url: 'https://kinesis.money/', domain: 'kinesis.money', description: 'Gold and silver backed digital currency and exchange' },
   { name: 'Securitize', url: 'https://securitize.io/', domain: 'securitize.io', description: 'Tokenized securities issuance and compliance platform' },
   { name: 'Superstate', url: 'https://superstate.com/', domain: 'superstate.com', description: 'Tokenized treasury funds and onchain investment products' },
   { name: 'Blocksquare', url: 'https://blocksquare.io/', domain: 'blocksquare.io', description: 'Tokenization infrastructure for real estate' },
   { name: 'Tokeny', url: 'https://tokeny.com/', domain: 'tokeny.com', description: 'Onchain finance and tokenized securities infrastructure' },
+  { name: 'OpenEden', url: 'https://openeden.com/', domain: 'openeden.com', logo: 'https://www.google.com/s2/favicons?sz=128&domain=www.openeden.com', description: 'Regulated tokenized treasury and finance platform' },
   { name: 'Mountain Protocol', url: 'https://mountainprotocol.com/', domain: 'mountainprotocol.com', description: 'Yield-bearing USDM stablecoin backed by treasuries' },
+  { name: 'Propy', url: 'https://propy.com/', domain: 'propy.com', description: 'Real estate transaction platform with blockchain records' },
+  { name: 'Credix', url: 'https://credix.finance/', domain: 'credix.finance', description: 'Onchain private credit infrastructure for emerging markets' },
 ];
 
 export const xFlow: Platform[] = [
