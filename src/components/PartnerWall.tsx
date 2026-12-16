@@ -54,6 +54,18 @@ interface PartnerWallProps {
   collapsible?: boolean;
 }
 
+/** Tras filtrar, la sección tarda un render en estar en el DOM. Se espera a
+ * que exista para medir su posición real y no saltar a una sección ausente. */
+const scrollWhenCategoryReady = (id: string, attempts = 0) => {
+  if (document.getElementById(id)) {
+    scrollToClubTitle(id);
+    return;
+  }
+  if (attempts < 60) {
+    requestAnimationFrame(() => scrollWhenCategoryReady(id, attempts + 1));
+  }
+};
+
 const initials = (name: string): string =>
   name
     .replace(/[^\p{L}\p{N} ]/gu, ' ')
@@ -204,9 +216,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     setOpenCategories((current) => ({ ...current, [label]: true }));
     const id = clubAnchorId(label);
     window.history.pushState(null, '', `#${id}`);
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => scrollToClubTitle(id)),
-    );
+    requestAnimationFrame(() => scrollWhenCategoryReady(id));
   };
 
   const closeAllCategories = () => {
@@ -231,9 +241,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
         setOpenCategories((current) => ({ ...current, [match.label]: true }));
         // El filtro quita las demás categorías y cambia la altura de la página:
         // se vuelve a medir el título cuando el DOM ya está filtrado.
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => scrollToClubTitle(id)),
-        );
+        requestAnimationFrame(() => scrollWhenCategoryReady(id));
       }
     };
     openFromHash();
