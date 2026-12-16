@@ -60,6 +60,16 @@ const scrollWhenCategoryReady = (id: string, attempts = 0) => {
   const sections = document.querySelectorAll('section.af-club-anchor');
   if (document.getElementById(id) && sections.length <= 1) {
     scrollToClubTitle(id);
+    // Imágenes de más arriba pueden cargar tarde y mover la sección: se
+    // recalcula el salto cuando el diseño ya se ha estabilizado.
+    window.setTimeout(() => {
+      if (
+        document.getElementById(id) &&
+        document.querySelectorAll('section.af-club-anchor').length <= 1
+      ) {
+        scrollToClubTitle(id);
+      }
+    }, 400);
     return;
   }
   if (attempts < 60) {
