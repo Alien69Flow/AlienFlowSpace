@@ -112,7 +112,7 @@ const Header = () => {
           <motion.div
             key="price-ticker"
             role="region"
-            aria-label="Precios de criptomonedas en tiempo real"
+            aria-label="Live cryptocurrency prices"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

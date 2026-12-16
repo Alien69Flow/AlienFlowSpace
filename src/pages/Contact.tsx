@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import NewsletterSubscription from '@/components/NewsletterSubscription';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
+import { submitContact } from '@/lib/contact';
 
 const BrandLogos = {
   Discord: () => (<svg viewBox="0 0 24 24" fill="#5865F2" className="w-5 h-5"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>),
@@ -56,14 +57,36 @@ const Contact: React.FC = () => {
     return Object.keys(errors).length === 0;
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
     setIsSubmitting(true);
-    const mailtoLink = `mailto:contact@alienflow.space?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`FROM: ${formData.name}\nEMAIL: ${formData.email}\n\n${formData.message}`)}`;
-    window.location.href = mailtoLink;
-    toast.success('Transmission initiated!', { description: 'Your message is being processed...' });
-    setTimeout(() => setIsSubmitting(false), 2000);
+    const result = await submitContact(formData);
+    setIsSubmitting(false);
+
+    if (result.status === 'ok') {
+      toast.success('Message sent!', {
+        description: 'We received your message and will reply to your email.',
+      });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setFormErrors({});
+      return;
+    }
+
+    if (result.status === 'fallback') {
+      window.location.href = result.mailto;
+      toast.info('Opening your email app', {
+        description:
+          result.reason === 'not_configured'
+            ? 'Automatic sending is not available yet. Send the pre-filled message from your email app.'
+            : 'We could not send it automatically. Send the pre-filled message from your email app.',
+      });
+      return;
+    }
+
+    toast.error(result.status === 'invalid' ? 'Check your message' : 'Message not sent', {
+      description: result.message,
+    });
   };
 
   const handleTerminalSubmit = (e: React.FormEvent) => {
@@ -222,21 +245,21 @@ const Contact: React.FC = () => {
                 <Send className="w-4 h-4 text-alien-green" />
                 <h3 className="text-lg font-nasalization text-alien-green">Secure Transmission</h3>
               </div>
-              <form onSubmit={handleFormSubmit} className="space-y-4">
+              <form onSubmit={handleFormSubmit} className="space-y-4" aria-label="Contact form">
                 <div>
-                  <Input placeholder="Your Name" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} maxLength={100} className="bg-af-surface/40 border-af-border text-white focus:border-alien-green/60 focus:outline-none font-nasalization text-sm" style={{ borderRadius: 0 }} />
+                  <Input placeholder="Your Name" aria-label="Your name" autoComplete="name" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} maxLength={100} className="bg-af-surface/40 border-af-border text-white focus:border-alien-green/60 focus:outline-none font-nasalization text-sm" style={{ borderRadius: 0 }} />
                   {formErrors.name && <p className="text-red-400 text-xs mt-1">{formErrors.name}</p>}
                 </div>
                 <div>
-                  <Input placeholder="Email Address" type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} maxLength={255} className="bg-af-surface/40 border-af-border text-white focus:border-alien-green/60 focus:outline-none font-nasalization text-sm" style={{ borderRadius: 0 }} />
+                  <Input placeholder="Email Address" aria-label="Email address" autoComplete="email" type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} maxLength={255} className="bg-af-surface/40 border-af-border text-white focus:border-alien-green/60 focus:outline-none font-nasalization text-sm" style={{ borderRadius: 0 }} />
                   {formErrors.email && <p className="text-red-400 text-xs mt-1">{formErrors.email}</p>}
                 </div>
                 <div>
-                  <Input placeholder="Subject" value={formData.subject} onChange={e => setFormData({ ...formData, subject: e.target.value })} maxLength={200} className="bg-af-surface/40 border-af-border text-white focus:border-alien-green/60 focus:outline-none font-nasalization text-sm" style={{ borderRadius: 0 }} />
+                  <Input placeholder="Subject" aria-label="Subject" value={formData.subject} onChange={e => setFormData({ ...formData, subject: e.target.value })} maxLength={200} className="bg-af-surface/40 border-af-border text-white focus:border-alien-green/60 focus:outline-none font-nasalization text-sm" style={{ borderRadius: 0 }} />
                   {formErrors.subject && <p className="text-red-400 text-xs mt-1">{formErrors.subject}</p>}
                 </div>
                 <div>
-                  <Textarea placeholder="Your message to the cosmos..." rows={4} value={formData.message} onChange={e => setFormData({ ...formData, message: e.target.value })} maxLength={2000} className="bg-af-surface/40 border-af-border text-white focus:border-alien-green/60 focus:outline-none font-nasalization text-sm resize-none" style={{ borderRadius: 0 }} />
+                  <Textarea placeholder="Your message to the cosmos..." aria-label="Message" rows={4} value={formData.message} onChange={e => setFormData({ ...formData, message: e.target.value })} maxLength={2000} className="bg-af-surface/40 border-af-border text-white focus:border-alien-green/60 focus:outline-none font-nasalization text-sm resize-none" style={{ borderRadius: 0 }} />
                   {formErrors.message && <p className="text-red-400 text-xs mt-1">{formErrors.message}</p>}
                 </div>
                 <button type="submit" disabled={isSubmitting} className="w-full af-pill af-pill-primary !py-3 !justify-center disabled:opacity-50">

@@ -201,11 +201,11 @@ const AlienTrip: React.FC = () => {
               <div className="absolute left-1/2 -translate-x-1/2 h-full w-px bg-af-border" />
               {prefersReducedMotion ? (
                 <div className="absolute left-1/2 -translate-x-1/2 top-0 -mt-8">
-                  <img src="/lovable-uploads/VC.png" alt="AlienFlowSpace DAO UFO mascot on the cosmic roadmap timeline" className="w-14 h-14 object-contain" />
+                  <img src="/lovable-uploads/VC.webp" alt="AlienFlowSpace DAO UFO mascot on the cosmic roadmap timeline" className="w-14 h-14 object-contain" />
                 </div>
               ) : (
                 <motion.img
-                  src="/lovable-uploads/VC.png"
+                  src="/lovable-uploads/VC.webp"
                   alt="AlienFlowSpace DAO UFO travelling along the roadmap timeline"
                   className="absolute left-1/2 z-10 w-14 h-14 object-contain -ml-7 -mt-7 drop-shadow-[0_0_12px_rgba(34,197,94,0.45)]"
                   style={{ top: shipTop, x: shipX, rotate: shipRotate }}

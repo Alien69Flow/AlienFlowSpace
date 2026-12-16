@@ -150,7 +150,7 @@ const DaoLoader: React.FC<{ onFinish?: () => void }> = ({ onFinish }) => {
               transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
             >
               <img
-                src="/lovable-uploads/VC.png"
+                src="/lovable-uploads/VC.webp"
                 alt=""
                 className="absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 object-contain drop-shadow-[0_0_6px_rgba(240,216,130,0.5)]"
                 style={{ left: 140, top: 0 }}

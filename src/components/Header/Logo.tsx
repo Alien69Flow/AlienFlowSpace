@@ -27,7 +27,7 @@ const Logo = () => {
       {/* Decorative twin: only once there is room for it on a wide bar. */}
       <Link to="/" className="hidden xl:block" aria-hidden="true" tabIndex={-1}>
         <img 
-          src="/lovable-uploads/ET.png" 
+          src="/lovable-uploads/ET.webp" 
           alt="" 
           className="h-8 w-8 rounded-full hover:rotate-[360deg] transition-all duration-1000"
         />

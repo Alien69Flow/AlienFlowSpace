@@ -8,8 +8,8 @@ const WalletPanel = lazy(() => import('./WalletPanel'));
 const WALLET_ICON = "/lovable-uploads/AW.png";
 
 // App icons - replace these files in /public/lovable-uploads/apps/ to update logos
-const ACE_ICON = "/lovable-uploads/apps/ace.png";
-const ADEX_ICON = "/lovable-uploads/apps/adex.png";
+const ACE_ICON = "/lovable-uploads/apps/ace.webp";
+const ADEX_ICON = "/lovable-uploads/apps/adex.webp";
 const ATRIP_ICON = "/lovable-uploads/apps/atrip.png";
 
 const ICON_BTN = "bg-alien-green hover:bg-alien-green-light text-alien-gold rounded-full flex items-center justify-center p-0 h-11 w-11 sm:h-12 sm:w-12 overflow-hidden transition-all duration-300 hover:shadow-lg hover:scale-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-alien-gold";

@@ -24,8 +24,8 @@ const NFT_COLLECTIONS = [
 ];
 
 const NFT_ITEMS = [
-  { name: 'Cosmic Voyager #001', price: '0.05 ETH', image: '/lovable-uploads/ET.png' },
-  { name: 'Space Genesis', price: '0.08 ETH', image: '/lovable-uploads/VC.png' },
+  { name: 'Cosmic Voyager #001', price: '0.05 ETH', image: '/lovable-uploads/ET.webp' },
+  { name: 'Space Genesis', price: '0.08 ETH', image: '/lovable-uploads/VC.webp' },
   { name: 'Alien Portal', price: '0.12 ETH', image: '/lovable-uploads/AW.png' },
   { name: 'Digital Domain', price: '0.03 ETH', image: '/lovable-uploads/AP1.avif' }
 ];

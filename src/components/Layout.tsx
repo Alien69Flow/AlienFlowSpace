@@ -50,16 +50,16 @@ const Layout: React.FC = () => {
   }, [location.pathname]);
 
   const bgMap: Record<string, string> = {
-    '/': "/lovable-uploads/EMWBack.png",
-    '/about': "/lovable-uploads/AboutBG.png",
-    '/alien-trip': "/lovable-uploads/BGRCM.png",
-    '/contact': "/lovable-uploads/BGVL.png",
-    '/academy': "/lovable-uploads/AcademyBG.png",
-    '/clubs': "/lovable-uploads/ClubsBG.png",
-    '/conetworking': "/lovable-uploads/CoNetWorKingBG.png",
+    '/': "/lovable-uploads/EMWBack.webp",
+    '/about': "/lovable-uploads/AboutBG.webp",
+    '/alien-trip': "/lovable-uploads/BGRCM.webp",
+    '/contact': "/lovable-uploads/BGVL.webp",
+    '/academy': "/lovable-uploads/AcademyBG.webp",
+    '/clubs': "/lovable-uploads/ClubsBG.webp",
+    '/conetworking': "/lovable-uploads/CoNetWorKingBG.webp",
   };
 
-  const bgImage = bgMap[path] || "/lovable-uploads/EMWBack.png";
+  const bgImage = bgMap[path] || "/lovable-uploads/EMWBack.webp";
 
   // En Clubs y CoNetWorKing el header fijo crece con la franja del ticker. La
   // clase reserva barra + regla + la altura medida del widget (--af-ticker-h).
@@ -94,7 +94,7 @@ const Layout: React.FC = () => {
           className="sr-only focus:not-sr-only focus:inline-block focus:outline-none"
         >
           <span className="inline-flex items-center rounded-sm border border-alien-gold bg-af-chrome px-4 py-2.5 text-sm font-semibold tracking-wide text-alien-gold shadow-[0_0_24px_rgba(240,216,130,0.35)]">
-            Saltar al contenido
+            Skip to content
           </span>
         </a>
       </div>

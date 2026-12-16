@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sparkles, Rocket, Zap, Send, ExternalLink } from 'lucide-react';
-import aiTorAvatar from '@/assets/ai-tor-avatar.jpg';
+import aiTorAvatar from '@/assets/ai-tor-avatar.webp';
 import { trackEvent } from '@/lib/analytics';
 import { spaces } from '@/data/spaces';
 

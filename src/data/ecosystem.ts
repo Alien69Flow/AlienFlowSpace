@@ -4,7 +4,7 @@
  * facts from here so nothing drifts between pages.
  */
 
-import aiTorAvatar from '@/assets/ai-tor-avatar.jpg';
+import aiTorAvatar from '@/assets/ai-tor-avatar.webp';
 
 /* --------------------------------------------------------------- dApps */
 
@@ -38,7 +38,7 @@ export const dapps: Dapp[] = [
       'The GameFi & eSports mini app on Telegram: tournaments, rewards and competitive gaming inside the DAO.',
     utility: 'Play, compete and earn token rewards from Telegram, wherever you are.',
     url: 'https://ace.alienflow.space',
-    image: '/lovable-uploads/apps/ace.png',
+    image: '/lovable-uploads/apps/ace.webp',
   },
   {
     id: 'adex',
@@ -48,7 +48,7 @@ export const dapps: Dapp[] = [
       'Decentralized exchange of the ecosystem: swap, provide liquidity and earn fees.',
     utility: 'Trade the token, NFTs and partner assets without giving up custody.',
     url: 'https://adex.alienflow.space',
-    image: '/lovable-uploads/apps/adex.png',
+    image: '/lovable-uploads/apps/adex.webp',
   },
   {
     id: 'atrip',
