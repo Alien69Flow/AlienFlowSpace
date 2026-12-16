@@ -21,7 +21,8 @@ export type ConversionEvent =
   | 'newsletter_error'
   | 'ad_impression'
   | 'ad_click'
-  | 'merch_click';
+  | 'merch_click'
+  | 'clubs_toggle_all';
 
 export const trackEvent = (
   event: ConversionEvent,

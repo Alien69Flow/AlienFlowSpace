@@ -4,7 +4,7 @@ import FeaturedClubCard, { CLUB_JOIN_URL } from '@/components/FeaturedClubCard';
 import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, quantumComputing, quantumFlow, privacyFlow, reFlow, rwaFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import { trackEvent } from '@/lib/analytics';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
-import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap, Landmark } from 'lucide-react';
+import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap, Landmark, ChevronsDown, ChevronsUp } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
@@ -252,6 +252,23 @@ const Clubs: React.FC = () => {
     return matchesSearch && matchesCat;
   });
 
+  const visibleClubs = filteredFeatured.map(({ club, onlyPlatforms }) => ({
+    id: clubAnchorId(club.name),
+    open: openClubs[clubAnchorId(club.name)] ?? onlyPlatforms,
+  }));
+  const allVisibleOpen = visibleClubs.length > 0 && visibleClubs.every((club) => club.open);
+
+  const toggleAllClubs = () => {
+    const nextOpen = !allVisibleOpen;
+    const ids = visibleClubs.map((club) => club.id);
+    setOpenClubs((current) => {
+      const next = { ...current };
+      for (const id of ids) next[id] = nextOpen;
+      return next;
+    });
+    trackEvent('clubs_toggle_all', { action: nextOpen ? 'open' : 'close', visible: ids.length });
+  };
+
   return (
     <div className="relative flex flex-col flex-1 pb-20">
       <div className="relative z-10 flex-grow container mx-auto px-4 pt-8 pb-8">
@@ -277,16 +294,32 @@ const Clubs: React.FC = () => {
 
           {/* Search & Filter */}
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="mb-12 space-y-4">
-            <div className="relative max-w-md mx-auto">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-alien-gold/50" />
-              <input
-                type="text"
-                placeholder="Search clubs or platforms..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-5 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
-                style={{ borderRadius: 0 }}
-              />
+            <div className="mx-auto flex max-w-xl items-center gap-2">
+              <div className="relative min-w-0 flex-1">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-alien-gold/50" />
+                <input
+                  type="text"
+                  placeholder="Search clubs or platforms..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-11 pr-5 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
+                  style={{ borderRadius: 0 }}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={toggleAllClubs}
+                disabled={visibleClubs.length === 0}
+                aria-label={allVisibleOpen ? 'Close all visible clubs' : 'Open all visible clubs'}
+                className="af-pill af-pill-outline inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap !px-3 !py-3 !text-[11px] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {allVisibleOpen ? (
+                  <ChevronsUp className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <ChevronsDown className="h-4 w-4" aria-hidden="true" />
+                )}
+                {allVisibleOpen ? 'Close all' : 'Open all'}
+              </button>
             </div>
             <div className="flex flex-wrap justify-center gap-2">
               <button
