@@ -97,7 +97,7 @@ test('favicons are served from our own domain sprite', () => {
 });
 
 test('partner links are tagged and tracked', () => {
-  for (const file of ['src/components/PartnerWall.tsx', 'src/components/FeaturedClubCard.tsx', 'src/pages/CoNetWorKing.tsx']) {
+  for (const file of ['src/components/PartnerWall.tsx', 'src/components/FeaturedClubCard.tsx', 'src/pages/AcademyPartner.tsx', 'src/pages/CoNetWorKing.tsx']) {
     const source = read(file);
     assert.match(source, /withAffiliate/);
     assert.match(source, /trackEvent/);
@@ -105,6 +105,15 @@ test('partner links are tagged and tracked', () => {
     assert.match(source, /affiliate_click/);
     assert.match(source, /sponsored/);
   }
+});
+
+test('AI FLOW referral links are covered by the affiliate host list', () => {
+  const affiliate = read('src/lib/affiliate.ts');
+  const partners = read('src/data/partners.ts');
+  for (const host of ['bolt.cello.so', 'freebuff.com', 'lovable.dev', 'elevenlabs.io']) {
+    assert.ok(affiliate.includes(host), `${host} missing from affiliate hosts`);
+  }
+  assert.match(partners, /https:\/\/bolt\.cello\.so\/3ULpYIYBm4L/);
 });
 
 test('privacy and RWA clubs exist with privacy partners', () => {
