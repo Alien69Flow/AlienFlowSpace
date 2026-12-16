@@ -86,6 +86,29 @@ const Layout: React.FC = () => {
 
   return (
     <div className="flex flex-col min-h-screen relative">
+      {/* Primer elemento enfocable de la página: con Tab se muestra sobre la
+          cabecera y, con Enter, lleva el foco al contenido principal. */}
+      <div className="fixed left-4 top-4 z-[100]">
+        <a
+          href="#main-content"
+          onClick={(event) => {
+            event.preventDefault();
+            const main = document.getElementById('main-content');
+            if (!main) return;
+            main.focus({ preventScroll: true });
+            main.scrollIntoView({
+              behavior: prefersReducedMotion ? 'auto' : 'smooth',
+              block: 'start',
+            });
+          }}
+          className="sr-only focus:not-sr-only focus:inline-block focus:outline-none"
+        >
+          <span className="inline-flex items-center rounded-sm border border-alien-gold bg-af-chrome px-4 py-2.5 text-sm font-semibold tracking-wide text-alien-gold shadow-[0_0_24px_rgba(240,216,130,0.35)]">
+            Saltar al contenido
+          </span>
+        </a>
+      </div>
+
       <ScrollProgress />
 
       <div
@@ -104,6 +127,9 @@ const Layout: React.FC = () => {
       <Header />
 
       <main
+        id="main-content"
+        tabIndex={-1}
+        style={{ outline: 'none' }}
         className={`flex-1 relative z-10 ${hasPriceTicker ? 'af-main--ticker' : 'pt-20 lg:pt-24'}`}
       >
         {/* Page transition. mode="wait" lets the outgoing scene finish before the
