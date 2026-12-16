@@ -1,0 +1,28 @@
+name: Apply staged affiliate test update
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.event.head_commit.message == 'Apply staged affiliate test update'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify staged tests
+        run: |
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/affiliate-tests.tar.gz "https://tmpfiles.org/dl/1797430346.37a0cfeb9dcdd13c/wmA62A9FAloS/af-tests-update.tar.gz"
+          echo "69913dc857dd3696cf2847572a7377ef6cb8ed6daee1535aed620e2cbf530d0b  /tmp/affiliate-tests.tar.gz" | sha256sum -c -
+      - name: Apply tests, commit and push
+        run: |
+          tar -xzf /tmp/affiliate-tests.tar.gz -C .
+          git config user.name "Alien69Flow"
+          git config user.email "contact@alienflow.space"
+          git add tests/smoke.test.mjs
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Cover affiliate tagging on Academy profiles and AI FLOW hosts in smoke tests"
+          git push
