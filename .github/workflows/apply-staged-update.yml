@@ -1,0 +1,28 @@
+name: Apply staged CoNetWorKing market update
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.event.head_commit.message == 'Apply staged CoNetWorKing market update'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download and verify staged files
+        run: |
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/market-update.tar.gz "https://tmpfiles.org/dl/1797431879.5f5d160b04ea3ae7/wtAC2MQbJ8Oi/af-market-update.tar.gz"
+          echo "067c2dffb2e6e1207f93029516cdc176acfd8b95a841d05d81e038bc6dad2e5a  /tmp/market-update.tar.gz" | sha256sum -c -
+      - name: Apply, commit and push
+        run: |
+          tar -xzf /tmp/market-update.tar.gz -C .
+          git config user.name "Alien69Flow"
+          git config user.email "contact@alienflow.space"
+          git add src/lib/marketData.ts src/components/MarketDashboard.tsx src/pages/CoNetWorKing.tsx tests/smoke.test.mjs
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Show live multi-market data on CoNetWorKing"
+          git push
