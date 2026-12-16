@@ -89,6 +89,10 @@ export const aiFlow: Platform[] = [
   { name: 'Replit', url: 'https://replit.com/', domain: 'replit.com', description: 'AI coding and hosting platform' },
   { name: 'Runway', url: 'https://runwayml.com/', domain: 'runwayml.com', description: 'AI video generation' },
   { name: 'Suno', url: 'https://suno.com/@alien69flow', domain: 'suno.com', description: 'AI music generation' },
+  { name: 'Mistral', url: 'https://mistral.ai/', domain: 'mistral.ai', description: 'European open-weight AI models' },
+  { name: 'Groq', url: 'https://groq.com/', domain: 'groq.com', description: 'Low-latency AI inference on custom chips' },
+  { name: 'Ollama', url: 'https://ollama.com/', domain: 'ollama.com', description: 'Run open-source AI models locally' },
+  { name: 'Together AI', url: 'https://www.together.ai/', domain: 'together.ai', description: 'Cloud platform for open-source AI models' },
 ];
 
 /* ------------------------------------------------------------------ Ads flow */
