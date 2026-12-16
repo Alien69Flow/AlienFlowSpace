@@ -506,11 +506,18 @@ const MarketDashboard: React.FC = () => {
                         </span>
                         <span className="text-[11px] text-gray-500">USD</span>
                       </div>
-                      <Sparkline
-                        values={bitcoin.sparkline}
-                        positive={(bitcoin.price_change_percentage_24h ?? 0) >= 0}
-                        wide
-                      />
+                      {bitcoin.sparkline.length >= 2 ? (
+                        <Sparkline
+                          values={bitcoin.sparkline}
+                          positive={(bitcoin.price_change_percentage_24h ?? 0) >= 0}
+                          wide
+                        />
+                      ) : (
+                        <div className="flex h-16 items-center justify-between gap-3">
+                          <span className="text-xs text-gray-400">7-day change</span>
+                          <ChangeBadge value={bitcoin.price_change_percentage_7d} />
+                        </div>
+                      )}
                     </div>
 
                     <dl className="grid grid-cols-2 gap-0 border-l border-t border-af-border-hairline md:grid-cols-3">
@@ -690,10 +697,14 @@ const MarketDashboard: React.FC = () => {
                           </td>
                           <td className="px-3 py-2.5 text-right">
                             <div className="flex justify-end">
-                              <Sparkline
-                                values={asset.sparkline}
-                                positive={(asset.price_change_percentage_24h ?? 0) >= 0}
-                              />
+                              {asset.sparkline.length >= 2 ? (
+                                <Sparkline
+                                  values={asset.sparkline}
+                                  positive={(asset.price_change_percentage_24h ?? 0) >= 0}
+                                />
+                              ) : (
+                                <ChangeBadge value={asset.price_change_percentage_7d} />
+                              )}
                             </div>
                           </td>
                         </tr>

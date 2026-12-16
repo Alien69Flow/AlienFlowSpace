@@ -18,6 +18,7 @@ export interface CryptoAsset {
   high_24h: number | null;
   low_24h: number | null;
   price_change_percentage_24h: number | null;
+  price_change_percentage_7d: number | null;
   circulating_supply: number | null;
   ath: number | null;
   ath_change_percentage: number | null;
@@ -67,7 +68,7 @@ const TIMEOUT_MS = 12000;
 const CACHE_KEY = 'af-market-snapshot-v1';
 
 const MARKETS_URL =
-  'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h';
+  'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h,7d';
 const GLOBAL_URL = 'https://api.coingecko.com/api/v3/global';
 const COINLORE_TICKERS_URL = 'https://api.coinlore.net/api/tickers/?start=0&limit=20';
 const COINLORE_GLOBAL_URL = 'https://api.coinlore.net/api/global/';
@@ -105,6 +106,7 @@ interface RawAsset {
   high_24h?: number | null;
   low_24h?: number | null;
   price_change_percentage_24h?: number | null;
+  price_change_percentage_7d_in_currency?: number | null;
   circulating_supply?: number | null;
   ath?: number | null;
   ath_change_percentage?: number | null;
@@ -129,6 +131,7 @@ async function fetchCoinGeckoAssets(signal?: AbortSignal): Promise<CryptoAsset[]
       high_24h: item.high_24h ?? null,
       low_24h: item.low_24h ?? null,
       price_change_percentage_24h: item.price_change_percentage_24h ?? null,
+      price_change_percentage_7d: item.price_change_percentage_7d_in_currency ?? null,
       circulating_supply: item.circulating_supply ?? null,
       ath: item.ath ?? null,
       ath_change_percentage: item.ath_change_percentage ?? null,
@@ -178,6 +181,7 @@ interface RawCoinLoreTicker {
   rank?: number;
   price_usd?: string;
   percent_change_24h?: string;
+  percent_change_7d?: string;
   market_cap_usd?: string | null;
   volume24?: number | string | null;
   csupply?: string;
@@ -208,6 +212,7 @@ async function fetchCoinLoreAssets(signal?: AbortSignal): Promise<CryptoAsset[]>
         high_24h: null,
         low_24h: null,
         price_change_percentage_24h: toNumber(item.percent_change_24h),
+        price_change_percentage_7d: toNumber(item.percent_change_7d),
         circulating_supply: toNumber(item.csupply),
         ath: null,
         ath_change_percentage: null,
