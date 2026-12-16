@@ -3,6 +3,7 @@ import { Layers } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
+import AdBanner from '@/components/AdBanner';
 import PartnerLogo from '@/components/PartnerLogo';
 import { spotlightMove } from '@/lib/spotlight';
 import { trackEvent } from '@/lib/analytics';
@@ -17,6 +18,7 @@ interface PlatformLink {
   name: string;
   url?: string;
   logo?: string;
+  faviconDomain?: string;
   description?: string;
   dark?: boolean;
 }
@@ -118,6 +120,9 @@ const FeaturedClubCard = ({
         </div>
       </div>
 
+      {/* Un patrocinador propio por club (vacío = no pinta nada). */}
+      <AdBanner slot={`club:${id}`} className="mb-6" />
+
       {/* Secciones. `hidden` las deja en el HTML (para buscadores) y solo las
           saca del flujo cuando el club está plegado. */}
       <div id={`${id}-platforms`} className="space-y-4" hidden={!open}>
@@ -160,6 +165,7 @@ const FeaturedClubCard = ({
                       name={platform.name}
                       logo={platform.logo}
                       url={platform.url}
+                      faviconDomain={platform.faviconDomain}
                       className="w-11 h-11 mb-3"
                       dark={platform.dark}
                     />

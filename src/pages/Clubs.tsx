@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import FeaturedClubCard, { CLUB_JOIN_URL } from '@/components/FeaturedClubCard';
-import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, quantumComputing, quantumFlow, reFlow, rwaFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
+import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, quantumComputing, quantumFlow, privacyFlow, reFlow, rwaFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import { trackEvent } from '@/lib/analytics';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
 import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap, Landmark } from 'lucide-react';
@@ -61,7 +61,7 @@ const Clubs: React.FC = () => {
 
   const featuredClubs = [
     {
-      name: 'Δ Academy', description: 'Decentralized learning platform covering digital economy, blockchain, unified physics and conscious living with courses, certifications and 143 global education partners.',
+      name: 'Δ Academy', description: 'Decentralized learning platform covering digital economy, blockchain, unified physics and conscious living with courses, certifications and curated global education partners.',
       icon: <GraduationCap className="h-6 w-6 text-alien-gold" />, category: 'Academy', categoryColor: '', bgColor: '',
       sections: [{ title: 'Education Partners', description: 'Universities, open courseware and online learning platforms powering the Academy curriculum', icon: <GraduationCap className="h-4 w-4" />, color: '', platforms: academyPartners }]
     },
@@ -178,6 +178,11 @@ const Clubs: React.FC = () => {
       name: 'Δ RWAFlow', description: 'Tokenizing real-world assets onchain: treasuries, private credit, real estate and commodities through regulated, yield-bearing instruments.',
       icon: <Landmark className="h-6 w-6 text-alien-gold" />, category: 'RWA', categoryColor: '', bgColor: '',
       sections: [{ title: 'Tokenized Real-World Assets', description: 'Platforms issuing and trading tokenized treasuries, credit, real estate and commodities', icon: <Landmark className="h-4 w-4" />, color: '', platforms: rwaFlow }]
+    },
+    {
+      name: 'Δ PrivacyFlow', description: 'Defending digital sovereignty through encryption, anonymous browsing, private communication and self-hosted alternatives.',
+      icon: <Shield className="h-6 w-6 text-alien-gold" />, category: 'Privacy', categoryColor: '', bgColor: '',
+      sections: [{ title: 'Privacy Tools & Digital Sovereignty', description: 'Encrypted messaging, anonymity networks, VPNs, password managers and secure collaboration tools', icon: <Shield className="h-4 w-4" />, color: '', platforms: privacyFlow }]
     },
   ];
 

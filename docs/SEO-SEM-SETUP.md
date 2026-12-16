@@ -1,6 +1,6 @@
 # SEO & SEM Setup Guide — AlienFlowSpace DAO
 
-This guide covers every manual step needed to complete the professional SEO/SEM setup. The code-level work (meta tags, structured data, sitemap, multi-language routing) is already implemented in the codebase.
+This guide covers every manual step needed to complete the professional SEO/SEM setup. The code-level work (meta tags, structured data, sitemap, single English routing and Academy platform profiles) is already implemented in the codebase.
 
 ---
 
@@ -15,10 +15,7 @@ This guide covers every manual step needed to complete the professional SEO/SEM 
 5. Verify ownership using one of:
    - **HTML meta tag**: Add the provided `<meta name="google-site-verification" ...>` tag to `index.html` inside `<head>`
    - **DNS TXT record**: Add the TXT record to your domain's DNS (recommended — verifies all subdomains)
-6. Repeat for each language prefix if you want separate properties:
-   - `https://alienflow.space/es/`
-   - `https://alienflow.space/pt/`
-   - `https://alienflow.space/fr/`
+6. There is one canonical property: `https://alienflow.space/`. The old language prefixes (`/es`, `/pt`, `/fr`, `/zh`, `/hi`, `/ja`, `/en`) return 301 to the clean English route and should not be submitted separately.
 
 ### Submit your sitemap
 
@@ -172,8 +169,8 @@ The eco products (hats, earrings) are defined in `src/data/merch.ts`. To list th
 
 - The `useSeo` hook automatically updates meta tags on page navigation
 - If you add a new page, add its metadata to `src/lib/seo.ts` in the `SEO_PAGES` object
-- If you add a new language, add translations to `src/lib/seo.ts` and `src/i18n/LanguageContext.tsx`
-- Update `public/sitemap.xml` with the new URLs
+- The site is published in English only; the language selector was retired instead of shipping untranslated pages. Do not add a language prefix without real translated content, metadata and a sitemap entry.
+- Update `public/sitemap.xml` with new pages and platform profiles (`/academy/<slug>`)
 - Submit the updated sitemap in Google Search Console
 
 ---
@@ -183,14 +180,14 @@ The eco products (hats, earrings) are defined in `src/data/merch.ts`. To list th
 | Feature | File | Status |
 |---|---|---|
 | Dynamic meta tags per page | `src/hooks/useSeo.ts` | Done |
-| Per-page SEO metadata (4 languages) | `src/lib/seo.ts` | Done |
+| Per-page SEO metadata (English canonical) | `src/lib/seo.ts` | Done |
 | JSON-LD structured data | `src/lib/structuredData.ts` | Done |
 | Organization schema in HTML | `index.html` | Done |
-| Multi-language routing (en/es/pt/fr) | `src/App.tsx` | Done |
-| Language context & switcher | `src/i18n/LanguageContext.tsx` | Done |
-| hreflang tags (4 languages + x-default) | `index.html` + `useSeo.ts` | Done |
-| Sitemap with lastmod + multi-lang + images | `public/sitemap.xml` | Done |
-| Vercel rewrites for language routes | `vercel.json` | Done |
+| Legacy language redirects (301) | `vercel.json` + `src/App.tsx` | Done |
+| English-only interface strings | `src/i18n/LanguageContext.tsx` | Done |
+| Canonical + `og:locale` (no hreflang alternates) | `index.html` + `src/hooks/useSeo.ts` | Done |
+| Sitemap with lastmod, English pages and Academy profiles | `public/sitemap.xml` | Done |
+| Vercel redirects for old language routes + rewrite for `/academy/<slug>` | `vercel.json` | Done |
 | Image alt texts with keywords | All page components | Done |
 | Analytics events for conversions | `src/lib/analytics.ts` | Done |
 | Clean, indexable page titles | `src/lib/seo.ts` | Done |

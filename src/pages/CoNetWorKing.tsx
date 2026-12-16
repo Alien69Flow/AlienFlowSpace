@@ -9,7 +9,8 @@ import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, cold
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
-import { isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
+import { hostLabel, isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
+import { trackEvent } from '@/lib/analytics';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
 
@@ -322,18 +323,30 @@ const CoNetWorKing: React.FC = () => {
 
             {/* Official Partners */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-0 border-l border-t border-af-border-hairline mb-8">
-              {officialPartners.map((partner, index) => (
+              {officialPartners.map((partner, index) => {
+                const href = withAffiliate(partner.url);
+                const affiliate = isAffiliateUrl(href);
+                const onClick = () =>
+                  trackEvent(affiliate ? 'affiliate_click' : 'outbound_click', {
+                    partner: partner.name,
+                    host: hostLabel(href),
+                    page: 'conetworking',
+                    club: 'Official Partners',
+                    source: 'partner',
+                  });
+                return (
                 <div key={index} className="border-r border-b border-af-border-hairline p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex flex-col items-center text-center">
                   <div className="w-14 h-14 mb-3 border border-af-border overflow-hidden bg-white/5">
-                    <a href={withAffiliate(partner.url)} target="_blank" rel={isAffiliateUrl(withAffiliate(partner.url)) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}>
-                      <img src={partner.avatar} alt={partner.name} className="w-full h-full object-contain p-1" />
+                    <a href={href} target="_blank" rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'} onClick={onClick}>
+                      <img src={partner.avatar} alt={partner.name} className="w-full h-full object-contain p-1" loading="lazy" decoding="async" />
                     </a>
                   </div>
-                  <a href={withAffiliate(partner.url)} target="_blank" rel={isAffiliateUrl(withAffiliate(partner.url)) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'} className="text-alien-gold font-nasalization text-sm">{partner.name}</a>
+                  <a href={href} target="_blank" rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'} onClick={onClick} className="text-alien-gold font-nasalization text-sm">{partner.name}</a>
                   <p className="text-alien-green text-xs mt-1">{partner.role}</p>
                   <p className="text-gray-400 text-xs mt-1">{partner.location}</p>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Community roles: real ways to take part, no invented profiles. */}

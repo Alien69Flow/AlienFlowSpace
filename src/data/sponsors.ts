@@ -7,13 +7,14 @@
  *
  * Para añadir uno: copia un objeto, pon `slot` al espacio donde va y rellena el
  * enlace. Los campos `href` deben ser https y el componente los abre con
- * `rel="sponsored noopener"`.
+ * `rel="sponsored noopener"`. Hay un hueco por club (`club:<id>`, p. ej.
+ * `club:aiflow`) y un hueco por página (`clubs`, `conetworking`).
  *
  * Vacío a propósito: un espacio sin patrocinador real no se pinta. Nada de cajas
  * "Ad Space" que hacen parecer rota la página.
  */
 
-export type SponsorSlotName = 'clubs' | 'conetworking';
+export type SponsorSlotName = 'clubs' | 'conetworking' | `club:${string}`;
 
 export interface Sponsor {
   id: string;

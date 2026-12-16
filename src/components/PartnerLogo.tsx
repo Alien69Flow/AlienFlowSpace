@@ -1,25 +1,25 @@
 import React, { useState } from 'react';
+import { faviconSpriteStyle } from '@/lib/favicon';
 
 /**
  * Logo de un socio o plataforma, con respaldo en cascada.
  *
- * Muchos partners de los clubs no tenían imagen (`Revolut`, `Wirex`, todo el
- * bloque GameFi) y otros apuntaban a URLs muertas, así que la tarjeta acababa
- * mostrando un icono genérico o un hueco. Aquí, si no hay logo o la imagen
- * falla, se pide el favicon oficial de 128 px del propio dominio del enlace; si
- * ni eso existe, se pinta un monograma con las iniciales. Nunca queda un hueco
- * anónimo ni el icono de imagen rota.
+ * 1. Logo explícito (`logo`), local o remoto.
+ * 2. Icono cacheado en /favicons/sprite.webp (nuestro dominio, sin peticiones
+ *    a Google ni avisos a terceros).
+ * 3. Monograma con las iniciales.
  *
- * El logo va sobre una pastilla clara y sin filtros: así se leen tanto los
- * logos oscuros como los que tienen fondo blanco sobre el tema oscuro del sitio.
+ * La pastilla clara mantiene legibles tanto los logos oscuros como los claros.
  */
 
 export interface PartnerLogoProps {
   name: string;
   /** Logo explícito (local o remoto). */
   logo?: string;
-  /** Enlace del socio: de ahí sale el favicon de respaldo. */
+  /** Enlace del socio: de ahí sale el dominio del favicon cacheado. */
   url?: string;
+  /** Dominio alternativo para el favicon cacheado. */
+  faviconDomain?: string;
   /** Tamaño y márgenes de la pastilla. */
   className?: string;
   /** Logo claro sobre fondo transparente: usa pastilla oscura. */
@@ -35,23 +35,16 @@ const initials = (name: string): string =>
     .map((word) => word[0]?.toUpperCase() ?? '')
     .join('');
 
-/** Favicon oficial del dominio del enlace; nunca para enlaces internos. */
-const faviconFor = (url?: string): string | null => {
-  if (!url) return null;
-  try {
-    const { hostname, protocol } = new URL(url);
-    if (!/^https?:$/.test(protocol)) return null;
-    if (/(^|\.)alienflow\.space$/.test(hostname)) return null;
-    return `https://www.google.com/s2/favicons?sz=128&domain=${hostname}`;
-  } catch {
-    return null;
-  }
-};
-
-const PartnerLogo: React.FC<PartnerLogoProps> = ({ name, logo, url, className = 'w-10 h-10', dark = false }) => {
-  const sources = [logo, faviconFor(url)].filter((source): source is string => Boolean(source));
-  const [attempt, setAttempt] = useState(0);
-  const src = sources[attempt];
+const PartnerLogo: React.FC<PartnerLogoProps> = ({
+  name,
+  logo,
+  url,
+  faviconDomain,
+  className = 'w-10 h-10',
+  dark = false,
+}) => {
+  const [logoFailed, setLogoFailed] = useState(false);
+  const spriteStyle = faviconSpriteStyle(url, faviconDomain);
 
   return (
     <span
@@ -59,21 +52,30 @@ const PartnerLogo: React.FC<PartnerLogoProps> = ({ name, logo, url, className = 
         dark ? 'bg-neutral-900 ring-1 ring-white/15' : 'bg-white/90'
       }`}
     >
-      {src ? (
+      {logo && !logoFailed ? (
         <img
-          src={src}
+          src={logo}
           alt=""
           width={96}
           height={96}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setAttempt((current) => current + 1)}
+          onError={() => setLogoFailed(true)}
           className="max-h-full max-w-full object-contain"
         />
       ) : (
-        <span aria-hidden="true" className={`text-[11px] font-nasalization tracking-widest ${dark ? 'text-white/90' : 'text-neutral-800'}`}>
-          {initials(name) || '·'}
+        <span className="relative flex h-full w-full max-w-[48px] max-h-[48px] items-center justify-center">
+          <span aria-hidden="true" className={`text-[11px] font-nasalization tracking-widest ${dark ? 'text-white/90' : 'text-neutral-800'}`}>
+            {initials(name) || '·'}
+          </span>
+          {spriteStyle && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 block"
+              style={spriteStyle}
+            />
+          )}
         </span>
       )}
     </span>

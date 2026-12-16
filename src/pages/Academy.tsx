@@ -5,7 +5,7 @@ import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import PartnerWall from '@/components/PartnerWall';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
-import { PartnerCategory, academyPartners, aiFlow, adsFlow, cashChains, cashExchanges, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, rwaFlow, spaceFlow } from '@/data/partners';
+import { academyPartnerCategories } from '@/data/academyCatalog';
 
 const academyModules = [
   {
@@ -49,51 +49,8 @@ const academyModules = [
   }
 ];
 
-const partnerCategories: PartnerCategory[] = [
-  {
-    label: 'ACADEMY PARTNERS',
-    partners: academyPartners,
-  },
-  {
-    label: 'AI FLOW',
-    partners: aiFlow,
-  },
-  {
-    label: 'ADS FLOW',
-    partners: adsFlow,
-  },
-  {
-    label: 'CASHFLOW',
-    partners: [...cashChains, ...cashExchanges, ...cashData],
-  },
-  {
-    label: 'DATAFLOW',
-    partners: dataFlow,
-  },
-  {
-    label: 'ECOFLOW',
-    partners: [...ecoEdu, ...ecoReFi],
-  },
-  {
-    label: 'GAMEFLOW',
-    partners: [...gameFlow, ...gameFi, { name: 'Unity Learn', url: 'https://learn.unity.com/', logo: '/lovable-uploads/Academy/UnityLearn.svg', description: 'Game development education' }],
-  },
-  {
-    label: 'HEALTHFLOW',
-    partners: healthFlow,
-  },
-  {
-    label: 'RWAFLOW',
-    partners: rwaFlow,
-  },
-  {
-    label: 'SPACEFLOW',
-    partners: spaceFlow,
-  },
-];
-
 /** Cuántos socios hay de verdad, para la etiqueta de la cabecera. */
-const partnerCount = partnerCategories.reduce((count, category) => count + category.partners.length, 0);
+const partnerCount = academyPartnerCategories.reduce((count, category) => count + category.partners.length, 0);
 
 const Academy = () => {
   const [expandedModule, setExpandedModule] = useState<number | null>(null);
@@ -254,7 +211,7 @@ const Academy = () => {
           </h2>
         </div>
 
-        <PartnerWall categories={partnerCategories} />
+        <PartnerWall categories={academyPartnerCategories} />
       </footer>
     </div>
   );

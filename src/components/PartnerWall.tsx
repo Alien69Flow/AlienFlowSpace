@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
-import { ExternalLink, Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ExternalLink, FileText, Search } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
+import { faviconSpriteStyle } from '@/lib/favicon';
+import { academyPartnerPath } from '@/data/academyCatalog';
 
 /**
  * Muro de socios de la Academy y de CoNetWorKing.
@@ -32,6 +35,8 @@ export interface PartnerItem {
   description?: string;
   /** Logo claro sobre fondo transparente: necesita pastilla oscura para leerse. */
   dark?: boolean;
+  /** Dominio alternativo para el icono cacheado. */
+  faviconDomain?: string;
 }
 
 export interface PartnerCategory {
@@ -58,43 +63,33 @@ const initials = (name: string): string =>
     .map((word) => word[0]?.toUpperCase() ?? '')
     .join('');
 
-const faviconFor = (url: string): string => {
-  try {
-    const { hostname } = new URL(url);
-    return `https://www.google.com/s2/favicons?sz=128&domain=${hostname}`;
-  } catch {
-    return '';
-  }
-};
-
 const PartnerLogo: React.FC<{ partner: PartnerItem }> = ({ partner }) => {
-  const sources = [partner.logo, faviconFor(partner.url)].filter(Boolean);
-  const [attempt, setAttempt] = useState(0);
-  const src = sources[attempt];
+  const [logoFailed, setLogoFailed] = useState(false);
+  const spriteStyle = faviconSpriteStyle(partner.url, partner.faviconDomain);
 
-  if (!src) {
+  if (partner.logo && !logoFailed) {
     return (
-      <span
-        aria-hidden="true"
-        className="w-full h-full flex items-center justify-center bg-af-surface text-alien-gold font-nasalization text-[13px] tracking-widest"
-      >
-        {initials(partner.name) || '·'}
-      </span>
+      <img
+        src={partner.logo}
+        alt=""
+        referrerPolicy="no-referrer"
+        width={96}
+        height={48}
+        loading="lazy"
+        decoding="async"
+        onError={() => setLogoFailed(true)}
+        className="max-h-full max-w-full object-contain"
+      />
     );
   }
 
   return (
-    <img
-      src={src}
-      alt=""
-      referrerPolicy="no-referrer"
-      width={96}
-      height={48}
-      loading="lazy"
-      decoding="async"
-      onError={() => setAttempt((current) => current + 1)}
-      className="max-h-full max-w-full object-contain"
-    />
+    <span className="relative w-full h-full flex items-center justify-center bg-af-surface text-alien-gold font-nasalization text-[13px] tracking-widest">
+      <span aria-hidden="true">{initials(partner.name) || '·'}</span>
+      {spriteStyle && (
+        <span aria-hidden="true" className="absolute inset-0 block" style={spriteStyle} />
+      )}
+    </span>
   );
 };
 
@@ -392,8 +387,9 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                 {category.partners.map((partner) => {
                   const href = withAffiliate(partner.url);
                   const affiliate = isAffiliateUrl(href);
+                  const detailPath = academyPartnerPath(partner);
                   return (
-                  <li key={`${category.label}-${partner.name}`}>
+                  <li key={`${category.label}-${partner.name}`} className="flex items-stretch border border-af-border-hairline bg-af-surface/20 hover:bg-af-surface/50 transition-colors duration-300">
                     <a
                       href={href}
                       target="_blank"
@@ -408,7 +404,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                         })
                       }
                       title={partner.name}
-                      className="group flex items-center gap-3 h-16 px-3 border border-af-border-hairline bg-af-surface/20 hover:border-alien-green/40 hover:bg-af-surface/50 transition-colors duration-300"
+                      className="group flex flex-1 min-w-0 items-center gap-3 h-16 px-3 transition-colors duration-300"
                     >
                       <span
                         className={`h-11 w-11 rounded-full flex-shrink-0 flex items-center justify-center p-1.5 transition-colors duration-300 overflow-hidden ${
@@ -431,6 +427,16 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                       </span>
                       <ExternalLink className="w-2.5 h-2.5 text-transparent group-hover:text-alien-green transition-colors flex-shrink-0" />
                     </a>
+                    {detailPath && (
+                      <Link
+                        to={detailPath}
+                        title={`View ${partner.name} profile`}
+                        aria-label={`View ${partner.name} profile`}
+                        className="flex w-9 items-center justify-center border-l border-af-border-hairline text-af-text-muted hover:text-alien-gold hover:bg-af-surface/60 transition-colors"
+                      >
+                        <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
                   </li>
                   );
                 })}

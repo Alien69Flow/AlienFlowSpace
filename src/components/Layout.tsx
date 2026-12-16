@@ -7,6 +7,7 @@ import CookieConsent from './CookieConsent';
 import ScrollToTop from './ScrollToTop';
 import ScrollProgress from './ScrollProgress';
 import AIChatbot from './AIChatbot';
+import GlobalSearch from './GlobalSearch';
 import ErrorBoundary from './ErrorBoundary';
 import { showsPriceTicker } from '@/lib/priceTicker';
 import AdBanner from './AdBanner';
@@ -31,17 +32,6 @@ const Layout: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
-
-  // Los enlaces internos no llevan prefijo de idioma: si la URL lo pierde al
-  // navegar, se le vuelve a poner para que /fr/academy siga siendo /fr/academy.
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const { pathname, search, hash } = window.location;
-    const target = lang === 'en' ? path : `/${lang}${path === '/' ? '' : path}`;
-    if (target !== pathname) {
-      window.history.replaceState(null, '', `${target}${search}${hash}`);
-    }
-  }, [lang, location.pathname, path]);
 
   // One pair of delegated listeners gives every link, pill, button and card its
   // hover/click cue — components stay untouched.
@@ -189,6 +179,7 @@ const Layout: React.FC = () => {
       <Footer />
       <CookieConsent />
       <ScrollToTop />
+      <GlobalSearch />
       <AIChatbot />
     </div>
   );

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Send, Terminal, Loader2, ShieldAlert, LifeBuoy, FileText, MessageSquare, Globe, Sparkles, Building2, User } from 'lucide-react';
+import { Send, Terminal, Loader2, ShieldAlert, LifeBuoy, FileText, MessageSquare, Globe, Sparkles, Building2, User, Megaphone, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import NewsletterSubscription from '@/components/NewsletterSubscription';
@@ -144,6 +144,29 @@ const Contact: React.FC = () => {
               <div className="mb-3"><LifeBuoy className="w-5 h-5 text-alien-gold" /></div>
               <h3 className="text-alien-gold font-nasalization text-base mb-1">Support Center</h3>
               <p className="text-af-text-muted text-xs">contact@alienflow.space</p>
+            </a>
+          </div>
+        </motion.section>
+
+        {/* Sponsorships: one direct sponsor card per club, no cookies or third parties. */}
+        <motion.section initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-12">
+          <div className="border border-af-border bg-af-surface/20 p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-5">
+            <div className="flex-1">
+              <div className="flex items-center gap-3 mb-2">
+                <Megaphone className="w-5 h-5 text-alien-gold" />
+                <h2 className="text-xl font-nasalization text-alien-gold">Sponsor a Club</h2>
+              </div>
+              <p className="text-sm text-gray-300 leading-relaxed">
+                One sponsor card per club, or one on Clubs and CoNetWorKing. It is a plain card: no
+                cookies, no third-party scripts and no tracking pixels. Tell us the club and campaign
+                dates and we will send the available placement details.
+              </p>
+            </div>
+            <a
+              href="mailto:contact@alienflow.space?subject=Sponsorship%20inquiry%20-%20AlienFlowSpace"
+              className="af-pill af-pill-outline !py-2.5 !px-5 whitespace-nowrap self-start md:self-auto inline-flex items-center gap-2"
+            >
+              Ask about a slot <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </motion.section>

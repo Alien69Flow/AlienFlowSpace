@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
-import { X, Check } from 'lucide-react';
+import { X, Search } from 'lucide-react';
 import ConnectButton from '@/components/Header/ConnectButton';
 import SoundToggle from '@/components/SoundToggle';
 import { spacesByAlpha } from '@/data/spaces';
-import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 interface MobileNavProps {
   isMenuOpen: boolean;
@@ -20,13 +20,11 @@ interface MobileNavProps {
  * - las tres áreas principales están siempre a la vista, con icono y resumen;
  * - la cabecera y el pie del panel se quedan fijos y solo se desplaza el
  *   cuerpo, así "Apps & wallet" nunca se pierde;
- * - el selector de idioma muestra las siete banderas (SVG locales) y cierra
- *   el panel al elegir;
  * - Escape cierra el panel y el foco entra en él al abrir.
  */
 const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const { lang, setLang, t } = useLanguage();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -113,40 +111,17 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
             </NavLink>
           ))}
 
-          <p className="af-menu-label af-sheet__label">{t('menu.language')}</p>
-          <div className="af-sheet__lang grid grid-cols-2 gap-2" role="group" aria-label={t('menu.selectLanguage')}>
-            {LANGUAGES.map((option) => {
-              const active = option.lang === lang;
-              return (
-                <button
-                  key={option.lang}
-                  type="button"
-                  onClick={() => {
-                    setLang(option.lang);
-                    close();
-                  }}
-                  aria-pressed={active}
-                  aria-label={option.name}
-                  title={option.name}
-                  className={`flex items-center gap-2.5 border p-2 transition-colors ${
-                    active
-                      ? 'border-alien-green/60 bg-alien-green/10'
-                      : 'border-af-border-hairline hover:border-alien-green/40 hover:bg-alien-green/10'
-                  }`}
-                >
-                  <img
-                    src={option.flag}
-                    className="w-5 h-3.5 object-cover rounded-sm border border-af-border-hairline shrink-0"
-                    alt=""
-                    width={20}
-                    height={14}
-                  />
-                  <span className="af-sheet__lang-name text-[11px] text-alien-gold uppercase flex-1 text-left">{option.name}</span>
-                  {active && <Check size={13} className="text-alien-green shrink-0" aria-hidden="true" />}
-                </button>
-              );
-            })}
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              close();
+              window.dispatchEvent(new CustomEvent('af:open-search'));
+            }}
+            className="af-sheet-link flex items-center gap-2.5 w-full text-left"
+          >
+            <Search className="h-4 w-4 text-alien-gold" aria-hidden="true" />
+            {t('menu.search')}
+          </button>
 
           <p className="af-menu-label af-sheet__label">{t('menu.preferences')}</p>
           <SoundToggle showLabel className="af-sheet-toggle-row" />

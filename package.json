@@ -6,12 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "prebuild": "node scripts/cache-favicons.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "analytics:report": "node scripts/analytics-report.mjs",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "cache:favicons": "node scripts/cache-favicons.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

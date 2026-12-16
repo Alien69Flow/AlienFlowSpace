@@ -27,6 +27,8 @@ export interface Platform {
   logo?: string;
   /** Logo claro sobre fondo transparente: en el muro va sobre pastilla oscura. */
   dark?: boolean;
+  /** Dominio alternativo para el favicon cacheado (p. ej. una landing de afiliado). */
+  faviconDomain?: string;
 }
 
 export type Partner = Platform;
@@ -35,8 +37,6 @@ export interface PartnerCategory {
   label: string;
   partners: Platform[];
 }
-
-const fav = (domain: string): string => `https://www.google.com/s2/favicons?sz=128&domain=${domain}`;
 
 /* ------------------------------------------------------------------ Academy */
 
@@ -69,7 +69,7 @@ export const academyPartners: Platform[] = [
 /* ------------------------------------------------------------------- AI flow */
 
 export const aiFlow: Platform[] = [
-  { name: 'Bolt', url: 'https://bolt.cello.so/3ULpYIYBm4L', domain: 'bolt.cello.so', logo: 'https://www.google.com/s2/favicons?sz=128&domain=bolt.new', description: 'AI-powered app & website builder', dark: true },
+  { name: 'Bolt', url: 'https://bolt.cello.so/3ULpYIYBm4L', domain: 'bolt.cello.so', faviconDomain: 'bolt.new', description: 'AI-powered app & website builder', dark: true },
   { name: 'ChatGPT', url: 'https://chatgpt.com', domain: 'chatgpt.com', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/ChatGPT_logo.svg', description: 'AI chatbot by OpenAI' },
   { name: 'Claude', url: 'https://claude.ai', domain: 'claude.ai', logo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Claude_AI_symbol.svg', description: 'AI assistant by Anthropic' },
   { name: 'Cursor', url: 'https://cursor.com/', domain: 'cursor.com', description: 'AI code editor' },
@@ -115,7 +115,7 @@ export const artFlow: Platform[] = [
   { name: 'Manifold', url: 'https://manifold.xyz/', domain: 'manifold.xyz', description: 'Self-serve NFT creation tools' },
   { name: 'OpenSea', url: 'https://opensea.io/', domain: 'opensea.io', description: 'Largest NFT marketplace' },
   { name: 'Rarible', url: 'https://rarible.com/', domain: 'rarible.com', description: 'Community-owned NFT marketplace' },
-  { name: 'Sound.xyz', url: 'https://sound.xyz/', domain: 'sound.xyz', logo: '/lovable-uploads/Clubs/SoundXYZ.svg', description: 'Limited edition music NFTs' },
+  { name: 'Bandcamp', url: 'https://bandcamp.com/', domain: 'bandcamp.com', description: 'Direct-to-fan music marketplace and artist pages' },
   { name: 'SoundCloud', url: 'https://soundcloud.com/', domain: 'soundcloud.com', logo: '/lovable-uploads/Clubs/Soundcloud.svg', description: 'Music sharing and discovery' },
   { name: 'Spotify', url: 'https://open.spotify.com/', domain: 'open.spotify.com', logo: '/lovable-uploads/Clubs/Spotify.svg', description: 'Leading music streaming service' },
   { name: 'SuperRare', url: 'https://superrare.com/', domain: 'superrare.com', description: 'Fine art NFT marketplace' },
@@ -150,7 +150,7 @@ export const coldWallets: Platform[] = [
 export const hotWallets: Platform[] = [
   { name: 'Atomic Wallet', url: 'https://atomicwallet.io/', domain: 'atomicwallet.io', logo: '/lovable-uploads/Clubs/AtomicWallet.svg', description: 'Non-custodial multi-chain wallet' },
   { name: 'Base', url: 'https://www.base.org/', domain: 'base.org', description: 'Coinbase L2 for low-cost transactions' },
-  { name: 'Bitget Wallet', url: 'https://newshare.bwb.global/es_es/referralLanding?inviteCode=cmR3qk&utm_source=newInviteRebate&type=card', domain: 'newshare.bwb.global', logo: 'https://www.google.com/s2/favicons?sz=128&domain=web3.bitget.com', description: 'Multi-chain DeFi wallet' },
+  { name: 'Bitget Wallet', url: 'https://web3.bitget.com/', domain: 'web3.bitget.com', description: 'Multi-chain DeFi wallet' },
   { name: 'Crypto Onchain', url: 'https://crypto.com/onchain', domain: 'crypto.com', description: 'Crypto.com self-custody wallet' },
   { name: 'Exodus', url: 'https://www.exodus.com/', domain: 'exodus.com', logo: '/lovable-uploads/Clubs/Exodus.svg', description: 'Beautiful desktop and mobile wallet' },
   { name: 'Kraken Wallet', url: 'https://www.kraken.com/wallet', domain: 'kraken.com', description: 'Self-custody with DeFi access' },
@@ -190,7 +190,7 @@ export const dataFlow: Platform[] = [
   { name: 'DappRadar', url: 'https://dappradar.com/', domain: 'dappradar.com', logo: '/lovable-uploads/DappRadarLogo.jpeg', description: 'DApp analytics and rankings' },
   { name: 'Dune Analytics', url: 'https://dune.com/', domain: 'dune.com', description: 'On-chain data dashboards' },
   { name: 'Etherscan', url: 'https://etherscan.io/', domain: 'etherscan.io', description: 'Ethereum block explorer' },
-  { name: 'GitBook', url: 'https://alienflowspace.gitbook.io/DAO', domain: 'alienflowspace.gitbook.io', logo: 'https://www.google.com/s2/favicons?sz=128&domain=gitbook.com', description: 'DAO documentation platform' },
+  { name: 'GitBook', url: 'https://alienflowspace.gitbook.io/DAO', domain: 'alienflowspace.gitbook.io', faviconDomain: 'gitbook.com', description: 'DAO documentation platform' },
   { name: 'Glassnode', url: 'https://glassnode.com/', domain: 'glassnode.com', description: 'On-chain market intelligence' },
   { name: 'HackMD', url: 'https://hackmd.io/@Alien69Flow', domain: 'hackmd.io', logo: '/lovable-uploads/Academy/HackMD.svg', description: 'Collaborative markdown' },
   { name: 'HackerRank', url: 'https://www.hackerrank.com/profile/Alien69Flow', domain: 'hackerrank.com', logo: '/lovable-uploads/Academy/HackerRank.svg', description: 'Coding challenges' },
@@ -270,7 +270,7 @@ export const healthFlow: Platform[] = [
 /** Metaverso y mundos virtuales (MetaFlow). */
 export const metaFlow: Platform[] = [
   { name: 'Decentraland', url: 'https://decentraland.org/', domain: 'decentraland.org', description: 'Virtual world with land NFTs' },
-  { name: 'Ready Player Me', url: 'https://readyplayer.me/', domain: 'readyplayer.me', description: 'Cross-platform avatars' },
+  { name: 'VRChat', url: 'https://www.vrchat.com/', domain: 'vrchat.com', description: 'Social virtual worlds and user-created avatars' },
   { name: 'Somnium Space', url: 'https://somniumspace.com/', domain: 'somniumspace.com', description: 'VR metaverse world' },
   { name: 'Spatial', url: 'https://www.spatial.io/', domain: 'spatial.io', description: 'Immersive 3D collaboration spaces' },
 ];
@@ -283,7 +283,7 @@ export const quantumComputing: Platform[] = [
   { name: 'AWS Braket', url: 'https://aws.amazon.com/braket/', domain: 'aws.amazon.com', description: 'Cloud quantum computing service' },
   { name: 'Google Quantum AI', url: 'https://quantumai.google/', domain: 'quantumai.google', description: 'Quantum research and tools' },
   { name: 'IBM Quantum', url: 'https://www.ibm.com/quantum', domain: 'ibm.com', description: 'Quantum computers and runtime' },
-  { name: 'Microsoft Azure Quantum', url: 'https://azure.microsoft.com/products/quantum', domain: 'azure.microsoft.com', description: 'Azure quantum cloud platform' },
+  { name: 'Microsoft Azure Quantum', url: 'https://azure.microsoft.com/en-us/solutions/quantum-computing/', domain: 'azure.microsoft.com', description: 'Azure quantum cloud platform' },
   { name: 'Qiskit', url: 'https://www.qiskit.org/', domain: 'qiskit.org', description: 'Open-source quantum SDK' },
   { name: 'Xanadu', url: 'https://www.xanadu.ai/', domain: 'xanadu.ai', description: 'Photonic quantum computing' },
 ];
@@ -338,10 +338,25 @@ export const rwaFlow: Platform[] = [
   { name: 'Superstate', url: 'https://superstate.com/', domain: 'superstate.com', description: 'Tokenized treasury funds and onchain investment products' },
   { name: 'Blocksquare', url: 'https://blocksquare.io/', domain: 'blocksquare.io', description: 'Tokenization infrastructure for real estate' },
   { name: 'Tokeny', url: 'https://tokeny.com/', domain: 'tokeny.com', description: 'Onchain finance and tokenized securities infrastructure' },
-  { name: 'OpenEden', url: 'https://openeden.com/', domain: 'openeden.com', logo: 'https://www.google.com/s2/favicons?sz=128&domain=www.openeden.com', description: 'Regulated tokenized treasury and finance platform' },
+  { name: 'OpenEden', url: 'https://openeden.com/', domain: 'openeden.com', faviconDomain: 'openeden.com', description: 'Regulated tokenized treasury and finance platform' },
   { name: 'Mountain Protocol', url: 'https://mountainprotocol.com/', domain: 'mountainprotocol.com', description: 'Yield-bearing USDM stablecoin backed by treasuries' },
   { name: 'Propy', url: 'https://propy.com/', domain: 'propy.com', description: 'Real estate transaction platform with blockchain records' },
   { name: 'Credix', url: 'https://credix.finance/', domain: 'credix.finance', description: 'Onchain private credit infrastructure for emerging markets' },
+];
+
+export const privacyFlow: Platform[] = [
+  { name: 'Tor Project', url: 'https://www.torproject.org/', domain: 'torproject.org', description: 'Anonymity network and Tor Browser' },
+  { name: 'Signal', url: 'https://signal.org/', domain: 'signal.org', description: 'End-to-end encrypted messaging and calling' },
+  { name: 'Mullvad VPN', url: 'https://mullvad.net/', domain: 'mullvad.net', description: 'Privacy-focused VPN with anonymous accounts' },
+  { name: 'Proton', url: 'https://proton.me/', domain: 'proton.me', description: 'Encrypted email, calendar, drive and VPN' },
+  { name: 'Tails', url: 'https://tails.net/', domain: 'tails.net', description: 'Portable amnesic operating system' },
+  { name: 'Qubes OS', url: 'https://www.qubes-os.org/', domain: 'qubes-os.org', description: 'Security-by-compartmentalization desktop OS' },
+  { name: 'Bitwarden', url: 'https://bitwarden.com/', domain: 'bitwarden.com', description: 'Open-source password manager' },
+  { name: 'DuckDuckGo', url: 'https://duckduckgo.com/', domain: 'duckduckgo.com', description: 'Private search engine and tracker blocking browser' },
+  { name: 'Brave', url: 'https://brave.com/', domain: 'brave.com', description: 'Browser with built-in tracker and ad blocking' },
+  { name: 'Nextcloud', url: 'https://nextcloud.com/', domain: 'nextcloud.com', description: 'Self-hosted file sync and collaboration' },
+  { name: 'Element', url: 'https://element.io/', domain: 'element.io', description: 'Matrix-based encrypted collaboration' },
+  { name: 'SimpleLogin', url: 'https://simplelogin.io/', domain: 'simplelogin.io', description: 'Email aliases and forwarding by Proton' },
 ];
 
 export const xFlow: Platform[] = [

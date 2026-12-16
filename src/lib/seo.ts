@@ -1,6 +1,7 @@
 export type SupportedLang = 'en' | 'es' | 'pt' | 'fr' | 'zh' | 'hi' | 'ja';
 
-export const SUPPORTED_LANGS: SupportedLang[] = ['en', 'es', 'pt', 'fr', 'zh', 'hi', 'ja'];
+export const SUPPORTED_LANGS: SupportedLang[] = ['en'];
+export const LEGACY_LANG_PREFIXES = ['en', 'es', 'pt', 'fr', 'zh', 'hi', 'ja'] as const;
 export const DEFAULT_LANG: SupportedLang = 'en';
 export const SITE_URL = 'https://alienflow.space';
 
@@ -234,24 +235,14 @@ const cleanLangPath = (path: string): string => {
 
 export const getSeoMeta = (path: string): SeoPageMeta | undefined => {
   const clean = cleanLangPath(path);
-  return SEO_PAGES[clean] || SEO_PAGES['/'];
+  if (SEO_PAGES[clean]) return SEO_PAGES[clean];
+  // Platform detail pages build their metadata from the partner record.
+  if (/^\/academy\/[^/]+\/?$/.test(clean)) return undefined;
+  return SEO_PAGES['/'];
 };
 
-export const buildCanonical = (path: string, lang: SupportedLang = DEFAULT_LANG): string => {
+/** Every indexable page has one canonical English URL; language prefixes are redirected. */
+export const buildCanonical = (path: string): string => {
   const clean = cleanLangPath(path);
-  const suffix = clean === '/' ? '' : clean;
-  return lang === DEFAULT_LANG
-    ? `${SITE_URL}${suffix || '/'}`
-    : `${SITE_URL}/${lang}${suffix || ''}`;
-};
-
-export const buildHreflangAlternates = (path: string): Array<{ lang: SupportedLang; href: string }> => {
-  const clean = cleanLangPath(path);
-  const suffix = clean === '/' ? '' : clean;
-  return SUPPORTED_LANGS.map((lang) => ({
-    lang,
-    href: lang === DEFAULT_LANG
-      ? `${SITE_URL}${suffix || '/'}`
-      : `${SITE_URL}/${lang}${suffix || ''}`,
-  }));
+  return `${SITE_URL}${clean === '/' ? '/' : clean}`;
 };
