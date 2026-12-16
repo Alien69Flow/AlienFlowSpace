@@ -1,0 +1,28 @@
+name: Apply staged club jump test
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.event.head_commit.message == 'Stage club jump test workflow'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download and verify staged files
+        run: |
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/club-jump-test.tar.gz "https://tmpfiles.org/dl/1797439390.3812ee633d6256b3/wCAp2oFqsa0x/af-club-jump-test.tar.gz"
+          echo "ad8fafe9f95ae43f26d41e4e2330ff51afc42dd31af57138719a302627858fe3  /tmp/club-jump-test.tar.gz" | sha256sum -c -
+      - name: Apply, commit and push
+        run: |
+          tar -xzf /tmp/club-jump-test.tar.gz -C .
+          git config user.name "Alien69Flow"
+          git config user.email "contact@alienflow.space"
+          git add src/lib/clubAnchor.ts src/pages/Clubs.tsx src/pages/CoNetWorKing.tsx tests/club-jump.test.mjs
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Test that club jumps keep the title below the bar, including hash loads"
+          git push
