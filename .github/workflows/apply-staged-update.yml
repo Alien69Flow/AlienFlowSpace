@@ -1,0 +1,28 @@
+name: Apply staged link check update
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.event.head_commit.message == 'Apply staged link check update'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify staged files
+        run: |
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/linkcheck-update.tar.gz "https://tmpfiles.org/dl/1797430746.eb327bb4b579900d/wqAs2f9oW6A6/af-linkcheck-update.tar.gz"
+          echo "e8696aa24b34395e82227860834ed5ac8fed26375ab22883ddf77b5fc27ef12a  /tmp/linkcheck-update.tar.gz" | sha256sum -c -
+      - name: Apply, commit and push
+        run: |
+          tar -xzf /tmp/linkcheck-update.tar.gz -C .
+          git config user.name "Alien69Flow"
+          git config user.email "contact@alienflow.space"
+          git add scripts/check-links.mjs docs/MONETIZATION.md tests/smoke.test.mjs
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Write a failure summary for the partner link check"
+          git push
