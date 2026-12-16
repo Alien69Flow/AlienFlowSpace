@@ -17,6 +17,7 @@ const AFFILIATE_HOSTS = [
   'lovable.dev',
   'freebuff.com',
   'elevenlabs.io',
+  'bolt.cello.so',
   'bingx.com',
   'bybit.com',
   'coinbase.com',
