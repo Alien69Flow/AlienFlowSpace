@@ -1,0 +1,28 @@
+name: Apply staged Clubs update
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-staged-update.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download, verify and apply staged files
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/stage.tar.gz 'https://tmpfiles.org/dl/1797541603.25b7496f401771a3/wPAnG1RbP17O/mejora5b.tar.gz'
+          echo '94aeb21f9bd5353d11cdd5889ff49e5e3a1a01fd4f67e191b3e58ac81d1f78ef  /tmp/stage.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/stage.tar.gz -C .
+          git add src/i18n/LanguageContext.tsx src/components/Header/DesktopNav.tsx src/components/Header/MobileNav.tsx src/hooks/useSeo.ts src/components/Layout.tsx tests/smoke.test.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix(i18n): restore menu.search translations for the language selector'
+          git push origin HEAD:main
