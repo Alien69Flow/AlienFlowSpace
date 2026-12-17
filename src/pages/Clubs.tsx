@@ -53,6 +53,9 @@ const Clubs: React.FC = () => {
   // Un club plegado ocupa una tarjeta en vez de cuatro secciones con sus
   // plataformas, así la página se puede recorrer y el índice sirve de algo.
   const [openClubs, setOpenClubs] = React.useState<Record<string, boolean>>({});
+  // Si el club pulsado en el índice no llega a aparecer, se dice por qué en
+  // vez de dejar solo un cambio de URL sin respuesta visible.
+  const [jumpNotice, setJumpNotice] = React.useState<string | null>(null);
   const toggleClub = React.useCallback((id: string, open: boolean) => {
     setOpenClubs((current) => ({ ...current, [id]: !open }));
   }, []);
@@ -278,6 +281,7 @@ const Clubs: React.FC = () => {
   // Si el club está oculto por el buscador o la categoría, el clic en su
   // píldora del índice limpia solo el filtro que lo esconde antes de abrirlo.
   const navigateToClub = (id: string) => {
+    setJumpNotice(null);
     const visibleIds = new Set([
       ...filteredFeatured.map(({ club }) => clubAnchorId(club.name)),
       ...filteredOther.map((club) => clubAnchorId(club.name)),
@@ -302,6 +306,11 @@ const Clubs: React.FC = () => {
     openClub(id);
   };
 
+  const warnMissingClub = (id: string) => {
+    const label = indexItems.find((item) => item.id === id)?.label ?? id;
+    setJumpNotice(`Could not open ${label}: it is hidden by the current filters.`);
+  };
+
   return (
     <div className="relative flex flex-col flex-1 pb-20">
       <div className="relative z-10 flex-grow container mx-auto px-4 pt-8 pb-8">
@@ -320,7 +329,27 @@ const Clubs: React.FC = () => {
             </h1>
           </div>
 
-          <ClubIndex items={indexItems} onNavigate={navigateToClub} />
+          <ClubIndex items={indexItems} onNavigate={navigateToClub} onMissing={warnMissingClub} />
+
+          {jumpNotice && (
+            <div
+              role="status"
+              className="mb-8 flex flex-wrap items-center justify-center gap-3 border border-af-border bg-af-surface/40 px-4 py-3 text-center text-sm text-alien-gold"
+            >
+              <span>{jumpNotice}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setActiveCategory(null);
+                  setJumpNotice(null);
+                }}
+                className="af-pill af-pill-outline !text-[11px] !py-1 !px-3"
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
 
           {/* Member perks: our dApps — first, before clubs and partners */}
           <OwnEcosystemSection variant="clubs" className="mb-16" />

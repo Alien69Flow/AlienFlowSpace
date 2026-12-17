@@ -13,9 +13,10 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 
 /** Fake page with just the geometry that scrollToClubTitle reads. */
-const makePage = ({ anchorId = 'rwaflow', bar = null, headerHeight = 0, titleTop, hash = '' }) => {
+const makePage = ({ anchorId = 'rwaflow', bar = null, headerHeight = 0, titleTop, hash = '', present = true }) => {
   let scrollY = 0;
   let scrollToArg = null;
+  let isPresent = present;
   const title = { getBoundingClientRect: () => ({ top: titleTop - scrollY }) };
   const anchor = { querySelector: () => title };
   const barEl = bar
@@ -25,7 +26,7 @@ const makePage = ({ anchorId = 'rwaflow', bar = null, headerHeight = 0, titleTop
     ? { getBoundingClientRect: () => ({ top: 0, bottom: headerHeight, height: headerHeight }) }
     : null;
   const document = {
-    getElementById: (id) => (id === anchorId ? anchor : null),
+    getElementById: (id) => (isPresent && id === anchorId ? anchor : null),
     querySelector: (selector) => (selector === '.af-club-index' ? barEl : selector === 'header' ? headerEl : null),
     documentElement: {},
   };
@@ -72,6 +73,13 @@ const makePage = ({ anchorId = 'rwaflow', bar = null, headerHeight = 0, titleTop
     flushFrames: () => {
       while (frames.length) frames.shift()();
     },
+    flushOneFrame: () => {
+      const next = frames.shift();
+      if (next) next();
+    },
+    setPresent: (value) => {
+      isPresent = value;
+    },
   };
 };
 
@@ -109,4 +117,32 @@ test('/conetworking: loading with a hash leaves the title below the fixed header
   assert.equal(page.api.jumpToClubFromHash(), true);
   page.flushFrames();
   assertTitleGap(page, 103.4);
+});
+
+test('/clubs: a club hidden by a filter is reached when its card appears later', () => {
+  const page = makePage({ bar: { top: 109, height: 44 }, titleTop: 9000, present: false });
+  let opened = null;
+  let missing = null;
+  page.api.jumpToClubById(
+    'rwaflow',
+    (id) => { opened = id; },
+    (id) => { missing = id; },
+  );
+  assert.equal(opened, 'rwaflow');
+  assert.equal(page.window.location.hash, '#rwaflow');
+  page.flushOneFrame();
+  assert.equal(page.scrollToArg, null, 'must wait for the card to exist');
+  page.setPresent(true);
+  page.flushFrames();
+  assert.equal(missing, null);
+  assertTitleGap(page, 109 + 44);
+});
+
+test('/clubs: warns instead of only changing the URL when the club never appears', () => {
+  const page = makePage({ titleTop: 9000, present: false });
+  let missing = null;
+  page.api.jumpToClubById('rwaflow', undefined, (id) => { missing = id; });
+  page.flushFrames();
+  assert.equal(missing, 'rwaflow');
+  assert.equal(page.scrollToArg, null);
 });

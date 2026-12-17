@@ -22,6 +22,11 @@ export const clubAnchorId = (name: string): string =>
  * CoNetWorKing empieza por el propio título). Por eso se miden en vivo la barra
  * y el título, en vez de fijar un número en CSS.
  *
+ * El salto es instantáneo a propósito: `html` y `body` tienen
+ * `scroll-behavior: smooth`, y una animación larga se puede cancelar o quedar
+ * a medias si el diseño cambia mientras corre (por ejemplo, al abrir la
+ * tarjeta o cargar logos). Un salto directo siempre llega.
+ *
  * Devuelve `false` si el club no está en la página (por ejemplo, filtrado).
  */
 export const scrollToClubTitle = (id: string): boolean => {
@@ -51,8 +56,46 @@ export const scrollToClubTitle = (id: string): boolean => {
   }
 
   const top = title.getBoundingClientRect().top + window.scrollY - reserved - 8;
-  window.scrollTo({ top: Math.max(0, top) });
+  window.scrollTo({ top: Math.max(0, top), behavior: 'instant' as ScrollBehavior });
   return true;
+};
+
+/** Fotogramas que se espera (~1 s) a que la tarjeta del club esté en el DOM. */
+const MAX_WAIT_FRAMES = 60;
+
+/** Identificador del último salto: invalida esperas de clics anteriores. */
+let jumpSequence = 0;
+
+/**
+ * Salta cuando el club ya está en la página.
+ *
+ * Al pulsar la píldora de un club oculto por un filtro, el clic limpia el
+ * filtro y la tarjeta se pinta en un render posterior. Medir en dos fotogramas
+ * fijos fallaba si ese render tardaba más: la URL cambiaba a `#club` y la
+ * página no se movía. Aquí se espera, fotograma a fotograma, a que exista el
+ * ancla; si nunca aparece, se avisa con `onMissing`.
+ */
+const waitAndScrollToClub = (
+  id: string,
+  sequence: number,
+  attempt: number,
+  onMissing?: (id: string) => void,
+): void => {
+  if (sequence !== jumpSequence) return;
+  if (document.getElementById(id)) {
+    scrollToClubTitle(id);
+    // Un fotograma después el diseño ya está asentado (tarjeta abierta,
+    // animaciones de entrada): se corrige cualquier desplazamiento mínimo.
+    requestAnimationFrame(() => {
+      if (sequence === jumpSequence) scrollToClubTitle(id);
+    });
+    return;
+  }
+  if (attempt >= MAX_WAIT_FRAMES) {
+    onMissing?.(id);
+    return;
+  }
+  requestAnimationFrame(() => waitAndScrollToClub(id, sequence, attempt + 1, onMissing));
 };
 
 /**
@@ -60,12 +103,15 @@ export const scrollToClubTitle = (id: string): boolean => {
  * URL y coloca el título bajo la barra cuando el contenido ya está pintado.
  * Lo usan tanto los enlaces del índice como los botones anterior/siguiente.
  */
-export const jumpToClubById = (id: string, onOpen?: (id: string) => void): void => {
+export const jumpToClubById = (
+  id: string,
+  onOpen?: (id: string) => void,
+  onMissing?: (id: string) => void,
+): void => {
+  const sequence = ++jumpSequence;
   onOpen?.(id);
   window.history.pushState(null, '', `#${id}`);
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => scrollToClubTitle(id)),
-  );
+  requestAnimationFrame(() => waitAndScrollToClub(id, sequence, 0, onMissing));
 };
 
 /**
@@ -76,8 +122,9 @@ export const jumpToClubById = (id: string, onOpen?: (id: string) => void): void 
 export const jumpToClubFromHash = (onOpen?: (id: string) => void): boolean => {
   const id = window.location.hash.replace(/^#/, '');
   if (!id || !document.getElementById(id)) return false;
+  const sequence = ++jumpSequence;
   onOpen?.(id);
-  requestAnimationFrame(() => scrollToClubTitle(id));
+  requestAnimationFrame(() => waitAndScrollToClub(id, sequence, 0));
   return true;
 };
 
@@ -86,7 +133,8 @@ export const jumpToClub = (
   event: { preventDefault: () => void },
   id: string,
   onOpen?: (id: string) => void,
+  onMissing?: (id: string) => void,
 ): void => {
   event.preventDefault();
-  jumpToClubById(id, onOpen);
+  jumpToClubById(id, onOpen, onMissing);
 };

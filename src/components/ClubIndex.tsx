@@ -36,7 +36,9 @@ const prefersReducedMotion = () =>
 const ClubIndex: React.FC<{
   items: ClubIndexItem[];
   onNavigate?: (id: string) => void;
-}> = ({ items, onNavigate }) => {
+  /** Aviso cuando el club pulsado no llega a aparecer en la página. */
+  onMissing?: (id: string) => void;
+}> = ({ items, onNavigate, onMissing }) => {
   const [activeId, setActiveId] = React.useState<string | null>(null);
   const navRef = React.useRef<HTMLElement | null>(null);
   const stripRef = React.useRef<HTMLDivElement | null>(null);
@@ -128,7 +130,7 @@ const ClubIndex: React.FC<{
     if (!target) return;
     lockUntilRef.current = Date.now() + JUMP_LOCK_MS;
     setActiveId(target.id);
-    jumpToClubById(target.id, onNavigate);
+    jumpToClubById(target.id, onNavigate, onMissing);
   };
 
   return (
@@ -167,7 +169,7 @@ const ClubIndex: React.FC<{
                     onClick={(event) => {
                       lockUntilRef.current = Date.now() + JUMP_LOCK_MS;
                       setActiveId(item.id);
-                      jumpToClub(event, item.id, onNavigate);
+                      jumpToClub(event, item.id, onNavigate, onMissing);
                     }}
                     className={`af-pill whitespace-nowrap !px-2.5 !py-1 !text-[11px] ${
                       isActive ? 'af-pill-primary' : 'af-pill-outline'
