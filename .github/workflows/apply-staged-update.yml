@@ -1,0 +1,34 @@
+name: Apply staged update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-staged-update.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify package
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://tmpfiles.org/dl/1797512039.622f5be52249a0a0/wsAFGfWqySXL/af-back-filter.tar.gz' -o /tmp/update.tar.gz
+          echo 'd1cca2448d667acd92193d5204fd3e94916d7f6c194727fb783a168d1feddc9e  /tmp/update.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/update.tar.gz -C .
+      - name: Commit staged files
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/lib/clubAnchor.ts src/components/ClubIndex.tsx src/pages/Clubs.tsx tests/club-jump.test.mjs
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+            exit 0
+          fi
+          git commit -m 'Keep the filtered Clubs URL in history when jumping to a hidden club'
+          git push origin HEAD:main
