@@ -37,12 +37,14 @@ const makePage = ({ anchorId = 'rwaflow', bar = null, headerHeight = 0, titleTop
             : null,
     documentElement: {},
   };
+  const pushUrls = [];
   const window = {
     scrollY,
     innerWidth: 390,
-    location: { hash },
+    location: { hash, pathname: '/clubs', search: '' },
     history: {
       pushState: (_state, _title, url) => {
+        pushUrls.push(url);
         window.location.hash = url;
       },
     },
@@ -74,6 +76,7 @@ const makePage = ({ anchorId = 'rwaflow', bar = null, headerHeight = 0, titleTop
     api: module.exports,
     window,
     title,
+    pushUrls,
     get scrollToArg() {
       return scrollToArg;
     },
@@ -150,6 +153,12 @@ test('/clubs: a club hidden by a filter is reached when its card appears later',
   page.flushFrames();
   assert.equal(missing, null);
   assertTitleGap(page, 109 + 44);
+});
+
+test('/clubs: clearing filters on a hidden club pushes a clean URL and keeps the filtered entry', () => {
+  const page = makePage({ titleTop: 9000 });
+  page.api.jumpToClubById('rwaflow', () => '');
+  assert.equal(page.pushUrls.at(-1), '/clubs#rwaflow');
 });
 
 test('/clubs: warns instead of only changing the URL when the club never appears', () => {

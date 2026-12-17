@@ -106,12 +106,19 @@ const waitAndScrollToClub = (
  */
 export const jumpToClubById = (
   id: string,
-  onOpen?: (id: string) => void,
+  /** Si devuelve un `search`, el salto empuja una entrada con esa query. */
+  onOpen?: (id: string) => string | void,
   onMissing?: (id: string) => void,
 ): void => {
   const sequence = ++jumpSequence;
-  onOpen?.(id);
-  window.history.pushState(null, '', `#${id}`);
+  const searchOverride = onOpen?.(id);
+  // Si el clic limpia filtros, la entrada anterior del historial conserva la
+  // URL filtrada y Atrás la restaura; la nueva entrada ya lleva la query limpia.
+  const url =
+    typeof searchOverride === 'string'
+      ? `${window.location.pathname}${searchOverride}#${id}`
+      : `#${id}`;
+  window.history.pushState(null, '', url);
   requestAnimationFrame(() => waitAndScrollToClub(id, sequence, 0, onMissing));
 };
 
@@ -133,7 +140,7 @@ export const jumpToClubFromHash = (onOpen?: (id: string) => void): boolean => {
 export const jumpToClub = (
   event: { preventDefault: () => void },
   id: string,
-  onOpen?: (id: string) => void,
+  onOpen?: (id: string) => string | void,
   onMissing?: (id: string) => void,
 ): void => {
   event.preventDefault();

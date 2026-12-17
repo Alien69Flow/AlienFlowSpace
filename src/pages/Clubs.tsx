@@ -11,7 +11,7 @@ import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import ClubIndex from '@/components/ClubIndex';
 import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
 import { countPlatformMatches, matchesQuery } from '@/lib/clubSearch';
-import { replaceFilterUrl } from '@/lib/filterParams';
+import { buildFilterSearch, replaceFilterUrl } from '@/lib/filterParams';
 
 type ClubProps = {
   name: string;
@@ -309,7 +309,7 @@ const Clubs: React.FC = () => {
 
   // Si el club está oculto por el buscador o la categoría, el clic en su
   // píldora del índice limpia solo el filtro que lo esconde antes de abrirlo.
-  const navigateToClub = (id: string) => {
+  const navigateToClub = (id: string): string | void => {
     setJumpNotice(null);
     const visibleIds = new Set([
       ...filteredFeatured.map(({ club }) => clubAnchorId(club.name)),
@@ -334,12 +334,18 @@ const Clubs: React.FC = () => {
         }
       }
     }
+    const filtersChanged = nextQuery !== searchQuery || nextCategory !== activeCategory;
     if (nextQuery !== searchQuery) setSearchQuery(nextQuery);
     if (nextCategory !== activeCategory) setActiveCategory(nextCategory);
-    if (nextQuery !== searchQuery || nextCategory !== activeCategory) {
-      replaceFilterUrl({ q: nextQuery, category: nextCategory });
-    }
     openClub(id);
+    if (filtersChanged) {
+      // El salto usará esta query limpia en una entrada nueva del historial,
+      // sin sobrescribir la entrada filtrada a la que vuelve Atrás.
+      return buildFilterSearch(window.location.search, {
+        q: nextQuery,
+        category: nextCategory,
+      });
+    }
   };
 
   const warnMissingClub = (id: string) => {

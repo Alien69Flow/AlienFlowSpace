@@ -35,7 +35,7 @@ const prefersReducedMotion = () =>
 
 const ClubIndex: React.FC<{
   items: ClubIndexItem[];
-  onNavigate?: (id: string) => void;
+  onNavigate?: (id: string) => string | void;
   /** Aviso cuando el club pulsado no llega a aparecer en la página. */
   onMissing?: (id: string) => void;
 }> = ({ items, onNavigate, onMissing }) => {
