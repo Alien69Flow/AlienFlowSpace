@@ -13,8 +13,6 @@ import { platformMatches } from '@/lib/clubSearch';
 // Clubs are run inside the community; the Telegram channel is where "joining" happens today.
 export const CLUB_JOIN_URL = 'https://t.me/AlienFlow';
 
-const joinClub = () => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 't.me', page: 'clubs', source: 'community' });
-
 interface PlatformLink {
   name: string;
   url?: string;
@@ -56,6 +54,15 @@ const FeaturedClubCard = ({
   /** Texto del buscador: muestra solo las plataformas que coinciden. */
   filterQuery?: string;
 }) => {
+  const joinClub = () =>
+    trackEvent('outbound_click', {
+      partner: 'AlienFlow Community',
+      host: 't.me',
+      page: 'clubs',
+      club: club.name,
+      source: 'community',
+    });
+
   const needle = filterQuery?.trim() ?? '';
   const sections = (club.sections ?? [])
     .map((section) => {
