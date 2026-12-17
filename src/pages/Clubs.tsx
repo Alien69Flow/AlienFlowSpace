@@ -275,6 +275,33 @@ const Clubs: React.FC = () => {
     trackEvent('clubs_toggle_all', { action: nextOpen ? 'open' : 'close', visible: ids.length });
   };
 
+  // Si el club está oculto por el buscador o la categoría, el clic en su
+  // píldora del índice limpia solo el filtro que lo esconde antes de abrirlo.
+  const navigateToClub = (id: string) => {
+    const visibleIds = new Set([
+      ...filteredFeatured.map(({ club }) => clubAnchorId(club.name)),
+      ...filteredOther.map((club) => clubAnchorId(club.name)),
+    ]);
+    if (!visibleIds.has(id)) {
+      const club = [...sortedFeatured, ...otherClubs].find(
+        (item) => clubAnchorId(item.name) === id,
+      );
+      if (club) {
+        if (
+          query &&
+          !matchesQuery(query, club.name, club.description) &&
+          countPlatformMatches(club, query) === 0
+        ) {
+          setSearchQuery('');
+        }
+        if (activeCategory && club.category !== activeCategory) {
+          setActiveCategory(null);
+        }
+      }
+    }
+    openClub(id);
+  };
+
   return (
     <div className="relative flex flex-col flex-1 pb-20">
       <div className="relative z-10 flex-grow container mx-auto px-4 pt-8 pb-8">
@@ -293,7 +320,7 @@ const Clubs: React.FC = () => {
             </h1>
           </div>
 
-          <ClubIndex items={indexItems} onNavigate={openClub} />
+          <ClubIndex items={indexItems} onNavigate={navigateToClub} />
 
           {/* Member perks: our dApps — first, before clubs and partners */}
           <OwnEcosystemSection variant="clubs" className="mb-16" />
