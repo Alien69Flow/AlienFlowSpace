@@ -282,7 +282,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     <div>
       {/* Buscador y filtro por categoría. Sin esto hay que bajar 186 o 413
           enlaces para llegar a un socio concreto. */}
-      <div className="mb-8 space-y-4">
+      <div className="mb-4">
         <div className="relative max-w-xl">
           <Search
             aria-hidden="true"
@@ -298,10 +298,12 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
             style={{ borderRadius: 0 }}
           />
         </div>
+      </div>
 
-        {/* En CoNetWorKing la fila de chips se queda pegada bajo la cabecera
-            para cambiar de categoría sin volver arriba del muro. */}
-        <div
+      {/* En CoNetWorKing la fila de chips se queda pegada bajo la cabecera
+          para cambiar de categoría sin volver arriba del muro. Es hija directa
+          del muro para que el sticky dure todo el muro y no solo el buscador. */}
+      <div
           className={`flex items-center gap-2${
             page === 'conetworking'
               ? ' af-partner-chips -mx-4 border-y border-af-border bg-alien-space-dark/95 px-4 py-2 backdrop-blur'
@@ -380,14 +382,13 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
           >
             ›
           </button>
-        </div>
-
-        <p className="text-[11px] text-af-text-muted tabular-nums" role="status" aria-live="polite">
-          {shown} of {total} partners
-          {activeCategory ? ` in ${activeCategory}` : ''}
-          {term ? ` matching “${query.trim()}”` : ''}
-        </p>
       </div>
+
+      <p className="mt-3 mb-8 text-[11px] text-af-text-muted tabular-nums" role="status" aria-live="polite">
+        {shown} of {total} partners
+        {activeCategory ? ` in ${activeCategory}` : ''}
+        {term ? ` matching “${query.trim()}”` : ''}
+      </p>
 
       {visible.length === 0 ? (
         <div className="border border-af-border-hairline bg-af-surface/20 p-8 text-center">
