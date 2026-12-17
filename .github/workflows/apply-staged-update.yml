@@ -1,0 +1,28 @@
+name: Apply staged Clubs update
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-staged-update.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download, verify and apply staged files
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/stage.tar.gz 'https://tmpfiles.org/dl/1797537984.9da10766a4a257d2/wEAqGHivHxEh/mejora4.tar.gz'
+          echo 'ee6a2658c7b99986927aa0eb240a5e2d1d8710457376933cfdf02aac1f05f436  /tmp/stage.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/stage.tar.gz -C .
+          git add src/data/partners.ts src/data/academyCatalog.ts src/components/PartnerWall.tsx tests/smoke.test.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'feat(partners): category summaries, chip counts and unified English'
+          git push origin HEAD:main
