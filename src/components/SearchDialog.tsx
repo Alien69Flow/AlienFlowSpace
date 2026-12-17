@@ -14,16 +14,20 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
   const navigate = useNavigate();
 
   const results = useMemo(() => searchEntries(query), [query]);
 
   useEffect(() => {
+    previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     inputRef.current?.focus();
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = previous;
+      previousFocus.current?.focus();
     };
   }, []);
 
@@ -44,11 +48,8 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     }
   };
 
-  const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      onClose();
-    } else if (event.key === 'ArrowDown') {
+  const onInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'ArrowDown') {
       event.preventDefault();
       if (results.length) setActive((current) => (current + 1) % results.length);
     } else if (event.key === 'ArrowUp') {
@@ -61,6 +62,28 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     }
   };
 
+  const onDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      onClose();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+    );
+    if (!focusable || focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   return (
     <div
       className="fixed inset-0 z-[200] flex items-start justify-center bg-black/80 px-4 pt-[12vh] backdrop-blur-sm"
@@ -70,9 +93,11 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Global search"
+        onKeyDown={onDialogKeyDown}
         className="w-full max-w-2xl border border-af-border bg-alien-space-dark shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
       >
         <div className="flex items-center gap-3 border-b border-af-border-hairline px-4 py-3">
@@ -82,7 +107,7 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={onKeyDown}
+            onKeyDown={onInputKeyDown}
             placeholder="Search partners, clubs or pages..."
             aria-label="Search partners, clubs or pages"
             aria-controls="global-search-results"

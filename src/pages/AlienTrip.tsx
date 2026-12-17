@@ -6,6 +6,7 @@ import AlienButton from '@/components/alien/AlienButton';
 import LoadingScreen from '@/components/LoadingScreen';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import { token, tokenomics as tokenomicsData } from '@/data/ecosystem';
+import { trackEvent } from '@/lib/analytics';
 
 const NFTGallery = lazy(() => import('@/components/NFTGallery'));
 
@@ -57,7 +58,12 @@ const AlienTrip: React.FC = () => {
             <p className="af-prose text-alien-green text-base mb-6">
               Join us to enjoy the advantages, benefits and profits of the ecosystem.
             </p>
-            <AlienButton variant="primary" className="!px-8 !py-3 !text-sm">
+            <AlienButton
+              variant="primary"
+              href="https://t.me/AlienFlow"
+              onClick={() => trackEvent('cta_click', { cta: 'alientrip_join_journey', page: 'alien-trip' })}
+              className="!px-8 !py-3 !text-sm"
+            >
               <Rocket className="h-4 w-4" /> Join the Journey
             </AlienButton>
           </div>
@@ -259,7 +265,12 @@ const AlienTrip: React.FC = () => {
             <p className="text-gray-300 mb-8 max-w-3xl mx-auto">
               The AlienFlowSpace DAO is more than a project—it's a movement to transform blockchain collaboration across the multiverse. Be part of this revolutionary journey.
             </p>
-            <AlienButton variant="primary" className="!px-8 !py-3 !text-sm">
+            <AlienButton
+              variant="primary"
+              href="https://t.me/AlienFlow"
+              onClick={() => trackEvent('cta_click', { cta: 'alientrip_join_dao', page: 'alien-trip' })}
+              className="!px-8 !py-3 !text-sm"
+            >
               <Rocket className="h-4 w-4" /> Join AlienFlowSpace
             </AlienButton>
           </div>

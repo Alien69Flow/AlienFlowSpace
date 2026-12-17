@@ -6,6 +6,7 @@ import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
 import { faviconSpriteStyle } from '@/lib/favicon';
 import { academyPartnerPath } from '@/data/academyCatalog';
+import { matchesQuery } from '@/lib/clubSearch';
 
 /**
  * Muro de socios de la Academy y de CoNetWorKing.
@@ -174,9 +175,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   const total = categories.reduce((count, category) => count + category.partners.length, 0);
 
   const matches = (partner: PartnerItem) =>
-    !term ||
-    partner.name.toLowerCase().includes(term) ||
-    (partner.description ?? '').toLowerCase().includes(term);
+    !term || matchesQuery(query, partner.name, partner.description);
 
   const searched = categories
     .map((category) => ({

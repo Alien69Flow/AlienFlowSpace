@@ -4,6 +4,7 @@ import { CircleDollarSign, Calendar, MessagesSquare } from 'lucide-react';
 import AlienButton from '@/components/alien/AlienButton';
 import AlienTag from '@/components/alien/AlienTag';
 import { spotlightMove } from '@/lib/spotlight';
+import { trackEvent } from '@/lib/analytics';
 
 const features = [
   { icon: <CircleDollarSign className="h-5 w-5 text-alien-gold" />, title: "Token Governance", description: "Hold A₿TC cryptokens to participate in voting and proposal creation across all ecosystem domains.", dotColor: 'bg-alien-gold' },
@@ -68,7 +69,12 @@ const ParticipationSection = () => {
             transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true, margin: '-80px' }}
           >
-            <AlienButton variant="primary" className="!px-8 !py-3 !text-sm">
+            <AlienButton
+              variant="primary"
+              href="https://t.me/AlienFlow"
+              onClick={() => trackEvent('cta_click', { cta: 'participate_join', page: 'home' })}
+              className="!px-8 !py-3 !text-sm"
+            >
               Connect & Participate
             </AlienButton>
           </motion.div>

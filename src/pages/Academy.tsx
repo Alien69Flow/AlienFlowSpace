@@ -121,8 +121,18 @@ const Academy = () => {
             className="border-r border-b border-af-border-hairline bg-af-surface/20 hover:bg-af-surface/40 transition-colors"
           >
             <div
+              role="button"
+              tabIndex={0}
+              aria-expanded={expandedModule === module.id}
+              aria-controls={`academy-module-${module.id}`}
               onClick={() => setExpandedModule(expandedModule === module.id ? null : module.id)}
-              className="p-6 cursor-pointer"
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setExpandedModule(expandedModule === module.id ? null : module.id);
+                }
+              }}
+              className="p-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-alien-gold/70"
             >
               <div className="flex justify-between items-start mb-4">
                 <div className="p-3 border border-af-border">
@@ -138,6 +148,7 @@ const Academy = () => {
               <AnimatePresence>
                 {expandedModule === module.id && (
                   <motion.div
+                    id={`academy-module-${module.id}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}

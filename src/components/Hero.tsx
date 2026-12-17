@@ -216,8 +216,10 @@ const Hero: React.FC = () => {
       </motion.div>
 
       {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 cursor-pointer"
+      <motion.button
+        type="button"
+        aria-label="Scroll to get started"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alien-gold/70"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         onClick={() => scrollTo('[data-section="get-started"]')}
@@ -235,7 +237,7 @@ const Hero: React.FC = () => {
             strokeLinecap="round"
           />
         </svg>
-      </motion.div>
+      </motion.button>
 
 
     </section>
