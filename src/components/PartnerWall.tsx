@@ -77,7 +77,16 @@ const scrollWhenCategoryReady = (id: string, attempts = 0) => {
   if (attempts < 60) {
     requestAnimationFrame(() => scrollWhenCategoryReady(id, attempts + 1));
   }
-}; 
+};
+
+/** Espera a que la primera categoría con resultados esté pintada (puede
+ * haber varias secciones visibles) y salta a su título bajo la barra fija. */
+const scrollWhenFirstResultReady = (id: string, attempts = 0) => {
+  if (scrollToClubTitle(id)) return;
+  if (attempts < 30) {
+    requestAnimationFrame(() => scrollWhenFirstResultReady(id, attempts + 1));
+  }
+};
 
 const initials = (name: string): string =>
   name
@@ -138,6 +147,15 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   categoriesRef.current = categories;
   const stripRef = React.useRef<HTMLDivElement | null>(null);
   const [edges, setEdges] = React.useState({ left: false, right: false });
+
+  const scrollToIndexTop = React.useCallback(() => {
+    const anchor = indexRef.current;
+    if (!anchor) return;
+    const header = document.querySelector('header');
+    const reserved = header ? header.getBoundingClientRect().height : 0;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - reserved - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' as ScrollBehavior });
+  }, []);
 
   // Flechas del carril de categorias: se activan solo si hay contenido en
   // ese lado, para que se vea que la barra se puede mover.
@@ -265,11 +283,16 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
 
   // Al cambiar la consulta se abre la primera categoría con socios que
   // coincidan (respetando la categoría activa). Al vaciar la búsqueda se
-  // vuelve al índice con todo cerrado.
+  // vuelve al índice con todo cerrado. Si la búsqueda se hace desde la barra
+  // compacta, se sube al primer resultado para que la página encogida no deje
+  // la vista por debajo del muro.
   React.useEffect(() => {
     if (!collapsible) return;
+    const anchor = indexRef.current;
+    const scrolledIntoWall = anchor ? anchor.getBoundingClientRect().top < 0 : false;
     if (!query.trim()) {
       setOpenCategoryLabel(null);
+      if (scrolledIntoWall) scrollToIndexTop();
       return;
     }
     const active = activeCategoryRef.current;
@@ -281,7 +304,15 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
         ),
     );
     setOpenCategoryLabel(firstMatch ? firstMatch.label : null);
-  }, [query, collapsible]);
+    if (scrolledIntoWall) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (firstMatch) scrollWhenFirstResultReady(clubAnchorId(firstMatch.label));
+          else scrollToIndexTop();
+        });
+      });
+    }
+  }, [query, collapsible, scrollToIndexTop]);
 
   // Llegar con #categoria filtra el muro a esa categoría y abre su sección.
   React.useEffect(() => {
@@ -332,12 +363,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     setActiveCategory(null);
     setOpenCategoryLabel(null);
     clearCategoryHash();
-    const anchor = indexRef.current;
-    if (!anchor) return;
-    const header = document.querySelector('header');
-    const reserved = header ? header.getBoundingClientRect().height : 0;
-    const top = anchor.getBoundingClientRect().top + window.scrollY - reserved - 12;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' as ScrollBehavior });
+    scrollToIndexTop();
   };
 
   const showToolbar = collapsible && openCategoryLabel !== null;
