@@ -4,13 +4,14 @@ import FeaturedClubCard, { CLUB_JOIN_URL } from '@/components/FeaturedClubCard';
 import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, quantumComputing, quantumFlow, privacyFlow, reFlow, rwaFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import { trackEvent } from '@/lib/analytics';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
-import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap, Landmark, ChevronsDown, ChevronsUp } from 'lucide-react';
+import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap, Landmark, ChevronsDown, ChevronsUp, X } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import ClubIndex from '@/components/ClubIndex';
 import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
 import { countPlatformMatches, matchesQuery } from '@/lib/clubSearch';
+import { replaceFilterUrl } from '@/lib/filterParams';
 
 type ClubProps = {
   name: string;
@@ -48,8 +49,13 @@ const ClubCard = ({ club, index }: { club: ClubProps; index: number }) => (
 );
 
 const Clubs: React.FC = () => {
-  const [searchQuery, setSearchQuery] = React.useState('');
-  const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = React.useState(
+    () => new URLSearchParams(window.location.search).get('q') ?? '',
+  );
+  const [activeCategory, setActiveCategory] = React.useState<string | null>(
+    () => new URLSearchParams(window.location.search).get('category'),
+  );
+  const searchInputRef = React.useRef<HTMLInputElement | null>(null);
   // Un club plegado ocupa una tarjeta en vez de cuatro secciones con sus
   // plataformas, así la página se puede recorrer y el índice sirve de algo.
   const [openClubs, setOpenClubs] = React.useState<Record<string, boolean>>({});
@@ -195,6 +201,28 @@ const Clubs: React.FC = () => {
   const allCategories = Array.from(
     new Set([...featuredClubs, ...otherClubs].map(c => c.category))
   ).sort();
+  const categoriesRef = React.useRef<string[]>([]);
+  categoriesRef.current = allCategories;
+
+  // Los filtros viven también en la URL: se leen al cargar y al usar
+  // Atrás/Adelante. Una categoría desconocida se descarta.
+  React.useEffect(() => {
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const nextQuery = params.get('q') ?? '';
+      const rawCategory = params.get('category');
+      const nextCategory =
+        rawCategory && categoriesRef.current.includes(rawCategory) ? rawCategory : null;
+      setSearchQuery(nextQuery);
+      setActiveCategory(nextCategory);
+      if (rawCategory && !nextCategory) {
+        replaceFilterUrl({ category: null });
+      }
+    };
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, []);
 
   const sortedFeatured = [...featuredClubs].sort((a, b) => a.name.localeCompare(b.name));
   /** Cuántos clubs hay de verdad, para la etiqueta de la cabecera. */
@@ -223,6 +251,7 @@ const Clubs: React.FC = () => {
   // para que vuelva a mandar la coincidencia actual.
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
+    replaceFilterUrl({ q: value });
     if (!value.trim()) return;
     setOpenClubs((current) => {
       let changed = false;
@@ -286,6 +315,8 @@ const Clubs: React.FC = () => {
       ...filteredFeatured.map(({ club }) => clubAnchorId(club.name)),
       ...filteredOther.map((club) => clubAnchorId(club.name)),
     ]);
+    let nextQuery = searchQuery;
+    let nextCategory = activeCategory;
     if (!visibleIds.has(id)) {
       const club = [...sortedFeatured, ...otherClubs].find(
         (item) => clubAnchorId(item.name) === id,
@@ -296,12 +327,17 @@ const Clubs: React.FC = () => {
           !matchesQuery(query, club.name, club.description) &&
           countPlatformMatches(club, query) === 0
         ) {
-          setSearchQuery('');
+          nextQuery = '';
         }
         if (activeCategory && club.category !== activeCategory) {
-          setActiveCategory(null);
+          nextCategory = null;
         }
       }
+    }
+    if (nextQuery !== searchQuery) setSearchQuery(nextQuery);
+    if (nextCategory !== activeCategory) setActiveCategory(nextCategory);
+    if (nextQuery !== searchQuery || nextCategory !== activeCategory) {
+      replaceFilterUrl({ q: nextQuery, category: nextCategory });
     }
     openClub(id);
   };
@@ -343,6 +379,7 @@ const Clubs: React.FC = () => {
                   setSearchQuery('');
                   setActiveCategory(null);
                   setJumpNotice(null);
+                  replaceFilterUrl({ q: null, category: null });
                 }}
                 className="af-pill af-pill-outline !text-[11px] !py-1 !px-3"
               >
@@ -360,14 +397,34 @@ const Clubs: React.FC = () => {
               <div className="relative min-w-0 flex-1">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-alien-gold/50" />
                 <input
+                  ref={searchInputRef}
                   type="text"
                   placeholder="Search clubs..."
                   aria-label="Search clubs or platforms"
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="w-full pl-11 pr-5 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape' && searchQuery) {
+                      e.preventDefault();
+                      handleSearchChange('');
+                    }
+                  }}
+                  className="w-full pl-11 pr-10 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
                   style={{ borderRadius: 0 }}
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleSearchChange('');
+                      searchInputRef.current?.focus();
+                    }}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-af-text-muted hover:text-alien-gold transition-colors"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
               </div>
               <button
                 type="button"
@@ -386,7 +443,10 @@ const Clubs: React.FC = () => {
             </div>
             <div className="flex flex-wrap justify-center gap-2">
               <button
-                onClick={() => setActiveCategory(null)}
+                onClick={() => {
+                  setActiveCategory(null);
+                  replaceFilterUrl({ category: null });
+                }}
                 className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${!activeCategory ? 'af-pill-primary' : 'af-pill-outline'}`}
               >
                 All
@@ -394,7 +454,11 @@ const Clubs: React.FC = () => {
               {allCategories.map(cat => (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(activeCategory === cat ? null : cat)}
+                  onClick={() => {
+                    const next = activeCategory === cat ? null : cat;
+                    setActiveCategory(next);
+                    replaceFilterUrl({ category: next });
+                  }}
                   className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${activeCategory === cat ? 'af-pill-primary' : 'af-pill-outline'}`}
                 >
                   {cat}
@@ -449,7 +513,10 @@ const Clubs: React.FC = () => {
               <p className="af-prose text-alien-gold/60 text-lg">No clubs match your search</p>
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => {
+                  setSearchQuery('');
+                  replaceFilterUrl({ q: null });
+                }}
                 className="af-pill af-pill-outline !text-[11px] mt-4"
               >
                 Clear search

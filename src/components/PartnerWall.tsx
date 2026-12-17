@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, FileText, Search } from 'lucide-react';
+import { ExternalLink, FileText, Search, X } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
 import { faviconSpriteStyle } from '@/lib/favicon';
 import { academyPartnerPath } from '@/data/academyCatalog';
 import { matchesQuery } from '@/lib/clubSearch';
+import { replaceFilterUrl } from '@/lib/filterParams';
 
 /**
  * Muro de socios de la Academy y de CoNetWorKing.
@@ -122,7 +123,10 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   page = 'academy',
   collapsible = false,
 }) => {
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = React.useState(() =>
+    page === 'conetworking' ? new URLSearchParams(window.location.search).get('q') ?? '' : '',
+  );
+  const searchInputRef = React.useRef<HTMLInputElement | null>(null);
   const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
   const [openCategories, setOpenCategories] = React.useState<Record<string, boolean>>({});
   const categoriesRef = React.useRef(categories);
@@ -154,6 +158,22 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
       window.removeEventListener('resize', updateEdges);
     };
   }, [updateEdges]);
+
+  // En CoNetWorKing la búsqueda se guarda en `?q=` para compartirla y
+  // conservarla al recargar o volver atrás. La categoría sigue en el hash.
+  React.useEffect(() => {
+    if (page !== 'conetworking') return;
+    const syncQueryFromUrl = () => {
+      setQuery(new URLSearchParams(window.location.search).get('q') ?? '');
+    };
+    window.addEventListener('popstate', syncQueryFromUrl);
+    return () => window.removeEventListener('popstate', syncQueryFromUrl);
+  }, [page]);
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    if (page === 'conetworking') replaceFilterUrl({ q: value });
+  };
 
   const scrollStrip = (direction: number) => {
     stripRef.current?.scrollBy({ left: direction * 240, behavior: 'smooth' });
@@ -206,6 +226,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
 
   const clearFilters = () => {
     setQuery('');
+    if (page === 'conetworking') replaceFilterUrl({ q: null });
     setActiveCategory(null);
     setOpenCategories({});
     if (page === 'conetworking' && window.location.hash) {
@@ -289,14 +310,34 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
             className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-af-text-muted"
           />
           <input
+            ref={searchInputRef}
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => handleQueryChange(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape' && query) {
+                event.preventDefault();
+                handleQueryChange('');
+              }
+            }}
             placeholder="Search partners..."
             aria-label="Search partners"
-            className="w-full pl-11 pr-5 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
+            className="w-full pl-11 pr-10 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
             style={{ borderRadius: 0 }}
           />
+          {query && (
+            <button
+              type="button"
+              onClick={() => {
+                handleQueryChange('');
+                searchInputRef.current?.focus();
+              }}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-af-text-muted hover:text-alien-gold transition-colors"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 

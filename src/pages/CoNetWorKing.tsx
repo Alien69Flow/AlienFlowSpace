@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Network, TrendingUp, Shield, Coins, Sprout, Pickaxe, Layers, Dna, FlaskConical, Gamepad2, Database, Zap, Leaf, Building, Users, Landmark, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
@@ -255,8 +256,12 @@ const CoNetWorKing: React.FC = () => {
                     </Button>
                   </div>
                   <div className="flex flex-col lg:flex-row gap-2">
-                    <a href="/alien-trip" className="flex-1"><Button className="w-full bg-af-surface/40 border border-af-border text-alien-gold hover:bg-af-surface/60 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>View on Alientrip</Button></a>
-                    <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer" className="flex-1"><Button className="w-full bg-af-surface/40 border border-af-border text-alien-green hover:bg-af-surface/60 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>Read Docs on Gitbook</Button></a>
+                    <Button asChild className="w-full flex-1 bg-af-surface/40 border border-af-border text-alien-gold hover:bg-af-surface/60 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>
+                      <Link to="/alien-trip">View on AlienTrip</Link>
+                    </Button>
+                    <Button asChild className="w-full flex-1 bg-af-surface/40 border border-af-border text-alien-green hover:bg-af-surface/60 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>
+                      <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer">Read Docs on Gitbook</a>
+                    </Button>
                   </div>
                 </div>
               </div>
