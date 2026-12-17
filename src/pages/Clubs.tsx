@@ -391,6 +391,13 @@ const Clubs: React.FC = () => {
           {filteredFeatured.length === 0 && filteredOther.length === 0 && (
             <div className="text-center py-20">
               <p className="af-prose text-alien-gold/60 text-lg">No clubs match your search</p>
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="af-pill af-pill-outline !text-[11px] mt-4"
+              >
+                Clear search
+              </button>
             </div>
           )}
         </div>
