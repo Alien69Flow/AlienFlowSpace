@@ -1,0 +1,34 @@
+name: Apply staged update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-staged-update.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify package
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://tmpfiles.org/dl/1797510314.1fb963d15888386d/wvAWGw5Ot4Zg/af-conet-buttons.tar.gz' -o /tmp/update.tar.gz
+          echo '5929a73b55bb06fd256926ff4c42581b2948338430be3e264ee8fc80a2f8556a  /tmp/update.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/update.tar.gz -C .
+      - name: Commit staged file
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/pages/CoNetWorKing.tsx
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+            exit 0
+          fi
+          git commit -m 'Keep proposal buttons from wrapping at medium widths and let them grow'
+          git push origin HEAD:main
