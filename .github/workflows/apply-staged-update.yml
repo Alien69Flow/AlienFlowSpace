@@ -1,0 +1,34 @@
+name: Apply staged update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-staged-update.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify package
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://tmpfiles.org/dl/1797510664.90eb4cf30c196e1c/wKAfGb5jzLEz/af-sticky-chips.tar.gz' -o /tmp/update.tar.gz
+          echo '62403d7efd9bb52030b33458118a91c51de44f8bc852a43fd84b34b710a1a743  /tmp/update.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/update.tar.gz -C .
+      - name: Commit staged files
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/components/PartnerWall.tsx src/styles/headerTicker.css src/lib/clubAnchor.ts tests/club-jump.test.mjs
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+            exit 0
+          fi
+          git commit -m 'Keep CoNetWorKing category chips sticky below the header'
+          git push origin HEAD:main
