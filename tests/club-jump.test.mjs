@@ -27,7 +27,14 @@ const makePage = ({ anchorId = 'rwaflow', bar = null, headerHeight = 0, titleTop
     : null;
   const document = {
     getElementById: (id) => (isPresent && id === anchorId ? anchor : null),
-    querySelector: (selector) => (selector === '.af-club-index' ? barEl : selector === 'header' ? headerEl : null),
+    querySelector: (selector) =>
+      selector === '.af-club-index, .af-partner-chips'
+        ? barEl
+        : selector === '.af-club-index'
+          ? barEl
+          : selector === 'header'
+            ? headerEl
+            : null,
     documentElement: {},
   };
   const window = {
@@ -87,6 +94,13 @@ const assertTitleGap = (page, barBottom) => {
   const gap = page.title.getBoundingClientRect().top - barBottom;
   assert.ok(Math.abs(gap - 8) < 0.01, `expected title 8px below the bar, got ${gap}px`);
 };
+
+test('/conetworking: the sticky category chips bar is left above the title', () => {
+  const page = makePage({ anchorId: 'aiflow', bar: { top: 103.4, height: 49 }, titleTop: 14000 });
+  assert.equal(page.api.scrollToClubTitle('aiflow'), true);
+  assert.equal(page.scrollToArg.top, 14000 - (103.4 + 49) - 8);
+  assertTitleGap(page, 103.4 + 49);
+});
 
 test('/clubs: jumping to a club leaves its title 8px below the index bar', () => {
   const page = makePage({ bar: { top: 109, height: 44 }, titleTop: 9000 });

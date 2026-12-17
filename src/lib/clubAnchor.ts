@@ -33,17 +33,18 @@ export const scrollToClubTitle = (id: string): boolean => {
   const anchor = document.getElementById(id);
   if (!anchor) return false;
   const title = anchor.querySelector<HTMLElement>('h1, h2, h3, h4') ?? anchor;
-  const bar = document.querySelector<HTMLElement>('.af-club-index');
+  // Barra fija que tapa el contenido: el índice de /clubs o, en
+  // /conetworking, la fila de chips de categoría.
+  const bar = document.querySelector<HTMLElement>('.af-club-index, .af-partner-chips');
 
   let reserved = 0;
   if (bar) {
     const stickyTop = parseFloat(getComputedStyle(bar).top) || 0;
     reserved = stickyTop + bar.offsetHeight;
   } else {
-    // Sin barra del índice (CoNetWorKing ya no la tiene): la cabecera fija ya
-    // incluye la barra, la regla de 7 px y la franja del ticker, así que solo
-    // se mide ella. Sumar regla y ticker otra vez dejaba el título ~60 px
-    // demasiado abajo.
+    // Sin barra pegada: la cabecera fija ya incluye la barra, la regla de
+    // 7 px y la franja del ticker, así que solo se mide ella. Sumar regla y
+    // ticker otra vez dejaba el título ~60 px demasiado abajo.
     const header = document.querySelector('header');
     if (header) {
       reserved = header.getBoundingClientRect().height;

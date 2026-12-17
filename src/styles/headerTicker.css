@@ -60,16 +60,19 @@
   }
 }
 
-/* Índice de clubs: se queda pegado bajo la cabecera fija. El hueco es el mismo
-   que reserva `<main>`: barra + regla + franja del ticker medida. */
-.af-club-index {
+/* Índice de clubs y fila de chips de CoNetWorKing: se quedan pegados bajo la
+   cabecera fija. El hueco es el mismo que reserva `<main>`: barra + regla +
+   franja del ticker medida. */
+.af-club-index,
+.af-partner-chips {
   position: sticky;
   top: calc(3.5rem + 7px + var(--af-ticker-h, 2.5rem));
   z-index: 30;
 }
 
 @media (min-width: 1024px) {
-  .af-club-index {
+  .af-club-index,
+  .af-partner-chips {
     top: calc(4rem + 7px + var(--af-ticker-h, 2.75rem));
   }
 }

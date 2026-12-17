@@ -299,7 +299,15 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
           />
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* En CoNetWorKing la fila de chips se queda pegada bajo la cabecera
+            para cambiar de categoría sin volver arriba del muro. */}
+        <div
+          className={`flex items-center gap-2${
+            page === 'conetworking'
+              ? ' af-partner-chips -mx-4 border-y border-af-border bg-alien-space-dark/95 px-4 py-2 backdrop-blur'
+              : ''
+          }`}
+        >
           <button
             type="button"
             aria-label="Scroll categories left"
