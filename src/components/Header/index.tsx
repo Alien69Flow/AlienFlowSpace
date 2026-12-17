@@ -55,20 +55,25 @@ const Header = () => {
 
   // El panel móvil empieza donde acaba la cabecera. La altura cambia al
   // hacer scroll y cuando entra el ticker, así que se mide y se guarda en
-  // `--af-sheet-top`, que usa `.af-sheet` como `top`.
+  // `--af-sheet-top`, que usa `.af-sheet` como `top`. La misma altura se
+  // publica en `--af-header-h` para las barras sticky que deben quedar
+  // pegadas justo debajo (los chips de categoría de CoNetWorKing).
   React.useEffect(() => {
     const element = headerRef.current;
     if (!element) return;
+    const root = document.documentElement;
     const apply = () => {
-      element.style.setProperty(
-        '--af-sheet-top',
-        `${Math.round(element.getBoundingClientRect().height)}px`,
-      );
+      const height = `${Math.round(element.getBoundingClientRect().height)}px`;
+      element.style.setProperty('--af-sheet-top', height);
+      root.style.setProperty('--af-header-h', height);
     };
     apply();
     const observer = new ResizeObserver(apply);
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--af-header-h');
+    };
   }, []);
 
   return (
