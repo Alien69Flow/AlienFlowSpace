@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, FileText, Search, X } from 'lucide-react';
+import { ArrowUp, ExternalLink, FileText, Search, X } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
@@ -128,7 +128,12 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   );
   const searchInputRef = React.useRef<HTMLInputElement | null>(null);
   const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
-  const [openCategories, setOpenCategories] = React.useState<Record<string, boolean>>({});
+  // En CoNetWorKing solo hay una sección abierta a la vez (acordeón).
+  const [openCategoryLabel, setOpenCategoryLabel] = React.useState<string | null>(null);
+  const activeCategoryRef = React.useRef<string | null>(null);
+  activeCategoryRef.current = activeCategory;
+  const compactSearchRef = React.useRef<HTMLInputElement | null>(null);
+  const indexRef = React.useRef<HTMLDivElement | null>(null);
   const categoriesRef = React.useRef(categories);
   categoriesRef.current = categories;
   const stripRef = React.useRef<HTMLDivElement | null>(null);
@@ -228,34 +233,55 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     setQuery('');
     if (page === 'conetworking') replaceFilterUrl({ q: null });
     setActiveCategory(null);
-    setOpenCategories({});
+    setOpenCategoryLabel(null);
     if (page === 'conetworking' && window.location.hash) {
       window.history.pushState(null, '', window.location.pathname + window.location.search);
     }
   };
 
-  // Con las secciones plegadas, el buscador abre las categorías que tienen
-  // coincidencias para que el resultado se vea sin pulsar nada.
-  const isOpen = (label: string) => (term ? true : Boolean(openCategories[label]));
+  // Solo una sección abierta a la vez. Con texto en el buscador se abre la
+  // primera categoría con resultados, pero Hide partners puede cerrarla
+  // aunque la búsqueda siga activa.
+  const isOpen = (label: string) => collapsible && openCategoryLabel === label;
 
   const toggleCategory = (label: string) => {
-    setOpenCategories((current) => ({ ...current, [label]: !current[label] }));
+    setOpenCategoryLabel((current) => (current === label ? null : label));
   };
 
   const openCategory = (label: string) => {
     setActiveCategory(label);
-    setOpenCategories((current) => ({ ...current, [label]: true }));
+    setOpenCategoryLabel(label);
     const id = clubAnchorId(label);
     window.history.pushState(null, '', `#${id}`);
     requestAnimationFrame(() => scrollWhenCategoryReady(id));
   };
 
   const closeAllCategories = () => {
-    setOpenCategories({});
+    setOpenCategoryLabel(null);
     if (window.location.hash) {
       window.history.pushState(null, '', window.location.pathname + window.location.search);
     }
   };
+
+  // Al cambiar la consulta se abre la primera categoría con socios que
+  // coincidan (respetando la categoría activa). Al vaciar la búsqueda se
+  // vuelve al índice con todo cerrado.
+  React.useEffect(() => {
+    if (!collapsible) return;
+    if (!query.trim()) {
+      setOpenCategoryLabel(null);
+      return;
+    }
+    const active = activeCategoryRef.current;
+    const firstMatch = categoriesRef.current.find(
+      (category) =>
+        (!active || category.label === active) &&
+        category.partners.some((partner) =>
+          matchesQuery(query, partner.name, partner.description),
+        ),
+    );
+    setOpenCategoryLabel(firstMatch ? firstMatch.label : null);
+  }, [query, collapsible]);
 
   // Llegar con #categoria filtra el muro a esa categoría y abre su sección.
   React.useEffect(() => {
@@ -264,12 +290,13 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
       const id = window.location.hash.replace('#', '');
       if (!id) {
         setActiveCategory(null);
+        setOpenCategoryLabel(null);
         return;
       }
       const match = categoriesRef.current.find((category) => clubAnchorId(category.label) === id);
       if (match && match.partners.length > 0) {
         setActiveCategory(match.label);
-        setOpenCategories((current) => ({ ...current, [match.label]: true }));
+        setOpenCategoryLabel(match.label);
         // El filtro quita las demás categorías y cambia la altura de la página:
         // se vuelve a medir el título cuando el DOM ya está filtrado.
         requestAnimationFrame(() => scrollWhenCategoryReady(id));
@@ -299,8 +326,27 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     }
   };
 
+  // Vuelve al índice del muro: quita el filtro de categoría, cierra la sección
+  // abierta y lleva la vista a la cabecera del muro, bajo la cabecera fija.
+  const backToIndex = () => {
+    setActiveCategory(null);
+    setOpenCategoryLabel(null);
+    clearCategoryHash();
+    const anchor = indexRef.current;
+    if (!anchor) return;
+    const header = document.querySelector('header');
+    const reserved = header ? header.getBoundingClientRect().height : 0;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - reserved - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' as ScrollBehavior });
+  };
+
+  const showToolbar = collapsible && openCategoryLabel !== null;
+  const statusText = `${shown} of ${total} partners${activeCategory ? ` in ${activeCategory}` : ''}${
+    term ? ` matching “${query.trim()}”` : ''
+  }`;
+
   return (
-    <div>
+    <div ref={indexRef}>
       {/* Buscador y filtro por categoría. Sin esto hay que bajar 186 o 413
           enlaces para llegar a un socio concreto. */}
       <div className="mb-4">
@@ -345,12 +391,67 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
           para cambiar de categoría sin volver arriba del muro. Es hija directa
           del muro para que el sticky dure todo el muro y no solo el buscador. */}
       <div
-          className={`flex items-center gap-2${
-            page === 'conetworking'
-              ? ' af-partner-chips -mx-4 border-y border-af-border bg-alien-space-dark/95 px-4 py-2 backdrop-blur'
-              : ''
-          }`}
-        >
+        className={
+          page === 'conetworking'
+            ? 'af-partner-chips -mx-4 border-y border-af-border bg-alien-space-dark/95 px-4 py-2 backdrop-blur'
+            : ''
+        }
+      >
+        {/* Barra compacta fija mientras haya una sección abierta. */}
+        {showToolbar && (
+          <div className="af-partner-toolbar mb-2 flex items-center gap-2 border-b border-af-border-hairline pb-2">
+            <div className="relative min-w-0 flex-1">
+              <Search
+                aria-hidden="true"
+                className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-af-text-muted"
+              />
+              <input
+                ref={compactSearchRef}
+                type="search"
+                value={query}
+                onChange={(event) => handleQueryChange(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape' && query) {
+                    event.preventDefault();
+                    handleQueryChange('');
+                  }
+                }}
+                placeholder="Search partners..."
+                aria-label="Search partners toolbar"
+                className="w-full h-8 pl-8 pr-8 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-[11px] focus:outline-none focus:border-alien-green/50 transition-colors"
+                style={{ borderRadius: 0 }}
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleQueryChange('');
+                    compactSearchRef.current?.focus();
+                  }}
+                  aria-label="Clear toolbar search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-af-text-muted hover:text-alien-gold transition-colors"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <span
+              className="shrink-0 whitespace-nowrap text-[10px] text-af-text-muted tabular-nums"
+              title={statusText}
+            >
+              {shown} of {total}
+            </span>
+            <button
+              type="button"
+              onClick={backToIndex}
+              className="af-pill af-pill-outline inline-flex shrink-0 items-center gap-1 whitespace-nowrap !text-[10px] !py-1.5 !px-2.5"
+            >
+              <ArrowUp className="h-3 w-3" aria-hidden="true" />
+              Back to index
+            </button>
+          </div>
+        )}
+        <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Scroll categories left"
@@ -423,12 +524,11 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
           >
             ›
           </button>
+        </div>
       </div>
 
       <p className="mt-3 mb-8 text-[11px] text-af-text-muted tabular-nums" role="status" aria-live="polite">
-        {shown} of {total} partners
-        {activeCategory ? ` in ${activeCategory}` : ''}
-        {term ? ` matching “${query.trim()}”` : ''}
+        {statusText}
       </p>
 
       {visible.length === 0 ? (
