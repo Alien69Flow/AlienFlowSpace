@@ -191,6 +191,17 @@ test('pages do not nest a second <main> inside the layout main', () => {
   }
 });
 
+test('partner wall has category summaries, counts on chips and English text', () => {
+  const catalog = read('src/data/academyCatalog.ts');
+  const summaries = catalog.match(/summary:/g) ?? [];
+  assert.ok(summaries.length >= 11, 'every Academy category needs a summary');
+  const wall = read('src/components/PartnerWall.tsx');
+  assert.ok(!/\}\s*socios/.test(wall), 'wall text must be in English');
+  assert.match(wall, /category\.summary/);
+  assert.match(wall, /shownInCategory/);
+  assert.match(wall, /\{categoryCount\}/);
+});
+
 test('CoNetWorKing shows live market data without the blocked CoinMarketCap widget', () => {
   const page = read('src/pages/CoNetWorKing.tsx');
   assert.doesNotMatch(page, /files\.coinmarketcap\.com/);

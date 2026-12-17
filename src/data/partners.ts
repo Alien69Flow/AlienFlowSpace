@@ -35,6 +35,8 @@ export type Partner = Platform;
 
 export interface PartnerCategory {
   label: string;
+  /** Resumen de una línea que se muestra bajo el título de la categoría. */
+  summary?: string;
   partners: Platform[];
 }
 

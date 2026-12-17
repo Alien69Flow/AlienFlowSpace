@@ -369,6 +369,9 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   const statusText = `${shown} of ${total} partners${activeCategory ? ` in ${activeCategory}` : ''}${
     term ? ` matching “${query.trim()}”` : ''
   }`;
+  /** Socios visibles de una categoría (los que coinciden si hay búsqueda). */
+  const shownInCategory = (label: string) =>
+    searched.find((category) => category.label === label)?.partners.length ?? 0;
 
   return (
     <div ref={indexRef}>
@@ -509,6 +512,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
             }`}
           >
             All
+            <span className="ml-1 text-[10px] opacity-70 tabular-nums">{term ? shown : total}</span>
           </button>
           {pillCategories.map((category) => (
             <button
@@ -536,6 +540,9 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               }`}
             >
               {category.label}
+              <span className="ml-1 text-[10px] opacity-70 tabular-nums">
+                {shownInCategory(category.label)}
+              </span>
             </button>
           ))}
           </div>
@@ -565,7 +572,15 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
         </div>
       ) : (
         <div className="space-y-10">
-          {visible.map((category) => (
+          {visible.map((category) => {
+            const categoryTotal =
+              categories.find((item) => item.label === category.label)?.partners.length ??
+              category.partners.length;
+            const categoryCount =
+              term && category.partners.length !== categoryTotal
+                ? `${category.partners.length} of ${categoryTotal} partners`
+                : `${category.partners.length} ${category.partners.length === 1 ? 'partner' : 'partners'}`;
+            return (
             <section
               key={category.label}
               id={clubAnchorId(category.label)}
@@ -582,7 +597,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                   </h3>
                   <div className="flex items-center gap-3">
                     <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">
-                      {category.partners.length} socios
+                      {categoryCount}
                     </span>
                     {collapsible && (
                       <button
@@ -666,7 +681,8 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               </ul>
               </div>
             </section>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

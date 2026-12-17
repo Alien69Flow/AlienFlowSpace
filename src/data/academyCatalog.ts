@@ -24,14 +24,15 @@ import {
  * en los tres sitios a la vez.
  */
 export const academyPartnerCategories: PartnerCategory[] = [
-  { label: 'ACADEMY PARTNERS', partners: academyPartners },
-  { label: 'AI FLOW', partners: aiFlow },
-  { label: 'ADS FLOW', partners: adsFlow },
-  { label: 'CASHFLOW', partners: [...cashChains, ...cashExchanges, ...cashData] },
-  { label: 'DATAFLOW', partners: dataFlow },
-  { label: 'ECOFLOW', partners: [...ecoEdu, ...ecoReFi] },
+  { label: 'ACADEMY PARTNERS', summary: 'Courses, universities, coding schools and learning platforms.', partners: academyPartners },
+  { label: 'AI FLOW', summary: 'AI assistants, image and video generators, and audio tools.', partners: aiFlow },
+  { label: 'ADS FLOW', summary: 'Ad networks, traffic sources and monetisation tools.', partners: adsFlow },
+  { label: 'CASHFLOW', summary: 'Exchanges, wallets, chains and payment services.', partners: [...cashChains, ...cashExchanges, ...cashData] },
+  { label: 'DATAFLOW', summary: 'Data analytics, research and market intelligence.', partners: dataFlow },
+  { label: 'ECOFLOW', summary: 'Sustainable living, eco commerce and climate projects.', partners: [...ecoEdu, ...ecoReFi] },
   {
     label: 'GAMEFLOW',
+    summary: 'Game engines, stores and services for developers and players.',
     partners: [
       ...gameFlow,
       ...gameFi,
@@ -44,10 +45,10 @@ export const academyPartnerCategories: PartnerCategory[] = [
       },
     ],
   },
-  { label: 'HEALTHFLOW', partners: healthFlow },
-  { label: 'PRIVACYFLOW', partners: privacyFlow },
-  { label: 'RWAFLOW', partners: rwaFlow },
-  { label: 'SPACEFLOW', partners: spaceFlow },
+  { label: 'HEALTHFLOW', summary: 'Fitness, sleep, mindfulness and health tracking.', partners: healthFlow },
+  { label: 'PRIVACYFLOW', summary: 'Encrypted messaging, VPNs, password managers and privacy tools.', partners: privacyFlow },
+  { label: 'RWAFLOW', summary: 'Tokenized real-world assets, credit and real estate.', partners: rwaFlow },
+  { label: 'SPACEFLOW', summary: 'Space research, astronomy and exploration.', partners: spaceFlow },
 ];
 
 export interface AcademyPartnerEntry {
