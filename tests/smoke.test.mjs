@@ -191,6 +191,24 @@ test('pages do not nest a second <main> inside the layout main', () => {
   }
 });
 
+test('header restores the planet language selector and keeps Spaces after the nav links', () => {
+  const desktop = read('src/components/Header/DesktopNav.tsx');
+  assert.match(desktop, /planet-language-button/);
+  assert.match(desktop, /LANGUAGES/);
+  assert.match(desktop, /onSelect=\{\(\) => setLang\(option\.lang\)\}/);
+  const navIndex = desktop.indexOf('navLinks.map');
+  const spacesIndex = desktop.indexOf('xl:hidden');
+  assert.ok(navIndex > -1 && spacesIndex > navIndex, 'Spaces dropdown must come after About, AlienTrip and Contact');
+  const mobile = read('src/components/Header/MobileNav.tsx');
+  const navigateIndex = mobile.indexOf("t('menu.navigate')");
+  const mobileSpacesIndex = mobile.indexOf("t('menu.spaces')");
+  assert.ok(navigateIndex > -1 && mobileSpacesIndex > navigateIndex, 'mobile Spaces section must come after the nav links');
+  assert.match(mobile, /setLang\(option\.lang\)/);
+  const language = read('src/i18n/LanguageContext.tsx');
+  assert.match(language, /export const LANGUAGES/);
+  assert.match(language, /'menu.search'/);
+});
+
 test('partner wall has category summaries, counts on chips and English text', () => {
   const catalog = read('src/data/academyCatalog.ts');
   const summaries = catalog.match(/summary:/g) ?? [];
