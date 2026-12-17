@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
-import { X, Search } from 'lucide-react';
+import { X, Search, Check } from 'lucide-react';
 import ConnectButton from '@/components/Header/ConnectButton';
 import SoundToggle from '@/components/SoundToggle';
 import { spacesByAlpha } from '@/data/spaces';
-import { useLanguage } from '@/i18n/LanguageContext';
+import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
 
 interface MobileNavProps {
   isMenuOpen: boolean;
@@ -24,7 +24,7 @@ interface MobileNavProps {
  */
 const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const { t } = useLanguage();
+  const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -81,7 +81,19 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
         </div>
 
         <nav className="af-sheet__body" aria-label="Mobile">
-          <p className="af-menu-label">{t('menu.spaces')}</p>
+          <p className="af-menu-label">{t('menu.navigate')}</p>
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className="af-sheet-link"
+              onClick={close}
+            >
+              {link.label}
+            </NavLink>
+          ))}
+
+          <p className="af-menu-label af-sheet__label">{t('menu.spaces')}</p>
           <div className="af-sheet__group">
             {spacesByAlpha.map((space) => (
               <NavLink
@@ -99,18 +111,6 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
             ))}
           </div>
 
-          <p className="af-menu-label af-sheet__label">{t('menu.navigate')}</p>
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className="af-sheet-link"
-              onClick={close}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-
           <button
             type="button"
             onClick={() => {
@@ -122,6 +122,41 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
             <Search className="h-4 w-4 text-alien-gold" aria-hidden="true" />
             {t('menu.search')}
           </button>
+
+          <p className="af-menu-label af-sheet__label">{t('menu.language')}</p>
+          <div className="af-sheet__lang grid grid-cols-2 gap-2" role="group" aria-label={t('menu.selectLanguage')}>
+            {LANGUAGES.map((option) => {
+              const active = option.lang === lang;
+              return (
+                <button
+                  key={option.lang}
+                  type="button"
+                  onClick={() => {
+                    setLang(option.lang);
+                    close();
+                  }}
+                  aria-pressed={active}
+                  aria-label={option.name}
+                  title={option.name}
+                  className={`flex items-center gap-2.5 border p-2 transition-colors ${
+                    active
+                      ? 'border-alien-green/60 bg-alien-green/10'
+                      : 'border-af-border-hairline hover:border-alien-green/40 hover:bg-alien-green/10'
+                  }`}
+                >
+                  <img
+                    src={option.flag}
+                    className="w-5 h-3.5 object-cover rounded-sm border border-af-border-hairline shrink-0"
+                    alt=""
+                    width={20}
+                    height={14}
+                  />
+                  <span className="af-sheet__lang-name text-[11px] text-alien-gold uppercase flex-1 text-left">{option.name}</span>
+                  {active && <Check size={13} className="text-alien-green shrink-0" aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>
 
           <p className="af-menu-label af-sheet__label">{t('menu.preferences')}</p>
           <SoundToggle showLabel className="af-sheet-toggle-row" />

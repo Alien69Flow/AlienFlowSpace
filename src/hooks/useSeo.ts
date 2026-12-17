@@ -64,7 +64,6 @@ export function useSeo({ lang = 'en', override }: UseSeoOptions = {}): void {
 
   useEffect(() => {
     // The site is English-only now. Remove old alternates left in the document.
-    document.documentElement.lang = 'en';
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
 
     const meta = getSeoMeta(path);

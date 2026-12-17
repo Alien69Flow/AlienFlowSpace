@@ -20,10 +20,11 @@ import { useLanguage } from '@/i18n/LanguageContext';
 const Layout: React.FC = () => {
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
-  const { lang, cleanPath } = useLanguage();
+  const { cleanPath } = useLanguage();
   const path = cleanPath(location.pathname);
 
-  useSeo({ lang });
+  // SEO stays canonical in English even if the interface language changes.
+  useSeo();
   // Capture the outlet element itself. AnimatePresence keeps the previous child
   // element during the exit animation; if that child were a live <Outlet /> it
   // would re-read the router and show the *incoming* page twice.
