@@ -6,7 +6,7 @@ import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
 import { faviconSpriteStyle } from '@/lib/favicon';
 import { academyPartnerPath } from '@/data/academyCatalog';
-import { matchesQuery } from '@/lib/clubSearch';
+import { platformMatches } from '@/lib/clubSearch';
 import { replaceFilterUrl } from '@/lib/filterParams';
 
 /**
@@ -37,6 +37,8 @@ export interface PartnerItem {
   description?: string;
   /** Logo claro sobre fondo transparente: necesita pastilla oscura para leerse. */
   dark?: boolean;
+  /** Dominio del enlace, sin protocolo ni `www.`. */
+  domain?: string;
   /** Dominio alternativo para el icono cacheado. */
   faviconDomain?: string;
 }
@@ -217,8 +219,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   const term = query.trim().toLowerCase();
   const total = categories.reduce((count, category) => count + category.partners.length, 0);
 
-  const matches = (partner: PartnerItem) =>
-    !term || matchesQuery(query, partner.name, partner.description);
+  const matches = (partner: PartnerItem) => !term || platformMatches(partner, query);
 
   const searched = categories
     .map((category) => ({
@@ -299,9 +300,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     const firstMatch = categoriesRef.current.find(
       (category) =>
         (!active || category.label === active) &&
-        category.partners.some((partner) =>
-          matchesQuery(query, partner.name, partner.description),
-        ),
+        category.partners.some((partner) => platformMatches(partner, query)),
     );
     setOpenCategoryLabel(firstMatch ? firstMatch.label : null);
     if (scrolledIntoWall) {

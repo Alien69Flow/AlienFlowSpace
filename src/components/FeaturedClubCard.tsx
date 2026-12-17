@@ -16,6 +16,8 @@ export const CLUB_JOIN_URL = 'https://t.me/AlienFlow';
 interface PlatformLink {
   name: string;
   url?: string;
+  /** Dominio del enlace, sin protocolo ni `www.`. */
+  domain?: string;
   logo?: string;
   faviconDomain?: string;
   description?: string;
