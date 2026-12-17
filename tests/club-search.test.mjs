@@ -13,7 +13,7 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 const module = { exports: {} };
 vm.runInNewContext(compiled, { module, exports: module.exports });
-const { matchesQuery, platformMatches, countPlatformMatches } = module.exports;
+const { matchesQuery, platformMatches, countPlatformMatches, matchingPlatformNames } = module.exports;
 
 test('search ignores case, accents, spaces and signs', () => {
   assert.equal(matchesQuery('TRADÍNG VÍEW', 'TradingView'), true);
@@ -73,4 +73,7 @@ test('club matching counts platforms found by domain', () => {
   assert.equal(countPlatformMatches(club, 'PROTON.ME'), 1);
   assert.equal(countPlatformMatches(club, 'fitbit'), 1);
   assert.equal(countPlatformMatches(club, 'example.com'), 0);
+  assert.deepEqual(matchingPlatformNames(club, 'PROTON'), ['Proton']);
+  assert.deepEqual(matchingPlatformNames(club, 'fitbit.com'), ['Fitbit']);
+  assert.deepEqual(matchingPlatformNames(club, 'example.com'), []);
 });

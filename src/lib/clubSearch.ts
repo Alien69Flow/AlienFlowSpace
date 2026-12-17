@@ -58,12 +58,16 @@ export const platformMatches = (platform: SearchablePlatform, query: string): bo
     platform.faviconDomain,
   );
 
-/** Cuántos socios del club coinciden con la consulta. */
-export const countPlatformMatches = (club: SearchableClub, query: string): number => {
-  if (!query.trim() || !club.sections) return 0;
-  return club.sections.reduce(
-    (count, section) =>
-      count + section.platforms.filter((platform) => platformMatches(platform, query)).length,
-    0,
+/** Nombres de los socios del club que coinciden con la consulta. */
+export const matchingPlatformNames = (club: SearchableClub, query: string): string[] => {
+  if (!query.trim() || !club.sections) return [];
+  return club.sections.flatMap((section) =>
+    section.platforms
+      .filter((platform) => platformMatches(platform, query))
+      .map((platform) => platform.name),
   );
 };
+
+/** Cuántos socios del club coinciden con la consulta. */
+export const countPlatformMatches = (club: SearchableClub, query: string): number =>
+  matchingPlatformNames(club, query).length;

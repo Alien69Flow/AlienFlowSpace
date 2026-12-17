@@ -249,15 +249,26 @@ const Clubs: React.FC = () => {
   // Si la búsqueda coincide con un socio, el club se abre aunque antes se
   // hubiera cerrado (por ejemplo con Close all): se limpia su estado manual
   // para que vuelva a mandar la coincidencia actual.
+  const clearFilters = () => {
+    setSearchQuery('');
+    setActiveCategory(null);
+    setJumpNotice(null);
+    replaceFilterUrl({ q: null, category: null });
+  };
+
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
+    setJumpNotice(null);
     replaceFilterUrl({ q: value });
     if (!value.trim()) return;
     setOpenClubs((current) => {
       let changed = false;
       const next = { ...current };
       for (const club of featuredClubs) {
-        if (countPlatformMatches(club, value) > 0) {
+        if (
+          matchesQuery(value, club.name, club.description) ||
+          countPlatformMatches(club, value) > 0
+        ) {
           const id = clubAnchorId(club.name);
           if (id in next) {
             delete next[id];
@@ -273,13 +284,14 @@ const Clubs: React.FC = () => {
     .map((club) => {
       const textMatch = !query || matchesQuery(query, club.name, club.description);
       const matches = countPlatformMatches(club, query);
+      const partnerMatch = Boolean(query) && matches > 0;
       return {
         club,
-        // Con texto en el buscador, si solo coinciden socios se muestran solo
-        // esos socios; el club se abre siempre que coincida alguno.
-        onlyPlatforms: Boolean(query) && !textMatch && matches > 0,
-        partnerMatch: Boolean(query) && matches > 0,
-        visible: (textMatch || matches > 0) && (!activeCategory || club.category === activeCategory),
+        // El club se abre solo si la búsqueda coincide con su nombre,
+        // descripción o alguno de sus socios.
+        partnerMatch,
+        autoOpen: Boolean(query) && (textMatch || partnerMatch),
+        visible: (textMatch || partnerMatch) && (!activeCategory || club.category === activeCategory),
       };
     })
     .filter((entry) => entry.visible);
@@ -290,9 +302,9 @@ const Clubs: React.FC = () => {
     return matchesText && matchesCat;
   });
 
-  const visibleClubs = filteredFeatured.map(({ club, partnerMatch }) => ({
+  const visibleClubs = filteredFeatured.map(({ club, autoOpen }) => ({
     id: clubAnchorId(club.name),
-    open: openClubs[clubAnchorId(club.name)] ?? partnerMatch,
+    open: openClubs[clubAnchorId(club.name)] ?? autoOpen,
   }));
   const allVisibleOpen = visibleClubs.length > 0 && visibleClubs.every((club) => club.open);
 
@@ -381,12 +393,7 @@ const Clubs: React.FC = () => {
               <span>{jumpNotice}</span>
               <button
                 type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setActiveCategory(null);
-                  setJumpNotice(null);
-                  replaceFilterUrl({ q: null, category: null });
-                }}
+                onClick={clearFilters}
                 className="af-pill af-pill-outline !text-[11px] !py-1 !px-3"
               >
                 Clear filters
@@ -470,6 +477,17 @@ const Clubs: React.FC = () => {
                   {cat}
                 </button>
               ))}
+              {(query || activeCategory) && (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  aria-label="Clear filters"
+                  className="af-pill af-pill-outline inline-flex items-center gap-1 !text-[11px] !py-1.5 !px-3"
+                >
+                  <X className="h-3 w-3" aria-hidden="true" />
+                  Clear filters
+                </button>
+              )}
             </div>
           </motion.div>
 
@@ -482,9 +500,9 @@ const Clubs: React.FC = () => {
                 Featured Clubs
               </h2>
               <div className="space-y-6">
-                {filteredFeatured.map(({ club, onlyPlatforms, partnerMatch }) => {
+                {filteredFeatured.map(({ club, autoOpen, partnerMatch }) => {
                   const id = clubAnchorId(club.name);
-                  const open = openClubs[id] ?? partnerMatch;
+                  const open = openClubs[id] ?? autoOpen;
                   return (
                     <FeaturedClubCard
                       key={id}
@@ -492,7 +510,7 @@ const Clubs: React.FC = () => {
                       id={id}
                       open={open}
                       onToggle={() => toggleClub(id, open)}
-                      filterQuery={onlyPlatforms ? query : ''}
+                      filterQuery={partnerMatch ? query : ''}
                     />
                   );
                 })}
@@ -519,13 +537,10 @@ const Clubs: React.FC = () => {
               <p className="af-prose text-alien-gold/60 text-lg">No clubs match your search</p>
               <button
                 type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  replaceFilterUrl({ q: null });
-                }}
+                onClick={clearFilters}
                 className="af-pill af-pill-outline !text-[11px] mt-4"
               >
-                Clear search
+                Clear filters
               </button>
             </div>
           )}

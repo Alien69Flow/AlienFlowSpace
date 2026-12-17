@@ -8,7 +8,7 @@ import PartnerLogo from '@/components/PartnerLogo';
 import { spotlightMove } from '@/lib/spotlight';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
-import { platformMatches } from '@/lib/clubSearch';
+import { matchesQuery, platformMatches } from '@/lib/clubSearch';
 
 // Clubs are run inside the community; the Telegram channel is where "joining" happens today.
 export const CLUB_JOIN_URL = 'https://t.me/AlienFlow';
@@ -76,6 +76,10 @@ const FeaturedClubCard = ({
     })
     .filter((section) => !needle || section.platforms.length > 0);
   const platformCount = sections.reduce((count, section) => count + section.platforms.length, 0);
+  const matchedNames = needle
+    ? sections.flatMap((section) => section.platforms.map((platform) => platform.name))
+    : [];
+  const clubMatches = Boolean(needle) && matchesQuery(needle, club.name, club.description);
 
   if (!club.sections) {
     return (
@@ -108,8 +112,18 @@ const FeaturedClubCard = ({
             <p className="text-gray-300 text-sm lg:text-base leading-relaxed">{club.description}</p>
             <div className="flex items-center gap-2 mt-2 text-alien-green">
               <Layers className="h-4 w-4" />
-              <span className="text-xs font-nasalization">{platformCount} platforms{needle ? ' matching your search' : ''}</span>
+              <span className="text-xs font-nasalization">{platformCount} {platformCount === 1 ? 'platform' : 'platforms'}{needle ? ' matching your search' : ''}</span>
             </div>
+            {needle && clubMatches && (
+              <p className="mt-2 text-xs text-alien-green">
+                Club matches your search
+              </p>
+            )}
+            {matchedNames.length > 0 && (
+              <p className="mt-2 text-xs text-alien-green" role="status">
+                Matching platform{matchedNames.length === 1 ? '' : 's'}: {matchedNames.join(', ')}
+              </p>
+            )}
           </div>
         </div>
         <div className="flex flex-row lg:flex-col gap-3 lg:items-end flex-shrink-0">
@@ -150,6 +164,7 @@ const FeaturedClubCard = ({
                 {[...section.platforms].sort((a, b) => a.name.localeCompare(b.name)).map((platform, pIndex) => {
                   const href = withAffiliate(platform.url);
                   const affiliate = isAffiliateUrl(href);
+                  const isMatch = Boolean(needle) && platformMatches(platform, needle);
                   return (
                   <a
                     key={pIndex}
@@ -165,8 +180,15 @@ const FeaturedClubCard = ({
                             )
                         : undefined
                     }
-                    className={`block border-r border-b border-af-border-hairline p-4 hover:bg-alien-green/5 transition-colors ${platform.url ? 'cursor-pointer' : 'opacity-40 cursor-not-allowed'}`}
+                    aria-current={isMatch ? 'true' : undefined}
+                    data-match={isMatch ? 'true' : undefined}
+                    className={`relative block border-r border-b border-af-border-hairline p-4 hover:bg-alien-green/5 transition-colors ${platform.url ? 'cursor-pointer' : 'opacity-40 cursor-not-allowed'} ${isMatch ? 'bg-alien-green/10 ring-1 ring-inset ring-alien-green/60' : ''}`}
                   >
+                    {isMatch && (
+                      <span className="absolute right-2 top-2 bg-alien-green px-1.5 py-0.5 text-[9px] font-nasalization uppercase tracking-wider text-alien-space-dark">
+                        Match
+                      </span>
+                    )}
                     <PartnerLogo
                       name={platform.name}
                       logo={platform.logo}
