@@ -46,6 +46,7 @@ const FeaturedClubCard = ({
   open,
   onToggle,
   filterQuery,
+  searchQuery,
 }: {
   club: FeaturedClubProps;
   /** Ancla del club en la página (`#aiflow`). */
@@ -55,6 +56,8 @@ const FeaturedClubCard = ({
   onToggle: () => void;
   /** Texto del buscador: muestra solo las plataformas que coinciden. */
   filterQuery?: string;
+  /** Texto completo del buscador para marcar si coincide el propio club. */
+  searchQuery?: string;
 }) => {
   const joinClub = () =>
     trackEvent('outbound_click', {
@@ -79,7 +82,8 @@ const FeaturedClubCard = ({
   const matchedNames = needle
     ? sections.flatMap((section) => section.platforms.map((platform) => platform.name))
     : [];
-  const clubMatches = Boolean(needle) && matchesQuery(needle, club.name, club.description);
+  const clubNeedle = (searchQuery ?? filterQuery ?? '').trim();
+  const clubMatches = Boolean(clubNeedle) && matchesQuery(clubNeedle, club.name, club.description);
 
   if (!club.sections) {
     return (
@@ -114,8 +118,8 @@ const FeaturedClubCard = ({
               <Layers className="h-4 w-4" />
               <span className="text-xs font-nasalization">{platformCount} {platformCount === 1 ? 'platform' : 'platforms'}{needle ? ' matching your search' : ''}</span>
             </div>
-            {needle && clubMatches && (
-              <p className="mt-2 text-xs text-alien-green">
+            {clubMatches && (
+              <p className="mt-2 text-xs text-alien-green" role="status">
                 Club matches your search
               </p>
             )}

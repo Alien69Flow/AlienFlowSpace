@@ -511,6 +511,7 @@ const Clubs: React.FC = () => {
                       open={open}
                       onToggle={() => toggleClub(id, open)}
                       filterQuery={partnerMatch ? query : ''}
+                      searchQuery={query}
                     />
                   );
                 })}
