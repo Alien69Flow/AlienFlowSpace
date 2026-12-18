@@ -416,3 +416,40 @@ export const socialFlow: Platform[] = [
   { name: 'Mastodon', url: 'https://mastodon.social/', domain: 'mastodon.social', description: 'Federated open social network' },
   { name: 'Nostr', url: 'https://nostr.com/', domain: 'nostr.com', description: 'Censorship-resistant social protocol' },
 ];
+
+/* ------------------------------------------------------- Academy groups */
+
+/**
+ * Grupos que muestra el muro de Academy, en orden. La suma de sus listas es
+ * la única cifra oficial de socios de Academy: si se añade o quita un socio
+ * en cualquiera de estas listas, la cifra y todos los textos cambian solos.
+ */
+export const academyPartnerGroups = {
+  academy: academyPartners,
+  ai: aiFlow,
+  ads: adsFlow,
+  cash: [...cashChains, ...cashExchanges, ...cashData],
+  data: dataFlow,
+  eco: [...ecoEdu, ...ecoReFi],
+  game: [
+    ...gameFlow,
+    ...gameFi,
+    {
+      name: 'Unity Learn',
+      url: 'https://learn.unity.com/',
+      domain: 'learn.unity.com',
+      logo: '/lovable-uploads/Academy/UnityLearn.svg',
+      description: 'Game development education',
+    },
+  ],
+  health: healthFlow,
+  privacy: privacyFlow,
+  rwa: rwaFlow,
+  space: spaceFlow,
+} satisfies Record<string, Platform[]>;
+
+/** Todas las plataformas que muestra Academy, en el orden del muro. */
+export const academyAllPartners: Platform[] = Object.values(academyPartnerGroups).flat();
+
+/** Total calculado de socios de Academy. No escribir esta cifra a mano. */
+export const academyPartnerCount = academyAllPartners.length;

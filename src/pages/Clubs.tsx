@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import FeaturedClubCard, { CLUB_JOIN_URL } from '@/components/FeaturedClubCard';
-import { academyPartners, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, quantumComputing, quantumFlow, privacyFlow, reFlow, rwaFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
+import { academyAllPartners, academyPartnerCount, aiFlow, adsFlow, artFlow, bioFlow, cashExchanges, coldWallets, hotWallets, cashChains, codeFlow, dataFlow, deSciFlow, ecoEdu, ecoReFi, energyFlow, gameFi, gameFlow, healthFlow, metaFlow, quantumComputing, quantumFlow, privacyFlow, reFlow, rwaFlow, socialFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import { trackEvent } from '@/lib/analytics';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
 import { Users, Rocket, Calendar, Zap, Shield, DollarSign, Leaf, Gamepad2, Music, Heart, Eye, Dna, Database, FlaskConical, Search, TrendingUp, GraduationCap, Landmark, ChevronsDown, ChevronsUp, X } from 'lucide-react';
@@ -134,7 +134,7 @@ const Clubs: React.FC = () => {
     {
       name: 'Δ Academy', description: 'Decentralized learning platform covering digital economy, blockchain, unified physics and conscious living with courses, certifications and curated global education partners.',
       members: 27182, icon: <GraduationCap className="h-6 w-6 text-alien-gold" />, category: 'Academy', categoryColor: '', bgColor: '',
-      sections: [{ title: 'Education Partners', description: 'Universities, open courseware and online learning platforms powering the Academy curriculum', icon: <GraduationCap className="h-4 w-4" />, color: '', platforms: academyPartners }]
+      sections: [{ title: 'Education Partners', description: 'Universities, open courseware and online learning platforms powering the Academy curriculum', icon: <GraduationCap className="h-4 w-4" />, color: '', platforms: academyAllPartners }]
     },
     {
       name: 'Δ AIFlow', description: 'Advancing artificial intelligence through decentralized computing, neural networks, and collaborative AI model development with the most powerful AI tools and assistants.',
@@ -263,7 +263,7 @@ const Clubs: React.FC = () => {
     return {
       ...club,
       originalDescription: club.description,
-      description: t(`cl.${id}.d`),
+      description: t(`cl.${id}.d`).replace('{count}', String(academyPartnerCount)),
       sections: club.sections?.map((section, sectionIndex) => ({
         ...section,
         title: t(`cl.${id}.s${sectionIndex + 1}.t`),

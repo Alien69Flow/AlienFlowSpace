@@ -124,7 +124,7 @@ cl.cat.quantum|量子
 cl.cat.sustainability|可持续发展
 cl.cat.rwa|RWA
 cl.cat.privacy|隐私
-cl.academy.d|去中心化学习平台，涵盖数字经济、区块链、统一物理与自觉生活，提供课程、认证和精选的全球教育合作伙伴。
+cl.academy.d|去中心化学习平台，涵盖数字经济、区块链、统一物理与自觉生活，提供课程、认证和 {count} 个精选的全球教育合作伙伴。
 cl.academy.s1.t|教育合作伙伴
 cl.academy.s1.d|为学院课程提供支持的大学、开放课程和在线学习平台
 cl.ai.d|通过去中心化计算、神经网络和协作式 AI 模型开发，借助强大的 AI 工具与助手推动人工智能发展。

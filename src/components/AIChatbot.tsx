@@ -4,6 +4,7 @@ import { X, Sparkles, Rocket, Zap, Send, ExternalLink } from 'lucide-react';
 import aiTorAvatar from '@/assets/ai-tor-avatar.webp';
 import { trackEvent } from '@/lib/analytics';
 import { spaces } from '@/data/spaces';
+import { academyPartnerCount } from '@/data/partners';
 
 type Message = {
   id: number;
@@ -23,17 +24,17 @@ interface KnowledgeEntry {
 const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
     keywords: ['academy', 'learn', 'course', 'education', 'study', 'tutorial', 'teach'],
-    response: `The Academy is our learning hub with ${spaces[0].partners}+ platforms covering blockchain, DeFi, sustainability, and more. You'll find courses from edX, Hotmart, SkillShare, MasterClass, UNED, and many others — all curated to take you from beginner to expert.`,
+    response: `The Academy is our learning hub with ${academyPartnerCount} platforms covering blockchain, DeFi, sustainability, and more. You'll find courses from edX, Hotmart, SkillShare, MasterClass, UNED, and many others — all curated to take you from beginner to expert.`,
     links: [{ label: 'Explore Academy', url: '/academy' }],
   },
   {
     keywords: ['club', 'community', 'belong', 'join', 'group', 'member'],
-    response: `Clubs are specialized communities within the ecosystem — crypto, gaming, music, and more. With ${spaces[1].partners}+ partner communities, you can find your tribe and connect with people who share your passions.`,
+    response: `Clubs are specialized communities within the ecosystem — crypto, gaming, music, and more. With ${spaces[1].partners} partner communities, you can find your tribe and connect with people who share your passions.`,
     links: [{ label: 'Browse Clubs', url: '/clubs' }],
   },
   {
     keywords: ['conetworking', 'network', 'connect', 'collaborate', 'partner', 'work together', 'business'],
-    response: `CoNetWorKing is where collaboration happens. Connect with ${spaces[2].partners}+ aligned people and projects to build together. Whether you need a co-founder, a freelancer, or a strategic partner, this is the place.`,
+    response: `CoNetWorKing is where collaboration happens. Connect with ${spaces[2].partners} aligned people and projects to build together. Whether you need a co-founder, a freelancer, or a strategic partner, this is the place.`,
     links: [{ label: 'Start Connecting', url: '/conetworking' }],
   },
   {

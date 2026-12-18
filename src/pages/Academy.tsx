@@ -6,6 +6,7 @@ import AlienButton from '@/components/alien/AlienButton';
 import PartnerWall from '@/components/PartnerWall';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import { academyPartnerCategories } from '@/data/academyCatalog';
+import { academyPartnerCount } from '@/data/partners';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 const academyModules = [
@@ -50,9 +51,6 @@ const academyModules = [
   }
 ];
 
-/** Cuántos socios hay de verdad, para la etiqueta de la cabecera. */
-const partnerCount = academyPartnerCategories.reduce((count, category) => count + category.partners.length, 0);
-
 const Academy = () => {
   const { t } = useLanguage();
   const [expandedModule, setExpandedModule] = useState<number | null>(null);
@@ -90,7 +88,7 @@ const Academy = () => {
 
         <div className="flex items-center justify-center gap-3 mb-6 flex-wrap">
           <AlienTag color="gold">{t('ac.learn')}</AlienTag>
-          <AlienTag color="muted">{t('ac.partners').replace('{count}', String(partnerCount))}</AlienTag>
+          <AlienTag color="muted">{t('ac.partners').replace('{count}', String(academyPartnerCount))}</AlienTag>
         </div>
 
         <motion.h1

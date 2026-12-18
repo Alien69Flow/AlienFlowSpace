@@ -1,4 +1,5 @@
 import { SITE_URL, type SupportedLang } from './seo';
+import { academyPartnerCount } from '@/data/partners';
 
 interface JsonLdParams {
   path: string;
@@ -50,12 +51,12 @@ const courseData = (lang: SupportedLang) => ({
   name: 'AlienFlowSpace Academy',
   url: `${SITE_URL}/academy`,
   description: lang === 'es'
-    ? 'Academia descentralizada con 179 plataformas asociadas. Aprende blockchain, DeFi, IA, permacultura y sostenibilidad.'
+    ? `Academia descentralizada con ${academyPartnerCount} plataformas asociadas. Aprende blockchain, DeFi, IA, permacultura y sostenibilidad.`
     : lang === 'pt'
-      ? 'Academia descentralizada com 179 plataformas parceiras. Aprenda blockchain, DeFi, IA, permacultura e sustentabilidade.'
+      ? `Academia descentralizada com ${academyPartnerCount} plataformas parceiras. Aprenda blockchain, DeFi, IA, permacultura e sustentabilidade.`
       : lang === 'fr'
-        ? 'Academie decentralisee avec 179 plateformes partenaires. Apprenez blockchain, DeFi, IA, permaculture et durabilite.'
-        : 'Decentralized learning academy with 179 partner platforms. Master blockchain, DeFi, AI, permaculture and sustainability.',
+        ? `Academie decentralisee avec ${academyPartnerCount} plateformes partenaires. Apprenez blockchain, DeFi, IA, permaculture et durabilite.`
+        : `Decentralized learning academy with ${academyPartnerCount} partner platforms. Master blockchain, DeFi, AI, permaculture and sustainability.`,
   parentOrganization: {
     '@type': 'Organization',
     name: 'AlienFlowSpace DAO',

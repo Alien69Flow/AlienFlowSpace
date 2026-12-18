@@ -1,19 +1,5 @@
 import {
-  academyPartners,
-  aiFlow,
-  adsFlow,
-  cashChains,
-  cashExchanges,
-  cashData,
-  dataFlow,
-  ecoEdu,
-  ecoReFi,
-  gameFlow,
-  gameFi,
-  healthFlow,
-  privacyFlow,
-  rwaFlow,
-  spaceFlow,
+  academyPartnerGroups,
   type PartnerCategory,
   type Platform,
 } from './partners';
@@ -24,31 +10,17 @@ import {
  * en los tres sitios a la vez.
  */
 export const academyPartnerCategories: PartnerCategory[] = [
-  { label: 'ACADEMY PARTNERS', summary: 'Courses, universities, coding schools and learning platforms.', partners: academyPartners },
-  { label: 'AI FLOW', summary: 'AI assistants, image and video generators, and audio tools.', partners: aiFlow },
-  { label: 'ADS FLOW', summary: 'Ad networks, traffic sources and monetisation tools.', partners: adsFlow },
-  { label: 'CASHFLOW', summary: 'Exchanges, wallets, chains and payment services.', partners: [...cashChains, ...cashExchanges, ...cashData] },
-  { label: 'DATAFLOW', summary: 'Data analytics, research and market intelligence.', partners: dataFlow },
-  { label: 'ECOFLOW', summary: 'Sustainable living, eco commerce and climate projects.', partners: [...ecoEdu, ...ecoReFi] },
-  {
-    label: 'GAMEFLOW',
-    summary: 'Game engines, stores and services for developers and players.',
-    partners: [
-      ...gameFlow,
-      ...gameFi,
-      {
-        name: 'Unity Learn',
-        url: 'https://learn.unity.com/',
-        domain: 'learn.unity.com',
-        logo: '/lovable-uploads/Academy/UnityLearn.svg',
-        description: 'Game development education',
-      },
-    ],
-  },
-  { label: 'HEALTHFLOW', summary: 'Fitness, sleep, mindfulness and health tracking.', partners: healthFlow },
-  { label: 'PRIVACYFLOW', summary: 'Encrypted messaging, VPNs, password managers and privacy tools.', partners: privacyFlow },
-  { label: 'RWAFLOW', summary: 'Tokenized real-world assets, credit and real estate.', partners: rwaFlow },
-  { label: 'SPACEFLOW', summary: 'Space research, astronomy and exploration.', partners: spaceFlow },
+  { label: 'ACADEMY PARTNERS', summary: 'Courses, universities, coding schools and learning platforms.', partners: academyPartnerGroups.academy },
+  { label: 'AI FLOW', summary: 'AI assistants, image and video generators, and audio tools.', partners: academyPartnerGroups.ai },
+  { label: 'ADS FLOW', summary: 'Ad networks, traffic sources and monetisation tools.', partners: academyPartnerGroups.ads },
+  { label: 'CASHFLOW', summary: 'Exchanges, wallets, chains and payment services.', partners: academyPartnerGroups.cash },
+  { label: 'DATAFLOW', summary: 'Data analytics, research and market intelligence.', partners: academyPartnerGroups.data },
+  { label: 'ECOFLOW', summary: 'Sustainable living, eco commerce and climate projects.', partners: academyPartnerGroups.eco },
+  { label: 'GAMEFLOW', summary: 'Game engines, stores and services for developers and players.', partners: academyPartnerGroups.game },
+  { label: 'HEALTHFLOW', summary: 'Fitness, sleep, mindfulness and health tracking.', partners: academyPartnerGroups.health },
+  { label: 'PRIVACYFLOW', summary: 'Encrypted messaging, VPNs, password managers and privacy tools.', partners: academyPartnerGroups.privacy },
+  { label: 'RWAFLOW', summary: 'Tokenized real-world assets, credit and real estate.', partners: academyPartnerGroups.rwa },
+  { label: 'SPACEFLOW', summary: 'Space research, astronomy and exploration.', partners: academyPartnerGroups.space },
 ];
 
 export interface AcademyPartnerEntry {

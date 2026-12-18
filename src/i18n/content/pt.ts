@@ -124,7 +124,7 @@ cl.cat.quantum|Quântica
 cl.cat.sustainability|Sustentabilidade
 cl.cat.rwa|RWA
 cl.cat.privacy|Privacidade
-cl.academy.d|Plataforma de aprendizagem descentralizada sobre economia digital, blockchain, física unificada e vida consciente, com cursos, certificações e parceiros educacionais globais selecionados.
+cl.academy.d|Plataforma de aprendizagem descentralizada sobre economia digital, blockchain, física unificada e vida consciente, com cursos, certificações e {count} parceiros educacionais globais selecionados.
 cl.academy.s1.t|Parceiros educacionais
 cl.academy.s1.d|Universidades, cursos abertos e plataformas de ensino online que impulsionam o currículo da Academia
 cl.ai.d|Avançar a inteligência artificial com computação descentralizada, redes neurais e desenvolvimento colaborativo de modelos com as ferramentas e assistentes de IA mais poderosos.

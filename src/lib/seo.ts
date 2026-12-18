@@ -1,3 +1,5 @@
+import { academyPartnerCount } from '@/data/partners';
+
 export type SupportedLang = 'en' | 'es' | 'pt' | 'fr' | 'zh' | 'hi' | 'ja';
 
 export const SUPPORTED_LANGS: SupportedLang[] = ['en'];
@@ -75,13 +77,13 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
       ja: 'アカデミー | Web3、ブロックチェーン、DeFiを学ぶ | AlienFlowSpace DAO',
     },
     description: {
-      en: 'Decentralized learning academy with 179 partner platforms. Master blockchain, DeFi, AI, permaculture and sustainable technologies.',
-      es: 'Academia de aprendizaje descentralizado con 179 plataformas asociadas. Domina blockchain, DeFi, IA, permacultura y sostenibilidad.',
-      pt: 'Academia de aprendizado descentralizado com 179 plataformas parceiras. Domine blockchain, DeFi, IA, permacultura e sustentabilidade.',
-      fr: 'Academie dapprentissage decentralisee avec 179 plateformes partenaires. Maitrisez blockchain, DeFi, IA, permaculture et durabilite.',
-      zh: '拥有179个合作平台的去中心化学习学院。掌握区块链、DeFi、AI、永续农业和可持续技术。',
-      hi: '179 साझेदार प्लेटफॉर्म के साथ विकेंद्रीकृत शिक्षण अकादमी।ब्लॉकचेन, DeFi, AI, पर्माकल्चर और सतत प्रौद्योगिकी में महारत हासिल करें।',
-      ja: '179のパートナープラットフォームを備えた分散型学習アカデミー。ブロックチェーン、DeFi、AI、パーマカルチャー、持続可能な技術を習得。',
+      en: `Decentralized learning academy with ${academyPartnerCount} partner platforms. Master blockchain, DeFi, AI, permaculture and sustainable technologies.`,
+      es: `Academia de aprendizaje descentralizado con ${academyPartnerCount} plataformas asociadas. Domina blockchain, DeFi, IA, permacultura y sostenibilidad.`,
+      pt: `Academia de aprendizado descentralizado com ${academyPartnerCount} plataformas parceiras. Domine blockchain, DeFi, IA, permacultura e sustentabilidade.`,
+      fr: `Academie dapprentissage decentralisee avec ${academyPartnerCount} plateformes partenaires. Maitrisez blockchain, DeFi, IA, permaculture et durabilite.`,
+      zh: `拥有${academyPartnerCount}个合作平台的去中心化学习学院。掌握区块链、DeFi、AI、永续农业和可持续技术。`,
+      hi: `${academyPartnerCount} साझेदार प्लेटफॉर्म के साथ विकेंद्रीकृत शिक्षण अकादमी।ब्लॉकचेन, DeFi, AI, पर्माकल्चर और सतत प्रौद्योगिकी में महारत हासिल करें।`,
+      ja: `${academyPartnerCount}のパートナープラットフォームを備えた分散型学習アカデミー。ブロックチェーン、DeFi、AI、パーマカルチャー、持続可能な技術を習得。`,
     },
     keywords: ['web3 academy', 'blockchain courses', 'defi education', 'learn blockchain', 'decentralized learning', 'free courses'],
     jsonLdType: 'course',

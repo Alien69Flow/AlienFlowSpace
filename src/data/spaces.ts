@@ -1,3 +1,5 @@
+import { academyPartnerCount } from './partners';
+
 /**
  * Single source of truth for the three ecosystem spaces. Used by the desktop
  * dropdown, the mobile menu sheet and the homepage "Explore Spaces" section so
@@ -22,11 +24,11 @@ export const spaces: SpaceInfo[] = [
     id: 'academy',
     title: 'Academy',
     verb: 'LEARN',
-    short: 'Master blockchain, DeFi and sustainability with 179 learning platforms',
+    short: `Master blockchain, DeFi and sustainability with ${academyPartnerCount} learning platforms`,
     long: 'Unlock cosmic knowledge through comprehensive educational resources, courses, and tutorials in blockchain, finance, and sustainability.',
     icon: '/lovable-uploads/AcademyLogo.png',
     link: '/academy',
-    partners: 179,
+    partners: academyPartnerCount,
   },
   {
     id: 'clubs',
