@@ -6,6 +6,7 @@ import frRaw from './fr';
 import zhRaw from './zh';
 import hiRaw from './hi';
 import jaRaw from './ja';
+import { homeTranslations } from './home';
 
 /** Cada línea de los archivos de idioma es `clave|texto`. */
 const parse = (raw: string): Record<string, string> => {
@@ -21,13 +22,13 @@ const parse = (raw: string): Record<string, string> => {
 };
 
 export const contentTranslations: Record<SupportedLang, Record<string, string>> = {
-  en: parse(enRaw),
-  es: parse(esRaw),
-  pt: parse(ptRaw),
-  fr: parse(frRaw),
-  zh: parse(zhRaw),
-  hi: parse(hiRaw),
-  ja: parse(jaRaw),
+  en: { ...parse(enRaw), ...homeTranslations.en },
+  es: { ...parse(esRaw), ...homeTranslations.es },
+  pt: { ...parse(ptRaw), ...homeTranslations.pt },
+  fr: { ...parse(frRaw), ...homeTranslations.fr },
+  zh: { ...parse(zhRaw), ...homeTranslations.zh },
+  hi: { ...parse(hiRaw), ...homeTranslations.hi },
+  ja: { ...parse(jaRaw), ...homeTranslations.ja },
 };
 
 /** Clave de resumen para cada etiqueta de categoría del muro de socios. */
