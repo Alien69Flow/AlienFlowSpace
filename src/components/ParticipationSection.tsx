@@ -5,14 +5,16 @@ import AlienButton from '@/components/alien/AlienButton';
 import AlienTag from '@/components/alien/AlienTag';
 import { spotlightMove } from '@/lib/spotlight';
 import { trackEvent } from '@/lib/analytics';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const features = [
-  { icon: <CircleDollarSign className="h-5 w-5 text-alien-gold" />, title: "Token Governance", description: "Hold A₿TC cryptokens to participate in voting and proposal creation across all ecosystem domains.", dotColor: 'bg-alien-gold' },
-  { icon: <Calendar className="h-5 w-5 text-alien-green" />, title: "Regular Assemblies", description: "Join weekly virtual assemblies to discuss proposals and future directions.", dotColor: 'bg-alien-green' },
-  { icon: <MessagesSquare className="h-5 w-5 text-alien-gold" />, title: "Community Forums", description: "Contribute to ongoing discussions and knowledge sharing in our decentralized forums.", dotColor: 'bg-alien-gold' },
+  { icon: <CircleDollarSign className="h-5 w-5 text-alien-gold" />, key: 'g1', dotColor: 'bg-alien-gold' },
+  { icon: <Calendar className="h-5 w-5 text-alien-green" />, key: 'g2', dotColor: 'bg-alien-green' },
+  { icon: <MessagesSquare className="h-5 w-5 text-alien-gold" />, key: 'g3', dotColor: 'bg-alien-gold' },
 ];
 
 const ParticipationSection = () => {
+  const { t } = useLanguage();
   return (
     <section id="participate" className="af-hairline relative py-12 md:py-16">
       <div className="container mx-auto px-4">
@@ -27,14 +29,14 @@ const ParticipationSection = () => {
             className="mb-8"
           >
             <div className="flex items-center gap-3 mb-4">
-              <AlienTag color="green">GOVERNANCE</AlienTag>
-              <AlienTag color="muted">PARTICIPATE</AlienTag>
+              <AlienTag color="green">{t('home.gov.tag1')}</AlienTag>
+              <AlienTag color="muted">{t('home.gov.tag2')}</AlienTag>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold font-nasalization text-alien-green tracking-tight af-heading-underline inline-block">
-              Join the Cosmic Governance
+              {t('home.gov.title')}
             </h2>
             <p className="af-prose af-prose-dim max-w-2xl mt-4 text-sm leading-relaxed">
-              ΔlieπFlΦw $pac€ DAO operates on a principle of transparent, decentralized governance where all participants have the opportunity to shape the present of our interplanetary ecosystem.
+              {t('home.gov.intro')}
             </p>
           </motion.div>
 
@@ -42,7 +44,7 @@ const ParticipationSection = () => {
           <div className="border-l border-t border-af-border-hairline mb-8">
             {features.map((feature, i) => (
               <motion.div
-                key={feature.title}
+                key={feature.key}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -54,9 +56,9 @@ const ParticipationSection = () => {
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
                     {feature.icon}
-                    <h3 className="text-base font-nasalization text-alien-gold font-bold">{feature.title}</h3>
+                    <h3 className="text-base font-nasalization text-alien-gold font-bold">{t(`home.gov.${feature.key}.t`)}</h3>
                   </div>
-                  <p className="text-sm text-gray-300 leading-relaxed">{feature.description}</p>
+                  <p className="text-sm text-gray-300 leading-relaxed">{t(`home.gov.${feature.key}.d`)}</p>
                 </div>
               </motion.div>
             ))}
@@ -75,7 +77,7 @@ const ParticipationSection = () => {
               onClick={() => trackEvent('cta_click', { cta: 'participate_join', page: 'home' })}
               className="!px-8 !py-3 !text-sm"
             >
-              Connect & Participate
+              {t('home.gov.cta')}
             </AlienButton>
           </motion.div>
 

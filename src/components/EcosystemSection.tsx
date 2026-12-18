@@ -7,22 +7,24 @@ import {
 import AlienModule from '@/components/alien/AlienModule';
 import AlienTag from '@/components/alien/AlienTag';
 import { spotlightMove } from '@/lib/spotlight';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const ecosystems = [
-  { id: 'biofi', num: '01', title: 'BioFi', description: 'Decentralized biology financing and research initiatives.', icon: <Dna className="h-5 w-5 text-alien-green" /> },
-  { id: 'defi', num: '02', title: 'DeFi', description: 'Decentralized finance protocols and applications.', icon: <Coins className="h-5 w-5 text-alien-gold" /> },
-  { id: 'depin', num: '03', title: 'DePin', description: 'Decentralized physical infrastructure networks.', icon: <Wifi className="h-5 w-5 text-alien-green" /> },
-  { id: 'desci', num: '04', title: 'DeSci', description: 'Decentralized science research and funding.', icon: <Beaker className="h-5 w-5 text-alien-gold" /> },
-  { id: 'gamefi', num: '05', title: 'GameFi', description: 'Game finance and play-to-earn ecosystems.', icon: <Gamepad2 className="h-5 w-5 text-alien-green" /> },
-  { id: 'ipfs', num: '06', title: 'IPFS', description: 'InterPlanetary File System for decentralized storage.', icon: <Database className="h-5 w-5 text-alien-gold" /> },
-  { id: 'qfs', num: '07', title: 'QFS', description: 'Quantum Financial System integration.', icon: <Shield className="h-5 w-5 text-alien-green" /> },
-  { id: 'refi', num: '08', title: 'ReFi', description: 'Regenerative finance for environmental impact.', icon: <Leaf className="h-5 w-5 text-alien-gold" /> },
-  { id: 'rwa', num: '09', title: 'RWA', description: 'Real-World Assets tokenization and management.', icon: <Building className="h-5 w-5 text-alien-green" /> },
-  { id: 'socialfi', num: '10', title: 'SocialFi', description: 'Social finance for community-driven initiatives.', icon: <Share2 className="h-5 w-5 text-alien-gold" /> },
-  { id: 'tradfi', num: '11', title: 'TradFi', description: 'Traditional finance integration and bridging.', icon: <Landmark className="h-5 w-5 text-alien-green" /> },
+  { id: 'biofi', num: '01', title: 'BioFi', icon: <Dna className="h-5 w-5 text-alien-green" /> },
+  { id: 'defi', num: '02', title: 'DeFi', icon: <Coins className="h-5 w-5 text-alien-gold" /> },
+  { id: 'depin', num: '03', title: 'DePin', icon: <Wifi className="h-5 w-5 text-alien-green" /> },
+  { id: 'desci', num: '04', title: 'DeSci', icon: <Beaker className="h-5 w-5 text-alien-gold" /> },
+  { id: 'gamefi', num: '05', title: 'GameFi', icon: <Gamepad2 className="h-5 w-5 text-alien-green" /> },
+  { id: 'ipfs', num: '06', title: 'IPFS', icon: <Database className="h-5 w-5 text-alien-gold" /> },
+  { id: 'qfs', num: '07', title: 'QFS', icon: <Shield className="h-5 w-5 text-alien-green" /> },
+  { id: 'refi', num: '08', title: 'ReFi', icon: <Leaf className="h-5 w-5 text-alien-gold" /> },
+  { id: 'rwa', num: '09', title: 'RWA', icon: <Building className="h-5 w-5 text-alien-green" /> },
+  { id: 'socialfi', num: '10', title: 'SocialFi', icon: <Share2 className="h-5 w-5 text-alien-gold" /> },
+  { id: 'tradfi', num: '11', title: 'TradFi', icon: <Landmark className="h-5 w-5 text-alien-green" /> },
 ];
 
 const EcosystemSection = () => {
+  const { t } = useLanguage();
   return (
     <section
       id="ecosystem"
@@ -39,14 +41,14 @@ const EcosystemSection = () => {
           className="mb-8 md:mb-12"
         >
           <div className="flex items-center gap-3 mb-4">
-            <AlienTag color="green">11 DOMAINS</AlienTag>
-            <AlienTag color="muted">INTEROPERABLE</AlienTag>
+            <AlienTag color="green">{t('home.eco.tag1')}</AlienTag>
+            <AlienTag color="muted">{t('home.eco.tag2')}</AlienTag>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold font-nasalization text-alien-green tracking-tight af-heading-underline inline-block">
-            DAO Ecosystem
+            {t('home.eco.title')}
           </h2>
           <p className="af-prose af-prose-dim max-w-2xl mt-4 text-sm">
-            ΔlieπFlΦw $pac€ bridges diverse decentralized domains into a coherent, interoperable ecosystem.
+            {t('home.eco.intro')}
           </p>
         </motion.div>
 
@@ -82,12 +84,12 @@ const EcosystemSection = () => {
 
                 {/* Short description */}
                 <p className="text-xs text-af-text-muted leading-relaxed mb-3">
-                  {eco.description}
+                  {t(`home.eco.${eco.id}.d`)}
                 </p>
 
                 {/* Hover arrow */}
                 <div className="flex items-center gap-1 text-[11px] font-nasalization uppercase tracking-wider text-af-text-muted/50 group-hover:text-alien-green transition-colors">
-                  Explore <ArrowRight className="h-3 w-3" />
+                  {t('home.eco.explore')} <ArrowRight className="h-3 w-3" />
                 </div>
               </a>
             </motion.div>

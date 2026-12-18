@@ -3,17 +3,19 @@ import { motion } from 'framer-motion';
 import { Globe, Shield, Users, Box, BarChart4, Zap, ArrowRight } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import { spotlightMove } from '@/lib/spotlight';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const features = [
-  { icon: <Box className="h-6 w-6" />, title: "Cross-Chain Integration", description: "Seamlessly operate across multiple blockchains with our advanced bridging technology." },
-  { icon: <Globe className="h-6 w-6" />, title: "Interplanetary Governance", description: "Participate in decentralized decision-making across planetary boundaries with our advanced DAO structure." },
-  { icon: <Zap className="h-6 w-6" />, title: "Lightning Fast Transactions", description: "Experience near instant transaction finality with our optimized consensus mechanisms and layer 2 scaling solutions." },
-  { icon: <Users className="h-6 w-6" />, title: "Multi-Species Collaboration", description: "Our platform is designed for collaboration between diverse entities, ensuring inclusive participation." },
-  { icon: <Shield className="h-6 w-6" />, title: "Quantum Security", description: "Next-generation quantum-resistant cryptography ensures the safety of all transactions and governance actions." },
-  { icon: <BarChart4 className="h-6 w-6" />, title: "Transparent Analytics", description: "Access real-time data visualization and analytics on all ecosystem activity and performance." },
+  { icon: <Box className="h-6 w-6" />, key: 'f1' },
+  { icon: <Globe className="h-6 w-6" />, key: 'f2' },
+  { icon: <Zap className="h-6 w-6" />, key: 'f3' },
+  { icon: <Users className="h-6 w-6" />, key: 'f4' },
+  { icon: <Shield className="h-6 w-6" />, key: 'f5' },
+  { icon: <BarChart4 className="h-6 w-6" />, key: 'f6' },
 ];
 
 const FeaturesSection = () => {
+  const { t } = useLanguage();
   return (
     <section className="af-hairline relative py-12 md:py-16">
       <div className="container mx-auto px-4">
@@ -26,14 +28,14 @@ const FeaturesSection = () => {
           className="mb-8 md:mb-12"
         >
           <div className="flex items-center gap-3 mb-4">
-            <AlienTag color="green">06 FEATURES</AlienTag>
-            <AlienTag color="muted">ADVANCED</AlienTag>
+            <AlienTag color="green">{t('home.features.tag1')}</AlienTag>
+            <AlienTag color="muted">{t('home.features.tag2')}</AlienTag>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold font-nasalization text-alien-green tracking-tight af-heading-underline inline-block">
-            Advanced Features
+            {t('home.features.title')}
           </h2>
           <p className="af-prose af-prose-dim max-w-2xl mt-4 text-sm">
-            ΔlieπFlΦw $pac€ offers cutting-edge technologies to support our interstellar ecosystem
+            {t('home.features.intro')}
           </p>
         </motion.div>
 
@@ -61,12 +63,12 @@ const FeaturesSection = () => {
 
               {/* Title */}
               <h3 className="text-lg font-nasalization text-alien-gold group-hover:text-alien-green transition-colors mb-2">
-                {feature.title}
+                {t(`home.features.${feature.key}.t`)}
               </h3>
 
               {/* Description */}
               <p className="text-sm text-gray-300 leading-relaxed">
-                {feature.description}
+                {t(`home.features.${feature.key}.d`)}
               </p>
 
               {/* Bottom border accent on hover */}
