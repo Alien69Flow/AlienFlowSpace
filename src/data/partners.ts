@@ -50,7 +50,7 @@ export const academyPartners: Platform[] = [
   { name: 'Cursa', url: 'https://cursa.app/', domain: 'cursa.app', logo: '/lovable-uploads/Academy/Cursa.webp', description: 'Free education platform' },
   { name: 'edX', url: 'https://www.edx.org/', domain: 'edx.org', logo: '/lovable-uploads/Academy/edX.png', description: 'University-level courses' },
   { name: 'FreeCodeCamp', url: 'https://www.freecodecamp.org/', domain: 'freecodecamp.org', description: 'Free web development curriculum' },
-  { name: 'GrowGoogle', url: 'https://grow.google/', domain: 'grow.google', logo: '/lovable-uploads/Academy/GrowGoogle.png', description: 'Google skills training' },
+  { name: 'GrowGoogle', url: 'https://grow.google/', domain: 'grow.google', logo: '/lovable-uploads/Academy/GrowGoogle.png', description: 'Google skills training', dark: true },
   { name: 'Harvard Online', url: 'https://www.harvardonline.harvard.edu/', domain: 'harvardonline.harvard.edu', description: 'Harvard online programs' },
   { name: 'Hotmart', url: 'https://www.hotmart.com/', domain: 'hotmart.com', logo: '/lovable-uploads/Academy/Hotmart.png', description: 'Digital products platform' },
   { name: 'Khan Academy', url: 'https://www.khanacademy.org/', domain: 'khanacademy.org', description: 'Free world-class education' },
@@ -62,9 +62,9 @@ export const academyPartners: Platform[] = [
   { name: 'Stanford Online', url: 'https://online.stanford.edu/', domain: 'online.stanford.edu', description: 'Stanford online programs' },
   { name: 'Udacity', url: 'https://www.udacity.com/', domain: 'udacity.com', logo: '/lovable-uploads/Academy/Udacity.svg', description: 'Tech nanodegrees' },
   { name: 'UNED', url: 'https://iedra.uned.es/', domain: 'iedra.uned.es', logo: '/lovable-uploads/Academy/UNED.png', description: 'Spanish distance university' },
-  { name: 'UNESCO', url: 'https://www.unesco.org/', domain: 'unesco.org', logo: '/lovable-uploads/Academy/Unesco.svg', description: 'UN education & culture' },
+  { name: 'UNESCO', url: 'https://www.unesco.org/', domain: 'unesco.org', logo: '/lovable-uploads/Academy/Unesco.svg', description: 'UN education & culture', dark: true },
   { name: 'UNSSC', url: 'https://www.unssc.org/', domain: 'unssc.org', logo: '/lovable-uploads/Academy/UNSSC.png', description: 'UN staff college' },
-  { name: 'Unity Learn', url: 'https://learn.unity.com/', domain: 'learn.unity.com', logo: '/lovable-uploads/Academy/UnityLearn.svg', description: 'Game development education' },
+  { name: 'Unity Learn', url: 'https://learn.unity.com/', domain: 'learn.unity.com', logo: '/lovable-uploads/Academy/UnityLearn.svg', description: 'Game development education', dark: true },
   { name: 'Unreal Engine', url: 'https://www.unrealengine.com/en-US/learn', domain: 'unrealengine.com', description: 'Game engine education' },
 ];
 
@@ -130,7 +130,7 @@ export const artFlow: Platform[] = [
 export const cashExchanges: Platform[] = [
   { name: 'Binance', url: 'https://binance.com/', domain: 'binance.com', logo: '/lovable-uploads/Clubs/Binance.svg', description: 'Crypto trading with card and earn rewards' },
   { name: 'BingX', url: 'https://bingx.com/referral-program/QCXRKM', domain: 'bingx.com', logo: '/lovable-uploads/Clubs/BingX.png', description: 'Copy trading platform with crypto card' },
-  { name: 'Bitget', url: 'https://partner.bitget.com/bg/Alien', domain: 'partner.bitget.com', logo: '/lovable-uploads/Clubs/Bitget.png', description: 'Trading and rewards with crypto card' },
+  { name: 'Bitget', url: 'https://partner.bitget.com/bg/Alien', domain: 'partner.bitget.com', logo: '/lovable-uploads/Clubs/Bitget.png', description: 'Trading and rewards with crypto card', dark: true },
   { name: 'Bybit', url: 'https://www.bybit.com/invite?ref=Q15Q4M', domain: 'bybit.com', logo: '/lovable-uploads/Clubs/Bybit.png', description: 'Derivatives trading with card benefits' },
   { name: 'Coinbase', url: 'https://www.coinbase.com/join/EC2PSZT?src', domain: 'coinbase.com', logo: '/lovable-uploads/Clubs/Coinbase.svg', description: 'US-based exchange with debit card' },
   { name: 'Crypto.com', url: 'https://crypto.com/app/una5xskncn', domain: 'crypto.com', logo: '/lovable-uploads/Clubs/Cryptocom.svg', description: 'Visa card with up to 8% cashback' },
@@ -150,7 +150,7 @@ export const coldWallets: Platform[] = [
 ];
 
 export const hotWallets: Platform[] = [
-  { name: 'Atomic Wallet', url: 'https://atomicwallet.io/', domain: 'atomicwallet.io', logo: '/lovable-uploads/Clubs/AtomicWallet.svg', description: 'Non-custodial multi-chain wallet' },
+  { name: 'Atomic Wallet', url: 'https://atomicwallet.io/', domain: 'atomicwallet.io', logo: '/lovable-uploads/Clubs/AtomicWallet.svg', description: 'Non-custodial multi-chain wallet', dark: true },
   { name: 'Base', url: 'https://www.base.org/', domain: 'base.org', description: 'Coinbase L2 for low-cost transactions' },
   { name: 'Bitget Wallet', url: 'https://web3.bitget.com/', domain: 'web3.bitget.com', description: 'Multi-chain DeFi wallet' },
   { name: 'Crypto Onchain', url: 'https://crypto.com/onchain', domain: 'crypto.com', description: 'Crypto.com self-custody wallet' },
@@ -165,7 +165,7 @@ export const hotWallets: Platform[] = [
 
 /** Cadenas y protocolos base (CashFlow de Academy, footer). */
 export const cashChains: Platform[] = [
-  { name: 'Aragon DAO', url: 'https://www.aragon.org/', domain: 'aragon.org', logo: '/lovable-uploads/AragonDAOLogo.svg', description: 'DAO governance platform' },
+  { name: 'Aragon DAO', url: 'https://www.aragon.org/', domain: 'aragon.org', logo: '/lovable-uploads/AragonDAOLogo.svg', description: 'DAO governance platform', dark: true },
   { name: 'Bitcoin', url: 'https://bitcoin.org/', domain: 'bitcoin.org', logo: 'https://cryptologos.cc/logos/bitcoin-btc-logo.svg', description: 'Original proof-of-work chain' },
   { name: 'Cosmos', url: 'https://cosmos.network/', domain: 'cosmos.network', logo: 'https://cryptologos.cc/logos/cosmos-atom-logo.svg', description: 'Interconnected blockchains hub' },
   { name: 'Ethereum', url: 'https://ethereum.org/', domain: 'ethereum.org', logo: 'https://cryptologos.cc/logos/ethereum-eth-logo.svg', description: 'Smart contract leading chain' },
@@ -194,7 +194,7 @@ export const dataFlow: Platform[] = [
   { name: 'Etherscan', url: 'https://etherscan.io/', domain: 'etherscan.io', description: 'Ethereum block explorer' },
   { name: 'GitBook', url: 'https://alienflowspace.gitbook.io/DAO', domain: 'alienflowspace.gitbook.io', faviconDomain: 'gitbook.com', description: 'DAO documentation platform' },
   { name: 'Glassnode', url: 'https://glassnode.com/', domain: 'glassnode.com', description: 'On-chain market intelligence' },
-  { name: 'HackMD', url: 'https://hackmd.io/@Alien69Flow', domain: 'hackmd.io', logo: '/lovable-uploads/Academy/HackMD.svg', description: 'Collaborative markdown' },
+  { name: 'HackMD', url: 'https://hackmd.io/@Alien69Flow', domain: 'hackmd.io', logo: '/lovable-uploads/Academy/HackMD.svg', description: 'Collaborative markdown', dark: true },
   { name: 'HackerRank', url: 'https://www.hackerrank.com/profile/Alien69Flow', domain: 'hackerrank.com', logo: '/lovable-uploads/Academy/HackerRank.svg', description: 'Coding challenges' },
   { name: 'Kaggle', url: 'https://www.kaggle.com/', domain: 'kaggle.com', description: 'Data science competitions' },
   { name: 'Messari', url: 'https://app.blockworks.com/', domain: 'app.blockworks.com', description: 'Crypto research and data' },
@@ -211,7 +211,7 @@ export const ecoEdu: Platform[] = [
   { name: 'Explore', url: 'https://explore.org/', domain: 'explore.org', logo: '/lovable-uploads/Academy/Explore.png', description: 'Nature & animal live cams' },
   { name: 'OEGlobal', url: 'https://www.oeglobal.org/', domain: 'oeglobal.org', description: 'Open education network' },
   { name: 'OpenUpEd', url: 'https://www.openuped.eu/', domain: 'openuped.eu', description: 'European open MOOCs' },
-  { name: 'UNESCO', url: 'https://www.unesco.org/en/climate-change', domain: 'unesco.org', logo: '/lovable-uploads/Academy/Unesco.svg', description: 'UN climate & sustainability education' },
+  { name: 'UNESCO', url: 'https://www.unesco.org/en/climate-change', domain: 'unesco.org', logo: '/lovable-uploads/Academy/Unesco.svg', description: 'UN climate & sustainability education', dark: true },
   { name: 'WWF', url: 'https://www.worldwildlife.org/', domain: 'worldwildlife.org', description: 'Wildlife conservation programs' },
 ];
 
@@ -233,7 +233,7 @@ export const ecoReFi: Platform[] = [
 
 /** eSports y competición. */
 export const gameFlow: Platform[] = [
-  { name: 'ArenaGG', url: 'https://arenagg.com/', domain: 'arenagg.com', logo: '/lovable-uploads/Clubs/ArenaGG.png', description: 'Tournament hosting and team management' },
+  { name: 'ArenaGG', url: 'https://arenagg.com/', domain: 'arenagg.com', logo: '/lovable-uploads/Clubs/ArenaGG.png', description: 'Tournament hosting and team management', dark: true },
   { name: 'Battlefy', url: 'https://battlefy.com/', domain: 'battlefy.com', logo: '/lovable-uploads/Clubs/Battlefy.svg', description: 'eSports tournament organization' },
   { name: 'BlitzGG', url: 'https://blitz.gg/', domain: 'blitz.gg', logo: '/lovable-uploads/Clubs/BlitzGG.svg', description: 'Performance analytics and coaching' },
   { name: 'ESL Gaming', url: 'https://www.eslgaming.com/', domain: 'eslgaming.com', logo: '/lovable-uploads/Clubs/ESL.svg', description: "World's largest eSports company" },
@@ -303,7 +303,7 @@ export const reFlow: Platform[] = [
 
 export const spaceFlow: Platform[] = [
   { name: 'CERN', url: 'https://home.cern/', domain: 'home.cern', description: 'Particle physics research' },
-  { name: 'ESA', url: 'https://www.esa.int/', domain: 'esa.int', logo: '/lovable-uploads/Academy/ESA.svg', description: 'European Space Agency' },
+  { name: 'ESA', url: 'https://www.esa.int/', domain: 'esa.int', logo: '/lovable-uploads/Academy/ESA.svg', description: 'European Space Agency', dark: true },
   { name: 'JAXA', url: 'https://www.jaxa.jp/', domain: 'jaxa.jp', description: 'Japanese space agency' },
   { name: 'KAGRA', url: 'https://gwcenter.icrr.u-tokyo.ac.jp/en/', domain: 'gwcenter.icrr.u-tokyo.ac.jp', logo: '/lovable-uploads/Academy/KAGRA.svg', description: 'Japanese gravitational wave detector' },
   { name: 'LIGO', url: 'https://www.ligo.org/', domain: 'ligo.org', logo: '/lovable-uploads/Academy/LIGO.png', description: 'Gravitational wave research' },
@@ -319,7 +319,7 @@ export const weedFlow: Platform[] = [
   { name: 'Cannabis Training University', url: 'https://cannatraininguniversity.com/', domain: 'cannatraininguniversity.com', description: 'Professional certification courses' },
   { name: 'Leafly', url: 'https://www.leafly.com/', domain: 'leafly.com', logo: '/lovable-uploads/Clubs/Leafly.svg', description: 'Cannabis strain database and reviews' },
   { name: 'PubMed Research', url: 'https://pubmed.ncbi.nlm.nih.gov/?term=cannabis', domain: 'pubmed.ncbi.nlm.nih.gov', description: 'Clinical studies and findings' },
-  { name: 'Weedmaps', url: 'https://weedmaps.com/', domain: 'weedmaps.com', logo: '/lovable-uploads/Clubs/Weedmaps.svg', description: 'Dispensary finder and education' },
+  { name: 'Weedmaps', url: 'https://weedmaps.com/', domain: 'weedmaps.com', logo: '/lovable-uploads/Clubs/Weedmaps.svg', description: 'Dispensary finder and education', dark: true },
 ];
 
 /** Tokenización de activos del mundo real (RWAFlow). */
@@ -440,6 +440,7 @@ export const academyPartnerGroups = {
       domain: 'learn.unity.com',
       logo: '/lovable-uploads/Academy/UnityLearn.svg',
       description: 'Game development education',
+      dark: true,
     },
   ],
   health: healthFlow,
