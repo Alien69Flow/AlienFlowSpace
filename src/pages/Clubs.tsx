@@ -12,17 +12,40 @@ import ClubIndex from '@/components/ClubIndex';
 import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
 import { countPlatformMatches, matchesQuery } from '@/lib/clubSearch';
 import { buildFilterSearch, replaceFilterUrl } from '@/lib/filterParams';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { clubCategoryLabel } from '@/i18n/content';
+
+type ClubSection = {
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  color: string;
+  platforms: Array<{
+    name: string;
+    url?: string;
+    description?: string;
+    logo?: string;
+    faviconDomain?: string;
+    dark?: boolean;
+    domain?: string;
+  }>;
+};
 
 type ClubProps = {
   name: string;
   description: string;
+  originalDescription?: string;
   icon: React.ReactNode;
   category: string;
   categoryColor: string;
   bgColor: string;
+  sections?: ClubSection[];
 };
 
-const ClubCard = ({ club, index }: { club: ClubProps; index: number }) => (
+const ClubCard = ({ club, index }: { club: ClubProps; index: number }) => {
+  const { t } = useLanguage();
+  const categoryLabel = clubCategoryLabel(t, club.category);
+  return (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -31,7 +54,7 @@ const ClubCard = ({ club, index }: { club: ClubProps; index: number }) => (
   >
     <div className="flex justify-between items-start mb-4">
       <div className="p-3 border border-af-border">{club.icon}</div>
-      <AlienTag color="muted">{club.category}</AlienTag>
+      <AlienTag color="muted">{categoryLabel}</AlienTag>
     </div>
     <h3 className="text-xl font-bold text-alien-gold mb-3 font-nasalization">{club.name}</h3>
     <p className="text-gray-300 mb-4 text-sm leading-relaxed">{club.description}</p>
@@ -42,13 +65,41 @@ const ClubCard = ({ club, index }: { club: ClubProps; index: number }) => (
         href={CLUB_JOIN_URL}
         onClick={() => trackEvent('outbound_click', { partner: 'AlienFlow Community', host: 't.me', page: 'clubs', club: club.name, source: 'community' })}
       >
-        Join Club
+        {t('fc.join')}
       </AlienButton>
     </div>
   </motion.div>
-);
+  );
+};
+
+/** Identificador estable de cada club para sus textos traducidos. */
+const CLUB_IDS: Record<string, string> = {
+  'Δ Academy': 'academy',
+  'Δ AIFlow': 'ai',
+  'Δ AdsFlow': 'ads',
+  'Δ ArtFlow': 'art',
+  'Δ CashFlow': 'cash',
+  'Δ EcoFlow': 'eco',
+  'Δ GameFlow': 'game',
+  'Δ WeedFlow': 'weed',
+  'Δ XFlow (+NSFW)': 'x',
+  'Δ BioFlow': 'bio',
+  'Δ CodeFlow': 'code',
+  'Δ DataFlow': 'data',
+  'Δ DeSciFlow': 'desci',
+  'Δ EnergyFlow': 'energy',
+  'Δ SocialFlow': 'social',
+  'Δ HealthFlow': 'health',
+  'Δ MetaFlow': 'meta',
+  'Δ SpaceFlow': 'space',
+  'Δ QuantumFlow': 'quantum',
+  'Δ ReFlow': 'reflow',
+  'Δ RWAFlow': 'rwa',
+  'Δ PrivacyFlow': 'privacy',
+};
 
 const Clubs: React.FC = () => {
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = React.useState(
     () => new URLSearchParams(window.location.search).get('q') ?? '',
   );
@@ -69,7 +120,7 @@ const Clubs: React.FC = () => {
     setOpenClubs((current) => (current[id] ? current : { ...current, [id]: true }));
   }, []);
 
-  const featuredClubs = [
+  const rawFeaturedClubs = [
     {
       name: 'Δ Academy', description: 'Decentralized learning platform covering digital economy, blockchain, unified physics and conscious living with courses, certifications and curated global education partners.',
       icon: <GraduationCap className="h-6 w-6 text-alien-gold" />, category: 'Academy', categoryColor: '', bgColor: '',
@@ -196,6 +247,21 @@ const Clubs: React.FC = () => {
     },
   ];
 
+  const localizeClub = (club: ClubProps): ClubProps => {
+    const id = CLUB_IDS[club.name];
+    if (!id) return club;
+    return {
+      ...club,
+      originalDescription: club.description,
+      description: t(`cl.${id}.d`),
+      sections: club.sections?.map((section, sectionIndex) => ({
+        ...section,
+        title: t(`cl.${id}.s${sectionIndex + 1}.t`),
+        description: t(`cl.${id}.s${sectionIndex + 1}.d`),
+      })),
+    };
+  };
+  const featuredClubs = rawFeaturedClubs.map(localizeClub);
   const otherClubs: ClubProps[] = [];
 
   const allCategories = Array.from(
@@ -266,7 +332,7 @@ const Clubs: React.FC = () => {
       const next = { ...current };
       for (const club of featuredClubs) {
         if (
-          matchesQuery(value, club.name, club.description) ||
+          matchesQuery(value, club.name, club.description, club.originalDescription) ||
           countPlatformMatches(club, value) > 0
         ) {
           const id = clubAnchorId(club.name);
@@ -282,7 +348,7 @@ const Clubs: React.FC = () => {
 
   const filteredFeatured = sortedFeatured
     .map((club) => {
-      const textMatch = !query || matchesQuery(query, club.name, club.description);
+      const textMatch = !query || matchesQuery(query, club.name, club.description, club.originalDescription);
       const matches = countPlatformMatches(club, query);
       const partnerMatch = Boolean(query) && matches > 0;
       return {
@@ -336,7 +402,7 @@ const Clubs: React.FC = () => {
       if (club) {
         if (
           query &&
-          !matchesQuery(query, club.name, club.description) &&
+          !matchesQuery(query, club.name, club.description, club.originalDescription) &&
           countPlatformMatches(club, query) === 0
         ) {
           nextQuery = '';
@@ -362,7 +428,7 @@ const Clubs: React.FC = () => {
 
   const warnMissingClub = (id: string) => {
     const label = indexItems.find((item) => item.id === id)?.label ?? id;
-    setJumpNotice(`Could not open ${label}: it is hidden by the current filters.`);
+    setJumpNotice(t('cl.jumpNotice').replace('{name}', label));
   };
 
   return (
@@ -375,11 +441,11 @@ const Clubs: React.FC = () => {
               <img src="/lovable-uploads/ClubLogo.png" alt="AlienFlowSpace Clubs logo — DAO community hubs for crypto, gaming and more" className="h-14 w-14 object-contain p-1" />
             </div>
             <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
-              <AlienTag color="gold">BELONG</AlienTag>
-              <AlienTag color="muted">{clubCount} CLUBS</AlienTag>
+              <AlienTag color="gold">{t('cl.belong')}</AlienTag>
+              <AlienTag color="muted">{t('cl.count').replace('{count}', String(clubCount))}</AlienTag>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold font-nasalization text-alien-green af-heading-underline inline-block glow-pulse-entry">
-              Clubs
+              {t('cl.title')}
             </h1>
           </div>
 
@@ -396,7 +462,7 @@ const Clubs: React.FC = () => {
                 onClick={clearFilters}
                 className="af-pill af-pill-outline !text-[11px] !py-1 !px-3"
               >
-                Clear filters
+                {t('cl.clearFilters')}
               </button>
             </div>
           )}
@@ -412,8 +478,8 @@ const Clubs: React.FC = () => {
                 <input
                   ref={searchInputRef}
                   type="text"
-                  placeholder="Search clubs..."
-                  aria-label="Search clubs or platforms"
+                  placeholder={t('cl.searchPlaceholder')}
+                  aria-label={t('cl.searchAria')}
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
                   onKeyDown={(e) => {
@@ -432,7 +498,7 @@ const Clubs: React.FC = () => {
                       handleSearchChange('');
                       searchInputRef.current?.focus();
                     }}
-                    aria-label="Clear search"
+                    aria-label={t('cl.clearSearch')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-af-text-muted hover:text-alien-gold transition-colors"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
@@ -443,7 +509,7 @@ const Clubs: React.FC = () => {
                 type="button"
                 onClick={toggleAllClubs}
                 disabled={visibleClubs.length === 0}
-                aria-label={allVisibleOpen ? 'Close all visible clubs' : 'Open all visible clubs'}
+                aria-label={allVisibleOpen ? t('cl.closeAllAria') : t('cl.openAllAria')}
                 className="af-pill af-pill-outline inline-flex min-w-[7.75rem] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap !px-3 !py-3 !text-[11px] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {allVisibleOpen ? (
@@ -451,7 +517,7 @@ const Clubs: React.FC = () => {
                 ) : (
                   <ChevronsDown className="h-4 w-4" aria-hidden="true" />
                 )}
-                {allVisibleOpen ? 'Close all' : 'Open all'}
+                {allVisibleOpen ? t('cl.closeAll') : t('cl.openAll')}
               </button>
             </div>
             <div className="flex flex-wrap justify-center gap-2">
@@ -462,7 +528,7 @@ const Clubs: React.FC = () => {
                 }}
                 className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${!activeCategory ? 'af-pill-primary' : 'af-pill-outline'}`}
               >
-                All
+                {t('cl.all')}
               </button>
               {allCategories.map(cat => (
                 <button
@@ -474,18 +540,18 @@ const Clubs: React.FC = () => {
                   }}
                   className={`af-pill !text-[11px] !py-1.5 !px-3 transition-all ${activeCategory === cat ? 'af-pill-primary' : 'af-pill-outline'}`}
                 >
-                  {cat}
+                  {clubCategoryLabel(t, cat)}
                 </button>
               ))}
               {(query || activeCategory) && (
                 <button
                   type="button"
                   onClick={clearFilters}
-                  aria-label="Clear filters"
+                  aria-label={t('cl.clearFilters')}
                   className="af-pill af-pill-outline inline-flex items-center gap-1 !text-[11px] !py-1.5 !px-3"
                 >
                   <X className="h-3 w-3" aria-hidden="true" />
-                  Clear filters
+                  {t('cl.clearFilters')}
                 </button>
               )}
             </div>
@@ -494,10 +560,10 @@ const Clubs: React.FC = () => {
           {filteredFeatured.length > 0 && (
             <section id="featured" className="mb-16">
               <div className="flex items-center gap-3 mb-6">
-                <AlienTag color="green">FEATURED</AlienTag>
+                <AlienTag color="green">{t('cl.featuredTag')}</AlienTag>
               </div>
               <h2 className="text-3xl font-bold mb-8 font-nasalization text-alien-green af-heading-underline inline-block">
-                Featured Clubs
+                {t('cl.featuredTitle')}
               </h2>
               <div className="space-y-6">
                 {filteredFeatured.map(({ club, autoOpen, partnerMatch }) => {
@@ -522,10 +588,10 @@ const Clubs: React.FC = () => {
           {filteredOther.length > 0 && (
             <section id="other" className="mb-16">
               <div className="flex items-center gap-3 mb-6">
-                <AlienTag color="muted">OTHER CLUBS</AlienTag>
+                <AlienTag color="muted">{t('cl.otherTag')}</AlienTag>
               </div>
               <h2 className="text-2xl font-bold mb-8 font-nasalization text-alien-green af-heading-underline inline-block">
-                Other Clubs
+                {t('cl.otherTitle')}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-af-border-hairline">
                 {filteredOther.map((club, index) => <ClubCard key={index} club={club} index={index} />)}
@@ -535,13 +601,13 @@ const Clubs: React.FC = () => {
 
           {filteredFeatured.length === 0 && filteredOther.length === 0 && (
             <div className="text-center py-20">
-              <p className="af-prose text-alien-gold/60 text-lg">No clubs match your search</p>
+              <p className="af-prose text-alien-gold/60 text-lg">{t('cl.noClubs')}</p>
               <button
                 type="button"
                 onClick={clearFilters}
                 className="af-pill af-pill-outline !text-[11px] mt-4"
               >
-                Clear filters
+                {t('cl.clearFilters')}
               </button>
             </div>
           )}

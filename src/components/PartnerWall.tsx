@@ -8,6 +8,8 @@ import { faviconSpriteStyle } from '@/lib/favicon';
 import { academyPartnerPath } from '@/data/academyCatalog';
 import { platformMatches } from '@/lib/clubSearch';
 import { replaceFilterUrl } from '@/lib/filterParams';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { partnerCategoryLabel, partnerCategorySlug } from '@/i18n/content';
 
 /**
  * Muro de socios de la Academy y de CoNetWorKing.
@@ -134,6 +136,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   page = 'academy',
   collapsible = false,
 }) => {
+  const { t } = useLanguage();
   const [query, setQuery] = React.useState(() =>
     page === 'conetworking' ? new URLSearchParams(window.location.search).get('q') ?? '' : '',
   );
@@ -366,9 +369,19 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   };
 
   const showToolbar = collapsible && openCategoryLabel !== null;
-  const statusText = `${shown} of ${total} partners${activeCategory ? ` in ${activeCategory}` : ''}${
-    term ? ` matching “${query.trim()}”` : ''
-  }`;
+  const statusKey =
+    activeCategory && term
+      ? 'pw.statusInMatch'
+      : activeCategory
+        ? 'pw.statusIn'
+        : term
+          ? 'pw.statusMatch'
+          : 'pw.status';
+  const statusText = t(statusKey)
+    .replace('{shown}', String(shown))
+    .replace('{total}', String(total))
+    .replace('{category}', activeCategory ? partnerCategoryLabel(t, activeCategory) : '')
+    .replace('{query}', query.trim());
   /** Socios visibles de una categoría (los que coinciden si hay búsqueda). */
   const shownInCategory = (label: string) =>
     searched.find((category) => category.label === label)?.partners.length ?? 0;
@@ -394,8 +407,8 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                 handleQueryChange('');
               }
             }}
-            placeholder="Search partners..."
-            aria-label="Search partners"
+            placeholder={t('pw.searchPlaceholder')}
+            aria-label={t('pw.searchAria')}
             className="w-full pl-11 pr-10 py-3 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-sm focus:outline-none focus:border-alien-green/50 transition-colors"
             style={{ borderRadius: 0 }}
           />
@@ -406,7 +419,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                 handleQueryChange('');
                 searchInputRef.current?.focus();
               }}
-              aria-label="Clear search"
+              aria-label={t('pw.clearSearch')}
               className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-af-text-muted hover:text-alien-gold transition-colors"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -444,8 +457,8 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                     handleQueryChange('');
                   }
                 }}
-                placeholder="Search partners..."
-                aria-label="Search partners toolbar"
+                placeholder={t('pw.searchPlaceholder')}
+                aria-label={t('pw.toolbarSearchAria')}
                 className="w-full h-8 pl-8 pr-8 bg-af-surface/40 border border-af-border text-alien-gold placeholder:text-af-text-muted font-nasalization text-[11px] focus:outline-none focus:border-alien-green/50 transition-colors"
                 style={{ borderRadius: 0 }}
               />
@@ -456,7 +469,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                     handleQueryChange('');
                     compactSearchRef.current?.focus();
                   }}
-                  aria-label="Clear toolbar search"
+                  aria-label={t('pw.clearToolbarSearch')}
                   className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-af-text-muted hover:text-alien-gold transition-colors"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -467,7 +480,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               className="shrink-0 whitespace-nowrap text-[10px] text-af-text-muted tabular-nums"
               title={statusText}
             >
-              {shown} of {total}
+              {t('pw.shortCount').replace('{shown}', String(shown)).replace('{total}', String(total))}
             </span>
             <button
               type="button"
@@ -475,14 +488,14 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               className="af-pill af-pill-outline inline-flex shrink-0 items-center gap-1 whitespace-nowrap !text-[10px] !py-1.5 !px-2.5"
             >
               <ArrowUp className="h-3 w-3" aria-hidden="true" />
-              Back to index
+              {t('pw.backToIndex')}
             </button>
           </div>
         )}
         <div className="flex items-center gap-2">
           <button
             type="button"
-            aria-label="Scroll categories left"
+            aria-label={t('pw.scrollLeft')}
             onClick={() => scrollStrip(-1)}
             disabled={!edges.left}
             className="af-pill af-pill-outline !text-[11px] !py-1.5 !px-2.5 shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
@@ -511,7 +524,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               activeCategory === null ? 'af-pill-primary' : 'af-pill-outline'
             }`}
           >
-            All
+            {t('pw.all')}
             <span className="ml-1 text-[10px] opacity-70 tabular-nums">{term ? shown : total}</span>
           </button>
           {pillCategories.map((category) => (
@@ -539,7 +552,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                 activeCategory === category.label ? 'af-pill-primary' : 'af-pill-outline'
               }`}
             >
-              {category.label}
+              {partnerCategoryLabel(t, category.label)}
               <span className="ml-1 text-[10px] opacity-70 tabular-nums">
                 {shownInCategory(category.label)}
               </span>
@@ -548,7 +561,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
           </div>
           <button
             type="button"
-            aria-label="Scroll categories right"
+            aria-label={t('pw.scrollRight')}
             onClick={() => scrollStrip(1)}
             disabled={!edges.right}
             className="af-pill af-pill-outline !text-[11px] !py-1.5 !px-2.5 shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
@@ -565,9 +578,9 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
 
       {visible.length === 0 ? (
         <div className="border border-af-border-hairline bg-af-surface/20 p-8 text-center">
-          <p className="text-sm text-gray-300">No partner matches these filters.</p>
+          <p className="text-sm text-gray-300">{t('pw.noMatches')}</p>
           <button type="button" onClick={clearFilters} className="af-pill af-pill-outline !text-[11px] mt-4">
-            Clear filters
+            {t('pw.clearFilters')}
           </button>
         </div>
       ) : (
@@ -578,8 +591,15 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               category.partners.length;
             const categoryCount =
               term && category.partners.length !== categoryTotal
-                ? `${category.partners.length} of ${categoryTotal} partners`
-                : `${category.partners.length} ${category.partners.length === 1 ? 'partner' : 'partners'}`;
+                ? t('pw.catCountOf')
+                    .replace('{shown}', String(category.partners.length))
+                    .replace('{total}', String(categoryTotal))
+                : t(category.partners.length === 1 ? 'pw.catCountOne' : 'pw.catCountMany').replace(
+                    '{n}',
+                    String(category.partners.length),
+                  );
+            const categorySlug = partnerCategorySlug(category.label);
+            const categorySummary = categorySlug ? t(`cat.${categorySlug}.s`) : category.summary;
             return (
             <section
               key={category.label}
@@ -593,7 +613,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                     id={`partners-${category.label}`}
                     className="text-[11px] font-nasalization text-alien-gold tracking-[0.25em] uppercase"
                   >
-                    {category.label}
+                    {partnerCategoryLabel(t, category.label)}
                   </h3>
                   <div className="flex items-center gap-3">
                     <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">
@@ -607,13 +627,13 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                         aria-controls={`${clubAnchorId(category.label)}-partners`}
                         className="af-pill af-pill-outline !text-[11px] !py-1 !px-2.5 whitespace-nowrap"
                       >
-                        {isOpen(category.label) ? 'Hide partners' : 'Show partners'}
+                        {isOpen(category.label) ? t('pw.hidePartners') : t('pw.showPartners')}
                       </button>
                     )}
                   </div>
                 </div>
-                {category.summary && (
-                  <p className="mt-2 text-xs text-gray-400 leading-relaxed">{category.summary}</p>
+                {categorySummary && (
+                  <p className="mt-2 text-xs text-gray-400 leading-relaxed">{categorySummary}</p>
                 )}
               </div>
 
@@ -668,8 +688,8 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                     {detailPath && (
                       <Link
                         to={detailPath}
-                        title={`View ${partner.name} profile`}
-                        aria-label={`View ${partner.name} profile`}
+                        title={t('pw.viewProfile').replace('{name}', partner.name)}
+                        aria-label={t('pw.viewProfile').replace('{name}', partner.name)}
                         className="flex w-9 items-center justify-center border-l border-af-border-hairline text-af-text-muted hover:text-alien-gold hover:bg-af-surface/60 transition-colors"
                       >
                         <FileText className="w-3.5 h-3.5" aria-hidden="true" />

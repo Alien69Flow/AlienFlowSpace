@@ -13,6 +13,7 @@ import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
 import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
 import { hostLabel, isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
 import { trackEvent } from '@/lib/analytics';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
 
@@ -26,6 +27,7 @@ const ServiceCard = ({ service, index }: { service: ServiceProps; index: number 
 );
 
 const CoNetWorKing: React.FC = () => {
+  const { t } = useLanguage();
   // Llegar con #categoria (enlace compartido, botón atrás) deja el título
   // justo debajo de la barra del índice, igual que al pulsar el índice.
   useEffect(() => {
@@ -38,21 +40,21 @@ const CoNetWorKing: React.FC = () => {
   }, []);
 
   const services: ServiceProps[] = [
-    { title: "AMM (Automated Market Maker)", description: "Buy and sell cryptocurrencies in an automated and easy way! Facilitate exchange without the need for intermediaries with automated smart contracts using neural intelligence networks.", icon: <TrendingUp className="h-6 w-6 text-alien-gold" /> },
-    { title: "BioFi", description: "Revolutionize biotechnology funding through decentralized finance. Support and invest in groundbreaking biological research and medical innovations.", icon: <Dna className="h-6 w-6 text-alien-gold" /> },
-    { title: "DeFi (Decentralized Finance)", description: "Explore a new financial approach. Access financial services without depending on traditional institutions, with your own private keys and without exposing sensitive data.", icon: <Shield className="h-6 w-6 text-alien-gold" /> },
-    { title: "DeSci (Decentralized Science)", description: "Transform scientific research through blockchain technology. Enable transparent, collaborative, and incentivized scientific discoveries.", icon: <FlaskConical className="h-6 w-6 text-alien-gold" /> },
-    { title: "Dual Investment", description: "Maximize your profits by participating in different investment opportunities at the same time.", icon: <Layers className="h-6 w-6 text-alien-gold" /> },
-    { title: "Farming", description: "Sow and reap your rewards. Our permaculture farming system allows you to earn more cryptocurrencies by actively participating in the network.", icon: <Sprout className="h-6 w-6 text-alien-gold" /> },
-    { title: "GameFi", description: "Play to earn in the new gaming economy. Combine gaming entertainment with financial rewards through blockchain-based gaming platforms.", icon: <Gamepad2 className="h-6 w-6 text-alien-gold" /> },
-    { title: "IPFS", description: "Store and share data in a distributed file system. Access decentralized storage solutions that ensure data permanence and censorship resistance.", icon: <Database className="h-6 w-6 text-alien-gold" /> },
-    { title: "Mining", description: "Participate in network security and earn rewards through proof-of-work and proof-of-stake mining operations.", icon: <Pickaxe className="h-6 w-6 text-alien-gold" /> },
-    { title: "QFS (Quantum Financial System)", description: "Experience next-generation quantum-secured financial transactions. Benefit from quantum-resistant cryptography and ultra-fast processing.", icon: <Zap className="h-6 w-6 text-alien-gold" /> },
-    { title: "ReFi (Regenerative Finance)", description: "Finance that heals the planet. Invest in projects that create positive environmental and social impact while generating sustainable returns.", icon: <Leaf className="h-6 w-6 text-alien-gold" /> },
-    { title: "RWA (Real World Assets)", description: "Tokenize real-world assets on the blockchain. Bridge traditional assets with digital finance for enhanced liquidity and accessibility.", icon: <Building className="h-6 w-6 text-alien-gold" /> },
-    { title: "SocialFi", description: "Monetize your social interactions and content creation. Earn rewards for engaging with communities and creating valuable social connections.", icon: <Users className="h-6 w-6 text-alien-gold" /> },
-    { title: "Staking", description: "Earn by staying active! Our Staking system allows you to earn rewards by keeping your cryptocurrencies with our CoNetWorKing.", icon: <Coins className="h-6 w-6 text-alien-gold" /> },
-    { title: "TradFi", description: "Bridge traditional finance with decentralized systems. Integrate conventional financial services with blockchain technology for enhanced efficiency.", icon: <Landmark className="h-6 w-6 text-alien-gold" /> }
+    { title: t('cw.s.amm.t'), description: t('cw.s.amm.d'), icon: <TrendingUp className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.biofi.t'), description: t('cw.s.biofi.d'), icon: <Dna className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.defi.t'), description: t('cw.s.defi.d'), icon: <Shield className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.desci.t'), description: t('cw.s.desci.d'), icon: <FlaskConical className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.dual.t'), description: t('cw.s.dual.d'), icon: <Layers className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.farming.t'), description: t('cw.s.farming.d'), icon: <Sprout className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.gamefi.t'), description: t('cw.s.gamefi.d'), icon: <Gamepad2 className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.ipfs.t'), description: t('cw.s.ipfs.d'), icon: <Database className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.mining.t'), description: t('cw.s.mining.d'), icon: <Pickaxe className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.qfs.t'), description: t('cw.s.qfs.d'), icon: <Zap className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.refi.t'), description: t('cw.s.refi.d'), icon: <Leaf className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.rwa.t'), description: t('cw.s.rwa.d'), icon: <Building className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.socialfi.t'), description: t('cw.s.socialfi.d'), icon: <Users className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.staking.t'), description: t('cw.s.staking.d'), icon: <Coins className="h-6 w-6 text-alien-gold" /> },
+    { title: t('cw.s.tradfi.t'), description: t('cw.s.tradfi.d'), icon: <Landmark className="h-6 w-6 text-alien-gold" /> }
   ];
 
   const clubsPartners: Record<string, Partner[]> = {
@@ -97,41 +99,42 @@ const CoNetWorKing: React.FC = () => {
   const partnerCount = partnerCategories.reduce((count, category) => count + category.partners.length, 0);
 
   const communityRoles = [
-    { icon: <Layers className="h-5 w-5 text-alien-green" />, title: "Builders", text: "Developers who ship dApps, smart contracts and open tools." },
-    { icon: <Zap className="h-5 w-5 text-alien-green" />, title: "Creators", text: "Artists, musicians and writers who publish in the ecosystem." },
-    { icon: <FlaskConical className="h-5 w-5 text-alien-green" />, title: "Researchers", text: "Analysts who study DeFi, BioFi, ReFi and new technology." },
-    { icon: <Globe className="h-5 w-5 text-alien-green" />, title: "Translators", text: "Members who open the ecosystem to more languages." },
-    { icon: <Shield className="h-5 w-5 text-alien-green" />, title: "Moderators", text: "People who keep the clubs useful, safe and on topic." },
-    { icon: <Building className="h-5 w-5 text-alien-green" />, title: "Partners", text: "Projects that bring platforms, audiences and resources." }
+    { icon: <Layers className="h-5 w-5 text-alien-green" />, title: t('cw.r1.t'), text: t('cw.r1.x') },
+    { icon: <Zap className="h-5 w-5 text-alien-green" />, title: t('cw.r2.t'), text: t('cw.r2.x') },
+    { icon: <FlaskConical className="h-5 w-5 text-alien-green" />, title: t('cw.r3.t'), text: t('cw.r3.x') },
+    { icon: <Globe className="h-5 w-5 text-alien-green" />, title: t('cw.r4.t'), text: t('cw.r4.x') },
+    { icon: <Shield className="h-5 w-5 text-alien-green" />, title: t('cw.r5.t'), text: t('cw.r5.x') },
+    { icon: <Building className="h-5 w-5 text-alien-green" />, title: t('cw.r6.t'), text: t('cw.r6.x') }
   ];
 
   const officialPartners = [
-    { name: "Behance", avatar: "/lovable-uploads/BehanceLogo.jpeg", role: "Creative Portfolio Platform", location: "Global", url: "https://www.behance.net/" },
-    { name: "Fiverr", avatar: "/lovable-uploads/FiverrLogo.png", role: "Freelance Services", location: "Global", url: "https://fiverr.com/" },
-    { name: "Upwork", avatar: "https://www.upwork.com/ab/brontes/favicon.ico", role: "Remote Work Platform", location: "Global", url: "https://upwork.com/" },
-    { name: "WeWork", avatar: "/lovable-uploads/WeWorkLogo.png", role: "Shared Workspaces", location: "Global", url: "https://wework.com/" },
-    { name: "Workana", avatar: "https://www.workana.com/favicon.ico", role: "Latin America Freelance", location: "LATAM", url: "https://workana.com/" }
+    { name: "Behance", avatar: "/lovable-uploads/BehanceLogo.jpeg", role: t('cw.op.behance.role'), location: t('cw.op.global'), url: "https://www.behance.net/" },
+    { name: "Fiverr", avatar: "/lovable-uploads/FiverrLogo.png", role: t('cw.op.fiverr.role'), location: t('cw.op.global'), url: "https://fiverr.com/" },
+    { name: "Upwork", avatar: "https://www.upwork.com/ab/brontes/favicon.ico", role: t('cw.op.upwork.role'), location: t('cw.op.global'), url: "https://upwork.com/" },
+    { name: "WeWork", avatar: "/lovable-uploads/WeWorkLogo.png", role: t('cw.op.wework.role'), location: t('cw.op.global'), url: "https://wework.com/" },
+    { name: "Workana", avatar: "https://www.workana.com/favicon.ico", role: t('cw.op.workana.role'), location: t('cw.op.latam'), url: "https://workana.com/" }
   ];
 
   const networkStats = [
-    { label: "195 Countries", value: "195", change: "DAO Members", icon: Globe, isPlanet: true },
-    { label: "Data Storage", value: "161 YB", change: "Available", icon: Database },
-    { label: "Partner Platforms", value: partnerCount.toLocaleString(), change: `${partnerCategories.length} categories`, icon: Layers }
+    { label: t('cw.stat.countries'), value: "195", change: t('cw.stat.members'), icon: Globe, isPlanet: true },
+    { label: t('cw.stat.storage'), value: "161 YB", change: t('cw.stat.available'), icon: Database },
+    { label: t('cw.stat.platforms'), value: partnerCount.toLocaleString(), change: t('cw.stat.categories').replace('{count}', String(partnerCategories.length)), icon: Layers }
   ];
 
   const governanceItems = [
-    { icon: <Users className="h-5 w-5 text-alien-green" />, title: "Token-Based Voting", text: "Democratic decision-making with weighted voting power" },
-    { icon: <Landmark className="h-5 w-5 text-alien-green" />, title: "Treasury Management", text: "Multi-sig wallet with transparent fund allocation" },
-    { icon: <Network className="h-5 w-5 text-alien-green" />, title: "On-Chain Execution", text: "Automated smart contract execution of approved proposals" },
-    { icon: <Zap className="h-5 w-5 text-alien-green" />, title: "Quadratic Voting", text: "Fair voting system preventing whale dominance" }
+    { icon: <Users className="h-5 w-5 text-alien-green" />, title: t('cw.g1.t'), text: t('cw.g1.x') },
+    { icon: <Landmark className="h-5 w-5 text-alien-green" />, title: t('cw.g2.t'), text: t('cw.g2.x') },
+    { icon: <Network className="h-5 w-5 text-alien-green" />, title: t('cw.g3.t'), text: t('cw.g3.x') },
+    { icon: <Zap className="h-5 w-5 text-alien-green" />, title: t('cw.g4.t'), text: t('cw.g4.x') }
   ];
 
   const proposalItems = [
-    { icon: <TrendingUp className="h-5 w-5 text-alien-green" />, title: "Protocol Upgrades", text: "Propose smart contract improvements and new features" },
-    { icon: <Coins className="h-5 w-5 text-alien-green" />, title: "Grant Proposals", text: "Apply for DAO treasury funding with detailed roadmaps" },
-    { icon: <Globe className="h-5 w-5 text-alien-green" />, title: "Partnership Proposals", text: "Suggest strategic partnerships and ecosystem integrations" },
-    { icon: <Sprout className="h-5 w-5 text-alien-green" />, title: "Community Initiatives", text: "Launch educational programs and outreach campaigns" }
+    { icon: <TrendingUp className="h-5 w-5 text-alien-green" />, title: t('cw.p1.t'), text: t('cw.p1.x') },
+    { icon: <Coins className="h-5 w-5 text-alien-green" />, title: t('cw.p2.t'), text: t('cw.p2.x') },
+    { icon: <Globe className="h-5 w-5 text-alien-green" />, title: t('cw.p3.t'), text: t('cw.p3.x') },
+    { icon: <Sprout className="h-5 w-5 text-alien-green" />, title: t('cw.p4.t'), text: t('cw.p4.x') }
   ];
+  const tokenBanner = t('cw.tokenBanner').split('{token}');
 
   return (
     <div className="min-h-screen pb-16">
@@ -143,11 +146,11 @@ const CoNetWorKing: React.FC = () => {
               <img src="/lovable-uploads/CoNetWorKingLogo.png" alt="CoNetWorKing logo — DeFi services, DEX and blockchain finance platform" className="h-14 w-14 object-contain" />
             </div>
             <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
-              <AlienTag color="green">CONNECT</AlienTag>
+              <AlienTag color="green">{t('cw.connect')}</AlienTag>
               <AlienTag color="muted">DAO | DAPP | DEX</AlienTag>
             </div>
             <h1 className="md:text-6xl font-bold text-alien-green mb-6 font-nasalization af-heading-underline inline-block text-4xl glow-pulse-entry">CoNetWorKing</h1>
-            <p className="text-xl text-alien-gold max-w-3xl mx-auto leading-relaxed">Connect with the future of decentralized finance through our comprehensive suite of blockchain services</p>
+            <p className="text-xl text-alien-gold max-w-3xl mx-auto leading-relaxed">{t('cw.subtitle')}</p>
           </div>
 
           <MarketDashboard />
@@ -178,7 +181,7 @@ const CoNetWorKing: React.FC = () => {
           {/* Services */}
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-4">
-              <AlienTag color="gold">SERVICES</AlienTag>
+              <AlienTag color="gold">{t('cw.services')}</AlienTag>
             </div>
             <h2 className="text-3xl font-bold text-alien-gold mb-6 font-nasalization af-heading-underline inline-block">DAO | DAPP | DEX</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-af-border-hairline">
@@ -189,17 +192,17 @@ const CoNetWorKing: React.FC = () => {
           {/* DAO Section */}
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-4">
-              <AlienTag color="green">GOVERNANCE</AlienTag>
+              <AlienTag color="green">{t('cw.govTag')}</AlienTag>
             </div>
-            <h2 className="text-3xl font-bold text-alien-gold mb-6 font-nasalization af-heading-underline inline-block">Decentralized Autonomous Organization</h2>
+            <h2 className="text-3xl font-bold text-alien-gold mb-6 font-nasalization af-heading-underline inline-block">{t('cw.daoTitle')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-l border-t border-af-border-hairline mb-6">
               {/* Governance */}
               <div className="border-r border-b border-af-border-hairline p-6 bg-af-surface/20">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 border border-af-border"><Shield className="h-6 w-6 text-alien-gold" /></div>
-                  <h3 className="text-xl font-nasalization text-alien-gold">Governance</h3>
+                  <h3 className="text-xl font-nasalization text-alien-gold">{t('cw.govTitle')}</h3>
                 </div>
-                <p className="text-gray-300 text-sm leading-relaxed mb-4">Participate in the democratic governance of AlienFlowSpace DAO. Every token holder has a voice in shaping the future of our ecosystem through transparent on-chain voting.</p>
+                <p className="text-gray-300 text-sm leading-relaxed mb-4">{t('cw.govDesc')}</p>
                 <div className="space-y-2">
                   {governanceItems.map((item, i) => (
                     <div key={i} className="flex items-start gap-3 p-3 border border-af-border-hairline hover:border-af-border transition-colors">
@@ -216,9 +219,9 @@ const CoNetWorKing: React.FC = () => {
               <div className="border-r border-b border-af-border-hairline p-6 bg-af-surface/20">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 border border-af-border"><Zap className="h-6 w-6 text-alien-gold" /></div>
-                  <h3 className="text-xl font-nasalization text-alien-gold">Proposals</h3>
+                  <h3 className="text-xl font-nasalization text-alien-gold">{t('cw.propTitle')}</h3>
                 </div>
-                <p className="text-gray-300 text-sm leading-relaxed mb-4">Submit and vote on proposals that drive ecosystem evolution. Shape the future through transparent, community-driven decision-making.</p>
+                <p className="text-gray-300 text-sm leading-relaxed mb-4">{t('cw.propDesc')}</p>
                 <div className="space-y-2">
                   {proposalItems.map((item, i) => (
                     <div key={i} className="flex items-start gap-3 p-3 border border-af-border-hairline hover:border-af-border transition-colors">
@@ -239,28 +242,28 @@ const CoNetWorKing: React.FC = () => {
                         quedarse con la altura fija y el texto pegado al borde. */}
                     <Button
                       disabled
-                      title="Proposals open on the DAO app. Voting is not live on this page yet."
+                      title={t('cw.viewProposalsTip')}
                       className="flex-1 bg-alien-gold text-af-bg font-nasalization text-xs h-auto min-h-9 py-2 leading-snug [white-space:normal] opacity-60"
                       style={{ borderRadius: 0 }}
                     >
-                      View Proposals · Coming soon
+                      {t('cw.viewProposals')}
                     </Button>
                     <Button
                       variant="outline"
                       disabled
-                      title="Creating a proposal opens with the DAO app. It is not live on this page yet."
+                      title={t('cw.createProposalTip')}
                       className="flex-1 border-af-border text-alien-green font-nasalization text-xs h-auto min-h-9 py-2 leading-snug [white-space:normal] opacity-60"
                       style={{ borderRadius: 0 }}
                     >
-                      Create New · Coming soon
+                      {t('cw.createProposal')}
                     </Button>
                   </div>
                   <div className="flex flex-col lg:flex-row gap-2">
                     <Button asChild className="w-full flex-1 bg-af-surface/40 border border-af-border text-alien-gold hover:bg-af-surface/60 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>
-                      <Link to="/alien-trip">View on AlienTrip</Link>
+                      <Link to="/alien-trip">{t('cw.viewAlienTrip')}</Link>
                     </Button>
                     <Button asChild className="w-full flex-1 bg-af-surface/40 border border-af-border text-alien-green hover:bg-af-surface/60 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>
-                      <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer">Read Docs on Gitbook</a>
+                      <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer">{t('cw.readDocs')}</a>
                     </Button>
                   </div>
                 </div>
@@ -269,8 +272,7 @@ const CoNetWorKing: React.FC = () => {
             <DAODashboard />
             <div className="border border-alien-gold/30 bg-af-surface/20 p-5 mt-6 text-center">
               <p className="text-gray-300 text-sm leading-relaxed">
-                One token across chains: <span className="text-alien-gold font-nasalization">A₿TC</span> unifies
-                governance and value between the Aragon DAO and the Tron DAO — hold it once, participate everywhere.
+                {tokenBanner[0]}<span className="text-alien-gold font-nasalization">A₿TC</span>{tokenBanner[1]}
               </p>
             </div>
           </div>
@@ -281,10 +283,10 @@ const CoNetWorKing: React.FC = () => {
           {/* Partners */}
           <div className="mb-12">
             <div className="flex items-center gap-3 mb-4">
-              <AlienTag color="gold">PARTNER ECOSYSTEM</AlienTag>
+              <AlienTag color="gold">{t('ac.partnerTag')}</AlienTag>
             </div>
-            <h2 className="text-3xl font-bold text-alien-gold mb-2 font-nasalization af-heading-underline inline-block">Our Partners Ecosystem</h2>
-            <p className="text-gray-300 mb-8 max-w-3xl">Discover our network of partners across Academy and specialized Clubs</p>
+            <h2 className="text-3xl font-bold text-alien-gold mb-2 font-nasalization af-heading-underline inline-block">{t('cw.partnerTitle')}</h2>
+            <p className="text-gray-300 mb-8 max-w-3xl">{t('cw.partnerDesc')}</p>
 
             <PartnerWall categories={partnerCategories} page="conetworking" collapsible />
           </div>
@@ -292,9 +294,9 @@ const CoNetWorKing: React.FC = () => {
           {/* Global Community */}
           <motion.div className="mb-12" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
             <div className="flex items-center gap-3 mb-4">
-              <AlienTag color="green">COMMUNITY</AlienTag>
+              <AlienTag color="green">{t('cw.communityTag')}</AlienTag>
             </div>
-            <h2 className="text-3xl font-bold text-alien-gold mb-6 font-nasalization af-heading-underline inline-block">Global Community</h2>
+            <h2 className="text-3xl font-bold text-alien-gold mb-6 font-nasalization af-heading-underline inline-block">{t('cw.communityTitle')}</h2>
 
             {/* Official Partners */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-0 border-l border-t border-af-border-hairline mb-8">
@@ -325,8 +327,8 @@ const CoNetWorKing: React.FC = () => {
             </div>
 
             {/* Community roles: real ways to take part, no invented profiles. */}
-            <h3 className="text-xl font-bold text-alien-green mb-2 font-nasalization">Community Roles</h3>
-            <p className="text-gray-400 text-sm mb-4 max-w-3xl">Pick how you contribute. These roles are open to members of the network.</p>
+            <h3 className="text-xl font-bold text-alien-green mb-2 font-nasalization">{t('cw.rolesTitle')}</h3>
+            <p className="text-gray-400 text-sm mb-4 max-w-3xl">{t('cw.rolesDesc')}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-af-border-hairline mb-6">
               {communityRoles.map((role, index) => (
                 <div key={index} className="border-r border-b border-af-border-hairline p-5 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex items-start gap-4">
@@ -339,7 +341,7 @@ const CoNetWorKing: React.FC = () => {
               ))}
             </div>
             <div className="flex justify-center mb-8">
-              <AlienButton variant="outline" href="https://t.me/AlienFlow" className="!text-xs">Join the community</AlienButton>
+              <AlienButton variant="outline" href="https://t.me/AlienFlow" className="!text-xs">{t('cw.joinCommunity')}</AlienButton>
             </div>
 
           </motion.div>
@@ -347,11 +349,11 @@ const CoNetWorKing: React.FC = () => {
           {/* CTA */}
           <div className="border border-af-border bg-af-surface/20 p-8 md:p-10 text-center">
             <Network className="h-12 w-12 text-alien-gold mx-auto mb-4" />
-            <h2 className="text-3xl font-bold text-alien-gold mb-3 font-nasalization">Ready to Join the Network?</h2>
-            <p className="text-gray-200 max-w-2xl mx-auto mb-6">Start your journey into decentralized finance and connect with a global network of innovators and investors.</p>
+            <h2 className="text-3xl font-bold text-alien-gold mb-3 font-nasalization">{t('cw.ctaTitle')}</h2>
+            <p className="text-gray-200 max-w-2xl mx-auto mb-6">{t('cw.ctaDesc')}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <AlienButton variant="primary" to="/alien-trip" className="!px-8 !py-3 !text-sm">Get Started</AlienButton>
-              <AlienButton variant="outline" to="/about" className="!px-8 !py-3 !text-sm">Learn More</AlienButton>
+              <AlienButton variant="primary" to="/alien-trip" className="!px-8 !py-3 !text-sm">{t('cta.getStarted')}</AlienButton>
+              <AlienButton variant="outline" to="/about" className="!px-8 !py-3 !text-sm">{t('cw.ctaMore')}</AlienButton>
             </div>
           </div>
         </div>

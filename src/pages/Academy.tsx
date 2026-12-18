@@ -6,6 +6,7 @@ import AlienButton from '@/components/alien/AlienButton';
 import PartnerWall from '@/components/PartnerWall';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import { academyPartnerCategories } from '@/data/academyCatalog';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const academyModules = [
   {
@@ -53,7 +54,20 @@ const academyModules = [
 const partnerCount = academyPartnerCategories.reduce((count, category) => count + category.partners.length, 0);
 
 const Academy = () => {
+  const { t } = useLanguage();
   const [expandedModule, setExpandedModule] = useState<number | null>(null);
+  const localizedModules = academyModules.map((module) => ({
+    ...module,
+    title: t(`ac.m${module.id}.t`),
+    description: t(`ac.m${module.id}.d`),
+    modules: module.modules.map((sub, subIndex) => ({
+      ...sub,
+      name: t(`ac.m${module.id}.s${subIndex + 1}.n`),
+      topics: sub.topics.map((_, topicIndex) =>
+        t(`ac.m${module.id}.s${subIndex + 1}.q${topicIndex + 1}`),
+      ),
+    })),
+  }));
 
   return (
     <div className="min-h-screen pb-20">
@@ -75,8 +89,8 @@ const Academy = () => {
         </motion.div>
 
         <div className="flex items-center justify-center gap-3 mb-6 flex-wrap">
-          <AlienTag color="gold">LEARN</AlienTag>
-          <AlienTag color="muted">{partnerCount} PARTNERS</AlienTag>
+          <AlienTag color="gold">{t('ac.learn')}</AlienTag>
+          <AlienTag color="muted">{t('ac.partners').replace('{count}', String(partnerCount))}</AlienTag>
         </div>
 
         <motion.h1
@@ -85,7 +99,7 @@ const Academy = () => {
           viewport={{ once: true, margin: '-60px' }} transition={{ delay: 0.3, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-5xl md:text-7xl font-nasalization mb-6 tracking-widest uppercase text-alien-green af-heading-underline inline-block glow-pulse-entry"
         >
-          Academy
+          {t('ac.title')}
         </motion.h1>
 
         <motion.p
@@ -94,7 +108,7 @@ const Academy = () => {
           viewport={{ once: true, margin: '-60px' }} transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl mx-auto text-alien-gold/80 text-base md:text-lg mb-8 leading-relaxed italic"
         >
-          "Acquire complete attention capabilities to connect, discover and expand knowledge and skills. Evolve towards an optimal experience with fullness of flow."
+          {t('ac.quote')}
         </motion.p>
 
         <motion.div
@@ -103,7 +117,7 @@ const Academy = () => {
           transition={{ delay: 0.7, duration: 0.5 }}
         >
           <AlienTag color="green">
-            <Zap className="w-3 h-3" /> Ready to evolve? Join the decentralized learning revolution
+            <Zap className="w-3 h-3" /> {t('ac.ready')}
           </AlienTag>
         </motion.div>
       </header>
@@ -112,7 +126,7 @@ const Academy = () => {
 
       {/* Modules Grid */}
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-0 mb-20 border-l border-t border-af-border-hairline items-start">
-        {academyModules.map((module) => (
+        {localizedModules.map((module) => (
           <motion.div
             key={module.id}
             initial={{ opacity: 0, y: 30 }}
@@ -173,10 +187,10 @@ const Academy = () => {
                     <AlienButton
                       variant="ghost"
                       disabled
-                      title="Lesson content is being written and will open here."
+                      title={t('ac.enterTitle')}
                       className="w-full !justify-center !text-xs mt-4 cursor-not-allowed opacity-60"
                     >
-                      Enter Module · Coming soon
+                      {t('ac.enterModule')}
                     </AlienButton>
                   </motion.div>
                 )}
@@ -197,17 +211,17 @@ const Academy = () => {
               <Award className="w-8 h-8 text-alien-gold" />
             </div>
             <div className="text-center md:text-left">
-              <h2 className="text-3xl font-nasalization text-alien-gold uppercase tracking-tight">Master Certification</h2>
-              <p className="text-alien-gold/70 text-sm italic mt-2">On-chain validation of your evolutionary journey through the flow.</p>
+              <h2 className="text-3xl font-nasalization text-alien-gold uppercase tracking-tight">{t('ac.cert.title')}</h2>
+              <p className="text-alien-gold/70 text-sm italic mt-2">{t('ac.cert.desc')}</p>
             </div>
           </div>
           <AlienButton
               variant="primary"
               disabled
-              title="On-chain credentials are not live yet."
+              title={t('ac.cert.btnTitle')}
               className="!px-10 !py-3 !text-sm cursor-not-allowed opacity-60"
             >
-              Mint Credential · Coming soon
+              {t('ac.cert.btn')}
             </AlienButton>
         </div>
       </section>
@@ -215,10 +229,10 @@ const Academy = () => {
       <footer className="max-w-7xl mx-auto px-8">
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-4">
-            <AlienTag color="gold">PARTNER ECOSYSTEM</AlienTag>
+            <AlienTag color="gold">{t('ac.partnerTag')}</AlienTag>
           </div>
           <h2 className="text-2xl md:text-3xl font-nasalization text-alien-gold tracking-widest uppercase af-heading-underline inline-block">
-            Partner Ecosystem
+            {t('ac.partnerTitle')}
           </h2>
         </div>
 

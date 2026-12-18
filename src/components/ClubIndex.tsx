@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { jumpToClub, jumpToClubById } from '@/lib/clubAnchor';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /**
  * Índice de clubs: una barra fija con un enlace por club.
@@ -39,6 +40,7 @@ const ClubIndex: React.FC<{
   /** Aviso cuando el club pulsado no llega a aparecer en la página. */
   onMissing?: (id: string) => void;
 }> = ({ items, onNavigate, onMissing }) => {
+  const { t } = useLanguage();
   const [activeId, setActiveId] = React.useState<string | null>(null);
   const navRef = React.useRef<HTMLElement | null>(null);
   const stripRef = React.useRef<HTMLDivElement | null>(null);
@@ -136,19 +138,19 @@ const ClubIndex: React.FC<{
   return (
     <nav
       ref={navRef}
-      aria-label="Clubs index"
+      aria-label={t('cl.indexAria')}
       className="af-club-index mb-10 border-y border-af-border bg-alien-space-dark/95 backdrop-blur"
     >
       <div className="flex items-center gap-2 px-3 py-2">
         <span className="hidden whitespace-nowrap pr-1 text-[10px] uppercase tracking-[0.2em] text-af-text-muted sm:inline">
-          Jump to
+          {t('cl.jumpTo')}
         </span>
         {total > 0 && (
           <button
             type="button"
             onClick={() => stepClub(-1)}
-            aria-label={previous ? `Previous club: ${previous.label}` : 'Previous club'}
-            title={previous ? `Previous club: ${previous.label}` : 'Previous club'}
+            aria-label={previous ? t('cl.prevClub').replace('{name}', previous.label) : t('cl.prevClubShort')}
+            title={previous ? t('cl.prevClub').replace('{name}', previous.label) : t('cl.prevClubShort')}
             className="af-pill af-pill-outline inline-flex shrink-0 items-center justify-center !px-2 !py-1.5 disabled:opacity-30"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -186,8 +188,8 @@ const ClubIndex: React.FC<{
           <button
             type="button"
             onClick={() => stepClub(1)}
-            aria-label={next ? `Next club: ${next.label}` : 'Next club'}
-            title={next ? `Next club: ${next.label}` : 'Next club'}
+            aria-label={next ? t('cl.nextClub').replace('{name}', next.label) : t('cl.nextClubShort')}
+            title={next ? t('cl.nextClub').replace('{name}', next.label) : t('cl.nextClubShort')}
             className="af-pill af-pill-outline inline-flex shrink-0 items-center justify-center !px-2 !py-1.5 disabled:opacity-30"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />

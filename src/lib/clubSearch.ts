@@ -30,7 +30,7 @@ const normalize = (value: string): string =>
     .toLowerCase();
 
 const tokenize = (query: string): string[] => {
-  const tokens = normalize(query).split(/[^a-z0-9]+/).filter(Boolean);
+  const tokens = normalize(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   // Pegar una URL completa no debe fallar por el protocolo o el «www.».
   const meaningful = tokens.filter((token) => token !== 'http' && token !== 'https' && token !== 'www');
   return meaningful.length > 0 ? meaningful : tokens;
@@ -40,7 +40,7 @@ const tokenize = (query: string): string[] => {
 export const matchesQuery = (query: string, ...texts: (string | undefined)[]): boolean => {
   const tokens = tokenize(query);
   if (tokens.length === 0) return true;
-  const spaced = normalize(texts.filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g, ' ');
+  const spaced = normalize(texts.filter(Boolean).join(' ')).replace(/[^\p{L}\p{N}]+/gu, ' ');
   // También se compara sin separadores para que «tradingview» encuentre
   // «Trading View» y «cryptocom» encuentre «Crypto.com».
   const compact = spaced.replace(/ /g, '');

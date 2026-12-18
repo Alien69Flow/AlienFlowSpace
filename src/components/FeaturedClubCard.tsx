@@ -9,6 +9,8 @@ import { spotlightMove } from '@/lib/spotlight';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 import { matchesQuery, platformMatches } from '@/lib/clubSearch';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { clubCategoryLabel } from '@/i18n/content';
 
 // Clubs are run inside the community; the Telegram channel is where "joining" happens today.
 export const CLUB_JOIN_URL = 'https://t.me/AlienFlow';
@@ -59,6 +61,8 @@ const FeaturedClubCard = ({
   /** Texto completo del buscador para marcar si coincide el propio club. */
   searchQuery?: string;
 }) => {
+  const { t } = useLanguage();
+  const categoryLabel = clubCategoryLabel(t, club.category);
   const joinClub = () =>
     trackEvent('outbound_click', {
       partner: 'AlienFlow Community',
@@ -91,12 +95,12 @@ const FeaturedClubCard = ({
               className="af-club-anchor af-spotlight border border-af-border bg-af-surface/20 hover:bg-af-surface/40 transition-colors p-6">
         <div className="flex justify-between items-start mb-4">
           <div className="p-3 border border-af-border">{club.icon}</div>
-          <AlienTag color="muted">{club.category}</AlienTag>
+          <AlienTag color="muted">{categoryLabel}</AlienTag>
         </div>
         <h3 className="text-xl font-bold text-alien-gold mb-3 font-nasalization">{club.name}</h3>
         <p className="text-gray-300 mb-4 text-sm leading-relaxed">{club.description}</p>
         <div className="flex justify-end items-center">
-          <AlienButton variant="outline" className="!text-xs" href={CLUB_JOIN_URL} onClick={joinClub}>Join Club</AlienButton>
+          <AlienButton variant="outline" className="!text-xs" href={CLUB_JOIN_URL} onClick={joinClub}>{t('fc.join')}</AlienButton>
         </div>
       </div>
     );
@@ -111,27 +115,27 @@ const FeaturedClubCard = ({
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-3 mb-2">
               <h3 className="text-xl lg:text-2xl font-bold font-nasalization text-alien-green">{club.name}</h3>
-              <AlienTag color="muted">{club.category}</AlienTag>
+              <AlienTag color="muted">{categoryLabel}</AlienTag>
             </div>
             <p className="text-gray-300 text-sm lg:text-base leading-relaxed">{club.description}</p>
             <div className="flex items-center gap-2 mt-2 text-alien-green">
               <Layers className="h-4 w-4" />
-              <span className="text-xs font-nasalization">{platformCount} {platformCount === 1 ? 'platform' : 'platforms'}{needle ? ' matching your search' : ''}</span>
+              <span className="text-xs font-nasalization">{platformCount} {t(platformCount === 1 ? 'fc.platform' : 'fc.platforms')}{needle ? ` ${t('fc.matchingSearch')}` : ''}</span>
             </div>
             {clubMatches && (
               <p className="mt-2 text-xs text-alien-green" role="status">
-                Club matches your search
+                {t('fc.clubMatches')}
               </p>
             )}
             {matchedNames.length > 0 && (
               <p className="mt-2 text-xs text-alien-green" role="status">
-                Matching platform{matchedNames.length === 1 ? '' : 's'}: {matchedNames.join(', ')}
+                {t(matchedNames.length === 1 ? 'fc.matchingPlatform' : 'fc.matchingPlatforms')} {matchedNames.join(', ')}
               </p>
             )}
           </div>
         </div>
         <div className="flex flex-row lg:flex-col gap-3 lg:items-end flex-shrink-0">
-          <AlienButton variant="outline" className="!text-xs whitespace-nowrap" href={CLUB_JOIN_URL} onClick={joinClub}>Join Club</AlienButton>
+          <AlienButton variant="outline" className="!text-xs whitespace-nowrap" href={CLUB_JOIN_URL} onClick={joinClub}>{t('fc.join')}</AlienButton>
           <button
             type="button"
             onClick={onToggle}
@@ -139,7 +143,7 @@ const FeaturedClubCard = ({
             aria-controls={`${id}-platforms`}
             className="af-pill af-pill-outline !text-xs whitespace-nowrap"
           >
-            {open ? 'Hide platforms' : 'Show platforms'}
+            {open ? t('fc.hidePlatforms') : t('fc.showPlatforms')}
           </button>
         </div>
       </div>
@@ -158,7 +162,7 @@ const FeaturedClubCard = ({
             </div>
             <p className="text-sm text-gray-400 mb-4">{section.description}</p>
 
-            {club.name === 'Δ EcoFlow' && section.title === 'Eco Products Catalog' ? (
+            {club.name === 'Δ EcoFlow' && section.platforms.some((platform) => platform.name === 'Organic Hats') ? (
               <div className="mt-4"><EcoProductCarousel /></div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-0 border-l border-t border-af-border-hairline">
@@ -190,7 +194,7 @@ const FeaturedClubCard = ({
                   >
                     {isMatch && (
                       <span className="absolute right-2 top-2 bg-alien-green px-1.5 py-0.5 text-[9px] font-nasalization uppercase tracking-wider text-alien-space-dark">
-                        Match
+                        {t('fc.match')}
                       </span>
                     )}
                     <PartnerLogo
@@ -203,7 +207,7 @@ const FeaturedClubCard = ({
                     />
                     <h4 className="text-alien-gold font-semibold text-sm mb-1 line-clamp-1">{platform.name}</h4>
                     <p className="text-gray-400 text-xs line-clamp-2 leading-relaxed min-h-[2.5rem]">
-                      {platform.description || 'Crypto platform partner'}
+                      {platform.description || t('fc.fallbackDesc')}
                     </p>
                   </a>
                   );

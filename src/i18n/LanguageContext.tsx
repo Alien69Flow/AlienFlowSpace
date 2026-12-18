@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import type { SupportedLang } from '@/lib/seo';
 import { DEFAULT_LANG } from '@/lib/seo';
+import { contentTranslations } from '@/i18n/content';
 
 export interface LanguageOption {
   lang: SupportedLang;
@@ -390,7 +391,13 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, [store]);
 
   const t = useCallback((key: string): string => {
-    return translations[lang]?.[key] || translations[DEFAULT_LANG]?.[key] || key;
+    return (
+      translations[lang]?.[key] ||
+      contentTranslations[lang]?.[key] ||
+      translations[DEFAULT_LANG]?.[key] ||
+      contentTranslations[DEFAULT_LANG]?.[key] ||
+      key
+    );
   }, [lang]);
 
   const cleanPath = useCallback((pathname: string) => stripLangFromPath(pathname), []);

@@ -171,8 +171,8 @@ test('periodic link check covers partners.ts and alerts on failures', () => {
 test('club index lets visitors step through all clubs', () => {
   const index = read('src/components/ClubIndex.tsx');
   assert.match(index, /jumpToClubById/);
-  assert.match(index, /Previous club/);
-  assert.match(index, /Next club/);
+  assert.match(index, /t\('cl\.prevClub'\)/);
+  assert.match(index, /t\('cl\.nextClub'\)/);
   assert.match(read('src/lib/clubAnchor.ts'), /export const jumpToClubById/);
 });
 
@@ -218,6 +218,36 @@ test('partner wall has category summaries, counts on chips and English text', ()
   assert.match(wall, /category\.summary/);
   assert.match(wall, /shownInCategory/);
   assert.match(wall, /\{categoryCount\}/);
+});
+
+test('Academy, Clubs and CoNetWorKing content is translated into the seven selector languages', () => {
+  const parse = (file) => {
+    const map = new Map();
+    for (const line of read(file).split('\n')) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('//') || trimmed.startsWith('export')) continue;
+      const separator = trimmed.indexOf('|');
+      if (separator === -1) continue;
+      map.set(trimmed.slice(0, separator).trim(), trimmed.slice(separator + 1).trim());
+    }
+    return map;
+  };
+  const base = parse('src/i18n/content/en.ts');
+  assert.ok(base.size > 300, 'English content dictionary is too small');
+  for (const lang of ['es', 'pt', 'fr', 'zh', 'hi', 'ja']) {
+    const dictionary = parse(`src/i18n/content/${lang}.ts`);
+    assert.equal(dictionary.size, base.size, `${lang} must have the same keys as English`);
+    for (const key of base.keys()) {
+      assert.ok(dictionary.has(key), `${lang} is missing ${key}`);
+      assert.ok(dictionary.get(key), `${lang} has an empty ${key}`);
+    }
+  }
+  for (const file of ['src/pages/Academy.tsx', 'src/pages/Clubs.tsx', 'src/pages/CoNetWorKing.tsx']) {
+    const source = read(file);
+    assert.match(source, /useLanguage/, `${file} must read the selected language`);
+  }
+  const language = read('src/i18n/LanguageContext.tsx');
+  assert.match(language, /contentTranslations/);
 });
 
 test('CoNetWorKing shows live market data without the blocked CoinMarketCap widget', () => {
