@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 interface AlienButtonProps {
   children: React.ReactNode;
   variant?: 'primary' | 'outline' | 'ghost';
-  to?: string;
+  to: string;
   href?: string;
   onClick?: () => void;
   className?: string;
@@ -28,7 +28,7 @@ const AlienButton: React.FC<AlienButtonProps> = ({
 
   if (to) {
     return (
-      <Link to={to} className={baseClass} title={title}>
+      <Link to={to} onClick={onClick} className={baseClass} title={title}>
         {children}
       </Link>
     );

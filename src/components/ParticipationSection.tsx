@@ -71,7 +71,7 @@ const ParticipationSection = () => {
           >
             <AlienButton
               variant="primary"
-              href="https://t.me/AlienFlow"
+              to="/contact"
               onClick={() => trackEvent('cta_click', { cta: 'participate_join', page: 'home' })}
               className="!px-8 !py-3 !text-sm"
             >
