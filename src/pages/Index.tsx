@@ -23,7 +23,7 @@ const Index: React.FC = () => {
       <CinematicCursor />
 
       {/* Hero with parallax depth layers */}
-      <div className="relative pt-10">
+      <div className="relative pt-0 sm:pt-10">
         <Hero />
       </div>
 

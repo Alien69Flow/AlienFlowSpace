@@ -21,7 +21,7 @@ const Hero: React.FC = () => {
   const glowOpacity = useTransform(scrollYProgress, [0, 0.15], [0.7, 0]);
 
   return (
-    <section className="relative flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] py-12 sm:py-16 overflow-hidden">
+    <section className="relative flex flex-col items-center justify-center min-h-0 sm:min-h-[calc(100vh-4rem)] py-5 sm:py-16 overflow-hidden">
       {/* Parallax radial glow — scales and fades as you scroll */}
       <motion.div
         className="absolute inset-0 pointer-events-none bg-glow-radial"
@@ -50,7 +50,7 @@ const Hero: React.FC = () => {
       >
         {/* Logo — the largest image above the fold, so it must not be lazy-loaded */}
         <motion.div
-          className="flex justify-center mb-6"
+          className="flex justify-center mb-3 sm:mb-6"
           style={{ y: logoY, scale: logoScale, opacity: logoOpacity }}
         >
           <motion.img
@@ -60,7 +60,7 @@ const Hero: React.FC = () => {
             height={112}
             loading="eager"
             decoding="async"
-            className="h-20 sm:h-24 md:h-28 w-auto logo-glow z-20 mx-auto"
+            className="h-12 sm:h-24 md:h-28 w-auto logo-glow z-20 mx-auto"
             animate={{ y: [0, -5, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -68,7 +68,7 @@ const Hero: React.FC = () => {
 
         {/* Technical label row */}
         <motion.div
-          className="flex justify-center gap-3 mb-6 flex-wrap"
+          className="hidden sm:flex justify-center gap-3 mb-6 flex-wrap"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -84,9 +84,9 @@ const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-center mb-6"
+          className="text-center mb-3 sm:mb-6"
         >
-          <h1 className="font-nasalization text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight af-heading-underline inline-block">
+          <h1 className="font-nasalization text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight af-heading-underline inline-block">
             <span className="sr-only">AlienFlowSpace DAO</span>
             <span aria-hidden="true">
               <span className="text-alien-green">Δlieπ</span>
@@ -105,7 +105,7 @@ const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.42 }}
-          className="af-prose af-prose-lead text-center text-alien-gold max-w-2xl mx-auto mb-8 px-2"
+          className="af-prose af-prose-lead text-center text-alien-gold max-w-2xl mx-auto mb-4 sm:mb-8 px-2"
         >
           Advantages boosting the <strong className="font-semibold text-alien-green">benefits</strong> of
           connecting you and raising your{' '}
@@ -115,7 +115,7 @@ const Hero: React.FC = () => {
 
         {/* What this is — plain language, on the reading face, before any jargon */}
         <motion.div
-          className="max-w-2xl mx-auto mb-8 px-2"
+          className="max-w-2xl mx-auto mb-4 sm:mb-8 px-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 1 }}
@@ -125,7 +125,7 @@ const Hero: React.FC = () => {
               A DAO is a community-owned organisation: the people who take part decide together what
               gets built and funded — no single owner.
             </p>
-            <p className="af-prose-dim">
+            <p className="af-prose-dim hidden sm:block">
               AlienFlowSpace funds sustainable technology: clean energy, regenerative finance and open
               digital tools. Join in from any country, with no crypto experience needed.
             </p>
@@ -134,7 +134,7 @@ const Hero: React.FC = () => {
 
         {/* Proof row — what you can actually do here, in three short facts */}
         <motion.div
-          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-10"
+          className="hidden sm:flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.6 }}
@@ -185,7 +185,7 @@ const Hero: React.FC = () => {
 
         {/* Tertiary text links */}
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 flex-wrap"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4 sm:mt-6 flex-wrap"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.6 }}
