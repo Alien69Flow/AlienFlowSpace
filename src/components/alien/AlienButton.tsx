@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 interface AlienButtonProps {
   children: React.ReactNode;
   variant?: 'primary' | 'outline' | 'ghost';
-  to: string;
+  to?: string;
   href?: string;
   onClick?: () => void;
   className?: string;
