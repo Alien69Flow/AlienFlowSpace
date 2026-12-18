@@ -21,7 +21,7 @@ const Hero: React.FC = () => {
   const glowOpacity = useTransform(scrollYProgress, [0, 0.15], [0.7, 0]);
 
   return (
-    <section className="relative flex flex-col items-center justify-center min-h-0 sm:min-h-[calc(100vh-4rem)] py-5 sm:py-16 overflow-hidden">
+    <section className="relative flex flex-col items-center justify-center min-h-0 sm:min-h-[calc(100vh-4rem)] pt-5 pb-20 sm:py-16 overflow-hidden">
       {/* Parallax radial glow — scales and fades as you scroll */}
       <motion.div
         className="absolute inset-0 pointer-events-none bg-glow-radial"
@@ -185,7 +185,7 @@ const Hero: React.FC = () => {
 
         {/* Tertiary text links */}
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4 sm:mt-6 flex-wrap"
+          className="hidden sm:flex flex-col sm:flex-row items-center justify-center gap-4 mt-4 sm:mt-6 flex-wrap"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.6 }}
