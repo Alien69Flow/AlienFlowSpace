@@ -35,11 +35,11 @@ const OwnEcosystemSection: React.FC<OwnEcosystemSectionProps> = ({
     conetworking: 'The tools of the network: use them to collaborate, trade and build with other members.',
   }[variant];
   const localizedTitle =
-    variant === 'academy' || variant === 'clubs' || variant === 'conetworking'
+    variant === 'home' || variant === 'academy' || variant === 'clubs' || variant === 'conetworking'
       ? t(`own.${variant}.title`)
       : title;
   const localizedIntro =
-    variant === 'academy' || variant === 'clubs' || variant === 'conetworking'
+    variant === 'home' || variant === 'academy' || variant === 'clubs' || variant === 'conetworking'
       ? t(`own.${variant}.intro`)
       : intro;
 

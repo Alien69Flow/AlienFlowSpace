@@ -56,6 +56,7 @@ const Academy = () => {
   const [expandedModule, setExpandedModule] = useState<number | null>(null);
   const localizedModules = academyModules.map((module) => ({
     ...module,
+    tag: t(`ac.m${module.id}.tag`),
     title: t(`ac.m${module.id}.t`),
     description: t(`ac.m${module.id}.d`),
     modules: module.modules.map((sub, subIndex) => ({
