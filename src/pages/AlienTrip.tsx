@@ -60,7 +60,7 @@ const AlienTrip: React.FC = () => {
             </p>
             <AlienButton
               variant="primary"
-              href="https://t.me/AlienFlow"
+              to="/contact"
               onClick={() => trackEvent('cta_click', { cta: 'alientrip_join_journey', page: 'alien-trip' })}
               className="!px-8 !py-3 !text-sm"
             >
@@ -267,7 +267,7 @@ const AlienTrip: React.FC = () => {
             </p>
             <AlienButton
               variant="primary"
-              href="https://t.me/AlienFlow"
+              to="/contact"
               onClick={() => trackEvent('cta_click', { cta: 'alientrip_join_dao', page: 'alien-trip' })}
               className="!px-8 !py-3 !text-sm"
             >
