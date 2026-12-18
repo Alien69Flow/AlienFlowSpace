@@ -25,20 +25,24 @@ const Footer = () => {
     const cnyStr = cnyDates[yr] || cnyDates[yr + 1];
     if (!cnyStr) return;
     const cnyDate = new Date(cnyStr);
+    let target = cnyDate;
     if (cnyDate <= now) {
       const nextCny = cnyDates[yr + 1];
       if (!nextCny) return;
-      const ms = new Date(nextCny).getTime() - now.getTime();
-      if (ms > 0) {
-        const timer = setTimeout(() => setChineseYear(getCurrentChineseYear()), ms);
-        return () => clearTimeout(timer);
-      }
-    } else {
-      const ms = cnyDate.getTime() - now.getTime();
-      const timer = setTimeout(() => setChineseYear(getCurrentChineseYear()), ms);
-      return () => clearTimeout(timer);
+      target = new Date(nextCny);
     }
-  }, [chineseYear]);
+    const ms = target.getTime() - now.getTime();
+    if (ms <= 0) return;
+    // setTimeout desborda por encima de 2^31-1 ms y se dispara al instante.
+    const MAX_TIMEOUT = 2147483647;
+    const refresh = () =>
+      setChineseYear((current) => {
+        const next = getCurrentChineseYear();
+        return next.year === current.year ? current : next;
+      });
+    const timer = setTimeout(refresh, Math.min(ms, MAX_TIMEOUT));
+    return () => clearTimeout(timer);
+  }, [chineseYear.year]);
 
   const socialLinks = [
     { href: "mailto:contact@alienflow.space", icon: Mail, label: "Email", color: "#F0D882" },
