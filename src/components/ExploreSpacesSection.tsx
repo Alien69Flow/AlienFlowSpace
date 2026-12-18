@@ -4,18 +4,25 @@ import { Link } from 'react-router-dom';
 import AlienTag from '@/components/alien/AlienTag';
 import { spotlightMove } from '@/lib/spotlight';
 import { spaces } from '@/data/spaces';
-
-const spacesData = spaces.map((s) => ({
-  id: s.id,
-  title: s.title,
-  verb: s.verb,
-  description: s.long,
-  icon: <img src={s.icon} alt={s.title} className="h-10 w-10 object-contain" />,
-  link: s.link,
-  partners: s.partners,
-}));
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const ExploreSpacesSection = () => {
+  const { t } = useLanguage();
+  const spacesData = spaces.map((s) => {
+    const titleKey =
+      s.id === 'academy' ? 'nav.academy' : s.id === 'clubs' ? 'nav.clubs' : 'nav.conetworking';
+    const title = t(titleKey);
+    return {
+      id: s.id,
+      title,
+      verb: t(`home.explore.${s.id}.verb`),
+      description: t(`home.explore.${s.id}.desc`),
+      icon: <img src={s.icon} alt={title} className="h-10 w-10 object-contain" />,
+      link: s.link,
+      partners: s.partners,
+    };
+  });
+
   return (
     <section
       className="af-hairline relative py-12 md:py-16"
@@ -31,14 +38,14 @@ const ExploreSpacesSection = () => {
           className="mb-8 md:mb-12"
         >
           <div className="flex items-center gap-3 mb-4">
-            <AlienTag color="gold">ECOSYSTEM PORTALS</AlienTag>
-            <AlienTag color="muted">3 SPACES</AlienTag>
+            <AlienTag color="gold">{t('home.explore.tag1')}</AlienTag>
+            <AlienTag color="muted">{t('home.explore.tag2')}</AlienTag>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold font-nasalization text-alien-green tracking-tight af-heading-underline inline-block">
-            Explore Spaces
+            {t('home.explore.title')}
           </h2>
           <p className="af-prose af-prose-dim max-w-2xl mt-4 text-sm">
-            Discover specialized environments designed to enhance your journey through the cosmos
+            {t('home.explore.intro')}
           </p>
         </motion.div>
 
@@ -59,7 +66,9 @@ const ExploreSpacesSection = () => {
                 <div className="p-2 border border-af-border">
                   {space.icon}
                 </div>
-                <AlienTag color="green">{space.partners} partners</AlienTag>
+                <AlienTag color="green">
+                  {t('home.explore.partners').replace('{count}', String(space.partners))}
+                </AlienTag>
               </div>
 
               {/* Title + verb */}
@@ -80,7 +89,7 @@ const ExploreSpacesSection = () => {
                 to={space.link}
                 className="af-pill af-pill-outline text-alien-gold hover:text-alien-green !text-xs self-start"
               >
-                Enter {space.title}
+                {t('home.explore.enter').replace('{name}', space.title)}
               </Link>
             </motion.div>
           ))}
