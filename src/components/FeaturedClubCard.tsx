@@ -134,7 +134,7 @@ const FeaturedClubCard = ({
             )}
           </div>
         </div>
-        <div className="flex flex-row lg:flex-col gap-3 lg:items-end flex-shrink-0">
+        <div className="flex flex-wrap lg:flex-col gap-3 lg:items-end flex-shrink-0">
           <AlienButton variant="outline" className="!text-xs whitespace-nowrap" href={CLUB_JOIN_URL} onClick={joinClub}>{t('fc.join')}</AlienButton>
           <button
             type="button"
