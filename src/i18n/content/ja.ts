@@ -346,13 +346,7 @@ cw.partnerTitle|パートナーエコシステム
 cw.partnerDesc|アカデミーと専門クラブのパートナーネットワークを見る
 cw.communityTag|コミュニティ
 cw.communityTitle|グローバルコミュニティ
-cw.op.behance.role|クリエイティブポートフォリオ
-cw.op.fiverr.role|フリーランスサービス
-cw.op.upwork.role|リモートワークプラットフォーム
-cw.op.wework.role|シェアワークスペース
-cw.op.workana.role|ラテンアメリカのフリーランス
-cw.op.global|グローバル
-cw.op.latam|LATAM
+cw.platformsNote|ロゴは各所有者のものです。パートナーではなく参考として表示しています。
 cw.rolesTitle|コミュニティの役割
 cw.rolesDesc|貢献の方法を選びましょう。これらの役割はネットワークのメンバーに開かれています。
 cw.r1.t|ビルダー

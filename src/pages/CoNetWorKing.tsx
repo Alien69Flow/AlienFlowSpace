@@ -10,6 +10,8 @@ import AlienButton from '@/components/alien/AlienButton';
 import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumComputing, rwaFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
+import PartnerLogo from '@/components/PartnerLogo';
+import { communityPlatforms } from '@/data/communityPlatforms';
 import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
 import { hostLabel, isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
 import { trackEvent } from '@/lib/analytics';
@@ -105,14 +107,6 @@ const CoNetWorKing: React.FC = () => {
     { icon: <Globe className="h-5 w-5 text-alien-green" />, title: t('cw.r4.t'), text: t('cw.r4.x') },
     { icon: <Shield className="h-5 w-5 text-alien-green" />, title: t('cw.r5.t'), text: t('cw.r5.x') },
     { icon: <Building className="h-5 w-5 text-alien-green" />, title: t('cw.r6.t'), text: t('cw.r6.x') }
-  ];
-
-  const officialPartners = [
-    { name: "Behance", avatar: "/lovable-uploads/BehanceLogo.jpeg", role: t('cw.op.behance.role'), location: t('cw.op.global'), url: "https://www.behance.net/" },
-    { name: "Fiverr", avatar: "/lovable-uploads/FiverrLogo.png", role: t('cw.op.fiverr.role'), location: t('cw.op.global'), url: "https://fiverr.com/" },
-    { name: "Upwork", avatar: "https://www.upwork.com/ab/brontes/favicon.ico", role: t('cw.op.upwork.role'), location: t('cw.op.global'), url: "https://upwork.com/" },
-    { name: "WeWork", avatar: "/lovable-uploads/WeWorkLogo.png", role: t('cw.op.wework.role'), location: t('cw.op.global'), url: "https://wework.com/" },
-    { name: "Workana", avatar: "https://www.workana.com/favicon.ico", role: t('cw.op.workana.role'), location: t('cw.op.latam'), url: "https://workana.com/" }
   ];
 
   const networkStats = [
@@ -298,33 +292,41 @@ const CoNetWorKing: React.FC = () => {
             </div>
             <h2 className="text-3xl font-bold text-alien-gold mb-6 font-nasalization af-heading-underline inline-block">{t('cw.communityTitle')}</h2>
 
-            {/* Official Partners */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-0 border-l border-t border-af-border-hairline mb-8">
-              {officialPartners.map((partner, index) => {
-                const href = withAffiliate(partner.url);
+            {/* Herramientas de la comunidad: mismo formato para las cinco, sin cargos ni insignias. */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-0 border-l border-t border-af-border-hairline mb-3">
+              {communityPlatforms.map((platform) => {
+                const href = withAffiliate(platform.url);
                 const affiliate = isAffiliateUrl(href);
                 const onClick = () =>
                   trackEvent(affiliate ? 'affiliate_click' : 'outbound_click', {
-                    partner: partner.name,
+                    partner: platform.name,
                     host: hostLabel(href),
                     page: 'conetworking',
-                    club: 'Official Partners',
+                    club: 'Community platforms',
                     source: 'partner',
                   });
                 return (
-                <div key={index} className="border-r border-b border-af-border-hairline p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex flex-col items-center text-center">
-                  <div className="w-14 h-14 mb-3 border border-af-border overflow-hidden bg-white/5">
-                    <a href={href} target="_blank" rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'} onClick={onClick}>
-                      <img src={partner.avatar} alt={partner.name} className="w-full h-full object-contain p-1" loading="lazy" decoding="async" />
-                    </a>
-                  </div>
-                  <a href={href} target="_blank" rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'} onClick={onClick} className="text-alien-gold font-nasalization text-sm">{partner.name}</a>
-                  <p className="text-alien-green text-xs mt-1">{partner.role}</p>
-                  <p className="text-gray-400 text-xs mt-1">{partner.location}</p>
-                </div>
+                  <a
+                    key={platform.name}
+                    href={href}
+                    target="_blank"
+                    rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
+                    onClick={onClick}
+                    className="group border-r border-b border-af-border-hairline p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex flex-col items-center justify-center gap-3 text-center"
+                  >
+                    <PartnerLogo
+                      name={platform.name}
+                      logo={platform.logo}
+                      url={platform.url}
+                      dark={platform.dark}
+                      className="w-14 h-14 border border-af-border"
+                    />
+                    <span className="text-alien-gold font-nasalization text-sm group-hover:text-alien-green transition-colors">{platform.name}</span>
+                  </a>
                 );
               })}
             </div>
+            <p className="text-[11px] leading-relaxed text-gray-400 mb-8">{t('cw.platformsNote')}</p>
 
             {/* Community roles: real ways to take part, no invented profiles. */}
             <h3 className="text-xl font-bold text-alien-green mb-2 font-nasalization">{t('cw.rolesTitle')}</h3>

@@ -347,13 +347,7 @@ cw.partnerTitle|Our Partners Ecosystem
 cw.partnerDesc|Discover our network of partners across Academy and specialized Clubs
 cw.communityTag|COMMUNITY
 cw.communityTitle|Global Community
-cw.op.behance.role|Creative Portfolio Platform
-cw.op.fiverr.role|Freelance Services
-cw.op.upwork.role|Remote Work Platform
-cw.op.wework.role|Shared Workspaces
-cw.op.workana.role|Latin America Freelance
-cw.op.global|Global
-cw.op.latam|LATAM
+cw.platformsNote|Logos belong to their owners. They are shown for reference, not as partners.
 cw.rolesTitle|Community Roles
 cw.rolesDesc|Pick how you contribute. These roles are open to members of the network.
 cw.r1.t|Builders

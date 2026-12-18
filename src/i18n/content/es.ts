@@ -346,13 +346,7 @@ cw.partnerTitle|Nuestro ecosistema de socios
 cw.partnerDesc|Descubre nuestra red de socios en la Academia y los Clubs especializados
 cw.communityTag|COMUNIDAD
 cw.communityTitle|Comunidad global
-cw.op.behance.role|Plataforma de portafolio creativo
-cw.op.fiverr.role|Servicios freelance
-cw.op.upwork.role|Plataforma de trabajo remoto
-cw.op.wework.role|Espacios de trabajo compartidos
-cw.op.workana.role|Freelance en Latinoamérica
-cw.op.global|Global
-cw.op.latam|LATAM
+cw.platformsNote|Los logos pertenecen a sus dueños. Se muestran como referencia, no como socios.
 cw.rolesTitle|Roles de la comunidad
 cw.rolesDesc|Elige cómo contribuyes. Estos roles están abiertos a los miembros de la red.
 cw.r1.t|Constructores

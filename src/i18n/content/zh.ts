@@ -346,13 +346,7 @@ cw.partnerTitle|我们的合作伙伴生态
 cw.partnerDesc|探索我们在学院和专业俱乐部中的合作伙伴网络
 cw.communityTag|社区
 cw.communityTitle|全球社区
-cw.op.behance.role|创意作品集平台
-cw.op.fiverr.role|自由职业服务
-cw.op.upwork.role|远程工作平台
-cw.op.wework.role|共享办公空间
-cw.op.workana.role|拉美自由职业
-cw.op.global|全球
-cw.op.latam|拉美
+cw.platformsNote|徽标归其所有者所有。仅作参考展示，并非合作伙伴。
 cw.rolesTitle|社区角色
 cw.rolesDesc|选择你的贡献方式。这些角色面向网络成员开放。
 cw.r1.t|建设者

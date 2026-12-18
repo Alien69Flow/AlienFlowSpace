@@ -346,13 +346,7 @@ cw.partnerTitle|हमारी साझेदार पारिस्थि�
 cw.partnerDesc|अकादमी और विशेष क्लबों में हमारे साझेदारों का नेटवर्क खोजें
 cw.communityTag|समुदाय
 cw.communityTitle|वैश्विक समुदाय
-cw.op.behance.role|रचनात्मक पोर्टफोलियो प्लेटफ़ॉर्म
-cw.op.fiverr.role|फ्रीलांस सेवाएं
-cw.op.upwork.role|रिमोट वर्क प्लेटफ़ॉर्म
-cw.op.wework.role|साझा कार्यस्थल
-cw.op.workana.role|लैटिन अमेरिका फ्रीलांस
-cw.op.global|वैश्विक
-cw.op.latam|LATAM
+cw.platformsNote|लोगो उनके मालिकों के हैं। ये केवल संदर्भ के लिए हैं, साझेदार के रूप में नहीं।
 cw.rolesTitle|समुदाय भूमिकाएं
 cw.rolesDesc|चुनें कि आप कैसे योगदान देंगे। ये भूमिकाएं नेटवर्क के सदस्यों के लिए खुली हैं।
 cw.r1.t|निर्माता
