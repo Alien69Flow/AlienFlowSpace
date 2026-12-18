@@ -12,8 +12,10 @@ import FeaturesSection from '@/components/FeaturesSection';
 import ParticipationSection from '@/components/ParticipationSection';
 import NewsletterSubscription from '@/components/NewsletterSubscription';
 import SceneDivider from '@/components/SceneDivider';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const Index: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <div className="relative z-10 min-h-screen bg-alien-space-dark/10">
       {/* Cinematic particle system — nebula, warp streaks, depth stars */}
@@ -27,28 +29,28 @@ const Index: React.FC = () => {
         <Hero />
       </div>
 
-      <SceneDivider label="GET STARTED" />
+      <SceneDivider label={t('home.div.getStarted')} />
       <GetStartedSection />
 
-      <SceneDivider label="ACCESS" />
+      <SceneDivider label={t('home.div.access')} />
       <FinancialFreedomSection />
 
-      <SceneDivider label="EXPLORE" />
+      <SceneDivider label={t('home.div.explore')} />
       <ExploreSpacesSection />
 
-      <SceneDivider label="TREASURY" />
+      <SceneDivider label={t('home.div.treasury')} />
       <StatsSection />
 
-      <SceneDivider label="ECOSYSTEM" />
+      <SceneDivider label={t('home.div.ecosystem')} />
       <EcosystemSection />
 
-      <SceneDivider label="OUR PRODUCTS" />
+      <SceneDivider label={t('home.div.products')} />
       <OwnEcosystemSection variant="home" />
 
-      <SceneDivider label="FEATURES" />
+      <SceneDivider label={t('home.div.features')} />
       <FeaturesSection />
 
-      <SceneDivider label="PARTICIPATE" />
+      <SceneDivider label={t('home.div.participate')} />
       <ParticipationSection />
 
       <SceneDivider />

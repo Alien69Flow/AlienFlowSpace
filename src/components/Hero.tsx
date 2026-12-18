@@ -5,12 +5,15 @@ import { Link } from 'react-router-dom';
 import AlienButton from '@/components/alien/AlienButton';
 import AlienTag from '@/components/alien/AlienTag';
 import { trackEvent } from '@/lib/analytics';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { richText } from '@/i18n/rich';
 
 const scrollTo = (selector: string) => {
   document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
 };
 
 const Hero: React.FC = () => {
+  const { t } = useLanguage();
   const { scrollYProgress } = useScroll();
   const logoY = useTransform(scrollYProgress, [0, 0.15], [0, -80]);
   const logoScale = useTransform(scrollYProgress, [0, 0.15], [1, 0.85]);
@@ -73,9 +76,9 @@ const Hero: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <AlienTag color="gold">Decentralized</AlienTag>
-          <AlienTag color="green">Autonomous</AlienTag>
-          <AlienTag color="gold">Organization</AlienTag>
+          <AlienTag color="gold">{t('home.hero.tag1')}</AlienTag>
+          <AlienTag color="green">{t('home.hero.tag2')}</AlienTag>
+          <AlienTag color="gold">{t('home.hero.tag3')}</AlienTag>
         </motion.div>
 
         {/* Wordmark. The decorative spelling is unreadable to screen readers and search
@@ -107,10 +110,7 @@ const Hero: React.FC = () => {
           transition={{ duration: 0.7, delay: 0.42 }}
           className="af-prose af-prose-lead text-center text-alien-gold max-w-2xl mx-auto mb-4 sm:mb-8 px-2"
         >
-          Advantages boosting the <strong className="font-semibold text-alien-green">benefits</strong> of
-          connecting you and raising your{' '}
-          <strong className="font-semibold text-alien-green">quality of life</strong> — with mutual{' '}
-          <strong className="font-semibold text-alien-green">profits</strong>.
+          {richText(t('home.hero.lead'), 'font-semibold text-alien-green')}
         </motion.p>
 
         {/* What this is — plain language, on the reading face, before any jargon */}
@@ -121,14 +121,8 @@ const Hero: React.FC = () => {
           transition={{ delay: 0.5, duration: 1 }}
         >
           <div className="af-prose space-y-4 text-center">
-            <p className="af-prose-lead">
-              A DAO is a community-owned organisation: the people who take part decide together what
-              gets built and funded — no single owner.
-            </p>
-            <p className="af-prose-dim hidden sm:block">
-              AlienFlowSpace funds sustainable technology: clean energy, regenerative finance and open
-              digital tools. Join in from any country, with no crypto experience needed.
-            </p>
+            <p className="af-prose-lead">{t('home.hero.dao1')}</p>
+            <p className="af-prose-dim hidden sm:block">{t('home.hero.dao2')}</p>
           </div>
         </motion.div>
 
@@ -139,7 +133,7 @@ const Hero: React.FC = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.6 }}
         >
-          {['11 ecosystem domains', 'Academy, Clubs & CoNetWorKing', 'Governance open to members'].map(
+          {[t('home.hero.proof1'), t('home.hero.proof2'), t('home.hero.proof3')].map(
             (fact) => (
               <span
                 key={fact}
@@ -168,7 +162,7 @@ const Hero: React.FC = () => {
             className="!px-8 !py-3 !text-sm"
             data-cursor="hover"
           >
-            <Compass className="h-4 w-4" /> HOW TO GET STARTED
+            <Compass className="h-4 w-4" /> {t('home.hero.cta1')}
           </AlienButton>
           <AlienButton
             variant="outline"
@@ -179,7 +173,7 @@ const Hero: React.FC = () => {
             className="!px-8 !py-3 !text-sm"
             data-cursor="hover"
           >
-            <Globe className="h-4 w-4" /> EXPLORE THE ECOSYSTEM
+            <Globe className="h-4 w-4" /> {t('home.hero.cta2')}
           </AlienButton>
         </motion.div>
 
@@ -194,14 +188,14 @@ const Hero: React.FC = () => {
             to="/about"
             className="inline-flex items-center gap-1.5 text-xs font-nasalization tracking-wider uppercase text-af-text-muted hover:text-alien-gold transition-colors border-b border-transparent hover:border-alien-gold/40 pb-0.5"
           >
-            <Info className="h-3.5 w-3.5" /> About the DAO
+            <Info className="h-3.5 w-3.5" /> {t('home.hero.link1')}
           </Link>
           <span className="hidden sm:inline text-af-text-muted/30">|</span>
           <Link
             to="/alien-trip"
             className="inline-flex items-center gap-1.5 text-xs font-nasalization tracking-wider uppercase text-af-text-muted hover:text-alien-gold transition-colors border-b border-transparent hover:border-alien-gold/40 pb-0.5"
           >
-            <ScrollText className="h-3.5 w-3.5" /> Alientrip Manifesto
+            <ScrollText className="h-3.5 w-3.5" /> {t('home.hero.link2')}
           </Link>
           <span className="hidden sm:inline text-af-text-muted/30">|</span>
           <a
@@ -210,7 +204,7 @@ const Hero: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs font-nasalization tracking-wider uppercase text-af-text-muted hover:text-alien-green transition-colors border-b border-transparent hover:border-alien-green/40 pb-0.5"
           >
-            <BookOpen className="h-3.5 w-3.5" /> GitBook Docs
+            <BookOpen className="h-3.5 w-3.5" /> {t('home.hero.link3')}
           </a>
         </motion.div>
       </motion.div>
@@ -218,7 +212,7 @@ const Hero: React.FC = () => {
       {/* Scroll indicator */}
       <motion.button
         type="button"
-        aria-label="Scroll to get started"
+        aria-label={t('home.hero.scrollAria')}
         className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alien-gold/70"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
@@ -226,7 +220,7 @@ const Hero: React.FC = () => {
         data-cursor="hover"
       >
         <span className="text-xs font-nasalization text-alien-gold/60 tracking-widest uppercase">
-          Scroll
+          {t('home.hero.scroll')}
         </span>
         <svg width="20" height="12" viewBox="0 0 20 12" className="text-alien-green/50">
           <path
