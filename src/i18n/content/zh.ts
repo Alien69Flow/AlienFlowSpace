@@ -346,7 +346,12 @@ cw.partnerTitle|我们的合作伙伴生态
 cw.partnerDesc|探索我们在学院和专业俱乐部中的合作伙伴网络
 cw.communityTag|社区
 cw.communityTitle|全球社区
-cw.platformsNote|徽标归其所有者所有。仅作参考展示，并非合作伙伴。
+cw.plat.behance.d|发布创意作品集和项目的平台。
+cw.plat.fiverr.d|自由职业服务交易平台。
+cw.plat.upwork.d|自由职业与远程工作平台。
+cw.plat.wework.d|共享办公空间和灵活办公室网络。
+cw.plat.workana.d|拉丁美洲自由职业工作平台。
+cw.platformsNote|徽标和品牌归其所有者所有。仅作参考展示，并非合作伙伴。
 cw.rolesTitle|社区角色
 cw.rolesDesc|选择你的贡献方式。这些角色面向网络成员开放。
 cw.r1.t|建设者

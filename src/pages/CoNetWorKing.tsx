@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Network, TrendingUp, Shield, Coins, Sprout, Pickaxe, Layers, Dna, FlaskConical, Gamepad2, Database, Zap, Leaf, Building, Users, Landmark, Globe } from 'lucide-react';
+import { Network, TrendingUp, Shield, Coins, Sprout, Pickaxe, Layers, Dna, FlaskConical, Gamepad2, Database, Zap, Leaf, Building, Users, Landmark, Globe, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import DAODashboard from '@/components/DAODashboard';
@@ -292,8 +292,8 @@ const CoNetWorKing: React.FC = () => {
             </div>
             <h2 className="text-3xl font-bold text-alien-gold mb-6 font-nasalization af-heading-underline inline-block">{t('cw.communityTitle')}</h2>
 
-            {/* Herramientas de la comunidad: mismo formato para las cinco, sin cargos ni insignias. */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-0 border-l border-t border-af-border-hairline mb-3">
+            {/* Herramientas de la comunidad: lista de enlaces con logo, nombre y descripción neutral. */}
+            <ul className="border border-af-border-hairline divide-y divide-af-border-hairline mb-3">
               {communityPlatforms.map((platform) => {
                 const href = withAffiliate(platform.url);
                 const affiliate = isAffiliateUrl(href);
@@ -306,26 +306,31 @@ const CoNetWorKing: React.FC = () => {
                     source: 'partner',
                   });
                 return (
-                  <a
-                    key={platform.name}
-                    href={href}
-                    target="_blank"
-                    rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
-                    onClick={onClick}
-                    className="group border-r border-b border-af-border-hairline p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex flex-col items-center justify-center gap-3 text-center"
-                  >
-                    <PartnerLogo
-                      name={platform.name}
-                      logo={platform.logo}
-                      url={platform.url}
-                      dark={platform.dark}
-                      className="w-14 h-14 border border-af-border"
-                    />
-                    <span className="text-alien-gold font-nasalization text-sm group-hover:text-alien-green transition-colors">{platform.name}</span>
-                  </a>
+                  <li key={platform.name}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
+                      onClick={onClick}
+                      className="group flex items-center gap-4 p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors"
+                    >
+                      <PartnerLogo
+                        name={platform.name}
+                        logo={platform.logo}
+                        url={platform.url}
+                        dark={platform.dark}
+                        className="w-12 h-12 border border-af-border"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-alien-gold font-nasalization text-sm group-hover:text-alien-green transition-colors">{platform.name}</span>
+                        <span className="block text-gray-300 text-sm leading-relaxed mt-1">{t(platform.descriptionKey)}</span>
+                      </span>
+                      <ExternalLink className="w-4 h-4 flex-shrink-0 text-af-text-muted group-hover:text-alien-green transition-colors" aria-hidden="true" />
+                    </a>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
             <p className="text-[11px] leading-relaxed text-gray-400 mb-8">{t('cw.platformsNote')}</p>
 
             {/* Community roles: real ways to take part, no invented profiles. */}

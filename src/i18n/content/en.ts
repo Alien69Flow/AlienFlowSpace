@@ -347,7 +347,12 @@ cw.partnerTitle|Our Partners Ecosystem
 cw.partnerDesc|Discover our network of partners across Academy and specialized Clubs
 cw.communityTag|COMMUNITY
 cw.communityTitle|Global Community
-cw.platformsNote|Logos belong to their owners. They are shown for reference, not as partners.
+cw.plat.behance.d|Platform to publish creative portfolios and projects.
+cw.plat.fiverr.d|Marketplace for freelance services.
+cw.plat.upwork.d|Platform for freelance and remote work.
+cw.plat.wework.d|Network of coworking spaces and flexible offices.
+cw.plat.workana.d|Freelance work platform in Latin America.
+cw.platformsNote|Logos and brands belong to their owners. They are shown for reference, not as partners.
 cw.rolesTitle|Community Roles
 cw.rolesDesc|Pick how you contribute. These roles are open to members of the network.
 cw.r1.t|Builders

@@ -346,7 +346,12 @@ cw.partnerTitle|パートナーエコシステム
 cw.partnerDesc|アカデミーと専門クラブのパートナーネットワークを見る
 cw.communityTag|コミュニティ
 cw.communityTitle|グローバルコミュニティ
-cw.platformsNote|ロゴは各所有者のものです。パートナーではなく参考として表示しています。
+cw.plat.behance.d|クリエイティブなポートフォリオや作品を公開するプラットフォーム。
+cw.plat.fiverr.d|フリーランスサービスのマーケットプレイス。
+cw.plat.upwork.d|フリーランスとリモートワークのプラットフォーム。
+cw.plat.wework.d|コワーキングスペースとフレキシブルオフィスのネットワーク。
+cw.plat.workana.d|ラテンアメリカのフリーランス仕事のプラットフォーム。
+cw.platformsNote|ロゴとブランドは各所有者のものです。パートナーではなく参考として表示しています。
 cw.rolesTitle|コミュニティの役割
 cw.rolesDesc|貢献の方法を選びましょう。これらの役割はネットワークのメンバーに開かれています。
 cw.r1.t|ビルダー

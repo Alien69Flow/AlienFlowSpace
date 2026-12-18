@@ -346,7 +346,12 @@ cw.partnerTitle|Nosso ecossistema de parceiros
 cw.partnerDesc|Descubra nossa rede de parceiros na Academia e nos Clubs especializados
 cw.communityTag|COMUNIDADE
 cw.communityTitle|Comunidade global
-cw.platformsNote|Os logos pertencem aos seus donos. São mostrados como referência, não como parceiros.
+cw.plat.behance.d|Plataforma para publicar portfólios e projetos criativos.
+cw.plat.fiverr.d|Marketplace de serviços freelance.
+cw.plat.upwork.d|Plataforma de trabalho freelance e remoto.
+cw.plat.wework.d|Rede de espaços de coworking e escritórios flexíveis.
+cw.plat.workana.d|Plataforma de trabalho freelance na América Latina.
+cw.platformsNote|Os logos e as marcas pertencem aos seus donos. São mostrados como referência, não como parceiros.
 cw.rolesTitle|Papéis da comunidade
 cw.rolesDesc|Escolha como contribuir. Esses papéis estão abertos aos membros da rede.
 cw.r1.t|Construtores
