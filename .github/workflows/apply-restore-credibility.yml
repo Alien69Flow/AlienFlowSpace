@@ -1,0 +1,36 @@
+name: Apply restore credibility
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-restore-credibility.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download, verify and commit files
+        run: |
+          set -e
+          curl -fsSL 'https://tmpfiles.org/dl/1797615115.5ab87109b3b17ff4/waAcBkTY1jI9/files.tar.gz' -o /tmp/files.tar.gz
+          echo '5e67d122e2db27a2bd8a8d11a4fbbc4fbc227492c2b9abb777a3f8fd21ffaae8  /tmp/files.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/files.tar.gz -C .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/components/CommunityProfiles.tsx src/data/communityProfiles.ts src/components/FeaturedClubCard.tsx src/pages/Clubs.tsx src/pages/CoNetWorKing.tsx src/i18n/content/en.ts src/i18n/content/es.ts src/i18n/content/pt.ts src/i18n/content/fr.ts src/i18n/content/zh.ts src/i18n/content/hi.ts src/i18n/content/ja.ts
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+          else
+            git commit -m 'feat: restore club member counts, active nodes and community profile block'
+            git push origin main
+          fi
