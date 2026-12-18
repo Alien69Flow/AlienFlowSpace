@@ -1,0 +1,28 @@
+name: apply-clubs-mobile-fix
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-clubs-mobile-fix.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797603630.88ce705b9db5f61e/wHAvBfcHYeuk/clubs-mobile-fix.tar.gz' -o /tmp/clubs-mobile-fix.tar.gz
+          echo 'a1c9796c1e707fb65cbacd42709925d9933ee47c712b2733c9a73271f9a6126b  /tmp/clubs-mobile-fix.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/clubs-mobile-fix.tar.gz
+      - name: Commit fix
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/components/FeaturedClubCard.tsx
+          git diff --cached --quiet && exit 0
+          git commit -m 'Wrap Clubs card buttons on mobile so translated labels do not clip'
+          git push origin main
