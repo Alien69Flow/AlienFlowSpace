@@ -608,14 +608,14 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
               aria-labelledby={`partners-${category.label}`}
             >
               <div className="border-b border-af-border-hairline pb-3 mb-4">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <h3
                     id={`partners-${category.label}`}
                     className="text-[11px] font-nasalization text-alien-gold tracking-[0.25em] uppercase"
                   >
                     {partnerCategoryLabel(t, category.label)}
                   </h3>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <span className="text-[10px] text-af-text-muted/60 tabular-nums whitespace-nowrap">
                       {categoryCount}
                     </span>
