@@ -4,8 +4,10 @@ import { Cookie, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { readConsent, writeConsent } from '@/lib/consent';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const CookieConsent = () => {
+  const { t } = useLanguage();
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
@@ -46,17 +48,16 @@ const CookieConsent = () => {
                   </div>
                   <div className="flex-1">
                     <h3 className="text-alien-gold font-bold font-nasalization mb-2">
-                      Cookie Notice
+                      {t('cookie.title')}
                     </h3>
                     <p className="text-gray-200 text-sm font-[Exo] leading-relaxed">
-                      We use cookies to enhance your experience, analyze site traffic, and provide 
-                      personalized content. By clicking "Accept", you consent to our use of cookies.{' '}
+                      {t('cookie.desc')}{' '}
                       <Link 
                         to="/privacy-policy" 
                         className="text-alien-gold hover:text-alien-gold-light underline"
                         onClick={() => setShowBanner(false)}
                       >
-                        Learn more
+                        {t('cookie.learnMore')}
                       </Link>
                     </p>
                   </div>
@@ -69,13 +70,13 @@ const CookieConsent = () => {
                     variant="outline"
                     className="flex-1 lg:flex-none border-alien-gold/50 text-alien-gold hover:bg-alien-gold/10 hover:border-alien-gold font-[Exo]"
                   >
-                    Decline
+                    {t('cookie.decline')}
                   </Button>
                   <Button
                     onClick={handleAccept}
                     className="flex-1 lg:flex-none bg-alien-gold text-alien-space-dark hover:bg-alien-gold-light font-[Exo] font-semibold"
                   >
-                    Accept
+                    {t('cookie.accept')}
                   </Button>
                 </div>
 
@@ -83,7 +84,7 @@ const CookieConsent = () => {
                 <button
                   onClick={handleDecline}
                   className="absolute top-3 right-3 lg:relative lg:top-0 lg:right-0 p-1 text-gray-400 hover:text-alien-gold transition-colors"
-                  aria-label="Close"
+                  aria-label={t('cookie.close')}
                 >
                   <X className="h-5 w-5" />
                 </button>

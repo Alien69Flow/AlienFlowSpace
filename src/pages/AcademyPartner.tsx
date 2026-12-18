@@ -7,6 +7,7 @@ import { academyPartnersIndex, findAcademyPartner } from '@/data/academyCatalog'
 import { trackEvent } from '@/lib/analytics';
 import { hostLabel, isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
 import { useSeo, type SeoOverride } from '@/hooks/useSeo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /**
  * Ficha fija de una plataforma de Academy (/academy/<slug>).
@@ -15,6 +16,7 @@ import { useSeo, type SeoOverride } from '@/hooks/useSeo';
  */
 const AcademyPartner: React.FC = () => {
   const { slug } = useParams();
+  const { lang } = useLanguage();
   const entry = findAcademyPartner(slug);
 
   const seoOverride = useMemo<SeoOverride>(
@@ -37,7 +39,7 @@ const AcademyPartner: React.FC = () => {
     [entry],
   );
 
-  useSeo({ override: seoOverride });
+  useSeo({ lang, override: seoOverride });
 
   if (!entry) {
     return (

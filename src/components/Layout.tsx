@@ -20,11 +20,11 @@ import { useLanguage } from '@/i18n/LanguageContext';
 const Layout: React.FC = () => {
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
-  const { cleanPath } = useLanguage();
+  const { t, lang, cleanPath } = useLanguage();
   const path = cleanPath(location.pathname);
 
-  // SEO stays canonical in English even if the interface language changes.
-  useSeo();
+  // URLs stay canonical in English; metadata follows the selected interface language.
+  useSeo({ lang });
   // Capture the outlet element itself. AnimatePresence keeps the previous child
   // element during the exit animation; if that child were a live <Outlet /> it
   // would re-read the router and show the *incoming* page twice.
@@ -96,7 +96,7 @@ const Layout: React.FC = () => {
           className="sr-only focus:not-sr-only focus:inline-block focus:outline-none"
         >
           <span className="inline-flex items-center rounded-sm border border-alien-gold bg-af-chrome px-4 py-2.5 text-sm font-semibold tracking-wide text-alien-gold shadow-[0_0_24px_rgba(240,216,130,0.35)]">
-            Skip to content
+            {t('a11y.skipToContent')}
           </span>
         </a>
       </div>

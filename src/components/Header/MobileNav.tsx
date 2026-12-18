@@ -24,15 +24,41 @@ interface MobileNavProps {
  */
 const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMenuOpen(false);
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.getClientRects().length > 0);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     closeRef.current?.focus();
-    return () => document.removeEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (previous && document.contains(previous)) previous.focus();
+    };
   }, [setIsMenuOpen]);
 
   const close = () => setIsMenuOpen(false);
@@ -57,6 +83,7 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
       />
 
       <motion.div
+        ref={panelRef}
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
@@ -80,7 +107,7 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
           </button>
         </div>
 
-        <nav className="af-sheet__body" aria-label="Mobile">
+        <nav className="af-sheet__body" aria-label={t('menu.mobileNav')}>
           <p className="af-menu-label">{t('menu.navigate')}</p>
           {navLinks.map((link) => (
             <NavLink

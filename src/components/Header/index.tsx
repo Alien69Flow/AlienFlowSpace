@@ -117,7 +117,7 @@ const Header = () => {
           <motion.div
             key="price-ticker"
             role="region"
-            aria-label="Live cryptocurrency prices"
+            aria-label={t('menu.livePrices')}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

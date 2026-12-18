@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import Web3Provider from '@/providers/Web3Provider';
 import { useWalletConnection } from '@/hooks/useWalletConnection';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const WALLET_ICON = "/lovable-uploads/AW.png";
 const ICON_BTN = "bg-alien-green hover:bg-alien-green-light text-alien-gold rounded-full flex items-center justify-center p-0 h-11 w-11 sm:h-12 sm:w-12 overflow-hidden transition-all duration-300 hover:shadow-lg hover:scale-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-alien-gold";
@@ -14,6 +15,7 @@ const shortAddress = (addr: string) =>
   addr ? addr.slice(0, 6) + '...' + addr.slice(-4) : '';
 
 const WalletPanelInner: React.FC = () => {
+  const { t } = useLanguage();
   const { open } = useAppKit();
   const { address, isConnected, aiKey } = useWalletConnection();
   const [copied, setCopied] = useState(false);
@@ -59,8 +61,8 @@ const WalletPanelInner: React.FC = () => {
         <Button
           onClick={() => open({ view: "Account" })}
           className={ICON_BTN}
-          title="Manage Wallet"
-          aria-label="Manage Wallet"
+          title={t('wallet.manage')}
+          aria-label={t('wallet.manage')}
           type="button"
         >
           <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5">
@@ -76,11 +78,11 @@ const WalletPanelInner: React.FC = () => {
     <Button
       className={ICON_BTN}
       onClick={() => open({ view: "Connect" })}
-      title="Connect Wallet"
-      aria-label="Connect Wallet"
+      title={t('cta.connectWallet')}
+      aria-label={t('cta.connectWallet')}
       type="button"
     >
-      <img src={WALLET_ICON} alt="Wallet" className={APP_IMG} draggable={false} />
+      <img src={WALLET_ICON} alt="" className={APP_IMG} draggable={false} />
     </Button>
   );
 };

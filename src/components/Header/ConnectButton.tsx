@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Reown/AppKit and the wallet adapters are loaded only when the visitor asks
 // for the wallet modal. Until then the header stays free of the wallet SDK.
@@ -16,6 +17,7 @@ const ICON_BTN = "bg-alien-green hover:bg-alien-green-light text-alien-gold roun
 const APP_IMG = "h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover";
 
 const ConnectButton = () => {
+  const { t } = useLanguage();
   const [walletMounted, setWalletMounted] = useState(false);
 
   return (
@@ -69,8 +71,8 @@ const ConnectButton = () => {
           fallback={
             <Button
               className={ICON_BTN}
-              title="Opening wallet"
-              aria-label="Opening wallet"
+              title={t('wallet.opening')}
+              aria-label={t('wallet.opening')}
               type="button"
               disabled
             >
@@ -84,11 +86,11 @@ const ConnectButton = () => {
         <Button
           className={ICON_BTN}
           onClick={() => setWalletMounted(true)}
-          title="Connect Wallet"
-          aria-label="Connect Wallet"
+          title={t('cta.connectWallet')}
+          aria-label={t('cta.connectWallet')}
           type="button"
         >
-          <img src={WALLET_ICON} alt="Wallet" className={APP_IMG} draggable={false} />
+          <img src={WALLET_ICON} alt="" className={APP_IMG} draggable={false} />
         </Button>
       )}
     </div>

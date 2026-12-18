@@ -22,6 +22,16 @@ interface UseSeoOptions {
   override?: SeoOverride;
 }
 
+const OG_LOCALE: Record<SupportedLang, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  pt: 'pt_BR',
+  fr: 'fr_FR',
+  zh: 'zh_CN',
+  hi: 'hi_IN',
+  ja: 'ja_JP',
+};
+
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -63,14 +73,14 @@ export function useSeo({ lang = 'en', override }: UseSeoOptions = {}): void {
   const path = location.pathname;
 
   useEffect(() => {
-    // The site is English-only now. Remove old alternates left in the document.
+    // URLs stay canonical in English. Remove old alternates left in the document.
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
 
     const meta = getSeoMeta(path);
     if (!meta && !override) return;
 
-    const title = override?.title ?? meta?.title.en ?? '';
-    const description = override?.description ?? meta?.description.en ?? '';
+    const title = override?.title ?? meta?.title[lang] ?? meta?.title.en ?? '';
+    const description = override?.description ?? meta?.description[lang] ?? meta?.description.en ?? '';
     const canonical = buildCanonical(override?.canonicalPath ?? path);
     const ogImage = override?.ogImage
       ? override.ogImage.startsWith('http') ? override.ogImage : `${SITE_URL}${override.ogImage}`
@@ -92,7 +102,7 @@ export function useSeo({ lang = 'en', override }: UseSeoOptions = {}): void {
     upsertMeta('property', 'og:url', canonical);
     upsertMeta('property', 'og:image', ogImage);
     upsertMeta('property', 'og:type', meta?.type || 'website');
-    upsertMeta('property', 'og:locale', 'en_US');
+    upsertMeta('property', 'og:locale', OG_LOCALE[lang]);
     upsertMeta('property', 'og:site_name', 'AlienFlowSpace DAO');
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');

@@ -40,7 +40,7 @@ const DesktopNav = () => {
   const inSpaces = spaceLinks.some((link) => link.to === here);
 
   return (
-    <nav className="hidden lg:flex items-stretch af-nav" aria-label="Primary">
+    <nav className="hidden lg:flex items-stretch af-nav" aria-label={t('menu.primaryNav')}>
       {/* Las tres áreas, a un clic cuando la barra tiene ancho para ellas. */}
       {spaceLinks.map((link) => (
         <span key={link.to} className="hidden xl:contents">
