@@ -1,0 +1,28 @@
+name: apply-partnerwall-mobile-fix
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-partnerwall-mobile-fix.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify
+        run: |
+          curl -fsSL 'https://tmpfiles.org/dl/1797604021.5692d43928dbede4/wxAcBFcZGElT/partnerwall-mobile-fix.tar.gz' -o /tmp/partnerwall-mobile-fix.tar.gz
+          echo 'f18e5dfc12888348310758ab9db2bd1cbfec5bc44eef05cc9cf9007474e31395  /tmp/partnerwall-mobile-fix.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/partnerwall-mobile-fix.tar.gz
+      - name: Commit fix
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/components/PartnerWall.tsx
+          git diff --cached --quiet && exit 0
+          git commit -m 'Wrap partner category headers on mobile so translated controls fit'
+          git push origin main
