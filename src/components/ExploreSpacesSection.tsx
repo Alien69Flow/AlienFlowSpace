@@ -59,7 +59,7 @@ const ExploreSpacesSection = () => {
                 <div className="p-2 border border-af-border">
                   {space.icon}
                 </div>
-                <AlienTag color="green">{space.partners}+ partners</AlienTag>
+                <AlienTag color="green">{space.partners} partners</AlienTag>
               </div>
 
               {/* Title + verb */}
