@@ -11,6 +11,7 @@ import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, cold
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
 import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
 import PartnerLogo from '@/components/PartnerLogo';
+import CommunityProfiles from '@/components/CommunityProfiles';
 import { communityPlatforms } from '@/data/communityPlatforms';
 import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
 import { hostLabel, isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
@@ -112,6 +113,7 @@ const CoNetWorKing: React.FC = () => {
   const networkStats = [
     { label: t('cw.stat.countries'), value: "195", change: t('cw.stat.members'), icon: Globe, isPlanet: true },
     { label: t('cw.stat.storage'), value: "161 YB", change: t('cw.stat.available'), icon: Database },
+    { label: t('cw.stat.nodes'), value: "47,293", change: "+2.8%", icon: Network },
     { label: t('cw.stat.platforms'), value: partnerCount.toLocaleString(), change: t('cw.stat.categories').replace('{count}', String(partnerCategories.length)), icon: Layers }
   ];
 
@@ -151,7 +153,7 @@ const CoNetWorKing: React.FC = () => {
 
           {/* Network Stats */}
           <div className="mb-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-l border-t border-af-border-hairline">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-l border-t border-af-border-hairline">
               {networkStats.map((stat, index) => {
                 const IconComponent = stat.icon;
                 return (
@@ -332,6 +334,9 @@ const CoNetWorKing: React.FC = () => {
               })}
             </ul>
             <p className="text-[11px] leading-relaxed text-gray-400 mb-8">{t('cw.platformsNote')}</p>
+
+            {/* Perfiles reales: el bloque solo aparece cuando hay datos con permiso. */}
+            <CommunityProfiles />
 
             {/* Community roles: real ways to take part, no invented profiles. */}
             <h3 className="text-xl font-bold text-alien-green mb-2 font-nasalization">{t('cw.rolesTitle')}</h3>

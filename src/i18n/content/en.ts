@@ -204,6 +204,7 @@ cl.privacy.d|Defending digital sovereignty through encryption, anonymous browsin
 cl.privacy.s1.t|Privacy Tools & Digital Sovereignty
 cl.privacy.s1.d|Encrypted messaging, anonymity networks, VPNs, password managers and secure collaboration tools
 fc.join|Join Club
+fc.members|members
 fc.platform|platform
 fc.platforms|platforms
 fc.matchingSearch|matching your search
@@ -281,6 +282,7 @@ cw.stat.countries|195 Countries
 cw.stat.members|DAO Members
 cw.stat.storage|Data Storage
 cw.stat.available|Available
+cw.stat.nodes|Active Nodes
 cw.stat.platforms|Partner Platforms
 cw.stat.categories|{count} categories
 cw.services|SERVICES
@@ -353,6 +355,9 @@ cw.plat.upwork.d|Platform for freelance and remote work.
 cw.plat.wework.d|Network of coworking spaces and flexible offices.
 cw.plat.workana.d|Freelance work platform in Latin America.
 cw.platformsNote|Logos and brands belong to their owners. They are shown for reference, not as partners.
+cw.profilesTitle|Community Profiles
+cw.profilesDesc|Real people who take part in the network. They are listed only with their permission.
+cw.profilesLink|View profile
 cw.rolesTitle|Community Roles
 cw.rolesDesc|Pick how you contribute. These roles are open to members of the network.
 cw.r1.t|Builders

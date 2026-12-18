@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers } from 'lucide-react';
+import { Layers, Users } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
 import EcoProductCarousel from '@/components/EcoProductCarousel';
@@ -35,6 +35,8 @@ interface ClubSection {
 interface FeaturedClubProps {
   name: string;
   description: string;
+  /** Miembros del club (dato editable; se muestra solo si existe). */
+  members?: number;
   icon: React.ReactNode;
   category: string;
   categoryColor: string;
@@ -99,7 +101,15 @@ const FeaturedClubCard = ({
         </div>
         <h3 className="text-xl font-bold text-alien-gold mb-3 font-nasalization">{club.name}</h3>
         <p className="text-gray-300 mb-4 text-sm leading-relaxed">{club.description}</p>
-        <div className="flex justify-end items-center">
+        <div className="flex justify-between items-center gap-3">
+          {typeof club.members === 'number' && (
+            <div className="flex items-center gap-2">
+              <Users className="h-4 w-4 text-alien-green" />
+              <span className="text-sm text-alien-green font-nasalization">
+                {club.members.toLocaleString()} {t('fc.members')}
+              </span>
+            </div>
+          )}
           <AlienButton variant="outline" className="!text-xs" href={CLUB_JOIN_URL} onClick={joinClub}>{t('fc.join')}</AlienButton>
         </div>
       </div>
@@ -135,6 +145,14 @@ const FeaturedClubCard = ({
           </div>
         </div>
         <div className="flex flex-wrap lg:flex-col gap-3 lg:items-end flex-shrink-0">
+          {typeof club.members === 'number' && (
+            <div className="flex items-center gap-2 border border-af-border-hairline px-3 py-1.5">
+              <Users className="h-4 w-4 text-alien-green" />
+              <span className="text-sm text-alien-green font-nasalization whitespace-nowrap">
+                {club.members.toLocaleString()} {t('fc.members')}
+              </span>
+            </div>
+          )}
           <AlienButton variant="outline" className="!text-xs whitespace-nowrap" href={CLUB_JOIN_URL} onClick={joinClub}>{t('fc.join')}</AlienButton>
           <button
             type="button"

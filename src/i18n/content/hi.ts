@@ -203,6 +203,7 @@ cl.privacy.d|एन्क्रिप्शन, गुमनाम ब्रा�
 cl.privacy.s1.t|प्राइवेसी टूल और डिजिटल संप्रभुता
 cl.privacy.s1.d|एन्क्रिप्टेड मैसेजिंग, अनामता नेटवर्क, VPN, पासवर्ड मैनेजर और सुरक्षित सहयोग टूल
 fc.join|क्लब से जुड़ें
+fc.members|सदस्य
 fc.platform|प्लेटफ़ॉर्म
 fc.platforms|प्लेटफ़ॉर्म
 fc.matchingSearch|आपकी खोज से मेल खाते हुए
@@ -280,6 +281,7 @@ cw.stat.countries|195 देश
 cw.stat.members|DAO सदस्य
 cw.stat.storage|डेटा स्टोरेज
 cw.stat.available|उपलब्ध
+cw.stat.nodes|सक्रिय नोड्स
 cw.stat.platforms|साझेदार प्लेटफ़ॉर्म
 cw.stat.categories|{count} श्रेणियां
 cw.services|सेवाएं
@@ -352,6 +354,9 @@ cw.plat.upwork.d|फ्रीलांस और रिमोट काम क�
 cw.plat.wework.d|कोवर्किंग स्पेस और लचीले कार्यालयों का नेटवर्क।
 cw.plat.workana.d|लैटिन अमेरिका में फ्रीलांस काम का प्लेटफ़ॉर्म।
 cw.platformsNote|लोगो और ब्रांड उनके मालिकों के हैं। ये केवल संदर्भ के लिए हैं, साझेदार के रूप में नहीं।
+cw.profilesTitle|समुदाय प्रोफ़ाइल
+cw.profilesDesc|नेटवर्क में भाग लेने वाले वास्तविक लोग। केवल उनकी अनुमति से दिखाए जाते हैं।
+cw.profilesLink|प्रोफ़ाइल देखें
 cw.rolesTitle|समुदाय भूमिकाएं
 cw.rolesDesc|चुनें कि आप कैसे योगदान देंगे। ये भूमिकाएं नेटवर्क के सदस्यों के लिए खुली हैं।
 cw.r1.t|निर्माता

@@ -203,6 +203,7 @@ cl.privacy.d|暗号化、匿名ブラウジング、プライベート通信、�
 cl.privacy.s1.t|プライバシーツールとデジタル主権
 cl.privacy.s1.d|暗号化メッセージ、匿名ネットワーク、VPN、パスワード管理、安全な協働ツール
 fc.join|クラブに参加
+fc.members|メンバー
 fc.platform|プラットフォーム
 fc.platforms|プラットフォーム
 fc.matchingSearch|（検索一致）
@@ -280,6 +281,7 @@ cw.stat.countries|195か国
 cw.stat.members|DAOメンバー
 cw.stat.storage|データストレージ
 cw.stat.available|利用可能
+cw.stat.nodes|アクティブノード
 cw.stat.platforms|パートナープラットフォーム
 cw.stat.categories|{count}カテゴリ
 cw.services|サービス
@@ -352,6 +354,9 @@ cw.plat.upwork.d|フリーランスとリモートワークのプラットフォ
 cw.plat.wework.d|コワーキングスペースとフレキシブルオフィスのネットワーク。
 cw.plat.workana.d|ラテンアメリカのフリーランス仕事のプラットフォーム。
 cw.platformsNote|ロゴとブランドは各所有者のものです。パートナーではなく参考として表示しています。
+cw.profilesTitle|コミュニティプロフィール
+cw.profilesDesc|ネットワークに参加する実在のメンバー。本人の許可がある場合のみ掲載しています。
+cw.profilesLink|プロフィールを見る
 cw.rolesTitle|コミュニティの役割
 cw.rolesDesc|貢献の方法を選びましょう。これらの役割はネットワークのメンバーに開かれています。
 cw.r1.t|ビルダー

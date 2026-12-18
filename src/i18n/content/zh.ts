@@ -203,6 +203,7 @@ cl.privacy.d|通过加密、匿名浏览、私密通信和自托管替代方案�
 cl.privacy.s1.t|隐私工具与数字主权
 cl.privacy.s1.d|加密通讯、匿名网络、VPN、密码管理器和安全协作工具
 fc.join|加入俱乐部
+fc.members|名成员
 fc.platform|个平台
 fc.platforms|个平台
 fc.matchingSearch|符合你的搜索
@@ -280,6 +281,7 @@ cw.stat.countries|195 个国家
 cw.stat.members|DAO 成员
 cw.stat.storage|数据存储
 cw.stat.available|可用
+cw.stat.nodes|活跃节点
 cw.stat.platforms|合作平台
 cw.stat.categories|{count} 个类别
 cw.services|服务
@@ -352,6 +354,9 @@ cw.plat.upwork.d|自由职业与远程工作平台。
 cw.plat.wework.d|共享办公空间和灵活办公室网络。
 cw.plat.workana.d|拉丁美洲自由职业工作平台。
 cw.platformsNote|徽标和品牌归其所有者所有。仅作参考展示，并非合作伙伴。
+cw.profilesTitle|社区成员档案
+cw.profilesDesc|参与网络的真实成员。仅在获得本人许可后展示。
+cw.profilesLink|查看资料
 cw.rolesTitle|社区角色
 cw.rolesDesc|选择你的贡献方式。这些角色面向网络成员开放。
 cw.r1.t|建设者

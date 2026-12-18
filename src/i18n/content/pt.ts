@@ -203,6 +203,7 @@ cl.privacy.d|Defender a soberania digital com criptografia, navegação anônima
 cl.privacy.s1.t|Ferramentas de privacidade e soberania digital
 cl.privacy.s1.d|Mensagens criptografadas, redes de anonimato, VPNs, gerenciadores de senhas e colaboração segura
 fc.join|Juntar-se ao club
+fc.members|membros
 fc.platform|plataforma
 fc.platforms|plataformas
 fc.matchingSearch|correspondentes à sua busca
@@ -280,6 +281,7 @@ cw.stat.countries|195 países
 cw.stat.members|Membros da DAO
 cw.stat.storage|Armazenamento de dados
 cw.stat.available|Disponível
+cw.stat.nodes|Nós ativos
 cw.stat.platforms|Plataformas parceiras
 cw.stat.categories|{count} categorias
 cw.services|SERVIÇOS
@@ -352,6 +354,9 @@ cw.plat.upwork.d|Plataforma de trabalho freelance e remoto.
 cw.plat.wework.d|Rede de espaços de coworking e escritórios flexíveis.
 cw.plat.workana.d|Plataforma de trabalho freelance na América Latina.
 cw.platformsNote|Os logos e as marcas pertencem aos seus donos. São mostrados como referência, não como parceiros.
+cw.profilesTitle|Perfis da comunidade
+cw.profilesDesc|Pessoas reais que participam da rede. São exibidas apenas com sua permissão.
+cw.profilesLink|Ver perfil
 cw.rolesTitle|Papéis da comunidade
 cw.rolesDesc|Escolha como contribuir. Esses papéis estão abertos aos membros da rede.
 cw.r1.t|Construtores
