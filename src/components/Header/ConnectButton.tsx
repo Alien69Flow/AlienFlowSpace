@@ -16,24 +16,30 @@ const ATRIP_ICON = "/lovable-uploads/apps/atrip.png";
 const ICON_BTN = "bg-alien-green hover:bg-alien-green-light text-alien-gold rounded-full flex items-center justify-center p-0 h-11 w-11 sm:h-12 sm:w-12 overflow-hidden transition-all duration-300 hover:shadow-lg hover:scale-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-alien-gold";
 const APP_IMG = "h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover";
 
-const ConnectButton = () => {
+interface ConnectButtonProps {
+  /** Muestra el nombre debajo de cada icono (pie del menú móvil). */
+  showLabels?: boolean;
+}
+
+const ConnectButton = ({ showLabels = false }: ConnectButtonProps) => {
   const { t } = useLanguage();
   const [walletMounted, setWalletMounted] = useState(false);
 
   return (
-    <div className="flex items-center gap-2 sm:gap-3">
+    <div className={showLabels ? 'af-foot-apps' : 'flex items-center gap-2 sm:gap-3'}>
       {/* 1. ACE AGameFlow */}
       <a
         href="https://ACE.AlienFlow.Space"
         target="_blank"
         rel="noopener noreferrer"
-        className="no-underline"
+        className={showLabels ? 'af-foot-app no-underline' : 'no-underline'}
         title="ACE AGameFlow"
         aria-label="ACE AGameFlow"
       >
         <Button className={ICON_BTN} type="button">
           <img src={ACE_ICON} alt="ACE AGameFlow" className={APP_IMG} draggable={false} />
         </Button>
+        {showLabels && <span className="af-foot-label" aria-hidden="true">ACE</span>}
       </a>
 
       {/* 2. AlienDEX & Play (Connect Portal) */}
@@ -41,13 +47,14 @@ const ConnectButton = () => {
         href="https://ADEX.AlienFlow.Space"
         target="_blank"
         rel="noopener noreferrer"
-        className="no-underline"
+        className={showLabels ? 'af-foot-app no-underline' : 'no-underline'}
         title="AlienDEX & Play"
         aria-label="AlienDEX & Play"
       >
         <Button className={ICON_BTN} type="button">
           <img src={ADEX_ICON} alt="AlienDEX & Play" className={APP_IMG} draggable={false} />
         </Button>
+        {showLabels && <span className="af-foot-label" aria-hidden="true">AlienDEX</span>}
       </a>
 
       {/* 3. AlienTrip */}
@@ -55,13 +62,14 @@ const ConnectButton = () => {
         href="https://ATrip.AlienFlow.Space"
         target="_blank"
         rel="noopener noreferrer"
-        className="no-underline"
+        className={showLabels ? 'af-foot-app no-underline' : 'no-underline'}
         title="AlienTrip"
         aria-label="AlienTrip"
       >
         <Button className={ICON_BTN} type="button">
           <img src={ATRIP_ICON} alt="AlienTrip" className={APP_IMG} draggable={false} />
         </Button>
+        {showLabels && <span className="af-foot-label" aria-hidden="true">AlienTrip</span>}
       </a>
 
       {/* 4. Wallet (far right). Clicking mounts the lazy wallet panel, which
@@ -82,6 +90,19 @@ const ConnectButton = () => {
         >
           <WalletPanel />
         </Suspense>
+      ) : showLabels ? (
+        <div className="af-foot-app">
+          <Button
+            className={ICON_BTN}
+            onClick={() => setWalletMounted(true)}
+            title={t('cta.connectWallet')}
+            aria-label={t('cta.connectWallet')}
+            type="button"
+          >
+            <img src={WALLET_ICON} alt="" className={APP_IMG} draggable={false} />
+          </Button>
+          <span className="af-foot-label" aria-hidden="true">{t('menu.walletShort')}</span>
+        </div>
       ) : (
         <Button
           className={ICON_BTN}

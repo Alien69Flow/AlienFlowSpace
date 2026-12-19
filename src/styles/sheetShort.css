@@ -4,11 +4,45 @@
   display: contents;
 }
 
+/* Nombres visibles de idiomas y de los botones del pie. El nombre corto
+   (EN, ES...) solo sustituye al nombre completo en alturas extremas. */
+.af-sheet__lang-short {
+  display: none;
+}
+.af-foot-apps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.af-foot-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.af-foot-label {
+  font-size: 9px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--af-text-dim);
+  white-space: nowrap;
+}
+.af-sheet__foot .af-foot-app button {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.af-sheet__foot .af-foot-app img {
+  width: 1.85rem;
+  height: 1.85rem;
+}
+
 /* Pantallas de hasta 620 px de alto: tercera pasada de compactado del panel
    móvil. No se quita ningún texto ni control: se reducen rellenos,
-   interlineados e iconos, y el pie pasa a una sola fila (etiqueta + botones)
-   para que «Interface sound» siga a la vista sin desplazar el cuerpo, también
-   cuando la cabecera lleva la franja de precios (~107 px).
+   interlineados e iconos, y el pie pasa a dos filas (etiqueta + botones con
+   nombre) para que «Interface sound» siga a la vista sin desplazar el
+   cuerpo, también cuando la cabecera lleva la franja de precios (~107 px).
 
    Las zonas pulsables de enlaces, «Interface sound» y banderas suben de
    24 px a 36 px de alto (y las banderas se ensanchan algo al reducir el
@@ -56,26 +90,28 @@
   }
   .af-sheet__foot {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.1rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0.1rem 1rem 0.2rem;
   }
   .af-sheet__foot .af-menu-label {
-    flex: 1 1 auto;
+    flex: none;
     margin-bottom: 0;
     letter-spacing: 0.14em;
   }
   .af-sheet__foot > div {
-    flex: 0 0 auto;
-    gap: 0.4rem;
+    flex: none;
+    width: 100%;
+    gap: 0.25rem;
   }
 }
 
-/* Pantallas de menos de 568 px de alto (móvil corto y móvil en horizontal):
-   el cuerpo pasa a tres columnas — navegación, espacios y preferencias —
-   para que todo quepa sin desplazamiento. Solo cambia por debajo de 568 px:
-   de 568 a 720 px se mantiene el diseño compacto de una columna. */
-@media (max-width: 1023px) and (max-height: 567px) {
+/* Pantallas de hasta 760 px de alto (móvil corto y móvil en horizontal): el
+   cuerpo pasa a tres columnas — navegación, espacios y preferencias — para
+   que los nombres de idiomas y del pie quepan sin desplazamiento. El mínimo
+   de altura sin desplazamiento es 568 px (con la franja de precios). */
+@media (max-width: 1023px) and (max-height: 760px) {
   .af-sheet__body {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -135,19 +171,37 @@
   .af-sheet-toggle-row span {
     line-height: 1.1;
   }
+  /* Banderas con el nombre debajo: dos columnas en vertical. */
   .af-sheet__lang {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.15rem;
   }
   .af-sheet__lang button {
     min-height: 2rem;
-    padding: 0.2rem 0;
+    padding: 0.15rem 0.1rem;
+    gap: 0.05rem;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .af-sheet__lang-name {
+    display: inline;
+    flex: none;
+    font-size: 9px;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  .af-sheet__lang img {
+    width: 1.125rem;
+    height: 0.8rem;
   }
 }
 
 /* En columnas estrechas (móvil corto en vertical) el icono del espacio se
    oculta para que el nombre y el resumen quepan en la columna. */
-@media (max-width: 1023px) and (max-height: 567px) and (max-width: 559px) {
+@media (max-width: 1023px) and (max-height: 760px) and (max-width: 559px) {
   .af-sheet-space img {
     display: none;
   }
@@ -157,14 +211,49 @@
   }
 }
 
-@media (max-width: 1023px) and (max-height: 567px) and (max-width: 339px) {
+@media (max-width: 1023px) and (max-height: 760px) and (max-width: 339px) {
   .af-sheet-space__name {
     font-size: 9px;
   }
 }
 
+/* En horizontal la columna de preferencias es más ancha: las banderas con
+   nombre caben en cuatro columnas y dos filas. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 760px) {
+  .af-sheet__lang {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .af-sheet__lang-name {
+    font-size: 9px;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 620px) and (max-height: 760px) {
+  .af-sheet__lang-name {
+    font-size: 8px;
+  }
+}
+
+/* En vertical muy corto (hasta 420 px de alto) no hay ancho para el nombre
+   completo: se muestra el código de idioma, que sigue siendo visible. */
+@media (max-width: 1023px) and (max-width: 559px) and (max-height: 420px) {
+  .af-sheet__lang {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .af-sheet__lang-name {
+    display: none;
+  }
+  .af-sheet__lang-short {
+    display: inline;
+    font-size: 10px;
+    line-height: 1.05;
+    color: var(--af-text-dim);
+  }
+}
+
 /* Alturas extremas (hasta 340 px, como 568x320 en horizontal): cuarta pasada.
-   Las filas bajan a 28 px y la cabecera del panel se aprieta un poco más.
+   Las filas bajan a 28 px, los códigos de idioma sustituyen a los nombres
+   completos y el pie vuelve a una sola fila (etiqueta + botones con nombre).
    Todo el texto y todos los controles siguen visibles. */
 @media (max-width: 1023px) and (max-height: 340px) {
   .af-sheet__head {
@@ -189,7 +278,75 @@
     padding-top: 0.1rem;
     padding-bottom: 0.1rem;
   }
+  .af-sheet__lang {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .af-sheet__lang-name {
+    display: none;
+  }
+  .af-sheet__lang-short {
+    display: inline;
+    font-size: 10px;
+    line-height: 1.05;
+    color: var(--af-text-dim);
+  }
+  .af-sheet__lang img {
+    width: 1rem;
+    height: 0.7rem;
+  }
   .af-sheet__foot {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0.05rem 1rem;
+  }
+  .af-sheet__foot .af-menu-label {
+    flex: 1 1 auto;
+  }
+  .af-sheet__foot > .af-foot-apps {
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: flex-end;
+    gap: 0.4rem;
+  }
+  .af-sheet__foot .af-foot-app button {
+    width: 2rem;
+    height: 2rem;
+  }
+  .af-sheet__foot .af-foot-app img {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+  .af-foot-label {
+    font-size: 8px;
+  }
+}
+
+/* Alturas de 761 a 1020 px: una columna con espacio de sobra. Los idiomas
+   van en cuatro columnas con la bandera y el nombre en la misma fila. */
+@media (max-width: 1023px) and (min-height: 761px) and (max-height: 1020px) {
+  .af-sheet__lang {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+  .af-sheet__lang button {
+    min-height: 2rem;
+    padding: 0.25rem 0.2rem;
+    gap: 0.25rem;
+    justify-content: flex-start;
+  }
+  .af-sheet__lang-name {
+    display: inline;
+    flex: none;
+    font-size: 10px;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-align: left;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  .af-sheet__lang img {
+    width: 1.125rem;
+    height: 0.8rem;
   }
 }

@@ -200,6 +200,7 @@ const MobileNav = ({ setIsMenuOpen, triggerRef }: MobileNavProps) => {
                       height={14}
                     />
                     <span className="af-sheet__lang-name text-[11px] text-alien-gold uppercase flex-1 text-left">{option.name}</span>
+                    <span className="af-sheet__lang-short" aria-hidden="true">{option.short}</span>
                     {active && <Check size={13} className="text-alien-green shrink-0" aria-hidden="true" />}
                   </button>
                 );
@@ -213,7 +214,7 @@ const MobileNav = ({ setIsMenuOpen, triggerRef }: MobileNavProps) => {
 
         <div className="af-sheet__foot">
           <p className="af-menu-label mb-3">{t('menu.appsWallet')}</p>
-          <ConnectButton />
+          <ConnectButton showLabels />
         </div>
       </motion.div>
     </>
