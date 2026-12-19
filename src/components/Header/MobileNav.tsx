@@ -124,34 +124,38 @@ const MobileNav = ({ setIsMenuOpen, triggerRef }: MobileNavProps) => {
         </div>
 
         <nav className="af-sheet__body" aria-label={t('menu.mobileNav')}>
-          <p className="af-menu-label">{t('menu.navigate')}</p>
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className="af-sheet-link"
-              onClick={close}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-
-          <p className="af-menu-label af-sheet__label">{t('menu.spaces')}</p>
-          <div className="af-sheet__group">
-            {spacesByAlpha.map((space) => (
+          <div className="af-sheet__col af-sheet__col--nav">
+            <p className="af-menu-label">{t('menu.navigate')}</p>
+            {navLinks.map((link) => (
               <NavLink
-                key={space.link}
-                to={space.link}
+                key={link.to}
+                to={link.to}
+                className="af-sheet-link"
                 onClick={close}
-                className="af-sheet-space"
               >
-                <img src={space.icon} alt="" aria-hidden="true" width={36} height={36} />
-                <span className="af-sheet-space__text">
-                  <span className="af-sheet-space__name">{t(`nav.${space.id}`)}</span>
-                  <span className="af-sheet-space__desc">{t(`space.${space.id}.short`)}</span>
-                </span>
+                {link.label}
               </NavLink>
             ))}
+          </div>
+
+          <div className="af-sheet__col af-sheet__col--spaces">
+            <p className="af-menu-label af-sheet__label">{t('menu.spaces')}</p>
+            <div className="af-sheet__group">
+              {spacesByAlpha.map((space) => (
+                <NavLink
+                  key={space.link}
+                  to={space.link}
+                  onClick={close}
+                  className="af-sheet-space"
+                >
+                  <img src={space.icon} alt="" aria-hidden="true" width={36} height={36} />
+                  <span className="af-sheet-space__text">
+                    <span className="af-sheet-space__name">{t(`nav.${space.id}`)}</span>
+                    <span className="af-sheet-space__desc">{t(`space.${space.id}.short`)}</span>
+                  </span>
+                </NavLink>
+              ))}
+            </div>
           </div>
 
           <button
@@ -160,49 +164,51 @@ const MobileNav = ({ setIsMenuOpen, triggerRef }: MobileNavProps) => {
               close();
               window.dispatchEvent(new CustomEvent('af:open-search'));
             }}
-            className="af-sheet-link flex items-center gap-2.5 w-full text-left"
+            className="af-sheet-link af-sheet__search flex items-center gap-2.5 w-full text-left"
           >
             <Search className="h-4 w-4 text-alien-gold" aria-hidden="true" />
             {t('menu.search')}
           </button>
 
-          <p className="af-menu-label af-sheet__label">{t('menu.language')}</p>
-          <div className="af-sheet__lang grid grid-cols-2 gap-2" role="group" aria-label={t('menu.selectLanguage')}>
-            {LANGUAGES.map((option) => {
-              const active = option.lang === lang;
-              return (
-                <button
-                  key={option.lang}
-                  type="button"
-                  onClick={() => {
-                    setLang(option.lang);
-                    close();
-                  }}
-                  aria-pressed={active}
-                  aria-label={option.name}
-                  title={option.name}
-                  className={`flex items-center gap-2.5 border p-2 transition-colors ${
-                    active
-                      ? 'border-alien-green/60 bg-alien-green/10'
-                      : 'border-af-border-hairline hover:border-alien-green/40 hover:bg-alien-green/10'
-                  }`}
-                >
-                  <img
-                    src={option.flag}
-                    className="w-5 h-3.5 object-cover rounded-sm border border-af-border-hairline shrink-0"
-                    alt=""
-                    width={20}
-                    height={14}
-                  />
-                  <span className="af-sheet__lang-name text-[11px] text-alien-gold uppercase flex-1 text-left">{option.name}</span>
-                  {active && <Check size={13} className="text-alien-green shrink-0" aria-hidden="true" />}
-                </button>
-              );
-            })}
-          </div>
+          <div className="af-sheet__col af-sheet__col--prefs">
+            <p className="af-menu-label af-sheet__label">{t('menu.language')}</p>
+            <div className="af-sheet__lang grid grid-cols-2 gap-2" role="group" aria-label={t('menu.selectLanguage')}>
+              {LANGUAGES.map((option) => {
+                const active = option.lang === lang;
+                return (
+                  <button
+                    key={option.lang}
+                    type="button"
+                    onClick={() => {
+                      setLang(option.lang);
+                      close();
+                    }}
+                    aria-pressed={active}
+                    aria-label={option.name}
+                    title={option.name}
+                    className={`flex items-center gap-2.5 border p-2 transition-colors ${
+                      active
+                        ? 'border-alien-green/60 bg-alien-green/10'
+                        : 'border-af-border-hairline hover:border-alien-green/40 hover:bg-alien-green/10'
+                    }`}
+                  >
+                    <img
+                      src={option.flag}
+                      className="w-5 h-3.5 object-cover rounded-sm border border-af-border-hairline shrink-0"
+                      alt=""
+                      width={20}
+                      height={14}
+                    />
+                    <span className="af-sheet__lang-name text-[11px] text-alien-gold uppercase flex-1 text-left">{option.name}</span>
+                    {active && <Check size={13} className="text-alien-green shrink-0" aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </div>
 
-          <p className="af-menu-label af-sheet__label">{t('menu.preferences')}</p>
-          <SoundToggle showLabel className="af-sheet-toggle-row" />
+            <p className="af-menu-label af-sheet__label">{t('menu.preferences')}</p>
+            <SoundToggle showLabel className="af-sheet-toggle-row" />
+          </div>
         </nav>
 
         <div className="af-sheet__foot">
