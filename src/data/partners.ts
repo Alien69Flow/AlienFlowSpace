@@ -50,7 +50,7 @@ export const academyPartners: Platform[] = [
   { name: 'Cursa', url: 'https://cursa.app/', domain: 'cursa.app', logo: '/lovable-uploads/Academy/Cursa.webp', description: 'Free education platform' },
   { name: 'edX', url: 'https://www.edx.org/', domain: 'edx.org', logo: '/lovable-uploads/Academy/edX.png', description: 'University-level courses' },
   { name: 'FreeCodeCamp', url: 'https://www.freecodecamp.org/', domain: 'freecodecamp.org', description: 'Free web development curriculum' },
-  { name: 'GrowGoogle', url: 'https://grow.google/', domain: 'grow.google', logo: '/lovable-uploads/Academy/GrowGoogle.png', description: 'Google skills training', dark: true },
+  { name: 'GrowGoogle', url: 'https://grow.google/', domain: 'grow.google', description: 'Google skills training' },
   { name: 'Harvard Online', url: 'https://www.harvardonline.harvard.edu/', domain: 'harvardonline.harvard.edu', description: 'Harvard online programs' },
   { name: 'Hotmart', url: 'https://www.hotmart.com/', domain: 'hotmart.com', logo: '/lovable-uploads/Academy/Hotmart.png', description: 'Digital products platform' },
   { name: 'Khan Academy', url: 'https://www.khanacademy.org/', domain: 'khanacademy.org', description: 'Free world-class education' },
@@ -63,7 +63,7 @@ export const academyPartners: Platform[] = [
   { name: 'Udacity', url: 'https://www.udacity.com/', domain: 'udacity.com', logo: '/lovable-uploads/Academy/Udacity.svg', description: 'Tech nanodegrees' },
   { name: 'UNED', url: 'https://iedra.uned.es/', domain: 'iedra.uned.es', logo: '/lovable-uploads/Academy/UNED.png', description: 'Spanish distance university' },
   { name: 'UNESCO', url: 'https://www.unesco.org/', domain: 'unesco.org', logo: '/lovable-uploads/Academy/Unesco.svg', description: 'UN education & culture', dark: true },
-  { name: 'UNSSC', url: 'https://www.unssc.org/', domain: 'unssc.org', logo: '/lovable-uploads/Academy/UNSSC.png', description: 'UN staff college' },
+  { name: 'UNSSC', url: 'https://www.unssc.org/', domain: 'unssc.org', description: 'UN staff college', dark: true },
   { name: 'Unity Learn', url: 'https://learn.unity.com/', domain: 'learn.unity.com', logo: '/lovable-uploads/Academy/UnityLearn.svg', description: 'Game development education', dark: true },
   { name: 'Unreal Engine', url: 'https://www.unrealengine.com/en-US/learn', domain: 'unrealengine.com', description: 'Game engine education' },
 ];
@@ -179,7 +179,7 @@ export const cashChains: Platform[] = [
 /** Datos y analítica de mercado (CashFlow de Academy y DataFlow). */
 export const cashData: Platform[] = [
   { name: 'CoinGecko', url: 'https://www.coingecko.com/', domain: 'coingecko.com', logo: '/lovable-uploads/CoinGeckoLogo.svg', description: 'Crypto data platform' },
-  { name: 'CoinGlass', url: 'https://www.coinglass.com/', domain: 'coinglass.com', logo: '/lovable-uploads/CoinGlassLogo.jpeg', description: 'Crypto derivatives data' },
+  { name: 'CoinGlass', url: 'https://www.coinglass.com/', domain: 'coinglass.com', description: 'Crypto derivatives data' },
   { name: 'CoinMarketCap', url: 'https://coinmarketcap.com/', domain: 'coinmarketcap.com', logo: '/lovable-uploads/CoinMarketCapLogo.jpeg', description: 'Crypto market data' },
   { name: 'DefiLlama', url: 'https://defillama.com/', domain: 'defillama.com', description: 'DeFi TVL analytics' },
   { name: 'Predik', url: 'https://predik.io/', domain: 'predik.io', description: 'AI market predictions' },
@@ -207,7 +207,7 @@ export const dataFlow: Platform[] = [
 
 /** Educación y divulgación medioambiental. */
 export const ecoEdu: Platform[] = [
-  { name: 'Climate Reanalyzer', url: 'https://climatereanalyzer.org/', domain: 'climatereanalyzer.org', logo: '/lovable-uploads/Academy/ClimateReanalyzer.svg', description: 'Climate data & analytics' },
+  { name: 'Climate Reanalyzer', url: 'https://climatereanalyzer.org/', domain: 'climatereanalyzer.org', description: 'Climate data & analytics' },
   { name: 'Explore', url: 'https://explore.org/', domain: 'explore.org', logo: '/lovable-uploads/Academy/Explore.png', description: 'Nature & animal live cams' },
   { name: 'OEGlobal', url: 'https://www.oeglobal.org/', domain: 'oeglobal.org', description: 'Open education network' },
   { name: 'OpenUpEd', url: 'https://www.openuped.eu/', domain: 'openuped.eu', description: 'European open MOOCs' },
@@ -234,10 +234,10 @@ export const ecoReFi: Platform[] = [
 /** eSports y competición. */
 export const gameFlow: Platform[] = [
   { name: 'ArenaGG', url: 'https://arenagg.com/', domain: 'arenagg.com', logo: '/lovable-uploads/Clubs/ArenaGG.png', description: 'Tournament hosting and team management', dark: true },
-  { name: 'Battlefy', url: 'https://battlefy.com/', domain: 'battlefy.com', logo: '/lovable-uploads/Clubs/Battlefy.svg', description: 'eSports tournament organization' },
-  { name: 'BlitzGG', url: 'https://blitz.gg/', domain: 'blitz.gg', logo: '/lovable-uploads/Clubs/BlitzGG.svg', description: 'Performance analytics and coaching' },
+  { name: 'Battlefy', url: 'https://battlefy.com/', domain: 'battlefy.com', logo: '/lovable-uploads/Clubs/Battlefy.svg', description: 'eSports tournament organization', dark: true },
+  { name: 'BlitzGG', url: 'https://blitz.gg/', domain: 'blitz.gg', logo: '/lovable-uploads/Clubs/BlitzGG.svg', description: 'Performance analytics and coaching', dark: true },
   { name: 'ESL Gaming', url: 'https://www.eslgaming.com/', domain: 'eslgaming.com', logo: '/lovable-uploads/Clubs/ESL.svg', description: "World's largest eSports company" },
-  { name: 'LVP Global', url: 'https://lvp.global/', domain: 'lvp.global', logo: '/lovable-uploads/Clubs/LVP.PNG', description: 'Professional league management' },
+  { name: 'LVP Global', url: 'https://lvp.global/', domain: 'lvp.global', logo: '/lovable-uploads/Clubs/LVP-logo.png', description: 'Professional league management' },
   { name: 'ZEBEDEE', url: 'https://zbd.link/hcHi/invite?af_sub1=S2S7IY', domain: 'zbd.link', logo: '/lovable-uploads/Clubs/ZBD.svg', description: 'Bitcoin gaming and rewards' },
 ];
 
@@ -307,7 +307,7 @@ export const spaceFlow: Platform[] = [
   { name: 'JAXA', url: 'https://www.jaxa.jp/', domain: 'jaxa.jp', description: 'Japanese space agency' },
   { name: 'KAGRA', url: 'https://gwcenter.icrr.u-tokyo.ac.jp/en/', domain: 'gwcenter.icrr.u-tokyo.ac.jp', logo: '/lovable-uploads/Academy/KAGRA.svg', description: 'Japanese gravitational wave detector' },
   { name: 'LIGO', url: 'https://www.ligo.org/', domain: 'ligo.org', logo: '/lovable-uploads/Academy/LIGO.png', description: 'Gravitational wave research' },
-  { name: 'LSC Canfranc', url: 'https://lsc-canfranc.es/', domain: 'lsc-canfranc.es', description: 'Canfranc Underground Laboratory' },
+  { name: 'LSC Canfranc', url: 'https://lsc-canfranc.es/', domain: 'lsc-canfranc.es', logo: '/lovable-uploads/Academy/LSC.png', description: 'Canfranc Underground Laboratory' },
   { name: 'Map of the Universe', url: 'https://mapoftheuniverse.net/', domain: 'mapoftheuniverse.net', logo: '/lovable-uploads/Academy/Universe.jpg', description: 'Interactive cosmic map' },
   { name: 'NASA', url: 'https://www.nasa.gov/', domain: 'nasa.gov', description: 'US space agency' },
   { name: 'NASA Eyes', url: 'https://eyes.nasa.gov/apps/solar-system/#/home', domain: 'eyes.nasa.gov', description: 'Solar system explorer' },
