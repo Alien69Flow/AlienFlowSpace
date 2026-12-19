@@ -10,6 +10,8 @@ import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
 interface MobileNavProps {
   isMenuOpen: boolean;
   setIsMenuOpen: (isOpen: boolean) => void;
+  /** Botón que abre el panel; recibe el foco al cerrarlo. */
+  triggerRef?: { current: HTMLButtonElement | null };
 }
 
 /**
@@ -20,9 +22,10 @@ interface MobileNavProps {
  * - las tres áreas principales están siempre a la vista, con icono y resumen;
  * - la cabecera y el pie del panel se quedan fijos y solo se desplaza el
  *   cuerpo, así "Apps & wallet" nunca se pierde;
- * - Escape cierra el panel y el foco entra en él al abrir.
+ * - Escape y el botón de cierre cierran el panel; el foco entra en él al
+ *   abrir y vuelve al botón de menú al cerrar.
  */
-const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
+const MobileNav = ({ setIsMenuOpen, triggerRef }: MobileNavProps) => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const { lang, setLang, t } = useLanguage();
@@ -31,6 +34,7 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setIsMenuOpen(false);
         return;
       }
@@ -42,13 +46,22 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
           'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
         )
       ).filter((el) => el.getClientRects().length > 0);
-      if (focusable.length === 0) return;
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+      const active = document.activeElement;
+      const inside = active instanceof Node && panel.contains(active);
+      if (!inside) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (!event.shiftKey && active === last) {
         event.preventDefault();
         first.focus();
       }
@@ -57,9 +70,11 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
     closeRef.current?.focus();
     return () => {
       document.removeEventListener('keydown', onKey);
-      if (previous && document.contains(previous)) previous.focus();
+      const trigger = triggerRef?.current;
+      const target = trigger && trigger.getClientRects().length > 0 ? trigger : previous;
+      if (target && document.contains(target) && target.getClientRects().length > 0) target.focus();
     };
-  }, [setIsMenuOpen]);
+  }, [setIsMenuOpen, triggerRef]);
 
   const close = () => setIsMenuOpen(false);
 
@@ -88,6 +103,7 @@ const MobileNav = ({ setIsMenuOpen }: MobileNavProps) => {
         role="dialog"
         aria-modal="true"
         aria-label={t('menu.menu')}
+        tabIndex={-1}
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -12 }}

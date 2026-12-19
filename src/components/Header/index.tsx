@@ -26,6 +26,7 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const location = useLocation();
   const headerRef = React.useRef<HTMLElement>(null);
+  const burgerRef = React.useRef<HTMLButtonElement>(null);
   const showPriceTicker = showsPriceTicker(cleanPath(location.pathname));
 
   // A sheet left open would hide the page after navigating.
@@ -94,14 +95,17 @@ const Header = () => {
             <ConnectButton />
           </div>
           <button
+            ref={burgerRef}
             type="button"
             onClick={() => setIsMenuOpen((open) => !open)}
             className="af-icon-btn af-burger"
             aria-label={isMenuOpen ? t('menu.closeMenu') : t('menu.openMenu')}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
+            aria-haspopup="dialog"
+            data-state={isMenuOpen ? 'open' : 'closed'}
           >
-            {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            {isMenuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -134,7 +138,13 @@ const Header = () => {
       </AnimatePresence>
 
       <AnimatePresence>
-        {isMenuOpen && <MobileNav isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />}
+        {isMenuOpen && (
+          <MobileNav
+            isMenuOpen={isMenuOpen}
+            setIsMenuOpen={setIsMenuOpen}
+            triggerRef={burgerRef}
+          />
+        )}
       </AnimatePresence>
     </header>
   );
