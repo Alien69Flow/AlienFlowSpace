@@ -52,7 +52,7 @@ const NFTGallery: React.FC = () => {
         </motion.div>
 
         {/* Collections Grid */}
-        <div className="grid md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {NFT_COLLECTIONS.map((collection, idx) => (
             <motion.div
               key={collection.id}
@@ -60,10 +60,11 @@ const NFTGallery: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
+              className="min-w-0"
             >
               <Card className="bg-alien-space-dark/80 backdrop-blur-md border-alien-gold/30 hover:border-alien-green/50 transition-all duration-300 group overflow-hidden">
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4">
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                     <div className="w-20 h-20 rounded-xl overflow-hidden border-2 border-alien-gold/30 flex-shrink-0">
                       <img 
                         src={collection.image} 
@@ -83,10 +84,10 @@ const NFTGallery: React.FC = () => {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="border-alien-gold/50 text-alien-gold hover:bg-alien-gold/20"
+                          className="border-alien-gold/50 text-alien-gold hover:bg-alien-gold/20 max-w-full whitespace-normal text-center leading-tight"
                           onClick={() => window.open(collection.url, '_blank')}
                         >
-                          <ExternalLink className="w-4 h-4 mr-2" />
+                          <ExternalLink className="w-4 h-4 mr-2 flex-shrink-0" />
                           View on OpenSea
                         </Button>
                       </div>
@@ -142,10 +143,10 @@ const NFTGallery: React.FC = () => {
         <div className="text-center">
           <Button
             size="lg"
-            className="bg-gradient-to-r from-alien-gold to-alien-gold-dark hover:from-alien-gold-light hover:to-alien-gold text-alien-space-dark font-nasalization"
+            className="bg-gradient-to-r from-alien-gold to-alien-gold-dark hover:from-alien-gold-light hover:to-alien-gold text-alien-space-dark font-nasalization max-w-full whitespace-normal leading-tight"
             onClick={() => window.open('https://opensea.io/es/Alien69Flow', '_blank')}
           >
-            <ImageIcon className="w-5 h-5 mr-2" />
+            <ImageIcon className="w-5 h-5 mr-2 flex-shrink-0" />
             Explore All Collections
           </Button>
         </div>
