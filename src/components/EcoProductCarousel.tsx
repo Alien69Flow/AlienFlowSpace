@@ -95,7 +95,7 @@ const EcoProductCarousel = () => {
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-gray-400 leading-relaxed line-clamp-2">{product.description}</p>
+                <p className="text-xs text-gray-400 leading-relaxed line-clamp-none sm:line-clamp-2">{product.description}</p>
                 {product.detail && <p className="text-[11px] text-af-text-muted mt-1">{product.detail}</p>}
 
                 <div className="flex items-center gap-3 mt-2 flex-wrap">
