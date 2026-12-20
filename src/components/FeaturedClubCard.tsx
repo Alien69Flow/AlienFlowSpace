@@ -95,13 +95,13 @@ const FeaturedClubCard = ({
     return (
       <div id={id} onMouseMove={spotlightMove}
               className="af-club-anchor af-spotlight border border-af-border bg-af-surface/20 hover:bg-af-surface/40 transition-colors p-6">
-        <div className="flex justify-between items-start mb-4">
+        <div className="flex flex-wrap justify-between items-start gap-3 mb-4">
           <div className="p-3 border border-af-border">{club.icon}</div>
           <AlienTag color="muted">{categoryLabel}</AlienTag>
         </div>
         <h3 className="text-xl font-bold text-alien-gold mb-3 font-nasalization">{club.name}</h3>
         <p className="text-gray-300 mb-4 text-sm leading-relaxed">{club.description}</p>
-        <div className="flex justify-between items-center gap-3">
+        <div className="flex flex-wrap justify-between items-center gap-3">
           {typeof club.members === 'number' && (
             <div className="flex items-center gap-2">
               <Users className="h-4 w-4 text-alien-green" />
@@ -123,7 +123,7 @@ const FeaturedClubCard = ({
         <div className="flex-1 flex flex-col sm:flex-row gap-4">
           <div className="p-3 border border-af-border flex-shrink-0">{club.icon}</div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3 mb-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
               <h3 className="text-xl lg:text-2xl font-bold font-nasalization text-alien-green">{club.name}</h3>
               <AlienTag color="muted">{categoryLabel}</AlienTag>
             </div>
@@ -159,7 +159,7 @@ const FeaturedClubCard = ({
             onClick={onToggle}
             aria-expanded={open}
             aria-controls={`${id}-platforms`}
-            className="af-pill af-pill-outline !text-xs whitespace-nowrap"
+            className="af-pill af-pill-outline !text-xs whitespace-normal max-w-full text-center leading-tight"
           >
             {open ? t('fc.hidePlatforms') : t('fc.showPlatforms')}
           </button>
@@ -223,8 +223,8 @@ const FeaturedClubCard = ({
                       className="w-11 h-11 mb-3"
                       dark={platform.dark}
                     />
-                    <h4 className="text-alien-gold font-semibold text-sm mb-1 line-clamp-1">{platform.name}</h4>
-                    <p className="text-gray-400 text-xs line-clamp-2 leading-relaxed min-h-[2.5rem]">
+                    <h4 className="text-alien-gold font-semibold text-sm mb-1 break-words line-clamp-none sm:line-clamp-1">{platform.name}</h4>
+                    <p className="text-gray-400 text-xs line-clamp-none sm:line-clamp-2 leading-relaxed min-h-0 sm:min-h-[2.5rem]">
                       {platform.description || t('fc.fallbackDesc')}
                     </p>
                   </a>
