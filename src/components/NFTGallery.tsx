@@ -71,14 +71,14 @@ const NFTGallery: React.FC = () => {
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                       />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <h3 className="text-xl font-nasalization text-alien-gold mb-2">
                         {collection.name}
                       </h3>
                       <p className="text-sm text-muted-foreground font-exo mb-3">
                         {collection.description}
                       </p>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs text-alien-green font-exo">{collection.items}</span>
                         <Button
                           variant="outline"
