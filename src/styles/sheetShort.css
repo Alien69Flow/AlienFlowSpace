@@ -212,6 +212,30 @@
     font-size: 10px;
     letter-spacing: 0.02em;
   }
+  /* «Rechercher» (fr) no cabe en la columna de navegación de 101 px con
+     el tamaño base: se ajusta el texto de la búsqueda sin tocar el alto. */
+  .af-sheet__search {
+    gap: 0.3rem;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* En alturas con sitio (540 px o más) el resumen de cada espacio se muestra
+   completo, sin el recorte de una línea de la hoja compacta. Entre 485 y
+   539 px se permiten dos líneas para no desplazar el cuerpo. */
+@media (max-width: 1023.98px) and (min-height: 540px) and (max-height: 1020px) {
+  .af-sheet-space__desc {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+  }
+}
+@media (max-width: 1023.98px) and (min-height: 485px) and (max-height: 539.98px) {
+  .af-sheet-space__desc {
+    -webkit-line-clamp: 2;
+  }
 }
 
 @media (max-width: 1023.98px) and (max-height: 760px) and (max-width: 339px) {
