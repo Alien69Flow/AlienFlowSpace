@@ -237,6 +237,40 @@
   }
 }
 
+/* Objetivos táctiles de 44 px en el panel compacto (alturas de 485 a 760 px,
+   donde el cuerpo tiene sitio de sobra): enlaces, búsqueda, interruptor de
+   sonido, banderas, filas de espacio, botón de cierre y botones del pie.
+   Por debajo de 485 px se mantienen las medidas reducidas para que el cuerpo
+   siga sin desplazarse. */
+@media (max-width: 1023.98px) and (min-height: 485px) and (max-height: 760px) {
+  .af-sheet__head .af-icon-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .af-sheet-space {
+    min-height: 2.75rem;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+  .af-sheet-link,
+  .af-sheet-toggle-row {
+    min-height: 2.75rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+  .af-sheet__lang button {
+    min-height: 2.75rem;
+  }
+  .af-sheet__foot .af-foot-app button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .af-sheet__foot .af-foot-app img {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+}
+
 /* En vertical muy corto (hasta 420 px de alto) no hay ancho para el nombre
    completo: se muestra el código de idioma, que sigue siendo visible. */
 @media (max-width: 1023.98px) and (max-width: 559px) and (max-height: 420px) {
