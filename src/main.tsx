@@ -6,6 +6,7 @@ import App from './App';
 import './index.css';
 import './styles/headerTicker.css';
 import './styles/sheetShort.css';
+import './styles/cardsMobile.css';
 import DaoLoader from './components/DaoLoader';
 
 const container = document.getElementById('root');

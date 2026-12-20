@@ -1,0 +1,33 @@
+/* Tarjetas de mercado (CoNetWorKing) a ancho de móvil (360 px):
+   - Los nombres de los activos en «Top Gainers/Losers» se truncan en una
+     línea; en pantallas estrechas la fila pasa a dos líneas y el nombre se
+     muestra completo.
+   - Los precios de metales y divisas no caben en una celda de dos columnas
+     a 20 px; bajan a 16 px hasta 640 px de ancho. */
+@media (max-width: 639.98px) {
+  [aria-labelledby='market-dashboard-title'] .space-y-2 > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+  [aria-labelledby='market-dashboard-title'] .space-y-2 > div > div:first-child {
+    min-width: 0;
+  }
+  [aria-labelledby='market-dashboard-title'] .space-y-2 > div > div:first-child > span.truncate {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+  [aria-labelledby='market-dashboard-title'] .space-y-2 > div > div:first-child > span:last-child {
+    flex-shrink: 0;
+  }
+  [aria-labelledby='market-dashboard-title'] .space-y-2 > div > div:last-child {
+    align-self: flex-end;
+  }
+  [aria-labelledby='market-dashboard-title'] p.mt-1.font-nasalization.text-xl {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
