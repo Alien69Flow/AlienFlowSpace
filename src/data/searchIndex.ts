@@ -26,16 +26,16 @@ export interface SearchEntry {
   keywords: string;
   path: string;
   kind: SearchKind;
-  /** Clave de traducciÃ³n opcional para el tÃ­tulo (se resuelve con t())). */
+  /** Clave de traducciÃ³n opcional para el tÃ­tulo (se resuelve con t()). */
   titleKey?: string;
-  /** Clave de traducciÃ³n opcional para el subtÃ­Ã­ulo (se resuelve con t()). */
+  /** Clave de traducciÃ³n opcional para el subtÃ­tulo (se resuelve con t()). */
   subtitleKey?: string;
 }
 
 const PAGES: SearchEntry[] = [
   { id: 'page-home', title: 'Home', subtitle: 'AlienFlowSpace DAO', keywords: 'home inicio dao web3 defi ecosystem', path: '/', kind: 'page', titleKey: 'nav.home', subtitleKey: 'search.sub.home' },
   { id: 'page-about', title: 'About Us', subtitle: 'DAO mission, Web 3/4/5 and governance', keywords: 'about nosotros dao mission governance', path: '/about', kind: 'page', titleKey: 'nav.about', subtitleKey: 'search.sub.about' },
-  { id: 'page-academy', title: 'Academy', subtitle: 'Learning modules and platform catalogue', keywords: 'academy academia learn courses. platforms education', path: '/academy', kind: 'page', titleKey: 'nav.academy', subtitleKey: 'search.sub.academy' },
+  { id: 'page-academy', title: 'Academy', subtitle: 'Learning modules and platform catalogue', keywords: 'academy academia learn courses platforms education', path: '/academy', kind: 'page', titleKey: 'nav.academy', subtitleKey: 'search.sub.academy' },
   { id: 'page-clubs', title: 'Clubs', subtitle: 'Specialized community hubs', keywords: 'clubs comunidades rwa privacy aiflow cashflow', path: '/clubs', kind: 'page', titleKey: 'nav.clubs', subtitleKey: 'search.sub.clubs' },
   { id: 'page-conetworking', title: 'CoNetWorKing', subtitle: 'DeFi services, DEX and partner network', keywords: 'conetworking networking defi dex partners dao', path: '/conetworking', kind: 'page', titleKey: 'nav.conetworking', subtitleKey: 'search.sub.conetworking' },
   { id: 'page-alientrip', title: 'AlienTrip', subtitle: 'Ecosystem experiences and tools', keywords: 'alientrip trip travel experiences', path: '/alien-trip', kind: 'page', titleKey: 'nav.alienTrip', subtitleKey: 'search.sub.alientrip' },
@@ -45,63 +45,113 @@ const PAGES: SearchEntry[] = [
 ];
 
 const CLUBS: Array<{ name: string; category: string; keywords: string }> = [
-  { name: 'È« Academy', category: 'Academy', keywords: 'education learning courses' },
-  { name: 'È« AIFlow', category: 'AI', keywords: 'ai artificial intelligence tools assistants' },
-  { name: 'â« AdsFlow', category: 'Ads', keywords: 'advertising ads marketing' },
-  { name: 'È« ArtFlow', category: 'Music & Art NFTs', keywords: 'art music nft audio' },
-  { name: 'â« CashFlow', category: 'CashFlow', keywords: 'cash wallets defi earning staking' },
-  { name: 'â« EcoFlow', category: 'DOA', keywords: 'eco sustainability reft merchandise shop' },
-  { name: 'È« GameFlow', category: 'GameFi', keywords: 'games gaming esports gamefi' },
-  { name: 'â«yçE–Œ	ËØ]YÛÜNˆ	ÕÙ[™\ÜÉËÙ^]ÛÜ™Îˆ	ØØ[›˜Xš\ÈÙ[™\ÜÈYYXØ[	ÈKˆÈ˜[YNˆ	ò*È›İÈ
+  { name: 'Î” Academy', category: 'Academy', keywords: 'education learning courses' },
+  { name: 'Î” AIFlow', category: 'AI', keywords: 'ai artificial intelligence tools assistants' },
+  { name: 'Î” AdsFlow', category: 'Ads', keywords: 'advertising ads marketing' },
+  { name: 'Î” ArtFlow', category: 'Music & Art NFTs', keywords: 'art music nft audio' },
+  { name: 'Î” CashFlow', category: 'CashFlow', keywords: 'cash wallets defi earning staking' },
+  { name: 'Î” EcoFlow', category: 'DAO', keywords: 'eco sustainability reft merchandise shop' },
+  { name: 'Î” GameFlow', category: 'GameFi', keywords: 'games gaming esports gamefi' },
+  { name: 'Î” WeedFlow', category: 'Wellness', keywords: 'cannabis wellness medical' },
+  { name: 'Î” XFlow (+NSFW)', category: 'Adult', keywords: 'adult nsfw creators' },
+  { name: 'Î” BioFlow', category: 'BioTech', keywords: 'biotech biology genomics' },
+  { name: 'Î” CodeFlow', category: 'Development', keywords: 'code development developers open source' },
+  { name: 'Î” DataFlow', category: 'Data Science', keywords: 'data analytics research science' },
+  { name: 'Î” DeSciFlow', category: 'Science', keywords: 'desci science research open access' },
+  { name: 'Î” EnergyFlow', category: 'Energy', keywords: 'energy renewable grid' },
+  { name: 'Î” SocialFlow', category: 'Social', keywords: 'social networks community' },
+  { name: 'Î” HealthFlow', category: 'Healthcare', keywords: 'health healthcare medical' },
+  { name: 'Î” MetaFlow', category: 'Metaverse', keywords: 'metaverse vr ar virtual worlds' },
+  { name: 'Î” SpaceFlow', category: 'Space', keywords: 'space cosmic astronomy science' },
+  { name: 'Î” QuantumFlow', category: 'Quantum', keywords: 'quantum computing cryptography' },
+  { name: 'Î” ReFlow', category: 'Sustainability', keywords: 'reft regeneration climate conservation' },
+  { name: 'Î” RWAFlow', category: 'RWA', keywords: 'rwa real world assets tokenized treasuries real estate' },
+  { name: 'Î” PrivacyFlow', category: 'Privacy', keywords: 'privacy private security encryption vpn anonymous' },
+];
 
-Ó”Ñ•ÊIËØ]YÛÜNˆ	ĞY[	ËÙ^]ÛÜ™Îˆ	ØY[œÙÈÜ™X]ÜœÉÈKˆÈ˜[YNˆ	ò*Èš[Ñ›İÉËØ]YÛÜNˆ	Ğš[ÕXÚ	ËÙ^]ÛÜ™Îˆ	Øš[İXÚš[ÛÙŞHÙ[›ÛZXÜÉÈKˆÈ˜[YNˆ	øªÂ6öFTfÆ÷rrÂ6FVv÷'“¢tFWfVÆ÷ÖVçBrÂ¶W—v÷&G3¢v6öFRFWfVÆ÷ÖVçBFWfVÆ÷W'2÷Vâ6÷W&6RrÒÀ¢²æÖS¢~*²FFfÆ÷rrÂ6FVv÷'“¢tFF66–Væ6RrÂ¶W—v÷&G3¢vFFæÇ—F–72&W6V&6‚66–Væ6RrÒÀ¢²æÖS¢~*°•M¥±½Üœ°…Ñ•½Éäè€M¥•¹”œ°­•åİ½É‘Ìè€‘•Í¤Í¥•¹”É•Í•…É ½Á•¸…•ÍÌœô°(€ì¹…µ”è€Ÿ"¬¹•Éå±½Üœ°…Ñ•½Éäè€¹•Éäœ°­•åİ½É‘Ìè€•¹•ÉäÉ•¹•İ…‰±”É¥œô°(€ì¹…µ”è€Ÿ"¬M½¥…±±½Üœ°…Ñ•½Éäè€M¥…°œ°­•åİ½É‘Ìè€Í½¥…°¹•Ñİ½É­Ì½µµÕ¹¥Ñäœô°(€ì¹…µ”è€Ÿ"¬!•…±Ñ¡±½Üœ°…Ñ•½Éäè€!•…±Ñ¡…É”œ°­•åİ½É‘Ìè€¡•…±Ñ ¡•…±Ñ¡…É”µ•‘¥…°œô°(€ì¹…µ”è€ŸŠ¬5•Ñ…±½Üœ°…Ñ•½Éäè€5•Ñ…Ù•ÉÍ”œ°­•åİ½É‘Ìè€µ•Ñ…Ù•ÉÍ”ÙÈ…ÈÙ¥ÉÑÕ…°İ½É±‘Ìœô°(€ì¹…µ”è€Ÿ"¬MÁ…•±½Üœ°…Ñ•½Éäè€MÁ…”œ°­•åİ½É‘Ìè€ÍÁ…”½Íµ¥Œ…ÍÑÉ½¹½µäÍ¥•¹”œô°(€ì¹…µ”è€ŸŠ¬ QU…¹ÑÕµ±½Üœ°…Ñ•½Éäè€EÕ…¹ÑÕ´œ°­•åİ½É‘Ìè€ÅÕ…¹ÑÕ´½µÁÕÑ¥¹œÉåÁÑ½É…Á¡äœô°(€ì¹…µ”è€Ÿ"¬I•±½Üœ°…Ñ•½Éäè€MÕÍÑ…¥¹…‰¥±¥Ñäœ°­•åİ½É‘Ìè€É•™ĞÉ••¹•É…Ñ¥½¸±¥µ…Ñ”½¹Í•ÉÙ…Ñ¥½¸œô°(€ì¹…µ”è€Ÿ"¬I]±½Üœ°…Ñ•½Éäè€I]œ°­•åİ½É‘Ìè€Éİ„É•…°İ½É±…ÍÍ•ÑÌÑ½­•¹¥é•ÑÉ•…ÍÕÉ¥•ÌÉ•…°•ÍÑ…Ñ”œô°(€ì¹…µ”è€Ÿ"¬AÉ¥Ù…å±½Üœ°…Ñ•½Éäè€AÉ¥Ù…äœ°­•åİ½É‘Ìè€ÁÉ¥Ù…äÁÉ¥Ù…Ñ”Í•ÕÉ¥Ñä•¹ÉåÁÑ¥½¸ÙÁ¸…¹½¹åµ½ÕÌœô°)tì()½¹ÍĞaQI}I=UALèÉÉ…äñì±ÕˆèÍÑÉ¥¹œìÁ…ÉÑ¹•ÉÌèA±…Ñ™½Éµmtôø€ôl(€ì±Õˆè€ŸŠ¬ÉÑ±½Üœ°Á…ÉÑ¹•ÉÌè…ÉÑ±½Üô°(€ì±Õˆè€ŸŠ¬	¥½±½Üœ°Á…ÉÑ¹•ÉÌè‰¥½±½Üô°(€ì±Õˆè€ŸŠ¬…Í¡±½Üœ°Á…ÉÑ¹•ÉÌèl¸¸¹½±‘]…±±•ÑÌ°€¸¸¹¡½Ñ]…±±•ÑÍtô°(€ì±Õˆè€Ÿ"¬½‘•±½Üœ°Á…ÉÑ¹•ÉÌè½‘•±½Üô°(€ì±Õˆè€ŸŠ¬•M¥±½Üœ°Á…ÉÑ¹•ÉÌè‘•M¥±½Üô°(€ì±Õˆè€Ÿ"¬¹•Éå±½Üœ°Á…ÉÑ¹•ÉÌè•¹•Éå±½Üô°(€ì±Õˆè€Ÿ"¬5•Ñ…±½Üœ°Á…ÉÑ¹•ÉÌèµ•Ñ…±½Üô°(€ì±Õˆè€ŸŠ¬EÕ…¹ÑÕµ±½Üœ°Á…ÉÑ¹•ÉÌèÅÕ…¹ÑÕµ½µÁÕÑ¥¹œô°(€ì±Õˆè€Ÿ"¬I•±½Üœ°Á…ÉÑ¹•ÉÌèÉ•±½Üô°(€ì±Õˆè€ŸŠ¬ SocialFlow', partners: socialFlow },
-  { club: 'â« WeedFlow', partners: weedFlow },
-  { club: 'â«›İÈ
+const EXTRA_GROUPS: Array<{ club: string; partners: Platform[] }> = [
+  { club: 'Î” ArtFlow', partners: artFlow },
+  { club: 'Î” BioFlow', partners: bioFlow },
+  { club: 'Î” CashFlow', partners: [...coldWallets, ...hotWallets] },
+  { club: 'Î” CodeFlow', partners: codeFlow },
+  { club: 'Î” DeSciFlow', partners: deSciFlow },
+  { club: 'Î” EnergyFlow', partners: energyFlow },
+  { club: 'Î” MetaFlow', partners: metaFlow },
+  { club: 'Î” QuantumFlow', partners: quantumComputing },
+  { club: 'Î” ReFlow', partners: reFlow },
+  { club: 'Î” SocialFlow', partners: socialFlow },
+  { club: 'Î” WeedFlow', partners: weedFlow },
+  { club: 'Î” XFlow (+NSFW)', partners: xFlow },
+];
 
-Ó”Ñ•ÊIË\™\œÎˆ›İÈK—NÂ‚˜ÛÛœİ[šY\ÎˆÙX\˜Ú[V×HHË‹‹”QÑT×NÂ˜ÛÛœİÙY[”\™\’Ù^\ÈH™]ÈÙ]İš[™ÏŠ
-NÂ˜ÛÛœİÙ^SÙˆH
-\™\ˆXÚÏ]›Ü›K	Û˜[YIÈ	İ\›	ÏŠHOˆ	Ü\™\‹›˜[Y__	Ü\™\‹\›ÏÈ	ÉßXÂ‚™›Üˆ
-ÛÛœİÛXˆÙˆÓP”ÊHÂˆ[šY\Ëœ\Ú
-ÂˆYˆÛX‹IØÛX[˜ÚÜ’Y
-ÛX‹›˜[YJ_Xˆ]NˆÛX‹›˜[YKˆİX]Nˆ	ØÛX‹˜Ø]YÛÜ_HÛX˜ˆÙ^]ÛÜ™Îˆ	ØÛX‹›˜[Y_H	ØÛX‹˜Ø]YÛÜ_H	ØÛX‹šÙ^]ÛÜ™ßHÛXœØˆ]ˆØÛXœÈÉØÛX[˜ÚÜœÒY
-ÛX‹›˜[YJ_XˆÚ[™ˆ	ØÛX‰ËˆJNÂŸB‚™›Üˆ
-ÛÛœİ[HÙˆXØY[^T\™\œÒ[™^
-HÂˆÛÛœİÈ\™\‹Ø]YÛÜKÛYÈHH[NÂˆÙY[”\™\’Ù^\Ë˜Y
-Ù^SÙŠ\™\ŠJNÂˆ[šY\Ëœ\Ú
-ÂˆYˆ\™\‹IÜÛYßXˆ]Nˆ\™\‹›˜[YKˆİX]Nˆ	ØØ]YÛÜK›X™[IÜ\™\‹™\ØÜš\[ÛˆÈ0ªÈ	Ü\™\‹™\ØÜš\[ÛŸXˆ	ÉßXˆÙ^]ÛÜ™Îˆ	Ü\™\‹›˜[Y_H	Ü\™\‹™\ØÜš\[ÛˆÏÈ	ÉßH	Ü\™\‹™ÛXZ[ˆÏÈ	ÉßH	ØØ]YÛÜK›X™[HXØY[^Xˆ]ˆØXØY[^KÉÜÛYßXˆÚ[™ˆ	Ü\™\‰ËˆJNÂŸB‚™›Üˆ
-ÛÛœİÜ›İ\ÙˆVWÑÔ“ÕTÊHÂˆÛÛœİ[˜ÚÜˆHÛX[˜ÚÜœÒY
-Ü›İ\˜ÛXŠNÂˆ›Üˆ
-ÛÛœİ\™\ˆÙˆÜ›İ\œ\™\œÊHÂˆÛÛœİÙ^HHÙ^SÙŠ\™\ŠNÂˆYˆ
-ÙY[”\™\’Ù^\Ëš\ÊÙ^JJHÛÛ[YNÂˆÙY[”\™\’Ù^\Ë˜Y
-Ù^JNÂˆ[šY\Ëœ\Ú
-ÂˆYˆ\™\‹XÛX‹IØ[˜ÚÜŸKIÜ\™\‹›˜[Y_Xˆ]Nˆ\™\‹›˜[YKˆİX]Nˆ	ÙÜ›İ\˜ÛX‹œ™\XÙJ×³¥Ê‹Ë	ÉÊ_IÜ\™\‹™\ØÜš\[ÛˆÈ0­È	Ü\™\‹™\ØÜš\[ÛŸXˆ	ÉßXˆÙ^]ÛÜ™Îˆ	Ü\™\‹›˜[Y_H	Ü\™\‹™\ØÜš\[ÛˆÏÈ	ÉßH	Ü\™\‹™ÛXZ[ˆÏÈ	ÉßH	ÙÜ›İ\˜ÛXŸHÛXœØˆ]ˆØÛXœÈÉØ[˜ÚÜŸXˆÚ[™ˆ	Ü\™\‰ËˆJNÂˆBŸB‚™^ÜÛÛœİÑPTÒÑS•’QTÎˆÙX\˜Ú[V×HH[šY\ÎÂ‚™^ÜÛÛœİÙX\˜Ú[šY\ÈH
-˜]Îˆİš[™Ë[Z]HÌ
-NˆÙX\˜Ú[V×HOˆÂˆÛÛœİ]Y\HH˜]Ëš[J
-KÓİÙ\Ø\ÙJ
-NÂˆYˆ
-\]Y\JHÂˆ™]\›ˆÑPTÒÑS•’QTË™š[\Š
-[JHOˆ[KšÚ[™OOH	Ü\™\‰ÊKœÛXÙJLŠNÂˆBˆÛÛœİÚÙ[œÈH]Y\KœÜ]
-×ÊËÊK™š[\Š›ÛÛX[ŠNÂˆ™]\›ˆÑPTÒÑS•’QTÂˆ›X\
+const entries: SearchEntry[] = [...PAGES];
+const seenPartnerKeys = new Set<string>();
+const keyOf = (partner: Pick<Platform, 'name' | 'url'>) => `${partner.name}|${partner.url ?? ''}`;
 
-[JHOˆÂˆÛÛœİ]HH[K]KÓİÙ\Ø\ÙJ
-NÂˆÛÛœİ^\İXÚÈH	İ]_H	Ù[KœİX]_H	Ù[KšÙ^]ÛÜ™ßXÓİÙ\Ø\ÙJ
-NÂˆYˆ
-]ÚÙ[œË™]™\J
-ÚÙ[ŠHOˆ^\İXÚËš[˜ÛY\ÊÚÙ[ŠJJH™]\›ˆ[Âˆ]ØÛÜ™HHÂˆYˆ
-]HOOH]Y\JHØÛÜ™H
-ÏHLÂˆ[ÙHYˆ
-]Kœİ\ÕÚ]
-]Y\JJHØÛÜ™H
-ÏHŒÂˆ[ÙHYˆ
-]Kš[˜ÛY\Ê]Y\JJHØÛÜ™H
-ÏHÂˆYˆ
-[KšÚ[™OOH	ÜYÙIÊHØÛÜ™H
-ÏHÂˆYˆ
-[KšÚ[™OOH	ØÛX‰ÊHØÛÜ™H
-ÏHNÂˆ™]\›ˆÈ[KØÛÜ™HNÂˆJBˆ™š[\Š
-][JNˆ][H\ÈÈ[NˆÙX\˜Ú[NÈØÛÜ™Nˆ[X™\ˆHOˆ›ÛÛX[Š][JJBˆœÛÜ
+for (const club of CLUBS) {
+  entries.push({
+    id: `club-${clubAnchorId(club.name)}`,
+    title: club.name,
+    subtitle: `${club.category} club`,
+    keywords: `${club.name} ${club.category} ${club.keywords} clubs`,
+    path: `/clubs#${clubAnchorId(club.name)}`,
+    kind: 'club',
+  });
+}
 
-KŠHOˆ‹œØÛÜ™HHKœØÛÜ™HK™[K]K›ØØ[PÛÛ\\™J‹™[K]JJBˆœÛXÙJ[Z]
-Bˆ›X\
+for (const entry of academyPartnersIndex) {
+  const { partner, category, slug } = entry;
+  seenPartnerKeys.add(keyOf(partner));
+  entries.push({
+    id: `partner-${slug}`,
+    title: partner.name,
+    subtitle: `${category.label}${partner.description ? ` Â· ${partner.description}` : ''}`,
+    keywords: `${partner.name} ${partner.description ?? ''} ${partner.domain ?? ''} ${category.label} academy`,
+    path: `/academy/${slug}`,
+    kind: 'partner',
+  });
+}
 
-][JHOˆ][K™[JNÂŸNÂ
+for (const group of EXTRA_GROUPS) {
+  const anchor = clubAnchorId(group.club);
+  for (const partner of group.partners) {
+    const key = keyOf(partner);
+    if (seenPartnerKeys.has(key)) continue;
+    seenPartnerKeys.add(key);
+    entries.push({
+      id: `partner-club-${anchor}-${partner.name}`,
+      title: partner.name,
+      subtitle: `${group.club.replace(/^Î”\s*/, '')}${partner.description ? ` Â· ${partner.description}` : ''}`,
+      keywords: `${partner.name} ${partner.description ?? ''} ${partner.domain ?? ''} ${group.club} clubs`,
+      path: `/clubs#${anchor}`,
+      kind: 'partner',
+    });
+  }
+}
+
+export const SEARCH_ENTRIES: SearchEntry[] = entries;
+
+export const searchEntries = (raw: string, limit = 30): SearchEntry[] => {
+  const query = raw.trim().toLowerCase();
+  if (!query) {
+    return SEARCH_ENTRIES.filter((entry) => entry.kind !== 'partner').slice(0, 12);
+  }
+  const tokens = query.split(/\s+/).filter(Boolean);
+  return SEARCH_ENTRIES
+    .map((entry) => {
+      const title = entry.title.toLowerCase();
+      const haystack = `${title} ${entry.subtitle} ${entry.keywords}`.toLowerCase();
+      if (!tokens.every((token) => haystack.includes(token))) return null;
+      let score = 0;
+      if (title === query) score += 100;
+      else if (title.startsWith(query)) score += 60;
+      else if (title.includes(query)) score += 40;
+      if (entry.kind === 'page') score += 8;
+      if (entry.kind === 'club') score += 5;
+      return { entry, score };
+    })
+    .filter((item): item is { entry: SearchEntry; score: number } => Boolean(item))
+    .sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title))
+    .slice(0, limit)
+    .map((item) => item.entry);
+};
