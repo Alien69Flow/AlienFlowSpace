@@ -186,7 +186,7 @@ cl.health.s1.t|Plataformas de saúde e bem-estar
 cl.health.s1.d|Acompanhamento físico, apps de mindfulness e serviços de saúde com privacidade
 cl.meta.d|Explorar mundos virtuais, plataformas de metaverso e experiências imersivas VR/AR em espaços digitais descentralizados.
 cl.meta.s1.t|Mundos do metaverso
-cl.meta.s1.d|Mundos virtuais, avatares multiplataforma e espaços 3D imersivos
+cl.meta.s1.d|Mondos virtuais, avatares multiplataforma e espaços 3D imersivos
 cl.space.d|Avançar na exploração espacial, tecnologia de satélites e pesquisa cósmica com financiamento e colaboração descentralizados.
 cl.space.s1.t|Parceiros de espaço e ciência
 cl.space.s1.d|Agências espaciais, observatórios de ondas gravitacionais e pesquisa cósmica
@@ -375,4 +375,27 @@ cw.joinCommunity|Junte-se à comunidade
 cw.ctaTitle|Pronto para entrar na rede?
 cw.ctaDesc|Comece sua jornada nas finanças descentralizadas e conecte-se a uma rede global de inovadores e investidores.
 cw.ctaMore|Saiba mais
+search.dialog|Busca global
+search.placeholder|Buscar parceiros, clubs ou páginas...
+search.aria|Buscar parceiros, clubs ou páginas
+search.close|Fechar busca
+search.empty|Sem resultados. Tente "RWA", "privacidade", "IA" ou "academia".
+search.results|Resultados da busca
+search.help|↑ ↓ para navegar · Enter para abrir · Esc para fechar
+search.kind.page|Página
+search.kind.club|Club
+search.kind.partner|Plataforma
+search.result|resultado
+search.resultsWord|resultados
+search.quickLinks|Links rápidos
+search.clubWord|club
+search.sub.home|DAO AlienFlowSpace
+search.sub.about|Missão da DAO, Web 3/4/5 e governança
+search.sub.academy|Módulos de aprendizado e catálogo de plataformas
+search.sub.clubs|Comunidades especializadas
+search.sub.conetworking|Serviços DeFi, DEX e rede de parceiros
+search.sub.alientrip|Experiências e ferramentas do ecossistema
+search.sub.contact|Suporte, canais e patrocínios
+search.sub.privacy|Proteção de dados e cookies
+search.sub.terms|Termos de uso do site e serviços da DAO
 `;
