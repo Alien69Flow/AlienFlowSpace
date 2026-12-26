@@ -375,4 +375,27 @@ cw.joinCommunity|加入社区
 cw.ctaTitle|准备好加入网络了吗？
 cw.ctaDesc|开启你的去中心化金融之旅，连接全球创新者和投资者网络。
 cw.ctaMore|了解更多
+search.dialog|全局搜索
+search.placeholder|搜索合作伙伴、俱乐部或页面...
+search.aria|搜索合作伙伴、俱乐部或页面
+search.close|关闭搜索
+search.empty|无匹配结果。试试 "RWA"、"隐私"、"AI" 或 "学院"。
+search.results|搜索结果
+search.help|↑ ↓ 导航 · Enter 打开 · Esc 关闭
+search.kind.page|页面
+search.kind.club|俱乐部
+search.kind.partner|平台
+search.result|个结果
+search.resultsWord|个结果
+search.quickLinks|快捷链接
+search.clubWord|俱乐部
+search.sub.home|AlienFlowSpace DAO
+search.sub.about|DAO 使命、Web 3/4/5 与治理
+search.sub.academy|学习模块与平台目录
+search.sub.clubs|专业社区中心
+search.sub.conetworking|DeFi 服务、DEX 与合作伙伴网络
+search.sub.alientrip|生态系统体验与工具
+search.sub.contact|支持、渠道与赞助
+search.sub.privacy|数据保护与 Cookie
+search.sub.terms|网站与 DAO 服务的使用条款
 `;
