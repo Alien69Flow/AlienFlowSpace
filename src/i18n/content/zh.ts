@@ -30,7 +30,7 @@ ac.m2.t|和谐与超越
 ac.m2.d|探索特斯拉方程、磁场与统一物理。通过中微子理解引力统一。
 ac.m2.s1.n|特斯拉与统一物理
 ac.m2.s1.q1|特斯拉方程与标量波
-ac.m2.s1.q2|磁场通量
+ac.m2.s1.q2|磁通量
 ac.m2.s1.q3|中微子统一理论
 ac.m2.s1.q4|引力协同
 ac.m2.s2.n|意识与感知
@@ -48,7 +48,7 @@ ac.m2.s4.q1|三艺与四艺
 ac.m2.s4.q2|诠释学
 ac.m2.s4.q3|灵性启迪
 ac.m2.s4.q4|无为与心流
-ac.m3.t|自我管理与可持续
+ac.m3.t|自我管理与可持续发展
 ac.m3.d|学习通过整合生态、朴门永续和自觉管理能量、空间与时间，可持续地管理生活。
 ac.m3.s1.n|生态基础
 ac.m3.s1.q1|生物多样性原则
@@ -100,8 +100,8 @@ cl.featuredTag|精选
 cl.featuredTitle|精选俱乐部
 cl.otherTag|其他俱乐部
 cl.otherTitle|其他俱乐部
-cl.noClubs|没有俱乐部符合你的搜索
-cl.jumpNotice|无法打开 {name}：它被当前筛选条件隐藏了。
+cl.noClubs|没有符合搜索条件的俱乐部
+cl.jumpNotice|无法打开 {name}：当前筛选条件已将其隐藏。
 cl.cat.academy|学院
 cl.cat.ai|AI
 cl.cat.ads|广告
@@ -206,8 +206,8 @@ fc.join|加入俱乐部
 fc.members|名成员
 fc.platform|个平台
 fc.platforms|个平台
-fc.matchingSearch|符合你的搜索
-fc.clubMatches|俱乐部符合你的搜索
+fc.matchingSearch|符合搜索条件
+fc.clubMatches|符合搜索条件的俱乐部
 fc.matchingPlatform|匹配的平台：
 fc.matchingPlatforms|匹配的平台：
 fc.hidePlatforms|隐藏平台

@@ -149,7 +149,7 @@ const homeHi: Record<HomeKey, string> = {
   'home.fin.currencies.desc': 'स्केलेबल और स्थिर, सुरक्षित मूल्य भंडार के लिए अस्थिरता के साथ।',
   'home.fin.currencies.b1': 'सिद्ध लेयर 2 स्केलेबिलिटी और लेयर 1 स्थिर समाधान',
   'home.fin.currencies.b2': 'बहु-परिसंपत्ति मूल्य संरक्षण',
-  'home.fin.currencies.b3': 'रणनीतिक अस्थिरता हेज रखना',
+  'home.fin.currencies.b3': 'रणनीतिक अस्थिरता हेजिंग',
   'home.fin.wealth.desc':
     '**अपनी संपत्ति सुरक्षित** रखें और ~~चक्रीय विकेंद्रीकृत अर्थव्यवस्था~~ का लाभ उठाएं।',
   'home.fin.access.title': 'तत्काल डिजिटल पहुंच',
