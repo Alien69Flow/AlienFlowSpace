@@ -186,7 +186,7 @@ cl.health.s1.t|Plataformas de saúde e bem-estar
 cl.health.s1.d|Acompanhamento físico, apps de mindfulness e serviços de saúde com privacidade
 cl.meta.d|Explorar mundos virtuais, plataformas de metaverso e experiências imersivas VR/AR em espaços digitais descentralizados.
 cl.meta.s1.t|Mundos do metaverso
-cl.meta.s1.d|Mondos virtuais, avatares multiplataforma e espaços 3D imersivos
+cl.meta.s1.d|Mundos virtuais, avatares multiplataforma e espaços 3D imersivos
 cl.space.d|Avançar na exploração espacial, tecnologia de satélites e pesquisa cósmica com financiamento e colaboração descentralizados.
 cl.space.s1.t|Parceiros de espaço e ciência
 cl.space.s1.d|Agências espaciais, observatórios de ondas gravitacionais e pesquisa cósmica
