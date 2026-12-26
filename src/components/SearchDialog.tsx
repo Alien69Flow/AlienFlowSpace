@@ -2,21 +2,23 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { searchEntries, type SearchEntry } from '@/data/searchIndex';
-
-const KIND_LABEL: Record<SearchEntry['kind'], string> = {
-  page: 'Page',
-  club: 'Club',
-  partner: 'Platform',
-};
+import { useLanguage } from '@/i18n/LanguageContext';
+import { clubCategoryLabel, partnerCategoryLabel } from '@/i18n/content';
 
 const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
+  const [isTouch, setIsTouch] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setIsTouch(typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
+  }, []);
 
   const results = useMemo(() => searchEntries(query), [query]);
 
@@ -39,6 +41,34 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     const item = listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`);
     item?.scrollIntoView({ block: 'nearest' });
   }, [active]);
+
+  const kindLabel = (kind: SearchEntry['kind']): string => {
+    if (kind === 'page') return t('search.kind.page');
+    if (kind === 'club') return t('search.kind.club');
+    return t('search.kind.partner');
+  };
+
+  const displayTitle = (entry: SearchEntry): string =>
+    entry.titleKey ? t(entry.titleKey) : entry.title;
+
+  const displaySubtitle = (entry: SearchEntry): string => {
+    if (entry.subtitleKey) return t(entry.subtitleKey);
+    if (entry.kind === 'club') {
+      // subtitle stored as "<category> club"
+      const category = entry.subtitle.replace(/\s+club$/i, '');
+      return `${clubCategoryLabel(t, category)} ${t('search.clubWord')}`;
+    }
+    if (entry.kind === 'partner') {
+      // subtitle stored as "<category.label> Â· <description>"
+      const dot = entry.subtitle.indexOf(' Â· ');
+      if (dot !== -1) {
+        const catLabel = entry.subtitle.slice(0, dot);
+        const rest = entry.subtitle.slice(dot);
+        return `${partnerCategoryLabel(t, catLabel)}${rest}`;
+      }
+    }
+    return entry.subtitle;
+  };
 
   const go = (entry: SearchEntry) => {
     onClose();
@@ -96,20 +126,21 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Global search"
+        aria-label={t('search.dialog')}
         onKeyDown={onDialogKeyDown}
         className="w-full max-w-2xl border border-af-border bg-alien-space-dark shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
       >
         <div className="flex items-center gap-3 border-b border-af-border-hairline px-4 py-3">
-          <Search className="h-4 w-4 text-alien-gold" aria-hidden="true" />
+          <!-- icon -->
+          <search className="h-4 w-4 text-alien-gold" aria-hidden="true" />
           <input
             ref={inputRef}
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onInputKeyDown}
-            placeholder="Search partners, clubs or pages..."
-            aria-label="Search partners, clubs or pages"
+            placeholder={t('search.placeholder')}
+            aria-label={t('search.aria')}
             aria-controls="global-search-results"
             aria-activedescendant={results[active] ? `search-result-${results[active].id}` : undefined}
             className="flex-1 bg-transparent text-sm text-alien-gold placeholder:text-af-text-muted focus:outline-none"
@@ -117,54 +148,35 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={t('search.close')}
             className="rounded-sm p-1 text-af-text-muted hover:text-alien-gold"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <R className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
+        <div
+          ref={listRef}
+          id="global-search-results"
+          role="listbox"
+          aria-label={t('search.results')}
+          className="max-h-[60vhİ™\™›İË^KX]]È‚ˆ‚ˆÜ™\İ[Ë›[™İOOHÈ
+ˆÛ\ÜÓ˜[YOHœMKN^XÙ[\ˆ^\ÛH^XY‹]^[]]Y‚ˆİ
+	ÜÙX\˜Ú™[\IÊ_BˆÜ‚ˆ
+Hˆ
+ˆ™\İ[Ë›X\
 
-        <div ref={listRef} id="global-search-results" role="listbox" aria-label="Search results" className="max-h-[60vh] overflow-y-auto">
-          {results.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-af-text-muted">
-              No matches. Try â€œRWAâ€, â€œprivacyâ€, â€œAIâ€ or â€œacademyâ€.
-            </p>
-          ) : (
-            results.map((entry, index) => (
-              <button
-                key={entry.id}
-                id={`search-result-${entry.id}`}
-                type="button"
-                role="option"
-                aria-selected={index === active}
-                data-index={index}
-                onMouseEnter={() => setActive(index)}
-                onClick={() => go(entry)}
-                className={`flex w-full items-center gap-3 border-b border-af-border-hairline px-4 py-3 text-left transition-colors ${
-                  index === active ? 'bg-af-surface/60' : 'hover:bg-af-surface/30'
-                }`}
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2">
-                    <span className="truncate text-sm text-alien-gold">{entry.title}</span>
-                    <span className="shrink-0 border border-af-border-hairline px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-af-text-muted">
-                      {KIND_LABEL[entry.kind]}
-                    </span>
-                  </span>
-                  <span className="mt-0.5 block truncate text-[11px] text-af-text-muted">{entry.subtitle}</span>
-                </span>
-                <ArrowRight className={`h-4 w-4 shrink-0 ${index === active ? 'text-alien-green' : 'text-transparent'}`} aria-hidden="true" />
-              </button>
-            ))
-          )}
-        </div>
-        <div className="flex items-center justify-between border-t border-af-border-hairline px-4 py-2 text-[10px] text-af-text-muted">
-          <span>â†‘ â†“ to navigate Â· Enter to open Â· Esc to close</span>
-          <span>{query ? `${results.length} result${results.length === 1 ? '' : 's'}` : 'Quick links'}</span>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default SearchDialog;
+[K[™^
+HOˆ
+ˆ]Û‚ˆÙ^O^Ù[KšYBˆY^ØÙX\˜Ú\™\İ[IÙ[KšYXBˆ\OH˜]Ûˆ‚ˆ›ÛOH›Ü[Ûˆ‚ˆ\šXK\Ù[XİY^Ú[™^OOHXİ]™_Bˆ]KZ[™^^Ú[™^BˆÛ“[İ\ÙQ[\^Ê
+HOˆÙ]Xİ]™J[™^
+_BˆÛÛXÚÏ^Ê
+HOˆÛÊ[J_BˆÛ\ÜÓ˜[YO^Ø][KXÙ[\ˆØ\LÈ›Ü™\‹Xˆ›Ü™\‹XY‹X›Ü™\‹ZZ\›[™HMKLÈ^[Y˜[œÚ][Û‹XÛÛÜœÈ	Ú[™^OOHXİ]™HÈ	Ø™ËXY‹\İ\™˜XÙKÍŒ	Èˆ	Úİ™\˜™ËXY‹\İ\™˜XÙKÌÌ	ßXBˆ‚ˆÜ[ˆÛ\ÜÓ˜[YOH›Z[‹]ËL›^LH‚ˆÜ[ˆÛ\ÜÓ˜[YOH™›^][\ËXÙ[\ˆØ\Lˆ‚ˆÜ[ˆÛ\ÜÓ˜[YOH[˜Ø]H^\ÛH^X[Y[‹YÛÛÙ\Ü^U]J[J_OÜÜ[‚ˆÜ[ˆÛ\ÜÓ˜[YOHœÚš[šËL›Ü™\ˆ›Ü™\‹XY‹X›Ü™\‹ZZ\›[™HLKHKLH^VÌLH\\˜Ø\ÙH˜XÚÚ[™Ë]ÚY\ˆ^XY‹]^[]]Y‚ˆÚÚ[™X™[
+[KšÚ[™
+_BˆÜÜ[‚ˆÜÜ[‚ˆÜ[ˆÛ\ÜÓ˜[YOH›]LH›ØÚÈ[˜Ø]H^VÌL\H^XY‹]^[]]YÙ\Ü^TİX]J[J_OÜÜ[‚ˆÜÜ[‚ˆ\œ›İÔšYÚÛ\ÜÓ˜[YO^ØËMÚš[šËL	Ú[™^OOHXİ]™HÈ	İ^X[Y[‹YÜ™Y[‰Èˆ	İ^]˜[œÜ\™[	ßX\šXKZY[HYHˆÏ‚ˆØ]Û‚ˆ
+J_Bˆ
+BˆBˆÙ]‚ˆ]ˆÛ\ÜÓ˜[YOH™›^][\ËXÙ[\ˆ\İYKX™]ÙY[ˆ›Ü™\‹]›Ü™\‹XY‹X›Ü™\‹ZZ\›[™HMKLˆ^VÌLH^XY‹]^[]]Y‚ˆØZ\ÕİXÚÈ[ˆÜ[İ
+	ÜÙX\˜Úš[	Ê_OÜÜ[ŸBˆÜ[Ü]Y\HÈ	Ü™\İ[Ë›[™İH	Ü™\İ[Ë›[™İOOHHÈ
+	ÜÙX\˜Úœ™\İ[	ÊHˆ
+	ÜÙX\˜Úœ™\İ[ÕÛÜ™	Ê_Xˆ
+	ÜÙX\˜Úœ]ZXÚÓ[šÜÉÊ_OÜÜ[‚ˆÙ]‚ˆÙ]‚ˆÙ]‚ˆ
+NÂŸNÂ‚™^ÜY˜][ÙX\˜ÚX[ÙÎÂ
