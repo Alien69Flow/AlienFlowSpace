@@ -6,7 +6,7 @@ const homeZh: Record<HomeKey, string> = {
   'home.hero.tag2': '自治',
   'home.hero.tag3': '组织',
   'home.hero.lead':
-    '提升**生活品质**、共享互惠**收益**——放大连接彼此的**益处**。',
+    '连接彼此、提升**生活品质**——让**益处**倍增，并共享互惠**收益**。',
   'home.hero.dao1':
     'DAO 是社区所有的组织：参与者共同决定建设与资助的内容——没有单一所有者。',
   'home.hero.dao2':
@@ -67,7 +67,7 @@ const homeZh: Record<HomeKey, string> = {
   'home.eco.tag1': '11 个领域',
   'home.eco.tag2': '互通',
   'home.eco.title': 'DAO 生态系统',
-  'home.eco.intro': 'ΔlieπFlΦw $pac€ 将多元去中心化领域连接成协调、互通的生态系统。',
+  'home.eco.intro': 'ΔlieπFlΦw $pac€ 把多元的去中心化领域连接成一个协调、互通的生态系统。',
   'home.eco.explore': '探索',
   'home.eco.biofi.d': '去中心化生物融资与研究计划。',
   'home.eco.defi.d': '去中心化金融协议与应用。',
@@ -149,7 +149,7 @@ const homeZh: Record<HomeKey, string> = {
 
   'home.news.tag': '通讯',
   'home.news.title': '保持更新',
-  'home.news.subtitle': '获取最新资讯、上新、奖励、折扣与 DAO 动态',
+  'home.news.subtitle': '获取最新消息、发布、奖励、折扣与 DAO 动态',
   'home.news.label': '邮箱地址',
   'home.news.placeholder': '输入您的邮箱',
   'home.news.submit': '订阅',

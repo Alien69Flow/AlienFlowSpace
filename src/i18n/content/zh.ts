@@ -137,7 +137,7 @@ cl.art.d|通过去中心化音乐创作、NFT 发行和社区驱动的音频体�
 cl.art.s1.t|音乐、音频与 NFT 艺术
 cl.art.s1.d|去中心化音乐流媒体、NFT 发行、艺术市场和艺术家变现平台
 cl.cash.d|面向星际资产的高级收益策略与制胜分析，涵盖 AI 代理、AMM、BioFi、DeFi、DePIN、DeSci、挖矿、ReFi、RWA、SocialFi、质押、流动性挖矿和投资组合管理。
-cl.cash.s1.t|银行卡钱包（MasterCard 和 VISA）
+cl.cash.s1.t|卡片钱包（MasterCard 和 VISA）
 cl.cash.s1.d|带返现奖励和银行功能的日常加密借记卡
 cl.cash.s2.t|冷钱包
 cl.cash.s2.d|最高安全级别的硬件钱包，支持离线存储和多签
@@ -145,14 +145,14 @@ cl.cash.s3.t|热钱包
 cl.cash.s3.d|易用的移动端和浏览器钱包，快速交易并访问 DeFi
 cl.cash.s4.t|链与协议
 cl.cash.s4.d|支撑俱乐部收益策略的基础链和 DeFi 协议
-cl.eco.d|通过协作决策、预算、提案和可持续治理机制，为环境影响塑造地球的现在。
+cl.eco.d|通过协作决策、预算、提案和可持续治理机制，以环境影响为导向，塑造地球的现在。
 cl.eco.s1.t|教育与学院
 cl.eco.s1.d|可持续发展课程、绿色认证和气候行动培训
 cl.eco.s2.t|生态产品目录
-cl.eco.s2.d|有机服饰、大麻制品和可持续配件，碳中和配送
+cl.eco.s2.d|有机服饰、大麻制品和可持续配件，提供碳中和配送
 cl.eco.s3.t|ReFi 与碳市场
-cl.eco.s3.d|再生金融协议和链上碳信用平台，助力气候影响
-cl.game.d|在 GameFi 和竞技电竞平台中发现并创造数字游戏体验，结合区块链和边玩边赚机制。
+cl.eco.s3.d|为气候带来积极影响的再生金融协议和链上碳信用平台
+cl.game.d|在 GameFi 和电竞平台中发现并创造数字游戏体验，结合区块链和边玩边赚机制。
 cl.game.s1.t|GameFi 平台
 cl.game.s1.d|拥有 NFT 资产、游戏内经济和代币奖励的边玩边赚区块链游戏
 cl.game.s2.t|电竞平台
@@ -160,9 +160,9 @@ cl.game.s2.d|专业游戏赛事、战队管理和竞技联赛平台
 cl.weed.d|在法律框架和社区教育下，探索大麻健康、医疗应用和可持续种植。
 cl.weed.s1.t|大麻教育
 cl.weed.s1.d|医用大麻研究、品种指南、合法种植和健康应用
-cl.x.d|面向成年人的数字体验和 NFT 收藏，仅对已验证成员开放，倡导成熟、自愿的社区规范。
+cl.x.d|面向成年人的数字体验和 NFT 收藏，仅对已验证成员开放，基于成熟、自愿的社区框架。
 cl.x.s1.t|成人平台
-cl.x.s1.d|经年龄验证的创作者平台和成人 NFT 市场（仅限 18+，自愿内容）
+cl.x.s1.d|经年龄验证的创作者平台和成人 NFT 市场（仅限 18+，双方自愿的内容）
 cl.bio.d|通过去中心化研究、资助和社区创新，推动生物技术和再生医学发展。
 cl.bio.s1.t|生物科技与研究平台
 cl.bio.s1.d|面向去中心化科学的基因组数据库、开放研究档案和生物医学文献
@@ -177,7 +177,7 @@ cl.desci.s1.t|开放科学平台
 cl.desci.s1.d|开放获取仓库、预印本和协作研究工具
 cl.energy.d|以可再生能源、去中心化电网和可持续能源方案，为全球社区提供动力。
 cl.energy.s1.t|能源与电网平台
-cl.energy.s1.d|可再生能源数据、去中心化电网和转型统计
+cl.energy.s1.d|可再生能源数据、去中心化电网和能源转型统计
 cl.social.d|通过基于区块链的治理、代币化激励和协作决策，赋能去中心化社区、DAO 和社交网络。
 cl.social.s1.t|去中心化社交网络
 cl.social.s1.d|真正属于你的链上社交协议和联邦网络
@@ -194,7 +194,7 @@ cl.quantum.d|开拓量子计算应用、密码学和面向区块链的新一代�
 cl.quantum.s1.t|量子计算平台
 cl.quantum.s1.d|云端量子硬件、SDK 和后量子研究项目
 cl.reflow.d|通过去中心化金融、碳抵消和社区主导的保护，再生生态系统并推广可持续实践。
-cl.reflow.s1.t|恢复与保护
+cl.reflow.s1.t|修复与保护
 cl.reflow.s1.d|植树造林、景观恢复和保护组织
 cl.rwa.d|将现实世界资产上链代币化：国债、私人信贷、房地产和大宗商品，采用受监管、有收益的工具。
 cl.rwa.s1.t|代币化现实世界资产
@@ -258,7 +258,7 @@ own.dapps|4 个 dApp
 own.nft|NFT 实用权益
 own.visit|访问 {name}
 own.academy.title|助力你的学习：我们的 dApp
-own.academy.intro|你学习的生态就是你可以使用的生态：认证、交易和 AI，全部自研。
+own.academy.intro|你学习的生态系统，正是你可以使用的：认证、交易和 AI，全部自研。
 own.clubs.title|会员权益：我们的 dApp
 own.clubs.intro|会员物有所值：代币和 NFT 权益适用于每个俱乐部和合作伙伴。
 own.conetworking.title|与我们一起建设：我们的 dApp
@@ -271,7 +271,7 @@ own.dapp.ace.desc|Telegram 上的 GameFi 与电竞小程序：DAO 内的赛事�
 own.dapp.ace.utility|在 Telegram 上随时随地游玩、竞技并赚取代币奖励。
 own.dapp.adex.type|DEX
 own.dapp.adex.desc|生态内的去中心化交易所：兑换、提供流动性并赚取手续费。
-own.dapp.adex.utility|交易代币、NFT 和合作伙伴资产，同时保留资产托管权。
+own.dapp.adex.utility|交易代币、NFT 和合作伙伴资产，无需放弃托管权。
 own.dapp.atrip.type|旅行与 AI
 own.dapp.atrip.desc|旅行者所需的一切集于一处：旅行卡、各类合作伙伴，加上我们的 AI。
 own.dapp.atrip.utility|用旅行卡和 AI 精选的合作伙伴权益规划、预订和出行。
@@ -292,7 +292,7 @@ cw.s.biofi.d|通过去中心化金融革新生物技术融资。支持并投资�
 cw.s.defi.t|DeFi（去中心化金融）
 cw.s.defi.d|探索全新的金融方式。无需依赖传统机构，用自己的私钥获取金融服务，且不暴露敏感数据。
 cw.s.desci.t|DeSci（去中心化科学）
-cw.s.desci.d|用区块链技术变革科学研究。让科学发现更透明、更协作、更有激励。
+cw.s.desci.d|用区块链技术变革科学研究。让科学发现更透明、更协作，并获得更多激励。
 cw.s.dual.t|双币投资
 cw.s.dual.d|同时参与不同的投资机会，最大化你的收益。
 cw.s.farming.t|流动性挖矿
@@ -340,7 +340,7 @@ cw.p4.x|发起教育项目和宣传推广活动
 cw.viewProposals|查看提案 · 即将推出
 cw.createProposal|新建提案 · 即将推出
 cw.viewProposalsTip|提案在 DAO 应用中打开。本页面的投票尚未上线。
-cw.createProposalTip|创建提案需在 DAO 应用中打开。本页面尚未上线。
+cw.createProposalTip|创建提案需在 DAO 应用中操作。本页面尚未开放该功能。
 cw.viewAlienTrip|在 AlienTrip 查看
 cw.readDocs|在 Gitbook 阅读文档
 cw.tokenBanner|一个代币贯通多条链：{token} 统一 Aragon DAO 与 Tron DAO 之间的治理和价值——持有一枚，处处参与。
@@ -368,7 +368,7 @@ cw.r3.x|研究 DeFi、BioFi、ReFi 和新技术的分析师。
 cw.r4.t|翻译者
 cw.r4.x|让生态覆盖更多语言的成员。
 cw.r5.t|版主
-cw.r5.x|让俱乐部保持有用、安全和聚焦主题的人。
+cw.r5.x|让俱乐部保持有用、安全和紧扣主题的人。
 cw.r6.t|合作伙伴
 cw.r6.x|带来平台、受众和资源的项目。
 cw.joinCommunity|加入社区
