@@ -375,4 +375,27 @@ cw.joinCommunity|コミュニティに参加
 cw.ctaTitle|ネットワークに参加する準備はできましたか？
 cw.ctaDesc|分散型金融への旅を始め、世界中のイノベーターと投資家のネットワークにつながりましょう。
 cw.ctaMore|もっと見る
+search.dialog|グローバル検索
+search.placeholder|パートナー、クラブ、ページを検索...
+search.aria|パートナー、クラブ、ページを検索
+search.close|検索を閉じる
+search.empty|一致なし。「RWA」「プライバシー」「AI」「アカデミー」を試してください。
+search.results|検索結果
+search.help|↑ ↓ で移動 · Enter で開く · Esc で閉じる
+search.kind.page|ページ
+search.kind.club|クラブ
+search.kind.partner|プラットフォーム
+search.result|件
+search.resultsWord|件
+search.quickLinks|クイックリンク
+search.clubWord|クラブ
+search.sub.home|AlienFlowSpace DAO
+search.sub.about|DAO の使命、Web 3/4/5 とガバナンス
+search.sub.academy|学習モジュールとプラットフォームカタログ
+search.sub.clubs|専門コミュニティハブ
+search.sub.conetworking|DeFi サービス、DEX とパートナーネットワーク
+search.sub.alientrip|エコシステムの体験とツール
+search.sub.contact|サポート、チャンネル、スポンサーシップ
+search.sub.privacy|データ保護と Cookie
+search.sub.terms|サイトと DAO サービスの利用規約
 `;
