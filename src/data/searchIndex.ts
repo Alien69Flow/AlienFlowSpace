@@ -26,9 +26,7 @@ export interface SearchEntry {
   keywords: string;
   path: string;
   kind: SearchKind;
-  /** Clave de traducción opcional para el título (se resuelve con t()). */
   titleKey?: string;
-  /** Clave de traducción opcional para el subtítulo (se resuelve con t()). */
   subtitleKey?: string;
 }
 
