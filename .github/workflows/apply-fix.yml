@@ -1,0 +1,21 @@
+name: Apply i18n fix
+on:
+  workflow_dispatch:
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply patch
+        env:
+          B64: "H4sICJz1L2sAA2ZpeC5wYXRjaADFU11rE0EUfc+vuA9CHrK7aWL6iZZCxScF0QdfO9mdxsXt7rI7wUgRdEFKlVARY0AKQZjV2pa0BBJTEPs/9GV+ijN3dvPRB/um+zIf955z7rl7x3G3t8E0Gy4DUo4ju+xWVvzyPeI3mqRBNwOf0RazWNyC+l/DBdd3aAsWq6RCib1qWctVp7pUXVmEysLCUq1WME3zGoVCqVS6TmVjA8ybtVVjGUp6kRd24McMWET82CPMlac1eEjtIHJuPWqGYRAx6iguI7+NWeSqo17X1+E27BZAfcUd6jctEobxY+J5lBXXoCj4O8GPRdoWfAyCfxD8XC5Dke4LPhDpnuC9ojELt70gpvflTqP7mHMk0kTCTgVPBP8idx3Jg5FkHh2E1J+CjzBlKPil4F3cj+QlXGH9KNK3eTGKzkS6OCQ2tYhNHLrz3IqfyEZI0q0bu9nVAxIxn0abQdNnL0DhVUVtxarkZJ1dyJ1nRgU/Qd86rw+/vv1+L3PGgv8UPEV/WfY+OvykqzTgDr3rTpvXQ4EOot4oiRlLCe74BQbPBeeQH8aIGsz1bssolP6VWaWb7v1vuzBj1/aa9XhitogFtpHmMvfSk6NhQD48/YlZQ/tIMPJS62blvsa5ktizqeUBAg8gn8UR0n3XJNLJKznUWPUZjmIy52+Ekf7Ez4XOKV4xE/iUPQuip/JNznrKcLJESWgKfohq2RlLU2zdiW7m4jhrhbo+xFI6eUOylzzWeM33WfAfutNzP3ginkVOcWBk8GDOgJwqx/JInXq65j3sbA9/xYliVvpK8yuqD/XYSfwfZ/o2yH8FAAA="
+        run: |
+          printf '%s' "$B64" | base64 -d | gunzip > /tmp/fix.patch
+          git apply /tmp/fix.patch
+          git config user.name "Alien69Flow"
+          git config user.email "Alien69Flow@users.noreply.github.com"
+          git add -A
+          git commit -m "fix: corrige carácter árabe por devanagari en el texto corto de Academy en hindi"
+          git push
