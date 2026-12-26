@@ -375,4 +375,27 @@ cw.joinCommunity|Rejoindre la communauté
 cw.ctaTitle|Prêt à rejoindre le réseau ?
 cw.ctaDesc|Commencez votre parcours dans la finance décentralisée et connectez-vous à un réseau mondial d'innovateurs et d'investisseurs.
 cw.ctaMore|En savoir plus
+search.dialog|Recherche globale
+search.placeholder|Rechercher des partenaires, clubs ou pages...
+search.aria|Rechercher des partenaires, clubs ou pages
+search.close|Fermer la recherche
+search.empty|Aucun résultat. Essayez "RWA", "confidentialité", "IA" ou "académie".
+search.results|Résultats de recherche
+search.help|↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer
+search.kind.page|Page
+search.kind.club|Club
+search.kind.partner|Plateforme
+search.result|résultat
+search.resultsWord|résultats
+search.quickLinks|Liens rapides
+search.clubWord|club
+search.sub.home|DAO AlienFlowSpace
+search.sub.about|Mission de la DAO, Web 3/4/5 et gouvernance
+search.sub.academy|Modules d'apprentissage et catalogue de plateformes
+search.sub.clubs|Communautés spécialisées
+search.sub.conetworking|Services DeFi, DEX et réseau de partenaires
+search.sub.alientrip|Expériences et outils de l'écosystème
+search.sub.contact|Support, canaux et sponsoring
+search.sub.privacy|Protection des données et cookies
+search.sub.terms|Conditions d'utilisation du site et services de la DAO
 `;
