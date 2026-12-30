@@ -1017,7 +1017,10 @@ section[id], div[id] {
     padding-top: 0.75rem;
     padding-bottom: 4.5rem;
   }
-  .hero-fit .hero-logo {
+  .hero-fit .hero-logo,
+  .hero-fit .hero-wordmark,
+  .hero-fit .hero-lead,
+  .hero-fit .hero-about {
     margin-bottom: 0.75rem;
   }
   .hero-fit .hero-logo img {
@@ -1026,18 +1029,9 @@ section[id], div[id] {
   .hero-fit .hero-tags {
     display: none;
   }
-  .hero-fit .hero-wordmark {
-    margin-bottom: 0.75rem;
-  }
   .hero-fit .hero-wordmark h1 {
     font-size: 2.25rem;
     line-height: 1.1;
-  }
-  .hero-fit .hero-lead {
-    margin-bottom: 0.75rem;
-  }
-  .hero-fit .hero-about {
-    margin-bottom: 0.75rem;
   }
   .hero-fit .hero-proof {
     margin-bottom: 1rem;

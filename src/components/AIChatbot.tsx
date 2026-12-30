@@ -160,6 +160,35 @@ const AIChatbot = () => {
     return () => clearTimeout(timer);
   }, [hasInteracted, isOpen]);
 
+  // Dismiss the proactive bubble as soon as the user scrolls, so it never
+  // covers content they are reading.
+  useEffect(() => {
+    if (!showProactive) return;
+    const onScroll = () => setShowProactive(false);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [showProactive]);
+
+  // Hide the bubble if it would overlap a section title.
+  useEffect(() => {
+    if (!showProactive) return;
+    const raf = requestAnimationFrame(() => {
+      const bubbles = [...document.querySelectorAll('div')].filter(d => /max-w-\[150px\]/.test(d.className));
+      const b = bubbles[0];
+      if (!b) return;
+      const br = b.getBoundingClientRect();
+      const titles = [...document.querySelectorAll('h2, h3')];
+      const overlaps = titles.some((t) => {
+        const r = t.getBoundingClientRect();
+        const ix = Math.max(0, Math.min(br.right, r.right) - Math.max(br.left, r.left));
+        const iy = Math.max(0, Math.min(br.bottom, r.bottom) - Math.max(br.top, r.top));
+        return ix > 0 && iy > 0;
+      });
+      if (overlaps) setShowProactive(false);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [showProactive]);
+
   useEffect(() => {
     const handleInteraction = () => setHasInteracted(true);
     const events = ['mousedown', 'keydown', 'touchstart'];
@@ -228,20 +257,20 @@ const AIChatbot = () => {
               trackEvent('chat_open', { app: 'aitor' });
               setIsOpen(true);
             }}
-            className="fixed bottom-24 right-6 z-[121] max-w-[160px] sm:max-w-[260px] p-2.5 sm:p-4 rounded-2xl bg-black/90 backdrop-blur-xl border border-white/10 shadow-2xl cursor-pointer"
+            className="fixed bottom-6 right-24 z-[121] max-w-[150px] sm:bottom-24 sm:right-6 sm:max-w-[240px] p-2 sm:p-3 rounded-2xl bg-black/90 backdrop-blur-xl border border-white/10 shadow-2xl cursor-pointer"
             style={{ borderLeft: `4px solid ${currentRole.color}` }}
           >
             <div className="flex items-center gap-2 mb-1">
               <currentRole.icon size={12} style={{ color: currentRole.color }} />
               <span className="text-[11px] font-nasalization text-alien-gold tracking-widest uppercase">{currentRole.role}</span>
             </div>
-            <p className="text-white text-xs font-exo leading-tight">{currentRole.messages[0]}</p>
+            <p className="text-white text-xs font-exo leading-tight truncate">{currentRole.messages[0]}</p>
             <button
               onClick={(e) => { e.stopPropagation(); setShowProactive(false); }}
-              className="absolute top-1 right-1 w-5 h-5 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white/60 hover:text-white transition-colors"
+              className="absolute top-1 right-1 w-7 h-7 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white/60 hover:text-white transition-colors"
               aria-label="Close"
             >
-              <X size={10} />
+              <X size={12} />
             </button>
           </motion.div>
         )}
