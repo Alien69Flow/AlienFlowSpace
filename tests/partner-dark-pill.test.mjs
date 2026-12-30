@@ -51,16 +51,12 @@ const DARK_PILL_PARTNERS = [
 
 test('the listed partners keep the dark logo pill and all other partners stay light', () => {
   assert.ok(entries.length >= 300, 'partner catalog should keep its entries');
-  for (const name of ['Bolt', 'Midjourney']) {
-    const matches = entries.filter((entry) => entry.name === name);
-    assert.equal(matches.length, 1, `${name} must appear once in partners.ts`);
-    assert.equal(matches[0].dark, true, `${name} must keep dark: true`);
-  }
   const darkNames = [...new Set(entries.filter((entry) => entry.dark).map((entry) => entry.name))].sort();
   assert.deepEqual(darkNames, DARK_PILL_PARTNERS, 'only the listed partners may use the dark pill; all others stay light');
   for (const name of DARK_PILL_PARTNERS) {
     const matches = entries.filter((entry) => entry.name === name);
     assert.ok(matches.length >= 1, `${name} must appear in partners.ts`);
+    if (name !== 'The Sandbox') assert.equal(matches.length, 1, `${name} must appear once in partners.ts`);
     assert.ok(matches.every((entry) => entry.dark), `${name} must use dark: true in every entry`);
   }
 });

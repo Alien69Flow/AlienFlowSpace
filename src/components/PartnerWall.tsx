@@ -140,7 +140,7 @@ const PartnerLogo: React.FC<{ partner: PartnerItem }> = ({ partner }) => {
   }
 
   return (
-    <span className="relative w-full h-full flex items-center justify-center bg-af-surface text-alien-gold font-nasalization text-[13px] tracking-widest">
+    <span className={`relative w-full h-full flex items-center justify-center font-nasalization text-[13px] tracking-widest ${partner.dark ? 'text-white/90' : 'text-neutral-800'}`}>
       <span aria-hidden="true">{initials(partner.name) || '·'}</span>
       {iconUrl && !iconFailed && (
         <img
