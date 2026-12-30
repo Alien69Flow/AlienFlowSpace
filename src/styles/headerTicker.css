@@ -1,0 +1,107 @@
+/**
+ * Franja del ticker de precios.
+ *
+ * El widget de CoinGecko no tiene altura fija (`.gecko-marquee` es `padding: 8px
+ * 0` más su contenido), así que fijarla a mano lo recorta en unos breakpoints y
+ * deja aire en otros. `PriceTicker` mide la altura real del widget y la publica
+ * en `--af-ticker-h`; aquí solo se consume, para que la barra fija y el
+ * contenido de la página no mantengan dos números que se desincronicen.
+ */
+
+/* La franja: mínimo por breakpoint mientras el widget carga (cuando ya está
+   medido manda `--af-ticker-h`), y fundido en los bordes para que las cifras
+   que entran y salen del marquee se desvanezcan en lugar de cortarse. */
+.af-ticker {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.5rem;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+}
+
+.af-ticker > * {
+  display: block;
+  width: 100%;
+}
+
+/* Barra (3.5rem) + regla de 7px + franja medida + un respiro antes del título.
+   El valor de reserva coincide con el mínimo de la franja, así que el primer
+   pintado ya deja el hueco correcto. */
+.af-main--ticker {
+  padding-top: calc(3.5rem + 7px + var(--af-ticker-h, 2.5rem) + 0.75rem);
+}
+
+@media (min-width: 640px) {
+  .af-ticker {
+    min-height: 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .af-ticker {
+    min-height: 2.75rem;
+  }
+
+  .af-main--ticker {
+    padding-top: calc(4rem + 7px + var(--af-ticker-h, 2.75rem) + 1rem);
+  }
+}
+
+/* Índice de clubs y fila de chips de CoNetWorKing: se quedan pegados bajo la
+   cabecera fija. El hueco es el mismo que reserva `<main>`: barra + regla +
+   franja del ticker medida. */
+.af-club-index,
+.af-partner-chips {
+  position: sticky;
+  top: calc(3.5rem + 7px + var(--af-ticker-h, 2.5rem));
+  z-index: 30;
+}
+
+/* En CoNetWorKing la cabecera se encoge al hacer scroll: la fila de chips
+   usa su altura real medida (`--af-header-h`) para quedar pegada sin hueco. */
+.af-partner-chips {
+  top: var(--af-header-h, calc(3.5rem + 7px + var(--af-ticker-h, 2.5rem)));
+}
+
+@media (min-width: 1024px) {
+  .af-club-index,
+  .af-partner-chips {
+    top: calc(4rem + 7px + var(--af-ticker-h, 2.75rem));
+  }
+
+  .af-partner-chips {
+    top: var(--af-header-h, calc(4rem + 7px + var(--af-ticker-h, 2.75rem)));
+  }
+}
+
+/* Al saltar a un club, deja visible el título por debajo de la cabecera y la
+   barra del índice. El selector va duplicado (`div[id]` en index.css gana
+   a una sola clase y dejaba el título tapado). */
+.af-club-anchor.af-club-anchor {
+  scroll-margin-top: calc(3.5rem + 7px + var(--af-ticker-h, 2.5rem) + 4.5rem);
+}
+
+@media (min-width: 1024px) {
+  .af-club-anchor.af-club-anchor {
+    scroll-margin-top: calc(4rem + 7px + var(--af-ticker-h, 2.75rem) + 4.5rem);
+  }
+}
+
+/* En una rejilla, `hidden` no pliega nada: `display: grid` de Tailwind gana al
+   estilo del navegador y la sección seguiría ocupando su alto. */
+.af-club-anchor [hidden] {
+  display: none;
+}
