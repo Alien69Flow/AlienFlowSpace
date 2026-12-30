@@ -19,9 +19,14 @@ on:
   schedule:
     - cron: '33 7 * * 1'
 
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
+    timeout-minutes: 30
     # Runner size impacts CodeQL analysis time. To learn more, please see:
     #   - https://gh.io/recommended-hardware-resources-for-running-codeql
     #   - https://gh.io/supported-runners-and-hardware-resources
@@ -85,7 +90,7 @@ jobs:
       shell: bash
       run: |
         echo 'If you are using a "manual" build mode for one or more of the' \
-          'languages you are analyzing, replace this with the commands to build' \
+          'languages you are analyzing, replace this with the commands to build'
           'your code, for example:'
         echo '  make bootstrap'
         echo '  make release'

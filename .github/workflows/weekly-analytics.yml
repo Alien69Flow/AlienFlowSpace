@@ -1,0 +1,61 @@
+name: Weekly analytics summary
+
+on:
+  schedule:
+    # Every Monday at 07:00 UTC.
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      send:
+        description: 'Delivery channel (auto prefers Telegram when configured, then email)'
+        required: true
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - telegram
+          - email
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-analytics
+  cancel-in-progress: false
+
+jobs:
+  weekly-summary:
+    name: Send weekly analytics summary
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Build and send the weekly summary
+        env:
+          SEND_CHANNEL: ${{ inputs.send || 'auto' }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          WEEKLY_REPORT_EMAIL_TO: ${{ secrets.WEEKLY_REPORT_EMAIL_TO }}
+          BREVO_FROM_EMAIL: ${{ secrets.BREVO_FROM_EMAIL }}
+          BREVO_FROM_NAME: ${{ secrets.BREVO_FROM_NAME }}
+        run: node scripts/analytics-report.mjs --weekly --html weekly-report.html --send "$SEND_CHANNEL"
+
+      - name: Upload the weekly report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: weekly-analytics-report
+          path: weekly-report.html
+          retention-days: 30
+          if-no-files-found: ignore

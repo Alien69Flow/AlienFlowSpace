@@ -1,0 +1,61 @@
+name: Partner link check (PR)
+
+# Runs when a pull request changes the partner catalog, so dead links are
+# caught before merge. Blocked responses and timeouts do not fail the job;
+# 404, 410, 5xx and suspicious page titles do.
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "src/data/partners.ts"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: partner-links-pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Check partner links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Check every partner URL
+        id: check
+        run: node scripts/check-links.mjs
+        continue-on-error: true
+
+      - name: Write the job summary
+        if: always()
+        run: |
+          if [ -f link-check-failures.md ]; then
+            cat link-check-failures.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The link checker did not produce a report." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload the link report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: partner-link-check-pr
+          path: |
+            link-check-report.txt
+            link-check-failures.md
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Fail the workflow when links fail
+        if: steps.check.outcome == 'failure'
+        run: exit 1

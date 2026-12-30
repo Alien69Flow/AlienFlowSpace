@@ -6,13 +6,18 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
 
 jobs:
   links:
     name: Partner link check
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -46,6 +51,17 @@ jobs:
             link-check-failures.md
           retention-days: 30
           if-no-files-found: ignore
+
+      - name: Commit the link status snapshot
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain src/data/linkStatus.ts)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/linkStatus.ts
+            git commit -m "Update partner link status [skip ci]"
+            git push
+          fi
 
       - name: Open or update the broken-links issue
         if: steps.check.outcome == 'failure'

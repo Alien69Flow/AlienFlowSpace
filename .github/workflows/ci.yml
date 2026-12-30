@@ -23,6 +23,7 @@ jobs:
   verify:
     name: Typecheck, lint and build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -37,7 +38,10 @@ jobs:
       # npm ci, not npm install: it installs exactly the locked tree and fails if
       # package.json and the lockfile have drifted apart.
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund
+
+      - name: Check partner domains
+        run: npm run check:domains
 
       - name: Typecheck
         run: npm run typecheck
@@ -61,6 +65,7 @@ jobs:
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -69,11 +74,9 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "22"
-          cache: "npm"
 
-      - name: Install dependencies
-        run: npm ci
-
+      # The audit reads package-lock.json directly; installing node_modules here
+      # only duplicated the verify job's download.
       # Gate on critical only. The tree currently carries known moderate/high advisories
       # in the wallet and Tailwind toolchains that cannot be patched without a major
       # upgrade (see the overrides in package.json); failing on those would block every
