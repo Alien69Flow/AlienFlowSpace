@@ -56,6 +56,7 @@ const PARTNER_CATEGORY_SLUGS: Record<string, string> = {
   QuantumFlow: 'quantum',
   RWAFLOW: 'rwa',
   RWAFlow: 'rwa',
+  'RWA Flow': 'rwa',
   SPACEFLOW: 'space',
   SpaceFlow: 'space',
   WeedFlow: 'weed',

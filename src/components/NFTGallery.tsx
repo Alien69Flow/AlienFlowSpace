@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Image as ImageIcon } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const NFT_COLLECTIONS = [
   {
@@ -31,6 +32,8 @@ const NFT_ITEMS = [
 ];
 
 const NFTGallery: React.FC = () => {
+  const { tr } = useLanguage();
+
   return (
     <section className="py-16 px-4">
       <div className="max-w-7xl mx-auto">
@@ -43,11 +46,11 @@ const NFTGallery: React.FC = () => {
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-nasalization font-bold mb-4">
             <span className="bg-gradient-to-r from-alien-green via-alien-gold to-alien-green bg-clip-text text-transparent">
-              Digital Collectibles
+              {tr('Digital Collectibles')}
             </span>
           </h2>
           <p className="text-muted-foreground font-exo max-w-2xl mx-auto">
-            Explore our exclusive NFT collections on OpenSea. Own a piece of the AlienFlowSpace universe.
+            {tr('Explore our exclusive NFT collections on OpenSea. Own a piece of the AlienFlowSpace universe.')}
           </p>
         </motion.div>
 
@@ -77,10 +80,10 @@ const NFTGallery: React.FC = () => {
                         {collection.name}
                       </h3>
                       <p className="text-sm text-muted-foreground font-exo mb-3">
-                        {collection.description}
+                        {tr(collection.description)}
                       </p>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs text-alien-green font-exo">{collection.items}</span>
+                        <span className="text-xs text-alien-green font-exo">{tr(collection.items)}</span>
                         <Button
                           variant="outline"
                           size="sm"
@@ -88,7 +91,7 @@ const NFTGallery: React.FC = () => {
                           onClick={() => window.open(collection.url, '_blank')}
                         >
                           <ExternalLink className="w-4 h-4 mr-2 flex-shrink-0" />
-                          View on OpenSea
+                          {tr('View on OpenSea')}
                         </Button>
                       </div>
                     </div>
@@ -107,7 +110,7 @@ const NFTGallery: React.FC = () => {
           className="mb-8"
         >
           <h3 className="text-xl font-nasalization text-alien-green mb-6 text-center">
-            Featured Items
+            {tr('Featured Items')}
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {NFT_ITEMS.map((item, idx) => (
@@ -124,13 +127,13 @@ const NFTGallery: React.FC = () => {
                   <div className="aspect-square bg-gradient-to-br from-alien-space-light to-alien-space-dark flex items-center justify-center relative overflow-hidden">
                     <img 
                       src={item.image} 
-                      alt={item.name}
+                      alt={tr(item.name)}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-alien-space-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                   <div className="p-3">
-                    <p className="text-sm font-exo text-foreground break-words leading-snug">{item.name}</p>
+                    <p className="text-sm font-exo text-foreground break-words leading-snug">{tr(item.name)}</p>
                     <p className="af-prose text-xs text-alien-gold">{item.price}</p>
                   </div>
                 </div>
@@ -147,7 +150,7 @@ const NFTGallery: React.FC = () => {
             onClick={() => window.open('https://opensea.io/es/Alien69Flow', '_blank')}
           >
             <ImageIcon className="w-5 h-5 mr-2 flex-shrink-0" />
-            Explore All Collections
+            {tr('Explore All Collections')}
           </Button>
         </div>
       </div>

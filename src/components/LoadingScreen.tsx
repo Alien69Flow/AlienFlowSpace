@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const LoadingScreen = () => {
+  const { tr } = useLanguage();
   return (
     <div className="w-full min-h-[60vh] flex items-center justify-center bg-transparent">
       <div className="relative text-center">
@@ -33,7 +35,7 @@ const LoadingScreen = () => {
           >
             <img 
               src="/lovable-uploads/ALogo.png" 
-              alt="Loading..." 
+              alt={tr('Loading...')} 
               className="w-16 h-16 object-contain" 
             />
           </motion.div>
@@ -45,7 +47,7 @@ const LoadingScreen = () => {
           transition={{ duration: 1.5, repeat: Infinity }}
           className="mt-6 text-alien-gold/70 text-xs tracking-[0.3em] uppercase font-mono"
         >
-          Loading...
+          {tr('Loading...')}
         </motion.p>
       </div>
     </div>

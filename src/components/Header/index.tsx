@@ -21,13 +21,14 @@ const DESKTOP_QUERY = '(min-width: 1024px)';
 
 const Header = () => {
   const isScrolled = useScroll();
-  const { t, cleanPath } = useLanguage();
+  const { t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const location = useLocation();
   const headerRef = React.useRef<HTMLElement>(null);
+  const headerBgRef = React.useRef<HTMLDivElement>(null);
   const burgerRef = React.useRef<HTMLButtonElement>(null);
-  const showPriceTicker = showsPriceTicker(cleanPath(location.pathname));
+  const showPriceTicker = showsPriceTicker(location.pathname);
 
   // A sheet left open would hide the page after navigating.
   React.useEffect(() => {
@@ -45,12 +46,23 @@ const Header = () => {
   }, []);
 
   // Lock the page while the sheet is open, and restore whatever was there before.
+  // Marca el fondo (cabecera y página) como inerte para que el lector de
+  // pantalla no pueda salir del panel del menú móvil.
   React.useEffect(() => {
     if (!isMenuOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const background = headerBgRef.current;
+    const main = document.querySelector<HTMLElement>('main');
+    const footer = document.querySelector<HTMLElement>('footer');
+    if (background) background.inert = true;
+    if (main) main.inert = true;
+    if (footer) footer.inert = true;
     return () => {
       document.body.style.overflow = previous;
+      if (background) background.inert = false;
+      if (main) main.inert = false;
+      if (footer) footer.inert = false;
     };
   }, [isMenuOpen]);
 
@@ -80,10 +92,11 @@ const Header = () => {
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 left-0 w-full z-50 af-header ${
+      className={`fixed top-0 left-0 w-full z-[60] af-header ${
         isScrolled ? 'af-header--scrolled' : ''
       }`}
     >
+      <div ref={headerBgRef} style={{ display: 'contents' }}>
       {/* `relative z-[60]` keeps the bar itself above the sheet scrim. */}
       <div className="container relative z-[60] mx-auto px-4 lg:px-6 af-header__bar justify-between gap-3">
         <Logo />
@@ -136,6 +149,7 @@ const Header = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
 
       <AnimatePresence>
         {isMenuOpen && (

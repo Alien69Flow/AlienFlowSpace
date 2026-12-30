@@ -1,61 +1,109 @@
 import React, { useEffect, useRef, useState } from 'react';
-
-type GeckoMarqueeProps = React.HTMLAttributes<HTMLElement> & {
-  locale?: string;
-  'dark-mode'?: string;
-  outlined?: string;
-  'coin-ids'?: string;
-  'initial-currency'?: string;
-};
-
-// Web component de CoinGecko. Se tipa como componente de React para no declarar
-// un namespace JSX global ni recurrir a `any`.
-const GeckoCoinPriceMarquee = 'gecko-coin-price-marquee-widget' as unknown as React.FC<GeckoMarqueeProps>;
-
-const WIDGET_SRC = 'https://widgets.coingecko.com/gecko-coin-price-marquee-widget.js';
+import { loadMarketSnapshot, readMarketCache, type CryptoAsset } from '@/lib/marketData';
+import { onConsentChange, readConsent, type ConsentState } from '@/lib/consent';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /** Respiro vertical extra para no rozar con la regla de la barra ni con el borde. */
 const EDGE_PADDING = 2;
 
+const priceFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+const smallPriceFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 6,
+});
+
+const formatPrice = (value: number): string =>
+  Math.abs(value) < 1 ? smallPriceFormatter.format(value) : priceFormatter.format(value);
+
+const formatChange = (value: number | null): string => {
+  if (value == null || !Number.isFinite(value)) return '—';
+  return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
+};
+
+const TickerGroup = ({ assets, hidden = false }: { assets: CryptoAsset[]; hidden?: boolean }) => (
+  <div className="af-ticker-group" aria-hidden={hidden || undefined}>
+    {assets.map((asset) => {
+      const change = asset.price_change_percentage_24h;
+      const positive = (change ?? 0) >= 0;
+      return (
+        <span key={`${hidden ? 'copy-' : ''}${asset.id}`} className="af-ticker-item">
+          <span className="font-nasalization uppercase text-alien-gold">{asset.symbol}</span>
+          <span className="tabular-nums text-gray-200">{formatPrice(asset.current_price)}</span>
+          <span className={`tabular-nums ${positive ? 'text-emerald-400' : 'text-red-400'}`}>
+            {formatChange(change)}
+          </span>
+        </span>
+      );
+    })}
+  </div>
+);
+
 const PriceTicker: React.FC = () => {
+  const { t } = useLanguage();
   const stripRef = useRef<HTMLDivElement>(null);
-  const [failed, setFailed] = useState(false);
+  const [consent, setConsent] = useState<ConsentState>(() => readConsent());
+  const [assets, setAssets] = useState<CryptoAsset[]>(() => readMarketCache()?.assets ?? []);
+  const [loaded, setLoaded] = useState(false);
 
-  // El script se carga aquí y no en index.html: solo se pide en las dos rutas
-  // que muestran el ticker. Si la CSP o un bloqueador lo cortan, `error` salta y
-  // la franja desaparece en vez de quedarse como una caja vacía.
+  useEffect(() => onConsentChange(setConsent), []);
+
+  // Same cached, same-origin endpoint as the market panel: CoinGecko is the
+  // primary source on the server, CoinLore is the fallback. No third-party
+  // widget script is loaded in the browser, and no request is made without
+  // explicit cookie consent.
   useEffect(() => {
-    if (failed) return;
-    const id = 'coingecko-widget-script';
-    if (document.getElementById(id)) return;
-
-    const script = document.createElement('script');
-    script.id = id;
-    script.src = WIDGET_SRC;
-    script.async = true;
-    script.addEventListener('error', () => setFailed(true));
-    document.head.appendChild(script);
-  }, [failed]);
-
-  // El widget no tiene altura fija (`.gecko-marquee` es `padding: 8px 0` más su
-  // contenido), así que se mide el widget —no la franja, que tiene su propio
-  // mínimo— y se publica en `--af-ticker-h`. <main> reserva ese hueco exacto, de
-  // modo que no tapa contenido ni deja aire, en móvil y en escritorio.
-  useEffect(() => {
-    const root = document.documentElement;
-    if (failed) {
-      root.style.removeProperty('--af-ticker-h');
+    if (consent !== 'accepted') {
+      setAssets([]);
+      setLoaded(false);
       return;
     }
+    let cancelled = false;
+    const refresh = () => {
+      loadMarketSnapshot()
+        .then((snapshot) => {
+          if (cancelled) return;
+          if (snapshot.assets.length > 0) setAssets(snapshot.assets);
+          setLoaded(true);
+        })
+        .catch(() => {
+          if (!cancelled) setLoaded(true);
+        });
+    };
+    refresh();
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === 'visible') refresh();
+    }, 90000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, [consent]);
 
+  const placeholder =
+    consent !== 'accepted'
+      ? t('cookie.tickerOff')
+      : !loaded
+        ? 'Loading market prices…'
+        : 'Market prices unavailable';
+
+  // The strip has no fixed height: measure the real content and publish
+  // `--af-ticker-h`, so the fixed header and <main> reserve the exact gap.
+  useEffect(() => {
+    const root = document.documentElement;
     const strip = stripRef.current;
     if (!strip) return;
 
-    // `border-box` incluye el padding del propio widget; el redondeo hacia
-    // arriba evita que un subpíxel (0,4 px) recorte la última fila de cifras.
     const publish = () => {
-      const widget = strip.firstElementChild as HTMLElement | null;
-      const height = widget?.getBoundingClientRect().height ?? 0;
+      const content = strip.firstElementChild as HTMLElement | null;
+      const height = content?.getBoundingClientRect().height ?? 0;
       if (height <= 0) {
         root.style.removeProperty('--af-ticker-h');
         return;
@@ -64,32 +112,29 @@ const PriceTicker: React.FC = () => {
     };
 
     publish();
-
-    // El web component se pinta después de registrar su custom element, y
-    // cambia de alto si el usuario aumenta el tamaño de letra.
     const observer = new ResizeObserver(publish);
-    const widget = strip.firstElementChild;
-    if (widget) observer.observe(widget);
+    const content = strip.firstElementChild;
+    if (content) observer.observe(content);
     window.addEventListener('resize', publish);
-
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', publish);
       root.style.removeProperty('--af-ticker-h');
     };
-  }, [failed]);
-
-  if (failed) return null;
+  }, [assets.length, loaded, consent, placeholder]);
 
   return (
     <div ref={stripRef} className="af-ticker w-full flex items-center overflow-hidden">
-      <GeckoCoinPriceMarquee
-        locale="es"
-        dark-mode="true"
-        outlined="true"
-        coin-ids="bitcoin,pax-gold,tether-gold,ethereum,zcash,binancecoin,monero,bitcoin-cash,bittensor,solana,litecoin,chainlink,uniswap,near,cosmos,the-open-network,tron,cardano,stellar,crypto-com-chain,polygon-ecosystem-token,axie-infinity,nexo,aptos"
-        initial-currency="usd"
-      />
+      <div className="af-ticker-viewport" data-testid="price-ticker">
+        {consent === 'accepted' && assets.length > 0 ? (
+          <div className="af-ticker-track">
+            <TickerGroup assets={assets} />
+            <TickerGroup assets={assets} hidden />
+          </div>
+        ) : (
+          <span className="af-ticker-item text-gray-400">{placeholder}</span>
+        )}
+      </div>
     </div>
   );
 };

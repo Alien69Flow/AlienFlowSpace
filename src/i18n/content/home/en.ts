@@ -65,7 +65,6 @@ const homeEn = {
     'Connect with like-minded individuals, projects, and initiatives across the multiverse to expand your network and opportunities.',
 
   'home.stats.tag': 'TREASURY RESERVE',
-  'home.stats.members': 'DAO Members',
   'home.stats.countries': 'Countries',
   'home.stats.proposals': 'Proposals Passed',
 
@@ -193,7 +192,7 @@ const homeEn = {
 
   'own.home.title': 'Our Own Ecosystem',
   'own.home.intro':
-    'Four in-house dApps, one token and NFT collections with real utilities — everything connected inside the DAO.',
+    'AiTor is our AI terminal; ACE, ADeX and ATrip complete the four in-house apps.',
 
   'ac.m1.tag': 'DATA_FLOW',
   'ac.m2.tag': 'FLOW_SPACE',

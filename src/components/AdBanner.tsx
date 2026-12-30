@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { sponsorsFor, type SponsorSlotName } from '@/data/sponsors';
+import { sponsorsFor, sponsorClubName, type SponsorSlotName } from '@/data/sponsors';
 import { onConsentChange, readConsent, type ConsentState } from '@/lib/consent';
 import { trackEvent } from '@/lib/analytics';
 
@@ -36,14 +36,26 @@ const AdBanner: React.FC<AdBannerProps> = ({ slot, className = '' }) => {
     const count = sponsorsFor(slot).length;
     return count > 1 ? Math.floor(Math.random() * count) : 0;
   });
-  const sponsor = sponsorsFor(slot)[rotation];
+  const activeSponsors = sponsorsFor(slot);
+  const sponsor = activeSponsors.length ? activeSponsors[rotation % activeSponsors.length] : undefined;
+  const club = sponsorClubName(slot);
   const adsenseReady = Boolean(ADSENSE_CLIENT && ADSENSE_SLOT);
+  const sponsorCardRef = useRef<HTMLElement | null>(null);
 
   // The banner can be accepted while the page is open, so react to the choice.
   useEffect(() => onConsentChange(setConsent), []);
 
   useEffect(() => {
-    if (!adsenseReady || consent !== 'accepted') return;
+    const w = window as unknown as { adsbygoogle?: unknown[] };
+    if (!adsenseReady || consent !== 'accepted') {
+      document.getElementById(ADSENSE_SCRIPT_ID)?.remove();
+      try {
+        delete w.adsbygoogle;
+      } catch {
+        w.adsbygoogle = undefined;
+      }
+      return;
+    }
 
     if (!document.getElementById(ADSENSE_SCRIPT_ID)) {
       const script = document.createElement('script');
@@ -55,26 +67,60 @@ const AdBanner: React.FC<AdBannerProps> = ({ slot, className = '' }) => {
     }
 
     try {
-      const w = window as unknown as { adsbygoogle?: unknown[] };
       w.adsbygoogle = w.adsbygoogle ?? [];
       w.adsbygoogle.push({});
     } catch {
       /* a blocked ad script must not break the page */
     }
-    trackEvent('ad_impression', { network: 'adsense', slot });
-  }, [adsenseReady, consent, slot]);
+    trackEvent('ad_impression', { network: 'adsense', slot, club });
+  }, [adsenseReady, consent, slot, club]);
 
-  // Un patrocinador propio también cuenta: sin impresiones no hay cifra que
-  // enseñar al vender el espacio.
+  // Una impresión cuenta cuando la tarjeta se ve al menos al 50 % durante un
+  // segundo seguido. Así no se cuentan tarjetas que quedan fuera de pantalla.
   useEffect(() => {
     if (!sponsor) return;
-    trackEvent('ad_impression', { network: 'sponsor', sponsor: sponsor.id, slot });
-  }, [sponsor, slot]);
+    const node = sponsorCardRef.current;
+    const report = () => {
+      trackEvent('ad_impression', { network: 'sponsor', sponsor: sponsor.id, slot, club });
+    };
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      report();
+      return;
+    }
+
+    let timer: number | undefined;
+    let tracked = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.5);
+        if (visible) {
+          if (timer === undefined && !tracked) {
+            timer = window.setTimeout(() => {
+              tracked = true;
+              report();
+            }, 1000);
+          }
+        } else if (timer !== undefined) {
+          window.clearTimeout(timer);
+          timer = undefined;
+        }
+      },
+      { threshold: [0, 0.5, 1] },
+    );
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [sponsor, slot, club]);
 
   if (sponsor) {
     return (
       <aside
+        ref={sponsorCardRef}
         aria-label="Contenido patrocinado"
+        data-sponsor={sponsor.id}
+        data-slot={slot}
         className={`border border-af-border bg-af-surface/20 p-5 md:p-6 ${className}`}
       >
         <p className="text-[10px] uppercase tracking-[0.2em] text-af-text-muted mb-3">
@@ -89,7 +135,7 @@ const AdBanner: React.FC<AdBannerProps> = ({ slot, className = '' }) => {
             href={sponsor.href}
             target="_blank"
             rel="sponsored noopener noreferrer"
-            onClick={() => trackEvent('ad_click', { network: 'sponsor', sponsor: sponsor.id })}
+            onClick={() => trackEvent('ad_click', { network: 'sponsor', sponsor: sponsor.id, slot, club })}
             className="af-pill af-pill-outline !py-2.5 !px-5 whitespace-nowrap self-start sm:self-auto"
           >
             {sponsor.cta}

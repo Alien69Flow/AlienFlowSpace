@@ -3,72 +3,72 @@
     {
       "source": "/en",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/en/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/es",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/es/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/pt",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/pt/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/fr",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/fr/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/zh",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/zh/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/hi",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/hi/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/ja",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/ja/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -93,11 +93,19 @@
       "destination": "/index.html"
     },
     {
+      "source": "/clubs/(.*)",
+      "destination": "/index.html"
+    },
+    {
       "source": "/conetworking",
       "destination": "/index.html"
     },
     {
       "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sponsors",
       "destination": "/index.html"
     },
     {

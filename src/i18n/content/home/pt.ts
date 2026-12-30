@@ -19,7 +19,7 @@ const homePt: Record<HomeKey, string> = {
   'home.hero.link1': 'Sobre a DAO',
   'home.hero.link2': 'Manifesto Alientrip',
   'home.hero.link3': 'Docs do GitBook',
-  'home.hero.scroll': 'Role',
+  'home.hero.scroll': 'Deslize',
   'home.hero.scrollAria': 'Ir para começar',
 
   'home.div.getStarted': 'COMEÇAR',
@@ -68,7 +68,6 @@ const homePt: Record<HomeKey, string> = {
     'Conecte-se com pessoas, projetos e iniciativas alinhadas em todo o multiverso para ampliar a sua rede e oportunidades.',
 
   'home.stats.tag': 'RESERVA DA TESOURARIA',
-  'home.stats.members': 'Membros da DAO',
   'home.stats.countries': 'Países',
   'home.stats.proposals': 'Propostas aprovadas',
 
@@ -112,7 +111,7 @@ const homePt: Record<HomeKey, string> = {
     'Criptografia resistente à computação quântica de nova geração protege todas as transações e ações de governança.',
   'home.features.f6.t': 'Análise transparente',
   'home.features.f6.d':
-    'Aceda a visualização e análise em tempo real de toda a atividade e desempenho do ecossistema.',
+    'Aceda à visualização e análise em tempo real de toda a atividade e desempenho do ecossistema.',
 
   'home.gov.tag1': 'GOVERNANÇA',
   'home.gov.tag2': 'PARTICIPE',
@@ -121,7 +120,7 @@ const homePt: Record<HomeKey, string> = {
     'A DAO ΔlieπFlΦw $pac€ baseia-se numa governança transparente e descentralizada, onde todos os participantes podem moldar o presente do nosso ecossistema interestelar.',
   'home.gov.g1.t': 'Governança por tokens',
   'home.gov.g1.d':
-    'Tenha criptotokens A₿TC para votar e criar propostas em todos os domínios do ecossistema.',
+    'Detenha criptotokens A₿TC para votar e criar propostas em todos os domínios do ecossistema.',
   'home.gov.g2.t': 'Assembleias regulares',
   'home.gov.g2.d': 'Junte-se às assembleias virtuais semanais para debater propostas e rumos futuros.',
   'home.gov.g3.t': 'Fóruns comunitários',
@@ -201,7 +200,7 @@ const homePt: Record<HomeKey, string> = {
 
   'own.home.title': 'O nosso próprio ecossistema',
   'own.home.intro':
-    'Quatro dApps próprias, um token e coleções NFT com utilidade real — tudo ligado dentro da DAO.',
+    'AiTor é o nosso terminal de IA; ACE, ADeX e ATrip completam os quatro apps próprios.',
 
   'ac.m1.tag': 'FLUXO_DADOS',
   'ac.m2.tag': 'ESPAÇO_FLUXO',

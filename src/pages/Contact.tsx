@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { Link } from 'react-router-dom';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -20,6 +22,7 @@ import { motion } from 'framer-motion';
 import NewsletterSubscription from '@/components/NewsletterSubscription';
 import AlienTag from '@/components/alien/AlienTag';
 import { submitContact } from '@/lib/contact';
+import { trackEvent } from '@/lib/analytics';
 
 type FormStatus =
   | { kind: 'success'; message: string }
@@ -48,19 +51,28 @@ const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Contact: React.FC = () => {
+  const { tr } = useLanguage();
+  const displayHandle = (handle: string) => (handle === 'Docs' || handle === 'Co & Founder' ? tr(handle) : handle);
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [formStatus, setFormStatus] = useState<FormStatus>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const totalChannels = socialLinks.length;
+  const activeChannels = socialLinks.filter((item) => item.link !== '#' && item.status !== 'Coming Soon').length;
+  const pendingChannels = totalChannels - activeChannels;
+  const channelSummary = tr('{total} official channels · {active} active · {pending} coming soon')
+    .replace('{total}', String(totalChannels))
+    .replace('{active}', String(activeChannels))
+    .replace('{pending}', String(pendingChannels));
 
   const validateForm = (): boolean => {
     const errors: Record<string, string> = {};
-    if (!formData.name.trim() || formData.name.trim().length < 2) errors.name = 'Name must be at least 2 characters';
-    if (formData.name.length > 100) errors.name = 'Name must be less than 100 characters';
-    if (!emailRegex.test(formData.email)) errors.email = 'Please enter a valid email address';
-    if (formData.subject.length > 200) errors.subject = 'Subject must be less than 200 characters';
-    if (!formData.message.trim() || formData.message.trim().length < 10) errors.message = 'Message must be at least 10 characters';
-    if (formData.message.length > 2000) errors.message = 'Message must be less than 2000 characters';
+    if (!formData.name.trim() || formData.name.trim().length < 2) errors.name = tr('Name must be at least 2 characters');
+    if (formData.name.length > 100) errors.name = tr('Name must be less than 100 characters');
+    if (!emailRegex.test(formData.email)) errors.email = tr('Please enter a valid email address');
+    if (formData.subject.length > 200) errors.subject = tr('Subject must be less than 200 characters');
+    if (!formData.message.trim() || formData.message.trim().length < 10) errors.message = tr('Message must be at least 10 characters');
+    if (formData.message.length > 2000) errors.message = tr('Message must be less than 2000 characters');
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -70,6 +82,7 @@ const Contact: React.FC = () => {
     setFormStatus(null);
     if (!validateForm()) return;
 
+    trackEvent('cta_click', { cta: 'contact_form_submit', page: 'contact' });
     setIsSubmitting(true);
     const result = await submitContact(formData);
     setIsSubmitting(false);
@@ -77,7 +90,7 @@ const Contact: React.FC = () => {
     if (result.status === 'ok') {
       setFormStatus({
         kind: 'success',
-        message: 'Message sent. We received your message and will reply to your email.',
+        message: tr('Message sent. We received your message and will reply to your email.'),
       });
       setFormData(EMPTY_FORM);
       setFormErrors({});
@@ -86,18 +99,18 @@ const Contact: React.FC = () => {
 
     if (result.status === 'fallback') {
       const reason = result.reason === 'not_configured'
-        ? 'Automatic sending is not available right now.'
-        : 'We could not send the message automatically.';
+        ? tr('Automatic sending is not available right now.')
+        : tr('We could not send the message automatically.');
       setFormStatus({
         kind: 'fallback',
-        message: `${reason} No message has been sent. Your email app will open with a draft to contact@alienflow.space; press Send there to finish.`,
+        message: `${reason} ${tr('No message has been sent. Your email app will open with a draft to contact@alienflow.space; press Send there to finish.')}`,
         mailto: result.mailto,
       });
       window.location.href = result.mailto;
       return;
     }
 
-    setFormStatus({ kind: 'error', message: result.message });
+    setFormStatus({ kind: 'error', message: tr(result.message) });
   };
 
   return (
@@ -106,38 +119,36 @@ const Contact: React.FC = () => {
         {/* Hero */}
         <motion.section initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-12 py-8">
           <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
-            <AlienTag color="green">CONTACT</AlienTag>
-            <AlienTag color="muted">CONNECT</AlienTag>
+            <AlienTag color="green">{tr("CONTACT")}</AlienTag>
+            <AlienTag color="muted">{tr("CONNECT")}</AlienTag>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-nasalization text-alien-green mb-6 af-heading-underline inline-block">
-            Contact Us
-          </h1>
+            {tr("Contact Us")}{' '}</h1>
           <p className="max-w-2xl mx-auto text-gray-300 leading-relaxed">
-            Have questions or want to join the <span className="text-alien-green font-nasalization">Δlieπ</span><span className="text-alien-gold font-nasalization">FlΦw</span><span className="text-alien-green font-nasalization"> $pac€</span><span className="text-alien-gold font-nasalization"> DAO</span>? Write to us or use any of the channels below.
-          </p>
+            {tr("Have questions or want to join the")}{' '}<span className="text-alien-green font-nasalization">Δlieπ</span><span className="text-alien-gold font-nasalization">FlΦw</span><span className="text-alien-green font-nasalization"> $pac€</span><span className="text-alien-gold font-nasalization"> DAO</span>{tr("? Write to us or use any of the channels below.")}</p>
         </motion.section>
 
         {/* Quick Access */}
         <motion.section initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-12">
           <div className="flex items-center gap-3 mb-4">
             <FileText className="w-5 h-5 text-alien-gold" />
-            <h2 className="text-xl font-nasalization text-alien-gold">Quick Access</h2>
+            <h2 className="text-xl font-nasalization text-alien-gold">{tr("Quick Access")}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-l border-t border-af-border-hairline">
-            <a href="https://alienflowspace.gitbook.io" target="_blank" rel="noopener noreferrer" className="border-r border-b border-af-border-hairline p-6 bg-af-surface/20 hover:bg-af-surface/40 transition-colors flex flex-col items-center text-center group">
+            <a href="https://alienflowspace.gitbook.io" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('cta_click', { cta: 'contact_documentation', page: 'contact' })} className="border-r border-b border-af-border-hairline p-6 bg-af-surface/20 hover:bg-af-surface/40 transition-colors flex flex-col items-center text-center group">
               <div className="mb-3"><FileText className="w-5 h-5 text-alien-gold" /></div>
-              <h3 className="text-alien-gold font-nasalization text-base mb-1">Documentation</h3>
-              <p className="text-af-text-muted text-xs">Complete guides & tutorials</p>
+              <h3 className="text-alien-gold font-nasalization text-base mb-1">{tr("Documentation")}</h3>
+              <p className="text-af-text-muted text-xs">{tr("Complete guides & tutorials")}</p>
             </a>
-            <a href="/privacy-policy" className="border-r border-b border-af-border-hairline p-6 bg-af-surface/20 hover:bg-af-surface/40 transition-colors flex flex-col items-center text-center group">
+            <Link to="/privacy-policy" onClick={() => trackEvent('cta_click', { cta: 'contact_privacy_policy', page: 'contact' })} className="border-r border-b border-af-border-hairline p-6 bg-af-surface/20 hover:bg-af-surface/40 transition-colors flex flex-col items-center text-center group">
               <div className="mb-3"><ShieldAlert className="w-5 h-5 text-alien-green" /></div>
-              <h3 className="text-alien-gold font-nasalization text-base mb-1">Privacy Policy</h3>
-              <p className="text-af-text-muted text-xs">Data protection & transparency</p>
-            </a>
-            <a href="mailto:contact@alienflow.space?subject=Support%20Request" className="border-r border-b border-af-border-hairline p-6 bg-af-surface/20 hover:bg-af-surface/40 transition-colors flex flex-col items-center text-center group">
+              <h3 className="text-alien-gold font-nasalization text-base mb-1">{tr("Privacy Policy")}</h3>
+              <p className="text-af-text-muted text-xs">{tr("Data protection & transparency")}</p>
+            </Link>
+            <a href="mailto:contact@alienflow.space?subject=Support%20Request" onClick={() => trackEvent('cta_click', { cta: 'contact_support_email', page: 'contact' })} className="border-r border-b border-af-border-hairline p-6 bg-af-surface/20 hover:bg-af-surface/40 transition-colors flex flex-col items-center text-center group">
               <div className="mb-3"><LifeBuoy className="w-5 h-5 text-alien-gold" /></div>
-              <h3 className="text-alien-gold font-nasalization text-base mb-1">Support Center</h3>
-              <p className="text-af-text-muted text-xs">contact@alienflow.space</p>
+              <h3 className="text-alien-gold font-nasalization text-base mb-1">{tr("Support Center")}</h3>
+              <p className="text-af-text-muted text-xs">{tr("contact@alienflow.space")}</p>
             </a>
           </div>
         </motion.section>
@@ -148,28 +159,36 @@ const Contact: React.FC = () => {
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
                 <Megaphone className="w-5 h-5 text-alien-gold" />
-                <h2 className="text-xl font-nasalization text-alien-gold">Sponsor a Club</h2>
+                <h2 className="text-xl font-nasalization text-alien-gold">{tr("Sponsor a Club")}</h2>
               </div>
               <p className="text-sm text-gray-300 leading-relaxed">
-                One sponsor card per club, or one on Clubs and CoNetWorKing. It is a plain card: no
-                cookies, no third-party scripts and no tracking pixels. Tell us the club and campaign
-                dates and we will send the available placement details.
-              </p>
+                {tr("One sponsor card per club, or one on Clubs and CoNetWorKing. It is a plain card: no cookies, no third-party scripts and no tracking pixels. Tell us the club and campaign dates and we will send the available placement details.")}{' '}</p>
+              <Link
+                to="/sponsors"
+                onClick={() => trackEvent('cta_click', { cta: 'contact_sponsors_page', page: 'contact' })}
+                className="text-alien-green hover:underline inline-flex items-center gap-1 text-sm mt-3"
+              >
+                {tr("See all 24 sponsor slots and monthly rates")}{' '}<ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
             </div>
             <a
               href="mailto:contact@alienflow.space?subject=Sponsorship%20inquiry%20-%20AlienFlowSpace"
-              className="af-pill af-pill-outline !py-2.5 !px-5 whitespace-nowrap self-start md:self-auto inline-flex items-center gap-2"
+              onClick={() => trackEvent('cta_click', { cta: 'contact_sponsor_inquiry', page: 'contact' })}
+              className="af-pill af-pill-outline !py-2.5 !px-5 max-w-full whitespace-normal text-center leading-snug self-start md:self-auto inline-flex items-center gap-2"
             >
-              Ask about a slot <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              {tr("Ask about a slot")}{' '}<ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </motion.section>
 
         {/* Official Channels */}
         <motion.section initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-12">
-          <div className="flex items-center gap-3 mb-4">
-            <Globe className="w-5 h-5 text-alien-green" />
-            <h2 className="text-xl font-nasalization text-alien-green">Official Channels</h2>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4">
+            <div className="flex items-center gap-3">
+              <Globe className="w-5 h-5 text-alien-green" />
+              <h2 className="text-xl font-nasalization text-alien-green">{tr("Official Channels")}</h2>
+            </div>
+            <p className="text-sm text-af-text-muted" role="status">{channelSummary}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-0 border-l border-t border-af-border-hairline">
             {socialLinks.map((item) => {
@@ -178,14 +197,12 @@ const Contact: React.FC = () => {
                 return (
                   <div key={item.name} className="border-r border-b border-af-border-hairline p-4 bg-af-surface/10 flex flex-col items-center">
                     <span className="text-xs font-nasalization text-alien-gold mb-1">{item.name}</span>
-                    <span className="text-[11px] text-af-text-muted mb-3">{item.handle}</span>
+                    <span className="text-[11px] text-af-text-muted mb-3">{displayHandle(item.handle)}</span>
                     <div className="flex gap-1.5 w-full">
-                      <a href={item.link} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 border border-af-border-hairline hover:border-alien-green/40 transition-colors text-[11px] text-gray-300 hover:text-white">
-                        <Building2 className="w-3 h-3" /> Company
-                      </a>
-                      <a href={item.secondaryLink} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 border border-af-border-hairline hover:border-alien-gold/40 transition-colors text-[11px] text-gray-300 hover:text-white">
-                        <User className="w-3 h-3" /> Founder
-                      </a>
+                      <a href={item.link} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('cta_click', { cta: 'contact_channel', page: 'contact', channel: `${item.name} Company` })} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 border border-af-border-hairline hover:border-alien-green/40 transition-colors text-[11px] text-gray-300 hover:text-white">
+                        <Building2 className="w-3 h-3" /> {tr("Company")}{' '}</a>
+                      <a href={item.secondaryLink} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('cta_click', { cta: 'contact_channel', page: 'contact', channel: `${item.name} Founder` })} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 border border-af-border-hairline hover:border-alien-gold/40 transition-colors text-[11px] text-gray-300 hover:text-white">
+                        <User className="w-3 h-3" /> {tr("Founder")}{' '}</a>
                     </div>
                   </div>
                 );
@@ -193,18 +210,18 @@ const Contact: React.FC = () => {
               if (isComingSoon) {
                 return (
                   <div key={item.name} aria-disabled="true" className="border-r border-b border-af-border-hairline p-4 bg-af-surface/10 flex flex-col items-center text-center opacity-40">
-                    <span className="self-end text-[11px] font-nasalization bg-af-surface-2/40 px-1.5 py-0.5 uppercase tracking-wider text-af-text-muted mb-1">Soon</span>
+                    <span className="self-end text-[11px] font-nasalization bg-af-surface-2/40 px-1.5 py-0.5 uppercase tracking-wider text-af-text-muted mb-1">{tr("Soon")}</span>
                     <Globe className="w-5 h-5 text-af-text-muted mb-2" aria-hidden="true" />
                     <span className="text-xs font-nasalization text-alien-gold mb-0.5">{item.name}</span>
-                    <span className="text-[11px] text-af-text-muted">{item.handle}</span>
+                    <span className="text-[11px] text-af-text-muted">{displayHandle(item.handle)}</span>
                   </div>
                 );
               }
               return (
-                <a key={item.name} href={item.link} target="_blank" rel="noopener noreferrer" className="border-r border-b border-af-border-hairline p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex flex-col items-center text-center group">
+                <a key={item.name} href={item.link} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('cta_click', { cta: 'contact_channel', page: 'contact', channel: item.name })} className="border-r border-b border-af-border-hairline p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors flex flex-col items-center text-center group">
                   <ExternalLink className="w-4 h-4 text-af-text-muted group-hover:text-alien-green transition-colors mb-2" aria-hidden="true" />
                   <span className="text-xs font-nasalization text-alien-gold mb-0.5">{item.name}</span>
-                  <span className="text-[11px] text-af-text-muted">{item.handle}</span>
+                  <span className="text-[11px] text-af-text-muted">{displayHandle(item.handle)}</span>
                 </a>
               );
             })}
@@ -215,19 +232,26 @@ const Contact: React.FC = () => {
         <motion.section initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-12">
           <div className="flex items-center gap-3 mb-4">
             <MessageSquare className="w-5 h-5 text-alien-gold" />
-            <h2 className="text-xl font-nasalization text-alien-gold">Send a message</h2>
+            <h2 className="text-xl font-nasalization text-alien-gold">{tr("Send a message")}</h2>
           </div>
           <div className="max-w-2xl border border-af-border bg-af-surface/20 p-6 md:p-8">
             <p className="text-sm text-gray-300 mb-6">
-              Write to <a href="mailto:contact@alienflow.space" className="text-alien-green hover:underline">contact@alienflow.space</a> or use this form.
-              If automatic sending is unavailable, your email app will open with a draft and you must press Send there.
-            </p>
-            <form onSubmit={handleFormSubmit} className="space-y-4" aria-label="Contact form">
+              {(() => {
+                const [beforeEmail, afterEmail = ''] = tr('Write to {email} or use this form. If automatic sending is unavailable, your email app will open with a draft and you must press Send there.').split('{email}');
+                return (
+                  <>
+                    {beforeEmail}
+                    <a href="mailto:contact@alienflow.space" onClick={() => trackEvent('cta_click', { cta: 'contact_email', page: 'contact' })} className="text-alien-green hover:underline">contact@alienflow.space</a>
+                    {afterEmail}
+                  </>
+                );
+              })()}</p>
+            <form onSubmit={handleFormSubmit} className="space-y-4" aria-label={tr("Contact form")}>
               <div>
-                <label htmlFor="contact-name" className="block text-xs font-nasalization uppercase tracking-wider text-alien-gold mb-1.5">Name</label>
+                <label htmlFor="contact-name" className="block text-xs font-nasalization uppercase tracking-wider text-alien-gold mb-1.5">{tr("Name")}</label>
                 <Input
                   id="contact-name"
-                  placeholder="Your name"
+                  placeholder={tr("Your name")}
                   autoComplete="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -240,10 +264,10 @@ const Contact: React.FC = () => {
                 {formErrors.name && <p id="contact-name-error" className="text-red-400 text-xs mt-1">{formErrors.name}</p>}
               </div>
               <div>
-                <label htmlFor="contact-email" className="block text-xs font-nasalization uppercase tracking-wider text-alien-gold mb-1.5">Email</label>
+                <label htmlFor="contact-email" className="block text-xs font-nasalization uppercase tracking-wider text-alien-gold mb-1.5">{tr("Email")}</label>
                 <Input
                   id="contact-email"
-                  placeholder="you@example.com"
+                  placeholder={tr("you@example.com")}
                   autoComplete="email"
                   type="email"
                   value={formData.email}
@@ -257,10 +281,10 @@ const Contact: React.FC = () => {
                 {formErrors.email && <p id="contact-email-error" className="text-red-400 text-xs mt-1">{formErrors.email}</p>}
               </div>
               <div>
-                <label htmlFor="contact-subject" className="block text-xs font-nasalization uppercase tracking-wider text-alien-gold mb-1.5">Subject (optional)</label>
+                <label htmlFor="contact-subject" className="block text-xs font-nasalization uppercase tracking-wider text-alien-gold mb-1.5">{tr("Subject (optional)")}</label>
                 <Input
                   id="contact-subject"
-                  placeholder="What is this about?"
+                  placeholder={tr("What is this about?")}
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   maxLength={200}
@@ -272,10 +296,10 @@ const Contact: React.FC = () => {
                 {formErrors.subject && <p id="contact-subject-error" className="text-red-400 text-xs mt-1">{formErrors.subject}</p>}
               </div>
               <div>
-                <label htmlFor="contact-message" className="block text-xs font-nasalization uppercase tracking-wider text-alien-gold mb-1.5">Message</label>
+                <label htmlFor="contact-message" className="block text-xs font-nasalization uppercase tracking-wider text-alien-gold mb-1.5">{tr("Message")}</label>
                 <Textarea
                   id="contact-message"
-                  placeholder="Your message..."
+                  placeholder={tr("Your message...")}
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -296,8 +320,8 @@ const Contact: React.FC = () => {
               {formStatus && formStatus.kind === 'fallback' && (
                 <div role="status" aria-live="polite" className="border border-alien-gold/40 bg-alien-gold/10 p-3 text-sm text-alien-gold">
                   <p>{formStatus.message}</p>
-                  <a href={formStatus.mailto} className="inline-flex items-center gap-1.5 mt-2 text-alien-green hover:underline">
-                    Open the email draft again <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  <a href={formStatus.mailto} onClick={() => trackEvent('cta_click', { cta: 'contact_email_draft_again', page: 'contact' })} className="inline-flex items-center gap-1.5 mt-2 text-alien-green hover:underline">
+                    {tr("Open the email draft again")}{' '}<ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
               )}
@@ -309,7 +333,7 @@ const Contact: React.FC = () => {
 
               <button type="submit" disabled={isSubmitting} className="w-full af-pill af-pill-primary !py-3 !justify-center disabled:opacity-50">
                 {isSubmitting ? <Loader2 className="animate-spin mr-2 w-4 h-4" /> : <Send className="mr-2 w-4 h-4" />}
-                {isSubmitting ? 'Sending...' : 'Send message'}
+                {tr(isSubmitting ? 'Sending...' : 'Send message')}
               </button>
             </form>
           </div>
@@ -319,7 +343,7 @@ const Contact: React.FC = () => {
         <motion.section initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-8">
           <div className="flex items-center gap-3 mb-4">
             <Sparkles className="w-5 h-5 text-alien-gold" />
-            <h2 className="text-xl font-nasalization text-alien-gold">Stay Connected</h2>
+            <h2 className="text-xl font-nasalization text-alien-gold">{tr("Stay Connected")}</h2>
           </div>
           <div className="max-w-xl mx-auto">
             <NewsletterSubscription />

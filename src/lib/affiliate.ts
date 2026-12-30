@@ -7,13 +7,13 @@
  *
  * The EcoFlow shop runs on Printify, Printful, Etsy, Amazon and Temu links, so those
  * hosts are listed too: publishing them without `sponsored` is the same problem as
- * an undisclosed paid post.
+ * an undisclosed paid post. Real product URLs can be added as they become available;
+ * the marketplace rules below already cover them.
  */
 const AFFILIATE_HOSTS = [
   // Crypto / tooling partner programmes already in use.
   'aads.com',
   'partner.bitget.com',
-  'bitget.com',
   'lovable.dev',
   'freebuff.com',
   'elevenlabs.io',
@@ -24,22 +24,11 @@ const AFFILIATE_HOSTS = [
   'nexo.com',
   'pionex.com',
   'tangem.com',
-  'newshare.bwb.global',
   'okx.com',
   'zbd.link',
   'minepi.com',
   'materialbitcoin.com',
   // Shop and marketplace programmes.
-  'amzn.to',
-  'amazon.com',
-  'amazon.es',
-  'amazon.co.uk',
-  'amazon.de',
-  'amazon.fr',
-  'amazon.it',
-  'amazon.nl',
-  'amazon.se',
-  'amazon.com.mx',
   'temu.com',
   'printify.com',
   'printful.com',
@@ -49,6 +38,25 @@ const AFFILIATE_HOSTS = [
   'ebay.com',
   'ebay.es',
 ];
+
+// Amazon storefronts are matched exactly, never by suffix: aws.amazon.com is an
+// AWS product page, not an Amazon Associates link. Only these shopper hosts (and
+// amzn.to short links) earn a commission. Add new marketplaces here as needed.
+const AMAZON_AFFILIATE_HOSTS = new Set([
+  'amazon.com',
+  'amazon.es',
+  'amazon.co.uk',
+  'amazon.de',
+  'amazon.fr',
+  'amazon.it',
+  'amazon.nl',
+  'amazon.se',
+  'amazon.com.mx',
+]);
+const AMAZON_SHORT_HOSTS = new Set(['amzn.to']);
+
+// Non-affiliate products that share a company domain with an affiliate host.
+const NON_AFFILIATE_HOSTS = new Set(['aws.amazon.com', 'web3.bitget.com']);
 
 const AFFILIATE_PATH_PATTERNS = [
   // Crypto.com referral links live under `/app/`; `/onchain` is a normal product page.
@@ -60,6 +68,8 @@ export const isAffiliateUrl = (url?: string): boolean => {
   try {
     const parsed = new URL(url);
     const hostname = parsed.hostname.replace(/^www\./, '');
+    if (NON_AFFILIATE_HOSTS.has(hostname)) return false;
+    if (AMAZON_AFFILIATE_HOSTS.has(hostname) || AMAZON_SHORT_HOSTS.has(hostname)) return true;
     if (AFFILIATE_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`))) {
       return true;
     }
@@ -70,16 +80,21 @@ export const isAffiliateUrl = (url?: string): boolean => {
   }
 };
 
-const amazonTag = (import.meta.env.VITE_AMAZON_TAG as string | undefined)?.trim() || '';
+const amazonTag = (): string => {
+  const env = (import.meta as ImportMeta & { env?: { VITE_AMAZON_TAG?: string } }).env;
+  return env?.VITE_AMAZON_TAG?.trim() || '';
+};
 
-/** Adds the Amazon associate tag to Amazon links; leaves every other URL untouched. */
+/** Adds the Amazon associate tag to Amazon storefront links; leaves every other URL untouched. */
 export const withAffiliate = (url?: string): string | undefined => {
   if (!url) return undefined;
   try {
     const parsed = new URL(url);
-    if (/^amazon\./.test(parsed.hostname.replace(/^www\./, '')) && amazonTag) {
+    const hostname = parsed.hostname.replace(/^www\./, '');
+    const tag = amazonTag();
+    if (AMAZON_AFFILIATE_HOSTS.has(hostname) && tag) {
       if (!parsed.searchParams.get('tag')) {
-        parsed.searchParams.set('tag', amazonTag);
+        parsed.searchParams.set('tag', tag);
         return parsed.toString();
       }
     }

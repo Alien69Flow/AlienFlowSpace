@@ -3,13 +3,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sparkles, Rocket, Zap, Send, ExternalLink } from 'lucide-react';
 import aiTorAvatar from '@/assets/ai-tor-avatar.webp';
 import { trackEvent } from '@/lib/analytics';
-import { spaces } from '@/data/spaces';
-import { academyPartnerCount } from '@/data/partners';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { academyPartnerCount, conetworkingPartnerCount } from '@/data/partners';
+import { clubCount } from '@/data/clubs';
 
 type Message = {
   id: number;
   sender: 'ai' | 'user';
   text: string;
+  /** Live count for the `{count}` placeholder in a response template. */
+  count?: number;
   links?: { label: string; url: string }[];
 };
 
@@ -18,80 +21,75 @@ const AI_TOR_URL = 'https://aitor.alienflow.space/';
 interface KnowledgeEntry {
   keywords: string[];
   response: string;
+  /** Exact figure taken from the catalog list for the `{count}` placeholder. */
+  count?: number;
   links?: { label: string; url: string }[];
 }
 
 const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   {
-    keywords: ['academy', 'learn', 'course', 'education', 'study', 'tutorial', 'teach'],
-    response: `The Academy is our learning hub with ${academyPartnerCount} platforms covering blockchain, DeFi, sustainability, and more. You'll find courses from edX, Hotmart, SkillShare, MasterClass, UNED, and many others — all curated to take you from beginner to expert.`,
+    keywords: ['academy', 'aprende', 'learn', 'course', 'education', 'study', 'tutorial', 'teach', 'academia', 'aprender', 'curso', 'educação', 'estudo', 'apprendre', 'cours', 'éducation', 'étude', 'académie', '学院', '学习', '课程', '教育', '教程', 'अकादमी', 'सीख', 'पाठ्यक्रम', 'शिक्षा', 'ट्यूटोरियल', 'アカデミー', '学ぶ', '学習', 'コース', 'チュートリアル'],
+    response: "The Academy is our learning hub with {count} platforms covering blockchain, DeFi, sustainability, and more. You'll find courses from edX, Hotmart, SkillShare, MasterClass, UNED, and many others — all curated to take you from beginner to expert.",
+    count: academyPartnerCount,
     links: [{ label: 'Explore Academy', url: '/academy' }],
   },
   {
-    keywords: ['club', 'community', 'belong', 'join', 'group', 'member'],
-    response: `Clubs are specialized communities within the ecosystem — crypto, gaming, music, and more. With ${spaces[1].partners} partner communities, you can find your tribe and connect with people who share your passions.`,
+    keywords: ['clubs', 'club', 'community', 'comunidad', 'comunidades', 'belong', 'join', 'group', 'member', 'clube', 'clubes', 'comunidade', 'entrar', 'grupo', 'membro', 'communauté', 'communautés', 'rejoindre', 'groupe', 'membre', '俱乐部', '社群', '社区', '加入', '群组', '成员', 'क्लब', 'समुदाय', 'समूह', 'सदस्य', 'जुड़ें', 'クラブ', 'コミュニティ', 'グループ', 'メンバー', '参加'],
+    response: 'Clubs are specialized communities within the ecosystem — crypto, gaming, music, and more. With {count} partner communities, you can find your tribe and connect with people who share your passions.',
+    count: clubCount,
     links: [{ label: 'Browse Clubs', url: '/clubs' }],
   },
   {
-    keywords: ['conetworking', 'network', 'connect', 'collaborate', 'partner', 'work together', 'business'],
-    response: `CoNetWorKing is where collaboration happens. Connect with ${spaces[2].partners} aligned people and projects to build together. Whether you need a co-founder, a freelancer, or a strategic partner, this is the place.`,
+    keywords: ['conetworking', 'networking', 'network', 'connect', 'collaborate', 'partner', 'partners', 'work together', 'business', 'socios', 'rede', 'conectar', 'colaborar', 'parceiro', 'parceiros', 'trabalhar juntos', 'negócios', 'sócios', 'réseautage', 'réseau', 'connecter', 'collaborer', 'partenaire', 'partenaires', 'travailler ensemble', 'affaires', 'associés', '人脉', '网络', '合作', '伙伴', '对接', '共创', 'नेटवर्किंग', 'नेटवर्क', 'सहयोग', 'साझेदार', 'साझेदारी', 'व्यापार', 'ネットワーキング', 'ネットワーク', 'つながる', '協力', 'パートナー', 'ビジネス'],
+    response: 'CoNetWorKing is where collaboration happens. Connect with {count} aligned people and projects to build together. Whether you need a co-founder, a freelancer, or a strategic partner, this is the place.',
+    count: conetworkingPartnerCount,
     links: [{ label: 'Start Connecting', url: '/conetworking' }],
   },
   {
-    keywords: ['dao', 'governance', 'vote', 'proposal', 'token', 'aragon'],
-    response: 'The AlienFlowSpace DAO uses Aragon for decentralized governance. Token holders can create proposals, vote on initiatives, and shape the future of the ecosystem. Every voice matters in cosmic governance.',
-    links: [{ label: 'DAO Documentation', url: 'https://alienflowspace.gitbook.io/DAO' }],
+    keywords: ['seven modules', 'modules', 'what is ai tor', 'ai tor', 'aitor', 'overview', 'tabs', 'siete módulos', 'módulos', 'módulo', 'o que é ai tor', 'sete módulos', 'est-ce que ai tor', 'sept modules', 'module', 'aperçu', 'ai tor 是什么', '模块', '概览', 'ai tor क्या है', 'मॉड्यूल', 'अवलोकन', 'ai torとは', 'モジュール', '概要'],
+    response: 'Ai Tor is the AlienFlowSpace intelligence terminal. It has seven modules: Agents, Alien, Cosmos, Globe, Markets, Games and System. Each module lives in its own tab on aitor.alienflow.space.',
+    links: [{ label: 'Open Ai Tor', url: AI_TOR_URL }],
   },
   {
-    keywords: ['newsletter', 'subscribe', 'email', 'updates', 'news', 'stay connected'],
-    response: 'Subscribe to our newsletter on the Contact page to receive updates, new drops, bonuses, and exclusive discounts. We never spam — just meaningful cosmic signals. You can unsubscribe anytime.',
-    links: [{ label: 'Subscribe', url: '/contact' }],
+    keywords: ['agents', 'agent', 'chat', 'model', 'oracle', 'mcp', 'agentes', 'agente', 'oráculo', 'ferramentas mcp', 'outils mcp', 'mcp 工具', 'mcp टूल', 'mcpツール'],
+    response: 'Agents is the multi-model chat with an oracle selector, agent sidebar, reasoning blocks and MCP tools.',
+    links: [{ label: 'Open Agents', url: `${AI_TOR_URL}?tab=agents` }],
   },
   {
-    keywords: ['nft', 'opensea', 'drop', 'collectible', 'art'],
-    response: "Our NFT collection lives on OpenSea. These aren't just collectibles — they're keys to the ecosystem, granting access to exclusive clubs, DAO voting power, and special rewards.",
-    links: [{ label: 'View on OpenSea', url: 'https://opensea.io/' }],
+    keywords: ['alien', 'uap', 'ufo', 'camera', 'cameras', 'anomaly', 'câmera', 'câmeras', 'anomalia', 'caméra', 'caméras', 'anomalie', '外星人', '不明飞行物', '相机', '摄像头', '异常', 'एलियन', 'कैमरा', 'कैमरे', 'विसंगति', 'エイリアン', 'カメラ', '異常'],
+    response: 'Alien is the UAP monitor: anomalies from three sources with severity filters and a live camera wall.',
+    links: [{ label: 'Open Alien', url: `${AI_TOR_URL}?tab=alien` }],
   },
   {
-    keywords: ['contact', 'support', 'help', 'reach', 'email contact', 'message'],
-    response: 'You can reach us at contact@alienflow.space or through any of our social channels — Telegram, X, Instagram, LinkedIn, GitHub, and more. Visit the Contact page for the full list.',
-    links: [{ label: 'Contact Page', url: '/contact' }],
+    keywords: ['cosmos', 'solar', 'nasa', 'sentry', 'valhovey', 'solaire', '太阳', '哨兵', 'सौर', 'नासा', 'सेंट्री', 'वल्होवी', 'コスモス', '太陽', 'セントリー', 'ヴァルホーヴェイ'],
+    response: 'Cosmos is an embedded explorer with three sources: NASA Eyes, Sentry and Valhovey.',
+    links: [{ label: 'Open Cosmos', url: `${AI_TOR_URL}?tab=cosmos` }],
   },
   {
-    keywords: ['roadmap', 'future', 'plan', 'what next', 'timeline'],
-    response: 'Our roadmap includes expanding the Academy curriculum, launching new Club partnerships, growing the CoNetWorKing platform, and releasing new NFT collections. The DAO votes on all major milestones.',
+    keywords: ['globe', 'globo', 'cesium', 'layers', 'tactical', 'camadas', 'tático', 'calques', 'tactique', '地球仪', '图层', '战术', 'ग्लोब', 'परतें', 'रणनीतिक', 'グローブ', 'レイヤー', '戦術'],
+    response: 'Globe is a tactical globe built on Cesium, with a layer catalog by groups, altitude shells and system spheres.',
+    links: [{ label: 'Open Globe', url: `${AI_TOR_URL}?tab=globe` }],
   },
   {
-    keywords: ['tesla', '369', 'frequency', 'neutrino', 'cosmic code', '3-6-9'],
-    response: "Tesla's 3-6-9 frequency principle guides our cosmic philosophy. We believe in unifying science, community, and decentralized technology at a universal frequency. The code is active.",
+    keywords: ['markets', 'market', 'alerts', 'signals', 'predictions', 'portfolio', 'mercados', 'mercado', 'alertas', 'sinais', 'previsões', 'carteira', 'marchés', 'marché', 'alertes', 'signaux', 'prédictions', 'portefeuille', '市场', '提醒', '信号', '预测', '投资组合', 'मार्केट', 'मार्केट्स', 'अलर्ट', 'संकेत', 'पूर्वानुमान', 'पोर्टफोलियो', 'マーケット', '市場', 'アラート', 'シグナル', '予測', 'ポートフォリオ'],
+    response: 'Markets has eight sub-tabs: Alerts, Feed, Markets, Monitor, Movers, Portfolio, Predictions and Signals.',
+    links: [{ label: 'Open Markets', url: `${AI_TOR_URL}?tab=markets` }],
   },
   {
-    keywords: ['tokenomics', 'token', 'economy', 'supply', 'distribution'],
-    response: 'Our tokenomics model is designed for long-term sustainability with community rewards, DAO governance rights, and ecosystem utility. Full details are in our GitBook documentation.',
-    links: [{ label: 'Tokenomics Docs', url: 'https://alienflowspace.gitbook.io/DAO' }],
+    keywords: ['games', 'game', 'arcade', 'league', 'gamefi', 'juegos', 'juego', 'jogos', 'jogo', 'liga', 'jeux', 'jeu', 'ligue', '游戏', '街机', '联赛', 'गेम', 'गेम्स', 'आर्केड', 'लीग', 'गेमफाई', 'ゲーム', 'アーケード', 'リーグ'],
+    response: 'Games is the browser arcade: fifteen games, a reproducible daily challenge, a seasonal league on the server and the ecosystem GameFi.',
+    links: [{ label: 'Open Games', url: `${AI_TOR_URL}?tab=games` }],
   },
   {
-    keywords: ['wallet', 'connect', 'metamask', 'web3', 'crypto wallet'],
-    response: 'You can connect your wallet using the button in the header. We support MetaMask, WalletConnect, and other major Web3 wallets. Connecting lets you interact with the DAO and access exclusive features.',
-  },
-  {
-    keywords: ['eco', 'sustainable', 'green', 'environment', 'merch', 'product'],
-    response: 'Our eco-friendly merch line features sustainable products — from baseball caps to bucket hats, all designed with cosmic aesthetics and environmental responsibility. Check the merch section!',
-  },
-  {
-    keywords: ['price', 'ticker', 'market', 'crypto price', 'bitcoin price'],
-    response: 'Check the live price ticker in the header for real-time crypto prices. We track BTC, ETH, and other major tokens to keep you informed of market movements.',
-  },
-  {
-    keywords: ['who', 'what is', 'about', 'alienflow', 'what alienflowspace'],
-    response: 'AlienFlowSpace is a decentralized ecosystem uniting blockchain, education, and community under a cosmic governance structure. We have three core spaces: Academy (learn), Clubs (belong), and CoNetWorKing (collaborate). Together we build the future of decentralized finance across the multiverse.',
-    links: [{ label: 'About Us', url: '/about' }],
+    keywords: ['system', 'sistema', 'control', 'treasury', 'identity', 'levels', 'domains', 'integrations', 'controle', 'tesouraria', 'identidade', 'níveis', 'domínios', 'integrações', 'système', 'contrôle', 'trésorerie', 'identité', 'niveaux', 'domaines', 'intégrations', '系统', '控制', '国库', '身份', '等级', '域名', '集成', 'सिस्टम', 'नियंत्रण', 'खजाना', 'पहचान', 'स्तर', 'डोमेन', 'एकीकरण', 'システム', 'コントロール', 'トレジャリー', 'アイデンティティ', 'レベル', 'ドメイン', '統合'],
+    response: 'System is the control center: ecosystem, treasury, execution console, access and identity, levels, domains, arsenal and integrations.',
+    links: [{ label: 'Open System', url: `${AI_TOR_URL}?tab=system` }],
   },
 ];
 
-const GREETING_RESPONSE = "I'm AI Tor, your guide to the AlienFlowSpace ecosystem. Ask me about our Academy, Clubs, CoNetWorKing, the DAO, NFTs, tokenomics, or anything else you'd like to explore!";
+const GREETING_RESPONSE = "I'm AI Tor, the AlienFlowSpace intelligence terminal. Ask me about Agents, Alien, Cosmos, Globe, Markets, Games or System.";
 
-const FALLBACK_RESPONSE = "I'm not sure about that yet, but I'm always learning. Try asking me about our Academy, Clubs, CoNetWorKing, the DAO, NFTs, newsletter, or how to get involved!";
+const FALLBACK_RESPONSE = "I'm not sure about that yet. Ask me about the seven Ai Tor modules: Agents, Alien, Cosmos, Globe, Markets, Games or System.";
 
 function findResponse(input: string): KnowledgeEntry | null {
   const lower = input.toLowerCase();
@@ -115,23 +113,26 @@ function findResponse(input: string): KnowledgeEntry | null {
 }
 
 const AI_DAPP_ROLES = [
-  { id: 'welcome', role: 'Sistemas Tor', icon: Rocket, color: '#39FF14', messages: ["What can I help you explore?"] },
-  { id: 'promo', role: 'Oportunidad', icon: Sparkles, color: '#EC4899', messages: ["Discover the ecosystem!"] },
-  { id: 'dao', role: 'Voz de la DAO', icon: Zap, color: '#F0D882', messages: ["Your vote is your power."] }
+  { id: 'welcome', role: 'AI Tor Systems', icon: Rocket, color: '#39FF14', messages: ["What can I help you explore?"] },
+  { id: 'agents', role: 'Agents', icon: Sparkles, color: '#EC4899', messages: ["Ask the multi-model chat."] },
+  { id: 'markets', role: 'Markets', icon: Zap, color: '#F0D882', messages: ["Read live markets and signals."] }
 ];
 
 const AIChatbot = () => {
+  const { tr } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [showProactive, setShowProactive] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [messages, setMessages] = useState<Message[]>([
-    { id: 0, sender: 'ai', text: "Connection established. I'm AI Tor — your cosmic guide to AlienFlowSpace. Ask me anything!" },
+    { id: 0, sender: 'ai', text: GREETING_RESPONSE },
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const messageIdRef = useRef(1);
 
   const currentRole = useMemo(() => AI_DAPP_ROLES[currentRoleIndex], [currentRoleIndex]);
@@ -150,44 +151,64 @@ const AIChatbot = () => {
     }
   }, [isOpen]);
 
+  // Cierre con Escape, foco atrapado en el panel y retorno del foco al
+  // elemento que lo abrió (igual que el menú móvil y el buscador global).
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const panel = panelRef.current;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setIsOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab' || !panel) return;
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.getClientRects().length > 0);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      const inside = active instanceof Node && panel.contains(active);
+      if (!inside) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      const target = previousFocusRef.current;
+      if (target && document.contains(target) && target.getClientRects().length > 0) {
+        target.focus();
+      }
+    };
+  }, [isOpen]);
+
   useEffect(() => {
     if (hasInteracted || isOpen) return;
     const timer = setTimeout(() => {
       setCurrentRoleIndex(Math.floor(Math.random() * AI_DAPP_ROLES.length));
       setShowProactive(true);
-      setTimeout(() => setShowProactive(false), 5000);
+      setTimeout(() => setShowProactive(false), 10000);
     }, 18000);
     return () => clearTimeout(timer);
   }, [hasInteracted, isOpen]);
-
-  // Dismiss the proactive bubble as soon as the user scrolls, so it never
-  // covers content they are reading.
-  useEffect(() => {
-    if (!showProactive) return;
-    const onScroll = () => setShowProactive(false);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [showProactive]);
-
-  // Hide the bubble if it would overlap a section title.
-  useEffect(() => {
-    if (!showProactive) return;
-    const raf = requestAnimationFrame(() => {
-      const bubbles = [...document.querySelectorAll('div')].filter(d => /max-w-\[150px\]/.test(d.className));
-      const b = bubbles[0];
-      if (!b) return;
-      const br = b.getBoundingClientRect();
-      const titles = [...document.querySelectorAll('h2, h3')];
-      const overlaps = titles.some((t) => {
-        const r = t.getBoundingClientRect();
-        const ix = Math.max(0, Math.min(br.right, r.right) - Math.max(br.left, r.left));
-        const iy = Math.max(0, Math.min(br.bottom, r.bottom) - Math.max(br.top, r.top));
-        return ix > 0 && iy > 0;
-      });
-      if (overlaps) setShowProactive(false);
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [showProactive]);
 
   useEffect(() => {
     const handleInteraction = () => setHasInteracted(true);
@@ -196,28 +217,31 @@ const AIChatbot = () => {
     return () => events.forEach(e => window.removeEventListener(e, handleInteraction));
   }, []);
 
-  const handleSend = () => {
-    const text = input.trim();
-    if (!text || isTyping) return;
-
+  const sendMessage = (query: string, displayText?: string) => {
+    const normalized = query.trim();
+    if (!normalized || isTyping) return;
+    const text = (displayText ?? normalized).trim() || normalized;
     const userMsg: Message = { id: messageIdRef.current++, sender: 'user', text };
     setMessages(prev => [...prev, userMsg]);
     setInput('');
     setIsTyping(true);
-    trackEvent('chat_message', { message: text.substring(0, 50) });
+    trackEvent('chat_message', { message: normalized.substring(0, 50) });
 
     setTimeout(() => {
-      const match = findResponse(text);
+      const match = findResponse(normalized);
       const aiMsg: Message = {
         id: messageIdRef.current++,
         sender: 'ai',
         text: match ? match.response : FALLBACK_RESPONSE,
+        count: match?.count,
         links: match?.links,
       };
       setMessages(prev => [...prev, aiMsg]);
       setIsTyping(false);
     }, 600 + Math.random() * 500);
   };
+
+  const handleSend = () => sendMessage(input);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -226,11 +250,16 @@ const AIChatbot = () => {
     }
   };
 
+  const renderMessageText = (msg: Message): string => {
+    const localized = tr(msg.text);
+    return msg.count !== undefined ? localized.replace('{count}', String(msg.count)) : localized;
+  };
+
   const quickQuestions = [
-    'What is AlienFlowSpace?',
-    'Tell me about the Academy',
-    'How does the DAO work?',
-    'How do I join?',
+    'What is Ai Tor?',
+    'What are the seven modules?',
+    'What can I do in Markets?',
+    'How do I open System?',
   ];
 
   return (
@@ -242,7 +271,7 @@ const AIChatbot = () => {
         whileHover={{ scale: 1.1, boxShadow: `0 0 25px ${currentRole.color}44` }}
         onClick={() => setIsOpen(!isOpen)}
         className="fixed bottom-6 right-6 z-[120] w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-alien-gold/40 overflow-hidden bg-black shadow-2xl"
-        aria-label="Open AI Tor chat"
+        aria-label={tr("Open AI Tor chat")}
       >
         <img src={aiTorAvatar} alt="AI Tor" className="w-full h-full object-cover" />
       </motion.button>
@@ -257,21 +286,14 @@ const AIChatbot = () => {
               trackEvent('chat_open', { app: 'aitor' });
               setIsOpen(true);
             }}
-            className="fixed bottom-6 right-24 z-[121] max-w-[150px] sm:bottom-24 sm:right-6 sm:max-w-[240px] p-2 sm:p-3 rounded-2xl bg-black/90 backdrop-blur-xl border border-white/10 shadow-2xl cursor-pointer"
+            className="fixed bottom-24 right-6 z-[121] max-w-[260px] p-4 rounded-2xl bg-black/90 backdrop-blur-xl border border-white/10 shadow-2xl cursor-pointer"
             style={{ borderLeft: `4px solid ${currentRole.color}` }}
           >
             <div className="flex items-center gap-2 mb-1">
               <currentRole.icon size={12} style={{ color: currentRole.color }} />
-              <span className="text-[11px] font-nasalization text-alien-gold tracking-widest uppercase">{currentRole.role}</span>
+              <span className="text-[11px] font-nasalization text-alien-gold tracking-widest uppercase">{tr(currentRole.role)}</span>
             </div>
-            <p className="text-white text-xs font-exo leading-tight truncate">{currentRole.messages[0]}</p>
-            <button
-              onClick={(e) => { e.stopPropagation(); setShowProactive(false); }}
-              className="absolute top-1 right-1 w-7 h-7 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white/60 hover:text-white transition-colors"
-              aria-label="Close"
-            >
-              <X size={12} />
-            </button>
+            <p className="text-white text-xs font-exo leading-tight">{tr(currentRole.messages[0])}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -279,6 +301,11 @@ const AIChatbot = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={tr("AI TOR INTERFACE")}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0, x: 150, y: 150, filter: "blur(20px)" }}
             animate={{ opacity: 1, scale: 1, x: 0, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, scale: 0, x: 150, y: 150, filter: "blur(20px)" }}
@@ -291,8 +318,8 @@ const AIChatbot = () => {
                   <img src={aiTorAvatar} alt="AI" className="w-full h-full rounded-full object-cover" />
                 </div>
                 <div>
-                  <h3 className="text-alien-gold font-nasalization text-[11px] tracking-widest leading-none">AI TOR INTERFACE</h3>
-                  <span className="text-alien-green text-[11px] font-exo uppercase animate-pulse">Online · Neural Link Active</span>
+                  <h3 className="text-alien-gold font-nasalization text-[11px] tracking-widest leading-none">{tr("AI TOR INTERFACE")}</h3>
+                  <span className="text-alien-green text-[11px] font-exo uppercase animate-pulse">{tr("Online")}</span>
                 </div>
               </div>
               <div className="flex items-center gap-1">
@@ -301,11 +328,11 @@ const AIChatbot = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 hover:bg-white/10 rounded-full text-white/50 hover:text-alien-green transition-all"
-                  title="Open Full AI Tor"
+                  title={tr("Open Ai Tor")}
                 >
                   <ExternalLink size={18} />
                 </a>
-                <button onClick={() => setIsOpen(false)} className="p-2 hover:bg-white/10 rounded-full text-white/50 hover:text-alien-green transition-all" aria-label="Close chat">
+                <button onClick={() => setIsOpen(false)} className="p-2 hover:bg-white/10 rounded-full text-white/50 hover:text-alien-green transition-all" aria-label={tr("Close chat")}>
                   <X size={22} />
                 </button>
               </div>
@@ -321,7 +348,7 @@ const AIChatbot = () => {
                         : 'bg-white/5 border border-white/10 text-alien-green/90 rounded-2xl rounded-bl-sm'
                     }`}
                   >
-                    <p>{msg.text}</p>
+                    <p>{renderMessageText(msg)}</p>
                     {msg.links && msg.links.length > 0 && (
                       <div className="mt-2 flex flex-wrap gap-2">
                         {msg.links.map((link, i) => (
@@ -330,7 +357,7 @@ const AIChatbot = () => {
                             href={link.url}
                             className="inline-flex items-center gap-1 text-[11px] text-alien-gold hover:text-alien-gold-light underline"
                           >
-                            {link.label}
+                            {tr(link.label)}
                           </a>
                         ))}
                       </div>
@@ -353,34 +380,15 @@ const AIChatbot = () => {
 
               {messages.length === 1 && !isTyping && (
                 <div className="pt-2">
-                  <p className="text-[11px] text-white/40 mb-2 px-1">Quick questions:</p>
+                  <p className="text-[11px] text-white/40 mb-2 px-1">{tr("Quick questions:")}</p>
                   <div className="flex flex-wrap gap-2">
                     {quickQuestions.map((q, i) => (
                       <button
                         key={i}
-                        onClick={() => {
-                          setInput(q);
-                          setTimeout(() => {
-                            const userMsg: Message = { id: messageIdRef.current++, sender: 'user', text: q };
-                            setMessages(prev => [...prev, userMsg]);
-                            setInput('');
-                            setIsTyping(true);
-                            trackEvent('chat_message', { message: q.substring(0, 50) });
-                            setTimeout(() => {
-                              const match = findResponse(q);
-                              setMessages(prev => [...prev, {
-                                id: messageIdRef.current++,
-                                sender: 'ai',
-                                text: match ? match.response : FALLBACK_RESPONSE,
-                                links: match?.links,
-                              }]);
-                              setIsTyping(false);
-                            }, 600);
-                          }, 50);
-                        }}
+                        onClick={() => sendMessage(q, tr(q))}
                         className="text-[11px] px-3 py-1.5 bg-white/5 border border-white/10 text-alien-green/70 hover:text-alien-gold hover:border-alien-gold/30 rounded-full transition-all"
                       >
-                        {q}
+                        {tr(q)}
                       </button>
                     ))}
                   </div>
@@ -397,14 +405,14 @@ const AIChatbot = () => {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask AI Tor anything..."
+                  placeholder={tr("Ask AI Tor anything...")}
                   className="flex-1 bg-white/5 border border-white/10 text-white text-sm px-4 py-2.5 rounded-full focus:outline-none focus:border-alien-green/50 placeholder:text-white/30 transition-colors"
                 />
                 <button
                   onClick={handleSend}
                   disabled={!input.trim() || isTyping}
                   className="w-10 h-10 rounded-full bg-alien-gold/20 border border-alien-gold/30 text-alien-gold hover:bg-alien-gold/30 disabled:opacity-30 flex items-center justify-center transition-all flex-shrink-0"
-                  aria-label="Send message"
+                  aria-label={tr("Send message")}
                 >
                   <Send size={16} />
                 </button>

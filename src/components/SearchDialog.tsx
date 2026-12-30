@@ -3,24 +3,24 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { searchEntries, type SearchEntry } from '@/data/searchIndex';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { clubCategoryLabel, partnerCategoryLabel } from '@/i18n/content';
+
+const KIND_KEYS: Record<SearchEntry['kind'], string> = {
+  page: 'search.kind.page',
+  club: 'search.kind.club',
+  partner: 'search.kind.partner',
+};
 
 const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
-  const [isTouch, setIsTouch] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setIsTouch(typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
-  }, []);
-
-  const results = useMemo(() => searchEntries(query), [query]);
+  const results = useMemo(() => searchEntries(query, { lang, t }), [query, lang, t]);
 
   useEffect(() => {
     previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -42,38 +42,20 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     item?.scrollIntoView({ block: 'nearest' });
   }, [active]);
 
-  const kindLabel = (kind: SearchEntry['kind']): string => {
-    if (kind === 'page') return t('search.kind.page');
-    if (kind === 'club') return t('search.kind.club');
-    return t('search.kind.partner');
-  };
-
-  const displayTitle = (entry: SearchEntry): string =>
-    entry.titleKey ? t(entry.titleKey) : entry.title;
-
-  const displaySubtitle = (entry: SearchEntry): string => {
-    if (entry.subtitleKey) return t(entry.subtitleKey);
-    if (entry.kind === 'club') {
-      const category = entry.subtitle.replace(/\s+club$/i, '');
-      return `${clubCategoryLabel(t, category)} ${t('search.clubWord')}`;
-    }
-    if (entry.kind === 'partner') {
-      const dot = entry.subtitle.indexOf(' · ');
-      if (dot !== -1) {
-        const catLabel = entry.subtitle.slice(0, dot);
-        const rest = entry.subtitle.slice(dot);
-        return `${partnerCategoryLabel(t, catLabel)}${rest}`;
-      }
-    }
-    return entry.subtitle;
-  };
-
   const go = (entry: SearchEntry) => {
     onClose();
     navigate(entry.path);
-    if (entry.path.includes('#')) {
-      window.setTimeout(() => window.dispatchEvent(new HashChangeEvent('hashchange')), 50);
-    }
+    const hash = entry.path.split('#')[1];
+    if (!hash) return;
+    let attempts = 0;
+    const jump = () => {
+      if (document.getElementById(hash)) {
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+        return;
+      }
+      if (attempts++ < 20) window.setTimeout(jump, 50);
+    };
+    window.setTimeout(jump, 50);
   };
 
   const onInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -174,12 +156,12 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2">
-                    <span className="truncate text-sm text-alien-gold">{displayTitle(entry)}</span>
+                    <span className="truncate text-sm text-alien-gold">{entry.title}</span>
                     <span className="shrink-0 border border-af-border-hairline px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-af-text-muted">
-                      {kindLabel(entry.kind)}
+                      {t(KIND_KEYS[entry.kind])}
                     </span>
                   </span>
-                  <span className="mt-0.5 block truncate text-[11px] text-af-text-muted">{displaySubtitle(entry)}</span>
+                  <span className="mt-0.5 block truncate text-[11px] text-af-text-muted">{entry.subtitle}</span>
                 </span>
                 <ArrowRight className={`h-4 w-4 shrink-0 ${index === active ? 'text-alien-green' : 'text-transparent'}`} aria-hidden="true" />
               </button>
@@ -187,8 +169,12 @@ const SearchDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           )}
         </div>
         <div className="flex items-center justify-between border-t border-af-border-hairline px-4 py-2 text-[10px] text-af-text-muted">
-          {!isTouch && <span>{t('search.help')}</span>}
-          <span>{query ? `${results.length} ${results.length === 1 ? t('search.result') : t('search.resultsWord')}` : t('search.quickLinks')}</span>
+          <span className="af-search-hints">{t('search.hints')}</span>
+          <span className="ml-auto">
+            {query
+              ? t(results.length === 1 ? 'search.resultsCountOne' : 'search.resultsCount').replace('{count}', String(results.length))
+              : t('search.quickLinks')}
+          </span>
         </div>
       </div>
     </div>

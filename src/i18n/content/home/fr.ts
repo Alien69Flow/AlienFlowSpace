@@ -20,7 +20,7 @@ const homeFr: Record<HomeKey, string> = {
   'home.hero.link2': 'Manifeste Alientrip',
   'home.hero.link3': 'Docs GitBook',
   'home.hero.scroll': 'Défiler',
-  'home.hero.scrollAria': 'Aller à Commencer',
+  'home.hero.scrollAria': 'Aller à la section Commencer',
 
   'home.div.getStarted': 'COMMENCER',
   'home.div.access': 'ACCÈS',
@@ -68,7 +68,6 @@ const homeFr: Record<HomeKey, string> = {
     'Connectez-vous à des personnes, projets et initiatives partageant les mêmes idées dans tout le multivers pour élargir votre réseau et vos opportunités.',
 
   'home.stats.tag': 'RÉSERVE DU TRÉSOR',
-  'home.stats.members': 'Membres de la DAO',
   'home.stats.countries': 'Pays',
   'home.stats.proposals': 'Propositions adoptées',
 
@@ -110,7 +109,7 @@ const homeFr: Record<HomeKey, string> = {
   'home.features.f5.t': 'Sécurité quantique',
   'home.features.f5.d':
     'La cryptographie post-quantique de nouvelle génération protège toutes les transactions et actions de gouvernance.',
-  'home.features.f6.t': 'Analytique transparente',
+  'home.features.f6.t': 'Analyse transparente',
   'home.features.f6.d':
     'Accédez à la visualisation et à l’analyse en temps réel de toute l’activité et des performances de l’écosystème.',
 
@@ -202,7 +201,7 @@ const homeFr: Record<HomeKey, string> = {
 
   'own.home.title': 'Notre propre écosystème',
   'own.home.intro':
-    'Quatre dApps maison, un jeton et des collections NFT à utilité réelle — tout est connecté au sein de la DAO.',
+    'AiTor est notre terminal IA ; ACE, ADeX et ATrip complètent les quatre apps maison.',
 
   'ac.m1.tag': 'FLUX_DONNÉES',
   'ac.m2.tag': 'ESPACE_FLUX',

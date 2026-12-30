@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { X, Search, Check } from 'lucide-react';
 import ConnectButton from '@/components/Header/ConnectButton';
 import SoundToggle from '@/components/SoundToggle';
-import { spacesByAlpha } from '@/data/spaces';
+import { spaceDescription, spacesByAlpha } from '@/data/spaces';
+import { clubCount, clubDescription, clubsByAlpha } from '@/data/clubs';
 import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
 
 interface MobileNavProps {
@@ -150,8 +151,11 @@ const MobileNav = ({ setIsMenuOpen, triggerRef }: MobileNavProps) => {
                 >
                   <img src={space.icon} alt="" aria-hidden="true" width={36} height={36} />
                   <span className="af-sheet-space__text">
-                    <span className="af-sheet-space__name">{t(`nav.${space.id}`)}</span>
-                    <span className="af-sheet-space__desc">{t(`space.${space.id}.short`)}</span>
+                    <span className="af-sheet-space__top">
+                      <span className="af-sheet-space__name">{t(`nav.${space.id}`)}</span>
+                      <span className="af-sheet-space__count">{space.partners}</span>
+                    </span>
+                    <span className="af-sheet-space__desc">{spaceDescription(space, t)}</span>
                   </span>
                 </NavLink>
               ))}
@@ -192,13 +196,15 @@ const MobileNav = ({ setIsMenuOpen, triggerRef }: MobileNavProps) => {
                         : 'border-af-border-hairline hover:border-alien-green/40 hover:bg-alien-green/10'
                     }`}
                   >
-                    <img
-                      src={option.flag}
-                      className="w-5 h-3.5 object-cover rounded-sm border border-af-border-hairline shrink-0"
-                      alt=""
-                      width={20}
-                      height={14}
-                    />
+                    <span className="af-flag shrink-0 rounded-sm border border-af-border-hairline overflow-hidden">
+                      <img
+                        src={option.flag}
+                        className="w-full h-full object-cover"
+                        alt=""
+                        width={34}
+                        height={24}
+                      />
+                    </span>
                     <span className="af-sheet__lang-name text-[11px] text-alien-gold uppercase flex-1 text-left">{option.name}</span>
                     <span className="af-sheet__lang-short" aria-hidden="true">{option.short}</span>
                     {active && <Check size={13} className="text-alien-green shrink-0" aria-hidden="true" />}
@@ -206,9 +212,38 @@ const MobileNav = ({ setIsMenuOpen, triggerRef }: MobileNavProps) => {
                 );
               })}
             </div>
+            <p className="mt-2 text-[10px] leading-relaxed text-af-text-muted">{t('menu.languageNote')}</p>
 
             <p className="af-menu-label af-sheet__label">{t('menu.preferences')}</p>
             <SoundToggle showLabel className="af-sheet-toggle-row" />
+          </div>
+
+          <div className="af-sheet__col af-sheet__col--clubs">
+            <p className="af-menu-label af-sheet__label">
+              {t('nav.clubs')} <span className="af-sheet-clubs__total">{clubCount}</span>
+            </p>
+            <div className="af-sheet-clubs">
+              {clubsByAlpha.map((club) => {
+                const description = clubDescription(club, t);
+                return (
+                  <Link
+                    key={club.id}
+                    to={`/clubs#${club.anchorId}`}
+                    onClick={close}
+                    title={description}
+                    className="af-sheet-club"
+                  >
+                    <span className="af-sheet-club__head">
+                      <span className="af-sheet-club__name">{club.name.replace(/^Δ\s*/, '')}</span>
+                      <span className="af-sheet-club__count">
+                        {club.partnerCount} {t(club.partnerCount === 1 ? 'fc.platform' : 'fc.platforms')}
+                      </span>
+                    </span>
+                    <span className="af-sheet-club__desc">{description}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </nav>
 

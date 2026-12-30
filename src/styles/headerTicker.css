@@ -1,15 +1,14 @@
 /**
  * Franja del ticker de precios.
  *
- * El widget de CoinGecko no tiene altura fija (`.gecko-marquee` es `padding: 8px
- * 0` más su contenido), así que fijarla a mano lo recorta en unos breakpoints y
- * deja aire en otros. `PriceTicker` mide la altura real del widget y la publica
- * en `--af-ticker-h`; aquí solo se consume, para que la barra fija y el
- * contenido de la página no mantengan dos números que se desincronicen.
+ * Se alimenta del endpoint propio `/api/market` (CoinGecko principal, CoinLore
+ * de respaldo, con caché), no de un widget externo. `PriceTicker` mide la altura
+ * real de la franja y la publica en `--af-ticker-h`; aquí solo se consume, para
+ * que la barra fija y el contenido de la página no mantengan dos números que se
+ * desincronicen.
  */
 
-/* La franja: mínimo por breakpoint mientras el widget carga (cuando ya está
-   medido manda `--af-ticker-h`), y fundido en los bordes para que las cifras
+/* La franja: mínimo por breakpoint, y fundido en los bordes para que las cifras
    que entran y salen del marquee se desvanezcan en lugar de cortarse. */
 .af-ticker {
   display: flex;
@@ -35,6 +34,64 @@
 .af-ticker > * {
   display: block;
   width: 100%;
+}
+
+.af-ticker-viewport {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 2.5rem;
+  overflow: hidden;
+}
+
+.af-ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: af-ticker-scroll 80s linear infinite;
+  will-change: transform;
+}
+
+.af-ticker-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.af-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 14px;
+  border-right: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@keyframes af-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 640px) {
+  .af-ticker-viewport {
+    height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-ticker-track {
+    animation: none;
+  }
+
+  .af-ticker-viewport {
+    overflow-x: auto;
+  }
 }
 
 /* Barra (3.5rem) + regla de 7px + franja medida + un respiro antes del título.

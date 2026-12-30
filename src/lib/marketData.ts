@@ -1,10 +1,18 @@
 /**
  * Live market data for the CoNetWorKing dashboard.
  *
- * All sources are public, key-free and CORS-enabled so the browser can call
- * them directly (the CSP already allows HTTPS connections). Each source is
- * fetched independently: one failing provider must not blank the whole panel.
+ * CoinGecko is the primary provider. CoinLore is the secondary provider, used
+ * when CoinGecko is rate-limited (429) or unavailable. The browser asks our own
+ * `/api/market` endpoint, so CoinGecko's 429 responses stay on the server and
+ * never appear as errors in the browser console. The endpoint caches the
+ * snapshot and each provider result, retries transient failures and keeps the
+ * last good data when a source is down.
+ *
+ * Direct provider functions are still exported for the server endpoint and the
+ * local dev middleware. All sources are public, key-free and CORS-enabled.
  */
+
+import { hasThirdPartyConsent } from './consent';
 
 export interface CryptoAsset {
   id: string;
@@ -65,6 +73,8 @@ export interface MarketSnapshot {
 }
 
 const TIMEOUT_MS = 12000;
+const RETRY_DELAY_MS = 350;
+const COINGECKO_COOLDOWN_MS = 10 * 60 * 1000;
 const CACHE_KEY = 'af-market-snapshot-v1';
 
 const MARKETS_URL =
@@ -75,23 +85,79 @@ const COINLORE_GLOBAL_URL = 'https://api.coinlore.net/api/global/';
 const FEAR_GREED_URL = 'https://api.alternative.me/fng/?limit=1';
 const RATES_URL = 'https://open.er-api.com/v6/latest/USD';
 
-async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
+class ProviderHttpError extends Error {
+  status: number;
+  constructor(status: number) {
+    super(`HTTP ${status}`);
+    this.name = 'ProviderHttpError';
+    this.status = status;
+  }
+}
+
+const getEnv = (name: string): string | undefined => {
+  const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process;
+  return proc?.env?.[name]?.trim() || undefined;
+};
+
+const sleep = (ms: number, signal?: AbortSignal): Promise<void> =>
+  new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException('Aborted', 'AbortError'));
+      return;
+    }
+    const timer = globalThis.setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      globalThis.clearTimeout(timer);
+      reject(new DOMException('Aborted', 'AbortError'));
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+
+async function fetchJsonOnce<T>(
+  url: string,
+  signal?: AbortSignal,
+  headers: Record<string, string> = {},
+): Promise<T> {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = globalThis.setTimeout(() => controller.abort(), TIMEOUT_MS);
   const onAbort = () => controller.abort();
   signal?.addEventListener('abort', onAbort, { once: true });
 
   try {
     const response = await fetch(url, {
       signal: controller.signal,
-      headers: { Accept: 'application/json' },
+      headers: { Accept: 'application/json', ...headers },
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) throw new ProviderHttpError(response.status);
     return (await response.json()) as T;
   } finally {
-    window.clearTimeout(timer);
+    globalThis.clearTimeout(timer);
     signal?.removeEventListener('abort', onAbort);
   }
+}
+
+async function fetchJson<T>(
+  url: string,
+  signal?: AbortSignal,
+  options: { headers?: Record<string, string>; retries?: number } = {},
+): Promise<T> {
+  const retries = options.retries ?? 1;
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      return await fetchJsonOnce<T>(url, signal, options.headers);
+    } catch (error) {
+      lastError = error;
+      const abort = error instanceof Error && error.name === 'AbortError';
+      const rateLimited = error instanceof ProviderHttpError && error.status === 429;
+      if (signal?.aborted || abort || rateLimited || attempt === retries) throw error;
+      await sleep(RETRY_DELAY_MS * (attempt + 1), signal);
+    }
+  }
+  throw lastError;
 }
 
 interface RawAsset {
@@ -113,8 +179,21 @@ interface RawAsset {
   sparkline_in_7d?: { price?: number[] };
 }
 
-async function fetchCoinGeckoAssets(signal?: AbortSignal): Promise<CryptoAsset[]> {
-  const raw = await fetchJson<RawAsset[]>(MARKETS_URL, signal);
+let coinGeckoCooldownUntil = 0;
+
+const coingeckoHeaders = (): Record<string, string> => {
+  const apiKey = getEnv('COINGECKO_API_KEY');
+  return apiKey ? { 'x-cg-demo-api-key': apiKey } : {};
+};
+
+const markCoinGeckoFailure = (error: unknown): void => {
+  if (error instanceof ProviderHttpError && error.status === 429) {
+    coinGeckoCooldownUntil = Date.now() + COINGECKO_COOLDOWN_MS;
+  }
+};
+
+async function fetchCoinGeckoAssetsLive(signal?: AbortSignal): Promise<CryptoAsset[]> {
+  const raw = await fetchJson<RawAsset[]>(MARKETS_URL, signal, { headers: coingeckoHeaders() });
   if (!Array.isArray(raw)) throw new Error('Invalid markets response');
 
   return raw
@@ -141,6 +220,16 @@ async function fetchCoinGeckoAssets(signal?: AbortSignal): Promise<CryptoAsset[]
     }));
 }
 
+async function fetchCoinGeckoAssets(signal?: AbortSignal): Promise<CryptoAsset[]> {
+  if (Date.now() < coinGeckoCooldownUntil) throw new Error('CoinGecko cooldown after 429');
+  try {
+    return await fetchCoinGeckoAssetsLive(signal);
+  } catch (error) {
+    markCoinGeckoFailure(error);
+    throw error;
+  }
+}
+
 interface RawGlobal {
   data?: {
     total_market_cap?: Record<string, number>;
@@ -152,8 +241,8 @@ interface RawGlobal {
   };
 }
 
-async function fetchCoinGeckoGlobal(signal?: AbortSignal): Promise<GlobalMarket> {
-  const raw = await fetchJson<RawGlobal>(GLOBAL_URL, signal);
+async function fetchCoinGeckoGlobalLive(signal?: AbortSignal): Promise<GlobalMarket> {
+  const raw = await fetchJson<RawGlobal>(GLOBAL_URL, signal, { headers: coingeckoHeaders() });
   const data = raw?.data;
   if (!data) throw new Error('Invalid global response');
 
@@ -166,6 +255,16 @@ async function fetchCoinGeckoGlobal(signal?: AbortSignal): Promise<GlobalMarket>
     activeCryptocurrencies: data.active_cryptocurrencies ?? 0,
     markets: data.markets ?? 0,
   };
+}
+
+async function fetchCoinGeckoGlobal(signal?: AbortSignal): Promise<GlobalMarket> {
+  if (Date.now() < coinGeckoCooldownUntil) throw new Error('CoinGecko cooldown after 429');
+  try {
+    return await fetchCoinGeckoGlobalLive(signal);
+  } catch (error) {
+    markCoinGeckoFailure(error);
+    throw error;
+  }
 }
 
 function toNumber(value: unknown): number | null {
@@ -248,6 +347,7 @@ async function fetchCoinLoreGlobal(signal?: AbortSignal): Promise<GlobalMarket> 
   };
 }
 
+/** CoinGecko first, CoinLore second. */
 export async function fetchCryptoAssets(signal?: AbortSignal): Promise<CryptoAsset[]> {
   try {
     return await fetchCoinGeckoAssets(signal);
@@ -257,6 +357,7 @@ export async function fetchCryptoAssets(signal?: AbortSignal): Promise<CryptoAss
   }
 }
 
+/** CoinGecko first, CoinLore second. */
 export async function fetchGlobalMarket(signal?: AbortSignal): Promise<GlobalMarket> {
   try {
     return await fetchCoinGeckoGlobal(signal);
@@ -339,37 +440,240 @@ export async function fetchCurrencies(signal?: AbortSignal): Promise<CurrencyRat
   });
 }
 
-export async function loadMarketSnapshot(signal?: AbortSignal): Promise<MarketSnapshot> {
-  const [assets, global, fearGreed, metals, currencies] = await Promise.allSettled([
-    fetchCryptoAssets(signal),
-    fetchGlobalMarket(signal),
-    fetchFearGreed(signal),
-    fetchMetals(signal),
-    fetchCurrencies(signal),
-  ]);
-
-  const errors: string[] = [];
-  const pick = <T,>(result: PromiseSettledResult<T>, label: string, fallback: T): T => {
-    if (result.status === 'fulfilled') return result.value;
-    errors.push(label);
-    return fallback;
-  };
-
-  return {
-    assets: pick(assets, 'Crypto prices', []),
-    global: pick(global, 'Global market', null),
-    fearGreed: pick(fearGreed, 'Fear & Greed', null),
-    metals: pick(metals, 'Metals', []),
-    currencies: pick(currencies, 'Currencies', []),
-    errors,
-    fetchedAt: Date.now(),
-  };
+interface MemoryCache {
+  assets?: CryptoAsset[];
+  global?: GlobalMarket;
+  fearGreed?: FearGreed;
+  metals?: MetalPrice[];
+  currencies?: CurrencyRate[];
 }
 
-export function readMarketCache(): MarketSnapshot | null {
-  if (typeof window === 'undefined') return null;
+const memoryCache: MemoryCache = {};
+
+const assetKey = (asset: CryptoAsset): string => (asset.symbol || asset.id).toLowerCase();
+
+/** Fills fields that CoinLore does not provide with the last CoinGecko values. */
+const mergeAssets = (fresh: CryptoAsset[], cached: CryptoAsset[]): CryptoAsset[] => {
+  const cachedByKey = new Map(cached.map((asset) => [assetKey(asset), asset]));
+  return fresh.map((asset) => {
+    const old = cachedByKey.get(assetKey(asset));
+    if (!old) return asset;
+    return {
+      ...old,
+      ...asset,
+      image: asset.image || old.image,
+      market_cap: asset.market_cap || old.market_cap,
+      market_cap_rank: asset.market_cap_rank ?? old.market_cap_rank,
+      total_volume: asset.total_volume || old.total_volume,
+      high_24h: asset.high_24h ?? old.high_24h,
+      low_24h: asset.low_24h ?? old.low_24h,
+      price_change_percentage_24h: asset.price_change_percentage_24h ?? old.price_change_percentage_24h,
+      price_change_percentage_7d: asset.price_change_percentage_7d ?? old.price_change_percentage_7d,
+      circulating_supply: asset.circulating_supply ?? old.circulating_supply,
+      ath: asset.ath ?? old.ath,
+      ath_change_percentage: asset.ath_change_percentage ?? old.ath_change_percentage,
+      sparkline: asset.sparkline.length >= 2 ? asset.sparkline : old.sparkline,
+    };
+  });
+};
+
+const mergeByKey = <T,>(fresh: T[], cached: T[], key: (item: T) => string): T[] => {
+  const cachedMap = new Map(cached.map((item) => [key(item), item]));
+  const seen = new Set<string>();
+  const merged = fresh.map((item) => {
+    const itemKey = key(item);
+    seen.add(itemKey);
+    const old = cachedMap.get(itemKey);
+    return old ? { ...old, ...item } : item;
+  });
+  return [...merged, ...cached.filter((item) => !seen.has(key(item)))];
+};
+
+const mergeGlobal = (fresh: GlobalMarket, cached: GlobalMarket): GlobalMarket => ({
+  ...cached,
+  ...fresh,
+  totalMarketCap: fresh.totalMarketCap || cached.totalMarketCap,
+  totalVolume: fresh.totalVolume || cached.totalVolume,
+  marketCapChange24h: fresh.marketCapChange24h || cached.marketCapChange24h,
+  btcDominance: fresh.btcDominance || cached.btcDominance,
+  ethDominance: fresh.ethDominance || cached.ethDominance,
+  activeCryptocurrencies: fresh.activeCryptocurrencies || cached.activeCryptocurrencies,
+  markets: fresh.markets || cached.markets,
+});
+
+interface SectionOptions<T> {
+  primary: () => Promise<T>;
+  secondary?: () => Promise<T>;
+  isEmpty: (value: T) => boolean;
+  fallback: T;
+  label: string;
+  signal?: AbortSignal;
+  recall?: () => T | undefined;
+  remember?: (value: T) => void;
+  merge?: (fresh: T, cached: T) => T;
+  errors: string[];
+}
+
+async function loadSection<T>(options: SectionOptions<T>): Promise<T> {
+  const tryProvider = async (provider: () => Promise<T>): Promise<T | null> => {
+    try {
+      const value = await provider();
+      return options.isEmpty(value) ? null : value;
+    } catch (error) {
+      if (options.signal?.aborted) throw error;
+      return null;
+    }
+  };
+
+  let value = await tryProvider(options.primary);
+  if (value === null && options.secondary) value = await tryProvider(options.secondary);
+
+  const cached = options.recall?.();
+  if (value !== null) {
+    const merged =
+      cached !== undefined && !options.isEmpty(cached) && options.merge
+        ? options.merge(value, cached)
+        : value;
+    options.remember?.(merged);
+    return merged;
+  }
+
+  if (cached !== undefined && !options.isEmpty(cached)) return cached;
+  options.errors.push(options.label);
+  return options.fallback;
+}
+
+/** Direct provider load with retry, CoinLore fallback and per-section memory cache. */
+export async function loadMarketSnapshotFromProviders(signal?: AbortSignal): Promise<MarketSnapshot> {
+  const errors: string[] = [];
+
+  const [assets, global, fearGreed, metals, currencies] = await Promise.all([
+    loadSection<CryptoAsset[]>({
+      primary: () => fetchCoinGeckoAssets(signal),
+      secondary: () => fetchCoinLoreAssets(signal),
+      isEmpty: (value) => value.length === 0,
+      fallback: [],
+      label: 'Crypto prices',
+      signal,
+      recall: () => memoryCache.assets,
+      remember: (value) => {
+        memoryCache.assets = value;
+      },
+      merge: mergeAssets,
+      errors,
+    }),
+    loadSection<GlobalMarket | null>({
+      primary: () => fetchCoinGeckoGlobal(signal),
+      secondary: () => fetchCoinLoreGlobal(signal),
+      isEmpty: (value) => !value,
+      fallback: null,
+      label: 'Global market',
+      signal,
+      recall: () => memoryCache.global,
+      remember: (value) => {
+        if (value) memoryCache.global = value;
+      },
+      merge: (fresh, cached) => (fresh && cached ? mergeGlobal(fresh, cached) : fresh ?? cached),
+      errors,
+    }),
+    loadSection<FearGreed | null>({
+      primary: () => fetchFearGreed(signal),
+      isEmpty: (value) => !value,
+      fallback: null,
+      label: 'Fear & Greed',
+      signal,
+      recall: () => memoryCache.fearGreed,
+      remember: (value) => {
+        if (value) memoryCache.fearGreed = value;
+      },
+      errors,
+    }),
+    loadSection<MetalPrice[]>({
+      primary: () => fetchMetals(signal),
+      isEmpty: (value) => value.length === 0,
+      fallback: [],
+      label: 'Metals',
+      signal,
+      recall: () => memoryCache.metals,
+      remember: (value) => {
+        memoryCache.metals = value;
+      },
+      merge: (fresh, cached) => mergeByKey(fresh, cached, (item) => item.symbol),
+      errors,
+    }),
+    loadSection<CurrencyRate[]>({
+      primary: () => fetchCurrencies(signal),
+      isEmpty: (value) => value.length === 0,
+      fallback: [],
+      label: 'Currencies',
+      signal,
+      recall: () => memoryCache.currencies,
+      remember: (value) => {
+        memoryCache.currencies = value;
+      },
+      merge: (fresh, cached) => mergeByKey(fresh, cached, (item) => item.pair),
+      errors,
+    }),
+  ]);
+
+  return { assets, global, fearGreed, metals, currencies, errors, fetchedAt: Date.now() };
+}
+
+async function fetchApiSnapshot(signal?: AbortSignal, force = false): Promise<MarketSnapshot> {
+  const snapshot = await fetchJson<MarketSnapshot>(
+    force ? '/api/market?refresh=1' : '/api/market',
+    signal,
+    { retries: 1 },
+  );
+  if (!snapshot || typeof snapshot.fetchedAt !== 'number' || !Array.isArray(snapshot.assets)) {
+    throw new Error('Invalid market API response');
+  }
+  return snapshot;
+}
+
+/**
+ * Browser: same-origin `/api/market` (cached, CoinGecko primary, CoinLore
+ * fallback). If the endpoint fails, the last saved snapshot is returned.
+ * Node/tests: direct provider load.
+ */
+export async function loadMarketSnapshot(
+  signal?: AbortSignal,
+  options: { force?: boolean } = {},
+): Promise<MarketSnapshot> {
+  const browser = typeof (globalThis as { document?: unknown }).document !== 'undefined';
+  if (!browser) return loadMarketSnapshotFromProviders(signal);
+  if (!hasThirdPartyConsent()) {
+    throw new Error('Market data requires cookie consent');
+  }
+
   try {
-    const raw = window.sessionStorage.getItem(CACHE_KEY);
+    return await fetchApiSnapshot(signal, options.force);
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    const cached = readMarketCache();
+    if (cached) return cached;
+    throw error;
+  }
+}
+
+interface ClientStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+}
+
+const sessionStorageRef = (): ClientStorage | null => {
+  try {
+    return (globalThis as { sessionStorage?: ClientStorage }).sessionStorage ?? null;
+  } catch {
+    return null;
+  }
+};
+
+export function readMarketCache(): MarketSnapshot | null {
+  const storage = sessionStorageRef();
+  if (!storage) return null;
+  try {
+    const raw = storage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as MarketSnapshot;
     if (!parsed || typeof parsed.fetchedAt !== 'number' || !Array.isArray(parsed.assets)) return null;
@@ -380,9 +684,10 @@ export function readMarketCache(): MarketSnapshot | null {
 }
 
 export function writeMarketCache(snapshot: MarketSnapshot): void {
-  if (typeof window === 'undefined') return;
+  const storage = sessionStorageRef();
+  if (!storage) return;
   try {
-    window.sessionStorage.setItem(CACHE_KEY, JSON.stringify(snapshot));
+    storage.setItem(CACHE_KEY, JSON.stringify(snapshot));
   } catch {
     /* storage can be full or blocked; live data still renders */
   }

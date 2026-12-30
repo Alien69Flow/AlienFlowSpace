@@ -87,7 +87,7 @@ const FinancialFreedomSection = () => {
                 </p>
                 <div className="inline-flex items-center gap-3 border border-alien-green/30 px-4 py-2 rounded-full">
                   <a href="https://bitcoin.org" target="_blank" rel="noopener noreferrer" className="flex items-center">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Bitcoin" className="h-5 w-5" />
+                    <img src="/lovable-uploads/coins/btc.png" alt="Bitcoin" className="h-5 w-5 rounded-full" loading="lazy" decoding="async" />
                   </a>
                   <span className="text-alien-green font-semibold text-sm font-nasalization">{t('home.fin.backed')}</span>
                   <span className="text-gray-400">·</span>

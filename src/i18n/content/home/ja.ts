@@ -6,7 +6,7 @@ const homeJa: Record<HomeKey, string> = {
   'home.hero.tag2': '自律型',
   'home.hero.tag3': '組織',
   'home.hero.lead':
-    'つながりを深め、**生活の質**を高める**メリット**を広げる利点 — 相互の**利益**とともに。',
+    'つながりと**生活の質**を高める**メリット**を後押しする強み — 相互の**利益**とともに。',
   'home.hero.dao1':
     'DAO はコミュニティが所有する組織です。参加する人々が何を作り、何に資金を出すかを一緒に決めます — 単独の所有者はいません。',
   'home.hero.dao2':
@@ -66,7 +66,6 @@ const homeJa: Record<HomeKey, string> = {
     'マルチバース全体で同じ志を持つ人々、プロジェクト、取り組みとつながり、ネットワークと機会を広げましょう。',
 
   'home.stats.tag': 'トレジャリー準備金',
-  'home.stats.members': 'DAO メンバー',
   'home.stats.countries': '国',
   'home.stats.proposals': '可決された提案',
 
@@ -102,7 +101,7 @@ const homeJa: Record<HomeKey, string> = {
   'home.features.f3.t': '超高速トランザクション',
   'home.features.f3.d':
     '最適化された合意メカニズムとレイヤー2スケーリングにより、ほぼ即時の取引確定を体験できます。',
-  'home.features.f4.t': '多種連携コラボレーション',
+  'home.features.f4.t': '多様な主体のコラボレーション',
   'home.features.f4.d':
     '多様な主体の協力を想定して設計され、誰もが参加できる仕組みです。',
   'home.features.f5.t': '量子セキュリティ',
@@ -147,7 +146,7 @@ const homeJa: Record<HomeKey, string> = {
   'home.fin.impartial.b3': '仲介者への依存ゼロ',
   'home.fin.currencies.title': '分散型通貨',
   'home.fin.currencies.subtitle': 'スケーラブルで安定',
-  'home.fin.currencies.desc': 'スケーラブルで安定し、価値の安全な準備にはボラティリティを活用します。',
+  'home.fin.currencies.desc': 'スケーラブルで安定し、安全な価値の保全にボラティリティを活かします。',
   'home.fin.currencies.b1': '実証済みのレイヤー2スケーラビリティとレイヤー1の安定ソリューション',
   'home.fin.currencies.b2': '複数資産による価値保全',
   'home.fin.currencies.b3': '戦略的なボラティリティヘッジ',
@@ -192,7 +191,7 @@ const homeJa: Record<HomeKey, string> = {
 
   'own.home.title': '私たち自身のエコシステム',
   'own.home.intro':
-    '4 つの自社 dApp、1 つのトークン、実用的なユーティリティを持つ NFT コレクション — すべてが DAO の中でつながっています。',
+    'AiTor は私たちの AI ターミナルで、ACE、ADeX、ATrip と合わせて 4 つの自社アプリを構成します。',
 
   'ac.m1.tag': 'データフロー',
   'ac.m2.tag': 'フロースペース',

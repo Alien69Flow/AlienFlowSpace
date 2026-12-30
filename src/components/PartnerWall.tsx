@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, ExternalLink, FileText, Search, X } from 'lucide-react';
+import { ArrowUp, ExternalLink, FileText, Search, Sparkles, X } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { isAffiliateUrl, hostLabel, withAffiliate } from '@/lib/affiliate';
 import { clubAnchorId, scrollToClubTitle } from '@/lib/clubAnchor';
-import { faviconSpriteStyle } from '@/lib/favicon';
-import { academyPartnerPath } from '@/data/academyCatalog';
+import { faviconIconUrl } from '@/lib/favicon';
+import LinkStatusBadge from '@/components/LinkStatusBadge';
+import ReportBrokenLink from '@/components/ReportBrokenLink';
+import { partnerProfilePath } from '@/data/clubPartnerCatalog';
 import { platformMatches } from '@/lib/clubSearch';
-import { replaceFilterUrl } from '@/lib/filterParams';
+import { buildFilterSearch, replaceFilterUrl } from '@/lib/filterParams';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { translatePartnerDescription } from '@/i18n/partnerDescriptions';
 import { partnerCategoryLabel, partnerCategorySlug } from '@/i18n/content';
 
 /**
@@ -20,8 +23,8 @@ import { partnerCategoryLabel, partnerCategorySlug } from '@/i18n/content';
  * en blanco sin decir a quién pertenecía.
  *
  * Ahora:
- * - cada logo se pinta sobre una pastilla clara, así se leen tanto los logos
- *   oscuros como los claros, y **sin filtros**: el color es del socio, no nuestro;
+ * - cada logo se pinta sobre una pastilla blanca sólida (o oscura si el logo es
+ *   claro), y **sin filtros**: el color es del socio, no nuestro;
  * - el nombre va siempre al lado del logo, así un logo que falle nunca deja un
  *   hueco anónimo;
  * - si la imagen no carga, se pide el favicon oficial del dominio y, si ni eso
@@ -43,6 +46,8 @@ export interface PartnerItem {
   domain?: string;
   /** Dominio alternativo para el icono cacheado. */
   faviconDomain?: string;
+  /** Punto de entrada recomendado: se muestra primero como «Empieza aquí». */
+  starter?: boolean;
 }
 
 export interface PartnerCategory {
@@ -101,9 +106,22 @@ const initials = (name: string): string =>
     .map((word) => word[0]?.toUpperCase() ?? '')
     .join('');
 
+/** Los puntos de entrada recomendados van primero; el resto, por nombre. */
+const orderPartners = (partners: PartnerItem[]): PartnerItem[] => [
+  ...partners.filter((partner) => partner.starter),
+  ...partners.filter((partner) => !partner.starter).sort((a, b) => a.name.localeCompare(b.name)),
+];
+
+/** Categoría válida guardada en `?category=` (si existe). */
+const categoryFromSearch = (categories: PartnerCategory[]): string | null => {
+  const raw = new URLSearchParams(window.location.search).get('category');
+  return raw && categories.some((category) => category.label === raw) ? raw : null;
+};
+
 const PartnerLogo: React.FC<{ partner: PartnerItem }> = ({ partner }) => {
   const [logoFailed, setLogoFailed] = useState(false);
-  const spriteStyle = faviconSpriteStyle(partner.url, partner.faviconDomain);
+  const [iconFailed, setIconFailed] = useState(false);
+  const iconUrl = faviconIconUrl(partner.url, partner.faviconDomain);
 
   if (partner.logo && !logoFailed) {
     return (
@@ -124,8 +142,19 @@ const PartnerLogo: React.FC<{ partner: PartnerItem }> = ({ partner }) => {
   return (
     <span className="relative w-full h-full flex items-center justify-center bg-af-surface text-alien-gold font-nasalization text-[13px] tracking-widest">
       <span aria-hidden="true">{initials(partner.name) || '·'}</span>
-      {spriteStyle && (
-        <span aria-hidden="true" className="absolute inset-0 block" style={spriteStyle} />
+      {iconUrl && !iconFailed && (
+        <img
+          src={iconUrl}
+          alt=""
+          aria-hidden="true"
+          width={32}
+          height={32}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setIconFailed(true)}
+          className="absolute inset-0 block h-full w-full object-contain p-1"
+        />
       )}
     </span>
   );
@@ -136,14 +165,18 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   page = 'academy',
   collapsible = false,
 }) => {
-  const { t } = useLanguage();
-  const [query, setQuery] = React.useState(() =>
-    page === 'conetworking' ? new URLSearchParams(window.location.search).get('q') ?? '' : '',
+  const { t, lang } = useLanguage();
+  const [query, setQuery] = React.useState(
+    () => new URLSearchParams(window.location.search).get('q') ?? '',
   );
   const searchInputRef = React.useRef<HTMLInputElement | null>(null);
-  const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = React.useState<string | null>(() =>
+    categoryFromSearch(categories),
+  );
   // En CoNetWorKing solo hay una sección abierta a la vez (acordeón).
-  const [openCategoryLabel, setOpenCategoryLabel] = React.useState<string | null>(null);
+  const [openCategoryLabel, setOpenCategoryLabel] = React.useState<string | null>(() =>
+    collapsible ? categoryFromSearch(categories) : null,
+  );
   const activeCategoryRef = React.useRef<string | null>(null);
   activeCategoryRef.current = activeCategory;
   const compactSearchRef = React.useRef<HTMLInputElement | null>(null);
@@ -187,20 +220,9 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     };
   }, [updateEdges]);
 
-  // En CoNetWorKing la búsqueda se guarda en `?q=` para compartirla y
-  // conservarla al recargar o volver atrás. La categoría sigue en el hash.
-  React.useEffect(() => {
-    if (page !== 'conetworking') return;
-    const syncQueryFromUrl = () => {
-      setQuery(new URLSearchParams(window.location.search).get('q') ?? '');
-    };
-    window.addEventListener('popstate', syncQueryFromUrl);
-    return () => window.removeEventListener('popstate', syncQueryFromUrl);
-  }, [page]);
-
   const handleQueryChange = (value: string) => {
     setQuery(value);
-    if (page === 'conetworking') replaceFilterUrl({ q: value });
+    replaceFilterUrl({ q: value });
   };
 
   const scrollStrip = (direction: number) => {
@@ -219,6 +241,28 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     }
   };
 
+  // Flechas, Inicio y Fin mueven el foco entre los chips de categoría
+  // (solo en CoNetWorKing, donde la fila es plegable).
+  const handleChipKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!collapsible) return;
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+    const strip = stripRef.current;
+    if (!strip) return;
+    const chips = Array.from(strip.querySelectorAll<HTMLButtonElement>('button'));
+    const index = chips.indexOf(document.activeElement as HTMLButtonElement);
+    if (index === -1) return;
+    event.preventDefault();
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') nextIndex = Math.min(chips.length - 1, index + 1);
+    else if (event.key === 'ArrowLeft') nextIndex = Math.max(0, index - 1);
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = chips.length - 1;
+    const next = chips[nextIndex];
+    if (!next || next === chips[index]) return;
+    next.focus();
+    revealChip(next);
+  };
+
   const term = query.trim().toLowerCase();
   const total = categories.reduce((count, category) => count + category.partners.length, 0);
 
@@ -227,9 +271,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   const searched = categories
     .map((category) => ({
       ...category,
-      partners: category.partners
-        .filter(matches)
-        .sort((a, b) => a.name.localeCompare(b.name)),
+      partners: orderPartners(category.partners.filter(matches)),
     }))
     .filter((category) => category.partners.length > 0);
   const searchedLabels = new Set(searched.map((category) => category.label));
@@ -253,11 +295,23 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
 
   const clearFilters = () => {
     setQuery('');
-    if (page === 'conetworking') replaceFilterUrl({ q: null });
     setActiveCategory(null);
     setOpenCategoryLabel(null);
+    const search = buildFilterSearch(window.location.search, { q: null, category: null });
     if (page === 'conetworking' && window.location.hash) {
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
+      window.history.pushState(null, '', `${window.location.pathname}${search}`);
+    } else {
+      replaceFilterUrl({ q: null, category: null });
+    }
+  };
+
+  /** Quita la categoría de la URL; en CoNetWorKing también limpia su hash. */
+  const clearCategoryUrl = () => {
+    const search = buildFilterSearch(window.location.search, { category: null });
+    if (page === 'conetworking' && window.location.hash) {
+      window.history.pushState(null, '', `${window.location.pathname}${search}`);
+    } else {
+      replaceFilterUrl({ category: null });
     }
   };
 
@@ -274,15 +328,9 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     setActiveCategory(label);
     setOpenCategoryLabel(label);
     const id = clubAnchorId(label);
-    window.history.pushState(null, '', `#${id}`);
+    const search = buildFilterSearch(window.location.search, { category: label });
+    window.history.pushState(null, '', `${window.location.pathname}${search}#${id}`);
     requestAnimationFrame(() => scrollWhenCategoryReady(id));
-  };
-
-  const closeAllCategories = () => {
-    setOpenCategoryLabel(null);
-    if (window.location.hash) {
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
-    }
   };
 
   // Al cambiar la consulta se abre la primera categoría con socios que
@@ -294,12 +342,12 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     if (!collapsible) return;
     const anchor = indexRef.current;
     const scrolledIntoWall = anchor ? anchor.getBoundingClientRect().top < 0 : false;
+    const active = activeCategoryRef.current;
     if (!query.trim()) {
-      setOpenCategoryLabel(null);
+      setOpenCategoryLabel(active ?? null);
       if (scrolledIntoWall) scrollToIndexTop();
       return;
     }
-    const active = activeCategoryRef.current;
     const firstMatch = categoriesRef.current.find(
       (category) =>
         (!active || category.label === active) &&
@@ -316,55 +364,72 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
     }
   }, [query, collapsible, scrollToIndexTop]);
 
-  // Llegar con #categoria filtra el muro a esa categoría y abre su sección.
+  // Los filtros (`q` y `category`) viven en la URL en Academy y CoNetWorKing.
+  // Se leen al cargar y al usar Atrás/Adelante; los enlaces antiguos con
+  // #categoria siguen funcionando y completan la URL con `?category=`.
   React.useEffect(() => {
-    if (!collapsible) return;
-    const openFromHash = () => {
-      const id = window.location.hash.replace('#', '');
-      if (!id) {
-        setActiveCategory(null);
-        setOpenCategoryLabel(null);
-        return;
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const nextQuery = params.get('q') ?? '';
+      const rawCategory = params.get('category');
+      const hashId = window.location.hash.replace(/^#/, '');
+      const hashCategory =
+        collapsible && hashId
+          ? categoriesRef.current.find((category) => clubAnchorId(category.label) === hashId)
+          : undefined;
+      const validRawCategory =
+        rawCategory && categoriesRef.current.some((category) => category.label === rawCategory)
+          ? rawCategory
+          : null;
+      const nextCategory = validRawCategory ?? hashCategory?.label ?? null;
+
+      if (rawCategory && !validRawCategory) {
+        replaceFilterUrl({ category: nextCategory });
+      } else if (!validRawCategory && hashCategory) {
+        replaceFilterUrl({ category: hashCategory.label });
       }
-      const match = categoriesRef.current.find((category) => clubAnchorId(category.label) === id);
-      if (match && match.partners.length > 0) {
-        setActiveCategory(match.label);
-        setOpenCategoryLabel(match.label);
-        // El filtro quita las demás categorías y cambia la altura de la página:
-        // se vuelve a medir el título cuando el DOM ya está filtrado.
-        requestAnimationFrame(() => scrollWhenCategoryReady(id));
+
+      setQuery(nextQuery);
+      setActiveCategory(nextCategory);
+      if (collapsible) {
+        const trimmedQuery = nextQuery.trim();
+        let openLabel: string | null = null;
+        if (nextCategory) {
+          const matchesCategory =
+            !trimmedQuery ||
+            categoriesRef.current.some(
+              (category) =>
+                category.label === nextCategory &&
+                category.partners.some((partner) => platformMatches(partner, nextQuery)),
+            );
+          openLabel = matchesCategory ? nextCategory : null;
+        } else if (trimmedQuery) {
+          openLabel =
+            categoriesRef.current.find((category) =>
+              category.partners.some((partner) => platformMatches(partner, nextQuery)),
+            )?.label ?? null;
+        }
+        setOpenCategoryLabel(openLabel);
+      }
+      if (collapsible && hashCategory) {
+        requestAnimationFrame(() => scrollWhenCategoryReady(hashId));
       }
     };
-    openFromHash();
-    window.addEventListener('hashchange', openFromHash);
-    return () => window.removeEventListener('hashchange', openFromHash);
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
   }, [collapsible]);
-
-  // En CoNetWorKing la barra JUMP TO ya no existe: el chip de categoría hace
-  // los dos trabajos. Filtra el muro y, además, deja la categoría elegida
-  // justo debajo de la cabecera.
-  const jumpToCategory = (label: string) => {
-    if (page !== 'conetworking') return;
-    const id = clubAnchorId(label);
-    window.history.pushState(null, '', `#${id}`);
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => scrollToClubTitle(id)),
-    );
-  };
-
-  const clearCategoryHash = () => {
-    if (page !== 'conetworking') return;
-    if (window.location.hash) {
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
-    }
-  };
 
   // Vuelve al índice del muro: quita el filtro de categoría, cierra la sección
   // abierta y lleva la vista a la cabecera del muro, bajo la cabecera fija.
   const backToIndex = () => {
     setActiveCategory(null);
     setOpenCategoryLabel(null);
-    clearCategoryHash();
+    clearCategoryUrl();
     scrollToIndexTop();
   };
 
@@ -385,6 +450,65 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
   /** Socios visibles de una categoría (los que coinciden si hay búsqueda). */
   const shownInCategory = (label: string) =>
     searched.find((category) => category.label === label)?.partners.length ?? 0;
+
+  const renderPartnerCard = (partner: PartnerItem, categoryLabel: string) => {
+    const href = withAffiliate(partner.url);
+    const affiliate = isAffiliateUrl(href);
+    const detailPath = partnerProfilePath(partner);
+    return (
+      <li key={`${categoryLabel}-${partner.name}`} className="flex items-stretch border border-af-border-hairline bg-af-surface/20 hover:bg-af-surface/50 transition-colors duration-300">
+        <a
+          href={href}
+          target="_blank"
+          rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
+          onClick={() =>
+            trackEvent(affiliate ? 'affiliate_click' : 'outbound_click', {
+              partner: partner.name,
+              host: hostLabel(href),
+              page,
+              club: categoryLabel,
+              source: 'partner',
+            })
+          }
+          title={partner.name}
+          className="group flex flex-1 min-w-0 items-center gap-3 min-h-[4rem] py-2 px-3 transition-colors duration-300"
+        >
+          <span
+            className={`h-11 w-11 rounded-full flex-shrink-0 flex items-center justify-center p-1.5 transition-colors duration-300 overflow-hidden ${
+              partner.dark
+                ? 'bg-neutral-900 ring-1 ring-white/15 group-hover:bg-neutral-800'
+                : 'bg-white'
+            }`}
+          >
+            <PartnerLogo partner={partner} />
+          </span>
+          <span className="min-w-0 flex-1 leading-tight group-hover:text-alien-gold transition-colors duration-300">
+            <span className="block text-[11px] text-gray-200 group-hover:text-alien-gold line-clamp-1">
+              {partner.name}
+            </span>
+            {partner.description && (
+              <span className="block text-[10px] text-af-text-muted line-clamp-2">
+                {translatePartnerDescription(partner.description, lang)}
+              </span>
+            )}
+            <LinkStatusBadge url={partner.url} className="mt-1" />
+          </span>
+          <ExternalLink className="w-2.5 h-2.5 text-af-text-muted group-hover:text-alien-green transition-colors flex-shrink-0" />
+        </a>
+        {detailPath && (
+          <Link
+            to={detailPath}
+            title={t('pw.viewProfile').replace('{name}', partner.name)}
+            aria-label={t('pw.viewProfile').replace('{name}', partner.name)}
+            className="flex w-11 min-w-[44px] items-center justify-center border-l border-af-border-hairline text-af-text-muted hover:text-alien-gold hover:bg-af-surface/60 transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
+        )}
+        <ReportBrokenLink partnerName={partner.name} partnerUrl={partner.url} compact />
+      </li>
+    );
+  };
 
   return (
     <div ref={indexRef}>
@@ -505,19 +629,16 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
           </button>
           <div
             ref={stripRef}
+            onKeyDown={handleChipKeyDown}
             className="flex flex-1 min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
           <button
             type="button"
             onClick={(event) => {
               revealChip(event.currentTarget);
-              if (collapsible) {
-                setActiveCategory(null);
-                closeAllCategories();
-                return;
-              }
+              if (collapsible) setOpenCategoryLabel(null);
               setActiveCategory(null);
-              clearCategoryHash();
+              clearCategoryUrl();
             }}
             aria-pressed={activeCategory === null}
             className={`af-pill !text-[11px] !py-1.5 !px-3 shrink-0 transition-all ${
@@ -536,7 +657,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                 if (collapsible) {
                   if (activeCategory === category.label) {
                     setActiveCategory(null);
-                    clearCategoryHash();
+                    clearCategoryUrl();
                     return;
                   }
                   openCategory(category.label);
@@ -544,8 +665,7 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                 }
                 const next = activeCategory === category.label ? null : category.label;
                 setActiveCategory(next);
-                if (next) jumpToCategory(next);
-                else clearCategoryHash();
+                replaceFilterUrl({ category: next });
               }}
               aria-pressed={activeCategory === category.label}
               className={`af-pill !text-[11px] !py-1.5 !px-3 shrink-0 transition-all ${
@@ -641,64 +761,31 @@ const PartnerWall: React.FC<PartnerWallProps> = ({
                 id={`${clubAnchorId(category.label)}-partners`}
                 hidden={collapsible && !isOpen(category.label)}
               >
-              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
-                {category.partners.map((partner) => {
-                  const href = withAffiliate(partner.url);
-                  const affiliate = isAffiliateUrl(href);
-                  const detailPath = academyPartnerPath(partner);
+                {(() => {
+                  const starters = category.partners.filter((partner) => partner.starter);
+                  const rest = category.partners.filter((partner) => !partner.starter);
+                  const gridClass = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2';
                   return (
-                  <li key={`${category.label}-${partner.name}`} className="flex items-stretch border border-af-border-hairline bg-af-surface/20 hover:bg-af-surface/50 transition-colors duration-300">
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
-                      onClick={() =>
-                        trackEvent(affiliate ? 'affiliate_click' : 'outbound_click', {
-                          partner: partner.name,
-                          host: hostLabel(href),
-                          page,
-                          club: category.label,
-                          source: 'partner',
-                        })
-                      }
-                      title={partner.name}
-                      className="group flex flex-1 min-w-0 items-center gap-3 h-16 px-3 transition-colors duration-300"
-                    >
-                      <span
-                        className={`h-11 w-11 rounded-full flex-shrink-0 flex items-center justify-center p-1.5 transition-colors duration-300 overflow-hidden ${
-                          partner.dark
-                            ? 'bg-neutral-900 ring-1 ring-white/15 group-hover:bg-neutral-800'
-                            : 'bg-white/90 group-hover:bg-white'
-                        }`}
-                      >
-                        <PartnerLogo partner={partner} />
-                      </span>
-                      <span className="min-w-0 flex-1 leading-tight group-hover:text-alien-gold transition-colors duration-300">
-                        <span className="block text-[11px] text-gray-200 group-hover:text-alien-gold line-clamp-1">
-                          {partner.name}
-                        </span>
-                        {partner.description && (
-                          <span className="block text-[10px] text-af-text-muted/70 line-clamp-1">
-                            {partner.description}
-                          </span>
-                        )}
-                      </span>
-                      <ExternalLink className="w-2.5 h-2.5 text-transparent group-hover:text-alien-green transition-colors flex-shrink-0" />
-                    </a>
-                    {detailPath && (
-                      <Link
-                        to={detailPath}
-                        title={t('pw.viewProfile').replace('{name}', partner.name)}
-                        aria-label={t('pw.viewProfile').replace('{name}', partner.name)}
-                        className="flex w-9 items-center justify-center border-l border-af-border-hairline text-af-text-muted hover:text-alien-gold hover:bg-af-surface/60 transition-colors"
-                      >
-                        <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                      </Link>
-                    )}
-                  </li>
+                    <div className="space-y-5">
+                      {starters.length > 0 && (
+                        <div>
+                          <div className="mb-2 flex items-center gap-1.5 text-[10px] font-nasalization uppercase tracking-[0.2em] text-alien-green">
+                            <Sparkles className="h-3 w-3" aria-hidden="true" />
+                            {t('start.here')}
+                          </div>
+                          <ul className={gridClass}>
+                            {starters.map((partner) => renderPartnerCard(partner, category.label))}
+                          </ul>
+                        </div>
+                      )}
+                      {rest.length > 0 && (
+                        <ul className={gridClass}>
+                          {rest.map((partner) => renderPartnerCard(partner, category.label))}
+                        </ul>
+                      )}
+                    </div>
                   );
-                })}
-              </ul>
+                })()}
               </div>
             </section>
             );

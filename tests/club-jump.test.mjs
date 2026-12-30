@@ -13,17 +13,46 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 
 /** Fake page with just the geometry that scrollToClubTitle reads. */
-const makePage = ({ anchorId = 'rwaflow', bar = null, headerHeight = 0, titleTop, hash = '', present = true }) => {
+const makePage = ({
+  anchorId = 'rwaflow',
+  bar = null,
+  headerHeight = 0,
+  headerHeightAfterScroll = headerHeight,
+  titleTop,
+  hash = '',
+  present = true,
+  shrinkAfterFrames = 0,
+}) => {
   let scrollY = 0;
   let scrollToArg = null;
   let isPresent = present;
+  let shrinkStarted = false;
+  let shrinkDone = true;
+  let shrinkFramesLeft = 0;
+  const scrolledGeometry = () => scrollY > 10 && shrinkDone;
+  const currentHeaderHeight = () => (scrolledGeometry() ? headerHeightAfterScroll : headerHeight);
+  const currentBarTop = () => {
+    if (scrolledGeometry() && Number.isFinite(bar?.topAfterScroll)) return bar.topAfterScroll;
+    return bar?.top;
+  };
   const title = { getBoundingClientRect: () => ({ top: titleTop - scrollY }) };
   const anchor = { querySelector: () => title };
   const barEl = bar
-    ? { offsetHeight: bar.height, getBoundingClientRect: () => ({ top: bar.top, bottom: bar.top + bar.height, height: bar.height }) }
+    ? {
+        offsetHeight: bar.height,
+        getBoundingClientRect: () => {
+          const top = currentBarTop();
+          return { top, bottom: top + bar.height, height: bar.height };
+        },
+      }
     : null;
   const headerEl = headerHeight
-    ? { getBoundingClientRect: () => ({ top: 0, bottom: headerHeight, height: headerHeight }) }
+    ? {
+        getBoundingClientRect: () => {
+          const height = currentHeaderHeight();
+          return { top: 0, bottom: height, height };
+        },
+      }
     : null;
   const document = {
     getElementById: (id) => (isPresent && id === anchorId ? anchor : null),
@@ -50,17 +79,30 @@ const makePage = ({ anchorId = 'rwaflow', bar = null, headerHeight = 0, titleTop
     },
     scrollTo: (options) => {
       scrollToArg = options;
-      if (typeof options?.top === 'number') scrollY = options.top;
+      if (typeof options?.top === 'number') {
+        scrollY = options.top;
+        if (scrollY > 10 && shrinkAfterFrames > 0 && !shrinkStarted) {
+          shrinkStarted = true;
+          shrinkDone = false;
+          shrinkFramesLeft = shrinkAfterFrames;
+        }
+      }
       window.scrollY = scrollY;
     },
   };
   const frames = [];
   const requestAnimationFrame = (callback) => {
-    frames.push(callback);
+    frames.push(() => {
+      if (!shrinkDone && scrollY > 10) {
+        shrinkFramesLeft -= 1;
+        if (shrinkFramesLeft <= 0) shrinkDone = true;
+      }
+      callback();
+    });
     return frames.length;
   };
   const getComputedStyle = (el) => {
-    if (el === barEl) return { top: `${bar.top}px` };
+    if (el === barEl) return { top: `${currentBarTop()}px` };
     return { getPropertyValue: () => '' };
   };
   const module = { exports: {} };
@@ -134,6 +176,23 @@ test('/conetworking: loading with a hash leaves the title below the fixed header
   assert.equal(page.api.jumpToClubFromHash(), true);
   page.flushFrames();
   assertTitleGap(page, 103.4);
+});
+
+test('/conetworking: hash jump keeps the title 8px below the chips bar after the header shrinks', () => {
+  const page = makePage({
+    anchorId: 'cashflow',
+    bar: { top: 117.8, topAfterScroll: 109.8, height: 96.5 },
+    headerHeight: 117.8,
+    headerHeightAfterScroll: 109.8,
+    titleTop: 14000,
+    hash: '#cashflow',
+    // La cabecera tarda varios fotogramas en encoger, como su transición CSS.
+    shrinkAfterFrames: 6,
+  });
+  assert.equal(page.api.jumpToClubFromHash(), true);
+  page.flushFrames();
+  assertTitleGap(page, 109.8 + 96.5);
+  assert.equal(page.window.scrollY, 14000 - (109.8 + 96.5) - 8);
 });
 
 test('/clubs: a club hidden by a filter is reached when its card appears later', () => {

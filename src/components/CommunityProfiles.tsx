@@ -1,7 +1,7 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { communityProfiles } from '@/data/communityProfiles';
+import { communityProfiles, type CommunityProfile } from '@/data/communityProfiles';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 const initials = (name: string): string =>
@@ -13,16 +13,23 @@ const initials = (name: string): string =>
     .map((word) => word[0]?.toUpperCase() ?? '')
     .join('');
 
+interface CommunityProfilesProps {
+  /** Lista que se pinta. Por defecto, los perfiles publicados en los datos. */
+  profiles?: CommunityProfile[];
+}
+
 /**
  * Bloque de perfiles reales de la comunidad.
  *
  * Se alimenta de `src/data/communityProfiles.ts`. Mientras la lista esté
  * vacía no pinta nada: no hay perfiles inventados ni huecos de relleno.
+ * Cuando hay entradas con permiso, pinta su tarjeta con nombre, cargo,
+ * foto y enlace.
  */
-const CommunityProfiles: React.FC = () => {
+const CommunityProfiles: React.FC<CommunityProfilesProps> = ({ profiles = communityProfiles }) => {
   const { t } = useLanguage();
 
-  if (communityProfiles.length === 0) return null;
+  if (profiles.length === 0) return null;
 
   return (
     <div className="mb-8">
@@ -31,7 +38,7 @@ const CommunityProfiles: React.FC = () => {
       </h3>
       <p className="text-gray-400 text-sm mb-4 max-w-3xl">{t('cw.profilesDesc')}</p>
       <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-af-border-hairline">
-        {communityProfiles.map((profile) => (
+        {profiles.map((profile) => (
           <li key={`${profile.name}-${profile.url}`}>
             <a
               href={profile.url}

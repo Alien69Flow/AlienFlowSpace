@@ -1,6 +1,14 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/i18n/LanguageContext';
+import {
+  onConsentChange,
+  openCookieSettings,
+  readConsent,
+  type ConsentState,
+} from '@/lib/consent';
+import { trackEvent } from '@/lib/analytics';
 
 // Reown/AppKit and the wallet adapters are loaded only when the visitor asks
 // for the wallet modal. Until then the header stays free of the wallet SDK.
@@ -23,7 +31,26 @@ interface ConnectButtonProps {
 
 const ConnectButton = ({ showLabels = false }: ConnectButtonProps) => {
   const { t } = useLanguage();
+  const [consent, setConsent] = useState<ConsentState>(() => readConsent());
   const [walletMounted, setWalletMounted] = useState(false);
+
+  useEffect(() => {
+    const unsubscribe = onConsentChange((next) => {
+      setConsent(next);
+      if (next !== 'accepted') setWalletMounted(false);
+    });
+    return unsubscribe;
+  }, []);
+
+  const openWallet = () => {
+    trackEvent('cta_click', { cta: 'connect_wallet', page: 'header' });
+    if (consent !== 'accepted') {
+      toast.info(t('cookie.walletOff'));
+      openCookieSettings();
+      return;
+    }
+    setWalletMounted(true);
+  };
 
   return (
     <div className={showLabels ? 'af-foot-apps' : 'flex items-center gap-2 sm:gap-3'}>
@@ -32,6 +59,7 @@ const ConnectButton = ({ showLabels = false }: ConnectButtonProps) => {
         href="https://ACE.AlienFlow.Space"
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent('cta_click', { cta: 'open_app', page: 'header', app: 'ACE' })}
         className={showLabels ? 'af-foot-app no-underline' : 'no-underline'}
         title="ACE AGameFlow"
         aria-label="ACE AGameFlow"
@@ -47,6 +75,7 @@ const ConnectButton = ({ showLabels = false }: ConnectButtonProps) => {
         href="https://ADEX.AlienFlow.Space"
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent('cta_click', { cta: 'open_app', page: 'header', app: 'AlienDEX' })}
         className={showLabels ? 'af-foot-app no-underline' : 'no-underline'}
         title="AlienDEX & Play"
         aria-label="AlienDEX & Play"
@@ -62,6 +91,7 @@ const ConnectButton = ({ showLabels = false }: ConnectButtonProps) => {
         href="https://ATrip.AlienFlow.Space"
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent('cta_click', { cta: 'open_app', page: 'header', app: 'AlienTrip' })}
         className={showLabels ? 'af-foot-app no-underline' : 'no-underline'}
         title="AlienTrip"
         aria-label="AlienTrip"
@@ -74,7 +104,7 @@ const ConnectButton = ({ showLabels = false }: ConnectButtonProps) => {
 
       {/* 4. Wallet (far right). Clicking mounts the lazy wallet panel, which
           opens the Reown modal and keeps the connected state from then on. */}
-      {walletMounted ? (
+      {consent === 'accepted' && walletMounted ? (
         <Suspense
           fallback={
             <Button
@@ -94,7 +124,7 @@ const ConnectButton = ({ showLabels = false }: ConnectButtonProps) => {
         <div className="af-foot-app">
           <Button
             className={ICON_BTN}
-            onClick={() => setWalletMounted(true)}
+            onClick={openWallet}
             title={t('cta.connectWallet')}
             aria-label={t('cta.connectWallet')}
             type="button"
@@ -106,7 +136,7 @@ const ConnectButton = ({ showLabels = false }: ConnectButtonProps) => {
       ) : (
         <Button
           className={ICON_BTN}
-          onClick={() => setWalletMounted(true)}
+          onClick={openWallet}
           title={t('cta.connectWallet')}
           aria-label={t('cta.connectWallet')}
           type="button"

@@ -1,0 +1,355 @@
+Partner link check — 2026-12-30T13:36:37.513Z
+Files scanned: academyCatalog.ts, clubPartnerCatalog.ts, clubs.ts, communityPlatforms.ts, communityProfiles.ts, conetworking.ts, ecosystem.ts, faviconSprite.ts, merch.ts, partners.ts, searchIndex.ts, spaces.ts, sponsorInventory.ts, sponsors.ts
+Checked: 346
+OK: 280
+Blocked (pending review): 65
+Failed: 1
+Retired dead links: 1
+Suspicious: 0
+
+OK	202	https://99designs.com/
+BLOCKED	403	https://aads.com/advertise/?partner=2454032
+OK	200	https://ace.alienflow.space	-> https://ace.alienflow.space/
+OK	200	https://adex.alienflow.space	-> https://adex.alienflow.space/
+OK	200	https://ads.microsoft.com/
+OK	200	https://ads.tiktok.com	-> https://ads.tiktok.com/business/en-US?tt4b_lang_redirect=1
+OK	200	https://advertising.amazon.com/
+OK	200	https://aitor.alienflow.space	-> https://aitor.alienflow.space/
+OK	200	https://alienflowspace.gitbook.io/DAO
+OK	200	https://alphafold.ebi.ac.uk/
+BLOCKED	403	https://app.axieinfinity.com/
+BLOCKED	429	https://app.blockworks.com/
+OK	200	https://app.swarm.markets/
+OK	200	https://app.uniswap.org/
+OK	200	https://arenagg.com/	-> https://www.arenagg.com/es
+OK	200	https://arxiv.org/
+OK	200	https://atomicwallet.io/
+OK	200	https://atrip.alienflow.space	-> https://atrip.alienflow.space/
+OK	200	https://audius.co/
+OK	200	https://avaturn.me/
+OK	200	https://aws.amazon.com/braket/
+OK	200	https://azure.microsoft.com/en-us/solutions/quantum-computing/
+OK	200	https://backed.fi/
+OK	200	https://bandcamp.com/
+OK	200	https://battlefy.com/
+OK	200	https://bigtime.gg/	-> https://www.bigtime.gg/
+OK	202	https://binance.com/	-> https://www.binance.com/
+OK	200	https://bingx.com/referral-program/QCXRKM	-> https://bingx.com/en/referral-program/QCXRKM
+OK	200	https://bitcoin.org/	-> https://bitcoin.org/en/
+OK	200	https://bitwarden.com/
+OK	200	https://blitz.gg/
+OK	200	https://blocksquare.io/
+OK	200	https://bolt.cello.so/3ULpYIYBm4L	-> https://bolt.new/referral?productId=bolt.new&utm_source=cello&utm_medium=referral&utm_campaign=20P50Max-20POff&ucc=3ULpYIYBm4L&celloN=QWl0b3I
+OK	200	https://brave.com/
+OK	200	https://brila.finance/
+OK	200	https://bsky.app/
+OK	200	https://business.google.com/us/google-ads/
+OK	200	https://business.linkedin.com/advertise/ads
+OK	200	https://business.pinterest.com/
+BLOCKED	403	https://business.x.com/en/advertising
+BLOCKED	403	https://cannabistraininguniversity.com/
+OK	200	https://celo.org/
+OK	200	https://chaos.illuvium.io/
+OK	200	https://chatgpt.com	-> https://chatgpt.com/
+OK	200	https://claude.ai	-> https://claude.ai/login
+OK	200	https://climatereanalyzer.org/
+OK	200	https://clinicaltrials.gov/
+OK	200	https://coinmarketcap.com/
+OK	200	https://connect.garmin.com/
+OK	200	https://contra.com/
+OK	200	https://cosmos.network/
+OK	200	https://credix.finance/
+OK	200	https://crypto.com/app/una5xskncn	-> https://accounts.crypto.com/en-US/signup?from=mainapp-web&referral_code=una5xskncn
+OK	200	https://crypto.com/onchain	-> https://crypto.com/en/onchain
+OK	200	https://cursa.app/	-> https://cursa.app/en
+OK	200	https://cursor.com/
+BLOCKED	403	https://dappradar.com/
+OK	200	https://datadryad.org/
+OK	200	https://decentraland.org/
+BLOCKED	403	https://defillama.com/
+OK	200	https://developer.mozilla.org/	-> https://developer.mozilla.org/en-US/
+OK	200	https://discord.com/
+OK	200	https://dnacomplete.com/
+OK	200	https://docs.sandbox.game/en
+OK	200	https://duckduckgo.com/
+OK	200	https://dune.com/	-> https://dune.com/home
+OK	200	https://eden-plus.org/
+OK	200	https://element.io/	-> https://element.io/en
+OK	200	https://ember-energy.org/
+BLOCKED	403	https://escharts.com/
+OK	200	https://esl.com/
+OK	200	https://ethereum.org/
+BLOCKED	403	https://etherscan.io/
+BLOCKED	403	https://europepmc.org/
+OK	200	https://explore.org/
+OK	200	https://eyes.nasa.gov/apps/solar-system/#/home	-> https://eyes.nasa.gov/apps/solar-system/
+OK	200	https://fansly.com/
+OK	202	https://figshare.com/
+OK	200	https://foundation.app/	-> https://www.foundation.app/
+OK	200	https://freebuff.com/?ref=ref-60ce24f6-faf8-486e-80ef-618cc51fe963
+OK	200	https://gemini.google.com	-> https://gemini.google.com/
+OK	200	https://getfoundry.sh/	-> https://www.getfoundry.sh/
+OK	200	https://gitcoin.co/
+OK	200	https://github.com/Alien69Flow
+OK	200	https://github.com/features/copilot
+OK	200	https://glassnode.com/
+OK	200	https://godsunchained.com/
+OK	200	https://gold.tether.to/
+OK	200	https://goldfinch.finance/	-> https://www.goldfinch.finance/
+BLOCKED	403	https://grok.com/
+OK	200	https://groq.com/
+OK	200	https://grow.google/
+OK	200	https://gwcenter.icrr.u-tokyo.ac.jp/en/
+OK	200	https://hackmd.io/@Alien69Flow	-> https://hackmd.io/community/@Alien69Flow
+OK	200	https://hardhat.org/
+OK	200	https://hello.vrchat.com/
+BLOCKED	ERR	https://hightimes.com/	fetch failed
+OK	200	https://home.cern/
+OK	200	https://huggingface.co/
+OK	200	https://iedra.uned.es/
+BLOCKED	403	https://initiatives.weforum.org/forest-future-alliance/home
+OK	200	https://ionq.com/
+OK	200	https://justdiggit.org/
+OK	200	https://learn.unity.com/
+OK	200	https://lens.xyz/
+BLOCKED	403	https://leonardo.ai/
+BLOCKED	403	https://liquipedia.net/
+OK	200	https://lofty.ai/	-> https://www.lofty.ai/
+OK	200	https://lovable.dev/invite/VPTZ5JI
+OK	200	https://lsc-canfranc.es/	-> https://lsc-canfranc.es/en/home-2/
+OK	200	https://manifold.xyz/
+OK	200	https://manus.im/
+OK	200	https://maple.finance/
+OK	200	https://mapoftheuniverse.net/
+OK	200	https://mastodon.social/
+OK	200	https://materialbitcoin.com/AlienFlowSpace	-> https://materialbitcoin.com/en/shop/?wpam_id=94
+OK	200	https://mempool.space/
+OK	200	https://meslo.com/
+OK	200	https://metamask.com/
+OK	200	https://minepi.com/Aitor69Alien	-> https://minepi.com/?u=Aitor69Alien
+OK	200	https://mistral.ai/
+BLOCKED	403	https://mjbizdaily.com/
+FAIL	403	https://moss.earth/	Site inactive; replaced by Sylvera
+OK	200	https://mossy.earth/	-> https://www.mossy.earth/
+OK	200	https://motusdao.org/	-> https://www.motusdao.org/
+OK	200	https://mountainprotocol.com/
+OK	200	https://mullvad.net/	-> https://mullvad.net/en
+OK	200	https://my.okx.com/join/11556162	-> https://my.okx.com/en-eu/join/11556162
+OK	200	https://mydnabank.io/
+OK	200	https://nexo.com/ref/x6ts3r0kb2?src	-> https://nexo.com/ref/x6ts3r0kb2
+OK	200	https://nextcloud.com/
+OK	200	https://norml.org/
+OK	200	https://nostr.com/
+OK	200	https://ocw.mit.edu/
+OK	200	https://ollama.com/
+OK	200	https://ondo.finance/
+BLOCKED	403	https://online.stanford.edu/
+BLOCKED	403	https://onlyfans.com/
+OK	200	https://open.spotify.com/
+OK	200	https://openeden.com/
+BLOCKED	403	https://opensea.io/
+BLOCKED	403	https://opensea.io/es/Alien69Flow
+BLOCKED	403	https://opensea.io/es/AlienFlowSpace
+BLOCKED	403	https://orcid.org/
+OK	200	https://osf.io/
+OK	200	https://otg.gg/	-> https://gameoffthegrid.com/
+OK	200	https://ouraring.com/
+OK	200	https://ourworldindata.org/energy
+OK	200	https://pancake.xyz/
+OK	200	https://paragraph.com/
+OK	200	https://phantom.com	-> https://phantom.com/
+OK	200	https://play.immutable.com/
+OK	200	https://plume.org/	-> https://www.plume.org/
+OK	200	https://pmc.ncbi.nlm.nih.gov/
+OK	200	https://polygon.technology/
+OK	200	https://pornhub.com/	-> https://www.pornhub.com/
+OK	200	https://pqshield.com/
+OK	200	https://predik.io/
+OK	200	https://printify.com/
+OK	200	https://propy.com/	-> https://propy.com/home/
+OK	200	https://proton.me/
+OK	200	https://pubmed.ncbi.nlm.nih.gov/
+BLOCKED	403	https://pump.fun/
+OK	200	https://quantumai.google/
+OK	200	https://rarible.com/	-> https://rarible.com/all
+OK	200	https://realt.com/
+OK	200	https://recroom.com/
+OK	200	https://remix.ethereum.org/
+OK	200	https://replit.com/
+OK	200	https://rewildingeurope.com/
+OK	200	https://roninchain.com/	-> https://www.roninchain.com/
+OK	200	https://runway.com/
+OK	200	https://santiment.net/
+OK	200	https://science.nasa.gov/biological-physical/data/
+OK	200	https://securitize.io/
+OK	200	https://seedfinder.eu/en
+OK	200	https://sensiseeds.com/
+OK	200	https://signal.org/
+OK	200	https://simplelogin.io/
+OK	200	https://soliditylang.org/	-> https://www.soliditylang.org/
+OK	200	https://somniumspace.com/
+OK	200	https://soundcloud.com/
+OK	200	https://splinterlands.com/
+BLOCKED	403	https://stackoverflow.com/questions
+OK	200	https://staratlas.com/
+OK	200	https://store.google.com/us/category/watches_trackers	-> https://store.google.com/us/category/watches_trackers?hl=en-US
+OK	200	https://stripchat.com/
+OK	200	https://suno.com/@alien69flow
+OK	200	https://superrare.com/
+OK	200	https://superstate.com/
+OK	200	https://tails.net/
+OK	200	https://tangem.com/invite/AN85VR	-> https://tangem.com/en/pricing/?promocode=AN85VR&utm_source=tangem-rp&utm_medium=affiliate&utm_campaign=AN85VR
+OK	200	https://tangible.store/	-> https://www.tangible.store/
+OK	200	https://telegram.org/
+OK	200	https://tokeny.com/
+OK	200	https://toucan.earth/
+OK	200	https://tree-nation.com/
+OK	200	https://trees.org/
+OK	200	https://trezor.io/
+OK	200	https://trondao.org/
+OK	200	https://trustwallet.com/
+OK	200	https://try.elevenlabs.io/Alien	-> https://elevenlabs.io/?pscd=try.elevenlabs.io&ps_partner_key=MmY1YTM5ZjE3MDQw&ps_xid=T8NFRA02KvxNmM&gsxid=T8NFRA02KvxNmM&gspk=MmY1YTM5ZjE3MDQw
+OK	200	https://us.shein.com/
+OK	200	https://vercel.com/
+OK	200	https://verra.org/
+OK	200	https://web3.bitget.com/
+BLOCKED	406	https://weedmaps.com/
+OK	200	https://wirexapp.com/	-> https://www.wirexapp.com/
+BLOCKED	403	https://www.academia.edu/
+OK	200	https://www.alchemy.com/
+OK	200	https://www.aliexpress.com/
+OK	200	https://www.alltrails.com/
+OK	202	https://www.amazon.com/
+OK	200	https://www.aragon.org/
+OK	200	https://www.aulafacil.com/
+OK	200	https://www.base.org/
+BLOCKED	403	https://www.behance.net/
+BLOCKED	429	https://www.biorxiv.org/
+OK	200	https://www.bitget.com/
+OK	200	https://www.business.reddit.com/
+OK	200	https://www.bybit.com/invite?ref=Q15Q4M
+BLOCKED	403	https://www.calm.com/
+OK	200	https://www.carbonbrief.org/
+OK	200	https://www.challengermode.com/
+BLOCKED	403	https://www.classcentral.com/
+BLOCKED	403	https://www.codecademy.com/
+BLOCKED	403	https://www.coinbase.com/join/EC2PSZT?src
+BLOCKED	403	https://www.coingecko.com/
+OK	200	https://www.coinglass.com/
+OK	200	https://www.conservation.org/
+OK	200	https://www.coursera.org/
+OK	200	https://www.deepseek.com/
+BLOCKED	403	https://www.ebay.com/
+BLOCKED	403	https://www.ecosia.org/
+OK	200	https://www.edx.org/
+BLOCKED	403	https://www.eia.gov/
+OK	200	https://www.electricitymaps.com/
+OK	200	https://www.energyweb.org/	-> https://energyweb.org/
+OK	200	https://www.ensembl.org/
+OK	200	https://www.entsoe.eu/
+OK	200	https://www.esa.int/
+BLOCKED	403	https://www.etsy.com/
+BLOCKED	403	https://www.exodus.com/
+BLOCKED	400	https://www.facebook.com/business/ads
+BLOCKED	403	https://www.faceit.com/
+OK	200	https://www.fanvue.com/
+OK	200	https://www.farcaster.xyz/	-> https://farcaster.xyz/
+BLOCKED	403	https://www.fiverr.com/
+OK	200	https://www.freecodecamp.org/
+OK	200	https://www.freelancer.com/
+OK	200	https://www.gamee.com/
+OK	200	https://www.gemini.com/
+OK	200	https://www.goldstandard.org/
+OK	200	https://www.hackerrank.com/profile/Alien69Flow
+BLOCKED	429	https://www.harvardonline.harvard.edu/
+OK	200	https://www.headspace.com/
+OK	200	https://www.hotmart.com/	-> https://hotmart.com/en
+OK	200	https://www.ibm.com/quantum
+BLOCKED	403	https://www.iea.org/
+BLOCKED	403	https://www.irena.org/
+OK	200	https://www.jaxa.jp/
+OK	200	https://www.kaggle.com/
+OK	200	https://www.khanacademy.org/
+OK	200	https://www.klimaprotocol.com/
+OK	200	https://www.kraken.com/wallet
+BLOCKED	403	https://www.leafly.com/
+OK	200	https://www.ledger.com/
+OK	200	https://www.levels.com/
+OK	200	https://www.ligo.org/	-> https://ligo.org/
+OK	200	https://www.loyalfans.com/
+OK	200	https://www.manyvids.com/	-> https://www.manyvids.com/landing
+BLOCKED	403	https://www.masterclass.com/
+OK	200	https://www.mercadolibre.com/
+BLOCKED	400	https://www.meta.com/experiences/worlds/2532035600194083/
+BLOCKED	403	https://www.midjourney.com/
+OK	200	https://www.myfitnesspal.com/
+OK	200	https://www.nasa.gov/
+OK	200	https://www.nature.org/	-> https://www.nature.org/en-us/
+OK	200	https://www.ncbi.nlm.nih.gov/
+OK	200	https://www.netlify.com/
+BLOCKED	ERR	https://www.nrel.gov/	fetch failed
+OK	200	https://www.oeglobal.org/
+OK	200	https://www.onepeloton.com/
+OK	200	https://www.openhands.dev/
+OK	200	https://www.openuped.eu/	-> https://openuped.eu/
+OK	200	https://www.openzeppelin.com/
+OK	200	https://www.paxos.com/assets/paxg
+OK	200	https://www.peopleperhour.com/
+BLOCKED	403	https://www.perplexity.ai/
+BLOCKED	403	https://www.pionex.com/es/signUp?r=0TTkucC3Gy7
+OK	200	https://www.pixels.xyz/
+OK	200	https://www.pluralsight.com/
+OK	200	https://www.printful.com/
+OK	200	https://www.projectcbd.org/	-> https://projectcbd.org/
+OK	200	https://www.protocols.io/
+OK	200	https://www.quantinuum.com/
+OK	200	https://www.qubes-os.org/
+OK	200	https://www.rainforest-alliance.org/
+OK	200	https://www.rcsb.org/
+BLOCKED	403	https://www.reddit.com/
+OK	200	https://www.reental.co/
+OK	200	https://www.refidao.com/	-> https://refidao.com/
+OK	200	https://www.regen.network/
+BLOCKED	403	https://www.researchgate.net/
+BLOCKED	403	https://www.revolut.com/
+OK	200	https://www.rigetti.com/
+OK	200	https://www.roblox.com/
+OK	200	https://www.royalqueenseeds.com/
+OK	200	https://www.safepal.com/	-> https://www.safepal.com/en
+OK	200	https://www.shopify.com/
+BLOCKED	403	https://www.skillshare.com/
+OK	200	https://www.spacex.com/
+OK	200	https://www.spatial.io/
+OK	200	https://www.start.gg/
+BLOCKED	403	https://www.strainly.io/
+OK	200	https://www.strava.com/
+OK	200	https://www.sylvera.com/
+OK	200	https://www.temu.com/
+OK	200	https://www.threads.net/	-> https://www.threads.com/
+OK	200	https://www.together.ai/
+OK	200	https://www.toornament.com/	-> https://www.toornament.com/en_US/
+BLOCKED	403	https://www.toptal.com/
+OK	200	https://www.torproject.org/
+OK	200	https://www.tradingview.com/
+OK	200	https://www.udacity.com/
+OK	302	https://www.unesco.org/	-> https://www.unesco.org/en
+OK	200	https://www.uniprot.org/
+BLOCKED	403	https://www.unrealengine.com/en-US/learn
+OK	200	https://www.unssc.org/
+BLOCKED	403	https://www.upwork.com/
+OK	200	https://www.virgo-gw.eu/
+OK	200	https://www.voxels.com/
+BLOCKED	403	https://www.wework.com/
+OK	200	https://www.who.int/
+BLOCKED	403	https://www.whoop.com/
+BLOCKED	403	https://www.withings.com/
+BLOCKED	403	https://www.workana.com/
+BLOCKED	403	https://www.worldwildlife.org/
+OK	200	https://www.xanadu.ai/
+OK	200	https://www.xvideos.com/
+OK	200	https://www.yazio.com/	-> https://www.yazio.com/en
+OK	200	https://xhamster.com/
+OK	200	https://youporn.com/	-> https://www.youporn.com/
+OK	200	https://youtube.com/	-> https://www.youtube.com/
+OK	200	https://zbd.link/hcHi/invite?af_sub1=S2S7IY	-> https://apps.apple.com/us/app/zbd-play-earn-cash-out/id1484394401
+BLOCKED	403	https://zenodo.org/	-> https://zenodo.org/.within.website/?redir=%2F

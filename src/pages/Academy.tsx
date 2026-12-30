@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Coins, Brain, Leaf, ChevronDown, Award, CircleCheck as CheckCircle2, Zap } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';

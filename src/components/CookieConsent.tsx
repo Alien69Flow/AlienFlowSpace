@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Cookie, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { readConsent, writeConsent } from '@/lib/consent';
+import { onOpenCookieSettings, readConsent, writeConsent } from '@/lib/consent';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 const CookieConsent = () => {
@@ -17,6 +17,8 @@ const CookieConsent = () => {
     const timer = setTimeout(() => setShowBanner(true), 1000);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => onOpenCookieSettings(() => setShowBanner(true)), []);
 
   const handleAccept = () => {
     writeConsent('accepted');
@@ -60,6 +62,12 @@ const CookieConsent = () => {
                         {t('cookie.learnMore')}
                       </Link>
                     </p>
+                    <div
+                      role="note"
+                      className="mt-3 border-l-2 border-amber-400/70 bg-amber-400/10 px-3 py-2 text-xs text-amber-100 font-[Exo] leading-relaxed"
+                    >
+                      {t('cookie.warning')}
+                    </div>
                   </div>
                 </div>
 

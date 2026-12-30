@@ -1,15 +1,16 @@
-import React, { useState } from 'react';
-import { faviconSpriteStyle } from '@/lib/favicon';
+import React, { useEffect, useState } from 'react';
+import { faviconIconUrl } from '@/lib/favicon';
 
 /**
  * Logo de un socio o plataforma, con respaldo en cascada.
  *
  * 1. Logo explícito (`logo`), local o remoto.
- * 2. Icono cacheado en /favicons/sprite.webp (nuestro dominio, sin peticiones
- *    a Google ni avisos a terceros).
+ * 2. Icono cacheado en /favicons/icons/<dominio>.webp (nuestro dominio, sin
+ *    peticiones a Google ni avisos a terceros), cargado en diferido.
  * 3. Monograma con las iniciales.
  *
- * La pastilla clara mantiene legibles tanto los logos oscuros como los claros.
+ * La pastilla blanca sólida mantiene legibles los logos oscuros; los claros
+ * usan pastilla oscura.
  */
 
 export interface PartnerLogoProps {
@@ -44,12 +45,17 @@ const PartnerLogo: React.FC<PartnerLogoProps> = ({
   dark = false,
 }) => {
   const [logoFailed, setLogoFailed] = useState(false);
-  const spriteStyle = faviconSpriteStyle(url, faviconDomain);
+  const [iconFailed, setIconFailed] = useState(false);
+  const iconUrl = faviconIconUrl(url, faviconDomain);
+
+  useEffect(() => {
+    setIconFailed(false);
+  }, [iconUrl]);
 
   return (
     <span
       className={`${className} flex-shrink-0 flex items-center justify-center p-1.5 overflow-hidden ${
-        dark ? 'bg-neutral-900 ring-1 ring-white/15' : 'bg-white/90'
+        dark ? 'bg-neutral-900 ring-1 ring-white/15' : 'bg-white'
       }`}
     >
       {logo && !logoFailed ? (
@@ -69,11 +75,18 @@ const PartnerLogo: React.FC<PartnerLogoProps> = ({
           <span aria-hidden="true" className={`text-[11px] font-nasalization tracking-widest ${dark ? 'text-white/90' : 'text-neutral-800'}`}>
             {initials(name) || '·'}
           </span>
-          {spriteStyle && (
-            <span
+          {iconUrl && !iconFailed && (
+            <img
+              src={iconUrl}
+              alt=""
               aria-hidden="true"
-              className="absolute inset-0 block"
-              style={spriteStyle}
+              width={32}
+              height={32}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setIconFailed(true)}
+              className="absolute inset-0 block h-full w-full object-contain p-0.5"
             />
           )}
         </span>

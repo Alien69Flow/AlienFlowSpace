@@ -6,7 +6,7 @@ const homeZh: Record<HomeKey, string> = {
   'home.hero.tag2': '自治',
   'home.hero.tag3': '组织',
   'home.hero.lead':
-    '连接彼此、提升**生活品质**——让**益处**倍增，并共享互惠**收益**。',
+    '放大连接彼此的优势，提升**生活品质**，共享互惠**收益**。',
   'home.hero.dao1':
     'DAO 是社区所有的组织：参与者共同决定建设与资助的内容——没有单一所有者。',
   'home.hero.dao2':
@@ -34,7 +34,7 @@ const homeZh: Record<HomeKey, string> = {
   'home.start.tag1': '新朋友？',
   'home.start.tag2': '3 个步骤',
   'home.start.title': '3 步开始',
-  'home.start.intro': '参与无需先懂加密，以下三步即可入门。',
+  'home.start.intro': '参与不需要先懂加密。这里是最短路径。',
   'home.start.step': '步骤 {num}',
   'home.start.s1.t': '学习基础',
   'home.start.s1.b': '学院提供区块链、金融与可持续发展短课，零基础也能参与。',
@@ -49,7 +49,7 @@ const homeZh: Record<HomeKey, string> = {
   'home.explore.tag1': '生态入口',
   'home.explore.tag2': '3 个空间',
   'home.explore.title': '探索空间',
-  'home.explore.intro': '发现专为丰富你的宇宙旅程而打造的空间',
+  'home.explore.intro': '发现为丰富你的宇宙旅程而设计的专属环境',
   'home.explore.partners': '{count} 家合作伙伴',
   'home.explore.enter': '进入{name}',
   'home.explore.academy.verb': '学习',
@@ -60,14 +60,13 @@ const homeZh: Record<HomeKey, string> = {
   'home.explore.conetworking.desc': '与多元宇宙中志同道合的人、项目和倡议连接，拓展网络与机会。',
 
   'home.stats.tag': '金库储备',
-  'home.stats.members': 'DAO 成员',
   'home.stats.countries': '国家',
   'home.stats.proposals': '已通过提案',
 
   'home.eco.tag1': '11 个领域',
   'home.eco.tag2': '互通',
   'home.eco.title': 'DAO 生态系统',
-  'home.eco.intro': 'ΔlieπFlΦw $pac€ 把多元的去中心化领域连接成一个协调、互通的生态系统。',
+  'home.eco.intro': 'ΔlieπFlΦw $pac€ 将多元去中心化领域连接成一致、互通的生态系统。',
   'home.eco.explore': '探索',
   'home.eco.biofi.d': '去中心化生物融资与研究计划。',
   'home.eco.defi.d': '去中心化金融协议与应用。',
@@ -91,7 +90,7 @@ const homeZh: Record<HomeKey, string> = {
   'home.features.f2.d': '依托先进 DAO 结构，参与跨越行星边界的去中心化决策。',
   'home.features.f3.t': '闪电般快速的交易',
   'home.features.f3.d': '优化的共识机制与二层扩容方案，带来近乎即时的交易最终性。',
-  'home.features.f4.t': '多元主体协作',
+  'home.features.f4.t': '多物种协作',
   'home.features.f4.d': '平台面向多元主体协作而设计，确保包容性参与。',
   'home.features.f5.t': '量子安全',
   'home.features.f5.d': '新一代抗量子密码学保障所有交易与治理操作的安全。',
@@ -113,7 +112,7 @@ const homeZh: Record<HomeKey, string> = {
 
   'home.fin.tag1': '访问',
   'home.fin.tag2': '财务自由',
-  'home.fin.subtitle': '愿自由的地球享有财务自由',
+  'home.fin.subtitle': '为自由地球祝福财务自由',
   'home.fin.p1': '发现',
   'home.fin.p2': '理解',
   'home.fin.p3': '探索',
@@ -132,7 +131,7 @@ const homeZh: Record<HomeKey, string> = {
   'home.fin.impartial.b3': '零中介依赖',
   'home.fin.currencies.title': '去中心化货币',
   'home.fin.currencies.subtitle': '可扩展且稳定',
-  'home.fin.currencies.desc': '可扩展且稳定，以波动性守护价值储备。',
+  'home.fin.currencies.desc': '可扩展且稳定，并用波动性保障价值储备安全。',
   'home.fin.currencies.b1': '经过验证的二层可扩展性与一层稳定方案',
   'home.fin.currencies.b2': '多资产价值保存',
   'home.fin.currencies.b3': '战略性波动对冲',
@@ -174,7 +173,8 @@ const homeZh: Record<HomeKey, string> = {
   'home.news.orWrite': '或写信至',
 
   'own.home.title': '我们自己的生态',
-  'own.home.intro': '四个自有 dApp、一个代币与具有实际用途的 NFT 系列——全部连接在 DAO 内。',
+  'own.home.intro':
+    'AiTor 是我们的 AI 终端；ACE、ADeX 和 ATrip 组成四个自研应用。',
 
   'ac.m1.tag': '数据流',
   'ac.m2.tag': '流动空间',

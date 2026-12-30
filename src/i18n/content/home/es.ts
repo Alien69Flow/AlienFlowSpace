@@ -68,7 +68,6 @@ const homeEs: Record<HomeKey, string> = {
     'Conecta con personas, proyectos e iniciativas afines en todo el multiverso para ampliar tu red y oportunidades.',
 
   'home.stats.tag': 'RESERVA DE TESORERÍA',
-  'home.stats.members': 'Miembros de la DAO',
   'home.stats.countries': 'Países',
   'home.stats.proposals': 'Propuestas aprobadas',
 
@@ -203,7 +202,7 @@ const homeEs: Record<HomeKey, string> = {
 
   'own.home.title': 'Nuestro propio ecosistema',
   'own.home.intro':
-    'Cuatro dApps propias, un token y colecciones NFT con utilidad real: todo conectado dentro de la DAO.',
+    'AiTor es nuestro terminal de IA; ACE, ADeX y ATrip completan las cuatro apps propias.',
 
   'ac.m1.tag': 'FLUJO_DATOS',
   'ac.m2.tag': 'ESPACIO_FLUJO',

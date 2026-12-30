@@ -5,6 +5,7 @@ import AlienTag from '@/components/alien/AlienTag';
 import { spotlightMove } from '@/lib/spotlight';
 import { spaces } from '@/data/spaces';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { trackEvent } from '@/lib/analytics';
 
 const ExploreSpacesSection = () => {
   const { t } = useLanguage();
@@ -87,6 +88,7 @@ const ExploreSpacesSection = () => {
               {/* Enter link */}
               <Link
                 to={space.link}
+                onClick={() => trackEvent('cta_click', { cta: 'explore_space', page: 'home', space: space.title })}
                 className="af-pill af-pill-outline text-alien-gold hover:text-alien-green !text-xs self-start"
               >
                 {t('home.explore.enter').replace('{name}', space.title)}

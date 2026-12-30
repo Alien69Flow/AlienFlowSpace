@@ -59,22 +59,144 @@
   </head>
   <body>
     <main>
-      <p class="tag">Error 404 · Lost in space</p>
+      <p class="tag" data-i18n="tag">Error 404 · Lost in space</p>
       <p class="code">404</p>
-      <h1>This dimension is not part of the multiverse</h1>
-      <p>
+      <h1 data-i18n="heading">This dimension is not part of the multiverse</h1>
+      <p data-i18n="body">
         The address you asked for does not exist on alienflow.space. Nothing is broken — the link
         was simply wrong, old, or mistyped.
       </p>
-      <p><a class="home" href="/">Back to the home page</a></p>
-      <nav aria-label="Primary">
-        <a href="/about">About</a>
-        <a href="/academy">Academy</a>
-        <a href="/clubs">Clubs</a>
-        <a href="/conetworking">CoNetWorKing</a>
-        <a href="/alien-trip">AlienTrip</a>
-        <a href="/contact">Contact</a>
+      <p><a class="home" href="/" data-i18n="home">Back to the home page</a></p>
+      <nav aria-label="Primary navigation">
+        <a href="/about" data-i18n="nav.about">About</a>
+        <a href="/academy" data-i18n="nav.academy">Academy</a>
+        <a href="/clubs" data-i18n="nav.clubs">Clubs</a>
+        <a href="/conetworking" data-i18n="nav.conetworking">CoNetWorKing</a>
+        <a href="/alien-trip" data-i18n="nav.alienTrip">AlienTrip</a>
+        <a href="/contact" data-i18n="nav.contact">Contact</a>
       </nav>
     </main>
+    <script>
+      (function () {
+        var translations = {
+          en: {
+            title: '404 — Lost in space | ΔlieπFlΦw $pac€ DAO',
+            tag: 'Error 404 · Lost in space',
+            heading: 'This dimension is not part of the multiverse',
+            body: 'The address you asked for does not exist on alienflow.space. Nothing is broken — the link was simply wrong, old, or mistyped.',
+            home: 'Back to the home page',
+            navAria: 'Primary navigation',
+            'nav.about': 'About',
+            'nav.academy': 'Academy',
+            'nav.clubs': 'Clubs',
+            'nav.conetworking': 'CoNetWorKing',
+            'nav.alienTrip': 'AlienTrip',
+            'nav.contact': 'Contact'
+          },
+          es: {
+            title: '404 — Perdido en el espacio | ΔlieπFlΦw $pac€ DAO',
+            tag: 'Error 404 · Perdido en el espacio',
+            heading: 'Esta dimensión no forma parte del multiverso',
+            body: 'La dirección que pediste no existe en alienflow.space. No hay nada roto: el enlace simplemente era incorrecto, antiguo o estaba mal escrito.',
+            home: 'Volver al inicio',
+            navAria: 'Navegación principal',
+            'nav.about': 'Sobre nosotros',
+            'nav.academy': 'Academia',
+            'nav.clubs': 'Clubs',
+            'nav.conetworking': 'CoNetWorKing',
+            'nav.alienTrip': 'AlienTrip',
+            'nav.contact': 'Contacto'
+          },
+          pt: {
+            title: '404 — Perdido no espaço | ΔlieπFlΦw $pac€ DAO',
+            tag: 'Error 404 · Perdido no espaço',
+            heading: 'Esta dimensão não faz parte do multiverso',
+            body: 'O endereço que você pediu não existe em alienflow.space. Nada está quebrado — o link estava errado, antigo ou mal digitado.',
+            home: 'Voltar ao início',
+            navAria: 'Navegação principal',
+            'nav.about': 'Sobre nós',
+            'nav.academy': 'Academia',
+            'nav.clubs': 'Clubs',
+            'nav.conetworking': 'CoNetWorKing',
+            'nav.alienTrip': 'AlienTrip',
+            'nav.contact': 'Contato'
+          },
+          fr: {
+            title: '404 — Perdu dans l’espace | ΔlieπFlΦw $pac€ DAO',
+            tag: 'Erreur 404 · Perdu dans l’espace',
+            heading: 'Cette dimension ne fait pas partie du multivers',
+            body: 'L’adresse demandée n’existe pas sur alienflow.space. Rien n’est cassé : le lien était simplement erroné, ancien ou mal saisi.',
+            home: 'Retour à l’accueil',
+            navAria: 'Navigation principale',
+            'nav.about': 'À propos',
+            'nav.academy': 'Académie',
+            'nav.clubs': 'Clubs',
+            'nav.conetworking': 'CoNetWorKing',
+            'nav.alienTrip': 'AlienTrip',
+            'nav.contact': 'Contact'
+          },
+          zh: {
+            title: '404 — 迷失太空 | ΔlieπFlΦw $pac€ DAO',
+            tag: '错误 404 · 迷失太空',
+            heading: '这个维度不属于多元宇宙',
+            body: '你请求的地址在 alienflow.space 上不存在。没有任何故障——只是链接错误、过期或输入有误。',
+            home: '返回首页',
+            navAria: '主导航',
+            'nav.about': '关于我们',
+            'nav.academy': '学院',
+            'nav.clubs': '俱乐部',
+            'nav.conetworking': 'CoNetWorKing',
+            'nav.alienTrip': 'AlienTrip',
+            'nav.contact': '联系我们'
+          },
+          hi: {
+            title: '404 — अंतरिक्ष में खो गए | ΔlieπFlΦw $pac€ DAO',
+            tag: 'त्रुटि 404 · अंतरिक्ष में खो गए',
+            heading: 'यह आयाम मल्टीवर्स का हिस्सा नहीं है',
+            body: 'आपने जो पता माँगा वह alienflow.space पर मौजूद नहीं है। कुछ भी खराब नहीं है — लिंक सिर्फ़ गलत, पुराना या गलत टाइप किया हुआ था।',
+            home: 'होम पर वापस जाएं',
+            navAria: 'मुख्य नेविगेशन',
+            'nav.about': 'हमारे बारे में',
+            'nav.academy': 'अकादमी',
+            'nav.clubs': 'क्लब्स',
+            'nav.conetworking': 'CoNetWorKing',
+            'nav.alienTrip': 'AlienTrip',
+            'nav.contact': 'संपर्क'
+          },
+          ja: {
+            title: '404 — 宇宙で迷子 | ΔlieπFlΦw $pac€ DAO',
+            tag: 'エラー 404 · 宇宙で迷子',
+            heading: 'この次元は多元宇宙の一部ではありません',
+            body: 'リクエストされたアドレスは alienflow.space に存在しません。何かが壊れているわけではありません。リンクが間違っているか、古いか、入力ミスです。',
+            home: 'ホームに戻る',
+            navAria: 'メインナビゲーション',
+            'nav.about': '私たちについて',
+            'nav.academy': 'アカデミー',
+            'nav.clubs': 'クラブ',
+            'nav.conetworking': 'CoNetWorKing',
+            'nav.alienTrip': 'AlienTrip',
+            'nav.contact': 'お問い合わせ'
+          }
+        };
+
+        var lang = 'en';
+        try {
+          var saved = window.localStorage.getItem('af-lang');
+          if (saved && Object.prototype.hasOwnProperty.call(translations, saved)) lang = saved;
+        } catch (error) {
+          /* Storage can be blocked: keep the English fallback. */
+        }
+
+        var copy = translations[lang];
+        document.documentElement.lang = lang;
+        document.title = copy.title;
+        document.querySelectorAll('[data-i18n]').forEach(function (element) {
+          var key = element.getAttribute('data-i18n');
+          if (copy[key]) element.textContent = copy[key];
+        });
+        var nav = document.querySelector('nav');
+        if (nav) nav.setAttribute('aria-label', copy.navAria);
+      })();
+    </script>
   </body>
 </html>

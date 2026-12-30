@@ -61,7 +61,8 @@ con el mismo código de referencia.
    que el código de `reference` existe en el almacén privado. Ejecuta
    `npm run typecheck`, `npm test` y `npm run build`.
 7. **Publicar.** La entrada aparece en el bloque Community con su enlace
-   externo. El bloque no muestra huecos ni perfiles incompletos.
+   externo. El bloque aparece en cuanto hay al menos una entrada y no muestra
+   huecos ni perfiles incompletos.
 
 ## Cambios y bajas
 

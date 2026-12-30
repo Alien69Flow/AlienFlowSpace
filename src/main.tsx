@@ -1,8 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/react';
 import App from './App';
+import ConsentAnalytics from './components/ConsentAnalytics';
 import './index.css';
 import './styles/headerTicker.css';
 import './styles/sheetShort.css';
@@ -21,9 +20,8 @@ if (container) {
     <React.StrictMode>
       <DaoLoader />
       <App />
-      {/* Both were dependencies and neither was mounted, so the site counted nothing. */}
-      <Analytics />
-      <SpeedInsights />
+      {/* Vercel Analytics and Speed Insights load only after explicit cookie consent. */}
+      <ConsentAnalytics />
     </React.StrictMode>
   );
 }

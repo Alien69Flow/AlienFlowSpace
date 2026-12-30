@@ -1,7 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const LOADER_TEXT: Record<string, { entering: string; loading: string; initializing: string; sync: string }> = {
+  en: { entering: 'Entering the multiverse…', loading: 'LOADING', initializing: 'INITIALIZING', sync: 'SYS_BOOT // DAO_SYNC' },
+  es: { entering: 'Entrando en el multiverso…', loading: 'CARGANDO', initializing: 'INICIALIZANDO', sync: 'SYS_BOOT // SINCRONIZACIÓN_DAO' },
+  pt: { entering: 'Entrando no multiverso…', loading: 'CARREGANDO', initializing: 'INICIALIZANDO', sync: 'SYS_BOOT // SINCRONIZAÇÃO_DAO' },
+  fr: { entering: 'Entrée dans le multivers…', loading: 'CHARGEMENT', initializing: 'INITIALISATION', sync: 'SYS_BOOT // SYNCHRO_DAO' },
+  zh: { entering: '正在进入多元宇宙…', loading: '加载中', initializing: '初始化', sync: 'SYS_BOOT // DAO同步' },
+  hi: { entering: 'मल्टीवर्स में प्रवेश…', loading: 'लोड हो रहा है', initializing: 'प्रारंभ हो रहा है', sync: 'SYS_BOOT // DAO_सिंक' },
+  ja: { entering: 'マルチバースへ進入中…', loading: '読み込み中', initializing: '初期化中', sync: 'SYS_BOOT // DAO同期' },
+};
+
+const readLoaderLang = (): string => {
+  try {
+    return window.localStorage.getItem('af-lang') || 'en';
+  } catch {
+    return 'en';
+  }
+};
+
 const DaoLoader: React.FC<{ onFinish?: () => void }> = ({ onFinish }) => {
+  const text = LOADER_TEXT[readLoaderLang()] ?? LOADER_TEXT.en;
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -63,7 +82,7 @@ const DaoLoader: React.FC<{ onFinish?: () => void }> = ({ onFinish }) => {
           <div className="absolute top-8 left-1/2 -translate-x-1/2 flex items-center gap-3 px-4 py-1 border border-af-border-hairline">
             <span className="w-1.5 h-1.5 rounded-full bg-alien-green animate-pulse" />
             <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-af-text-muted">
-              SYS_BOOT // DAO_SYNC
+              {text.sync}
             </span>
           </div>
 
@@ -99,7 +118,7 @@ const DaoLoader: React.FC<{ onFinish?: () => void }> = ({ onFinish }) => {
             />
 
             {/* Rotating planet.
-                The texture MUST be an equirectangular 2:1 map (earth-map.jpg). On a square
+                The texture MUST be an equirectangular 2:1 map (earth-map.webp). On a square
                 box, `cover` renders a 2:1 image twice as wide as the box, so shifting the
                 position by 440px below is exactly one full tile and the loop is seamless —
                 that is what makes the surface look like a rotating sphere. A square photo
@@ -111,7 +130,7 @@ const DaoLoader: React.FC<{ onFinish?: () => void }> = ({ onFinish }) => {
                 height: 220,
                 left: 30,
                 top: 30,
-                backgroundImage: 'url("/lovable-uploads/earth-map.jpg")',
+                backgroundImage: 'url("/lovable-uploads/earth-map.webp")',
                 backgroundSize: 'cover',
                 backgroundRepeat: 'repeat-x',
                 animation: 'dao-earth-rotate 26s linear infinite',
@@ -177,20 +196,20 @@ const DaoLoader: React.FC<{ onFinish?: () => void }> = ({ onFinish }) => {
               transition={{ duration: 1.8, repeat: Infinity }}
               className="mt-3 text-alien-gold/50 text-[11px] font-mono tracking-[0.3em] uppercase"
             >
-              Entering the multiverse…
+              {text.entering}
             </motion.p>
           </motion.div>
 
           {/* HUD progress bar — GT Planar wireframe instrument */}
           <div className="absolute bottom-12 left-1/2 -translate-x-1/2 w-64">
             <div className="flex justify-between items-center mb-2">
-              <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-af-text-muted">LOADING</span>
+              <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-af-text-muted">{text.loading}</span>
               <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-alien-gold/60">
                 <motion.span
                   animate={{ opacity: [0.3, 1, 0.3] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
                 >
-                  INITIALIZING
+                  {text.initializing}
                 </motion.span>
               </span>
             </div>

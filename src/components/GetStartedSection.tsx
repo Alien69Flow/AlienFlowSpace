@@ -5,6 +5,7 @@ import { GraduationCap, Users, Vote, ArrowRight } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import { spotlightMove } from '@/lib/spotlight';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { trackEvent } from '@/lib/analytics';
 
 /**
  * Orientation for first-time visitors. The rest of the home page assumes the
@@ -92,6 +93,7 @@ const GetStartedSection = () => {
               {step.href.startsWith('#') ? (
                 <a
                   href={step.href}
+                  onClick={() => trackEvent('cta_click', { cta: `get_started_${step.num}`, page: 'home' })}
                   className="af-pill af-pill-outline text-alien-gold hover:text-alien-green !text-xs self-start"
                 >
                   {t(step.ctaKey)} <ArrowRight className="h-3.5 w-3.5" />
@@ -99,6 +101,7 @@ const GetStartedSection = () => {
               ) : (
                 <Link
                   to={step.href}
+                  onClick={() => trackEvent('cta_click', { cta: `get_started_${step.num}`, page: 'home' })}
                   className="af-pill af-pill-outline text-alien-gold hover:text-alien-green !text-xs self-start"
                 >
                   {t(step.ctaKey)} <ArrowRight className="h-3.5 w-3.5" />

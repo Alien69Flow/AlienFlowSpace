@@ -160,6 +160,7 @@ Cada push y cada PR contra `main` pasa por estos checks (`.github/workflows/`):
 |---|---|---|
 | **CI / Typecheck, lint and build** | `npm ci` · `npm run typecheck` · `npm run lint` · `npm run build` | ✅ si lo marcas como *required* en branch protection |
 | **CI / Dependency audit** | `npm audit`: falla solo con advisories **críticos** y publica el informe completo | solo si aparece un crítico |
+| **Partner link check (PR)** | `node scripts/check-links.mjs` en PRs que tocan `src/data/partners.ts` | ✅ si falla un enlace |
 | **CodeQL Advanced** | análisis estático de seguridad | — |
 | **AI review / Dissent** | enjambre de agentes que debaten el diff y comentan el PR | ❌ opinión, apagado por defecto |
 | **AI review / agentic-pr-reviewer** | reviewer → verifier: si el verificador no confirma un hallazgo, lo marca como incompleto | ❌ opinión, apagado por defecto |

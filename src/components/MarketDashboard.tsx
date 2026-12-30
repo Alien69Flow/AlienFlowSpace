@@ -27,6 +27,8 @@ import {
   type MetalPrice,
 } from '@/lib/marketData';
 import { trackEvent } from '@/lib/analytics';
+import { onConsentChange, openCookieSettings, readConsent, type ConsentState } from '@/lib/consent';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const usdFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -111,9 +113,34 @@ const ChangeBadge = ({ value, className = '' }: { value: number | null | undefin
   );
 };
 
+// Coin logos are cached locally so the page makes no third-party image requests.
+const LOCAL_ASSET_ICONS: Record<string, string> = {
+  BTC: '/lovable-uploads/coins/btc.png',
+  ETH: '/lovable-uploads/coins/eth.png',
+  USDT: '/lovable-uploads/coins/usdt.png',
+  USDC: '/lovable-uploads/coins/usdc.png',
+  BNB: '/lovable-uploads/coins/bnb.png',
+  XRP: '/lovable-uploads/coins/xrp.png',
+  SOL: '/lovable-uploads/coins/sol.png',
+  FIGR_HELOC: '/lovable-uploads/coins/figr_heloc.png',
+  TRX: '/lovable-uploads/coins/trx.png',
+  HYPE: '/lovable-uploads/coins/hype.jpg',
+  ZEC: '/lovable-uploads/coins/zec.png',
+  LEO: '/lovable-uploads/coins/leo.png',
+  USDS: '/lovable-uploads/coins/usds.webp',
+  DOGE: '/lovable-uploads/coins/doge.png',
+  XMR: '/lovable-uploads/coins/xmr.png',
+  LINK: '/lovable-uploads/coins/link.png',
+  WBT: '/lovable-uploads/coins/wbt.png',
+  USDE: '/lovable-uploads/coins/usde.png',
+  ADA: '/lovable-uploads/coins/ada.png',
+  DAI: '/lovable-uploads/coins/dai.png',
+};
+
 const AssetIcon = ({ asset, className = 'h-5 w-5' }: { asset: CryptoAsset; className?: string }) => {
-  if (asset.image) {
-    return <img src={asset.image} alt="" className={`${className} rounded-full`} loading="lazy" />;
+  const localIcon = LOCAL_ASSET_ICONS[asset.symbol.toUpperCase()];
+  if (localIcon) {
+    return <img src={localIcon} alt="" className={`${className} rounded-full`} loading="lazy" decoding="async" />;
   }
   return (
     <span
@@ -170,8 +197,19 @@ const Sparkline = ({
   );
 };
 
+const FG_KEYS: Record<string, string> = {
+  'extreme fear': 'mk.fg.extremeFear',
+  fear: 'mk.fg.fear',
+  neutral: 'mk.fg.neutral',
+  greed: 'mk.fg.greed',
+  'extreme greed': 'mk.fg.extremeGreed',
+};
+
 const FearGreedGauge = ({ data }: { data: FearGreed }) => {
+  const { t } = useLanguage();
   const value = Math.max(0, Math.min(100, data.value));
+  const classificationKey = FG_KEYS[data.classification.trim().toLowerCase()];
+  const classification = classificationKey ? t(classificationKey) : data.classification;
   const color = fearColor(value);
   const arcLength = Math.PI * 80;
   const dash = (value / 100) * arcLength;
@@ -180,7 +218,7 @@ const FearGreedGauge = ({ data }: { data: FearGreed }) => {
     <div className="border border-af-border-hairline bg-af-surface/10 p-4">
       <div className="mb-2 flex items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-af-text-muted">Fear &amp; Greed Index</p>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-af-text-muted">{t('mk.fgTitle')}</p>
           <p className="mt-1 font-nasalization text-2xl tabular-nums text-alien-gold">
             {value}
             <span className="text-sm text-gray-400">/100</span>
@@ -190,14 +228,14 @@ const FearGreedGauge = ({ data }: { data: FearGreed }) => {
           className="border px-2 py-1 text-xs font-semibold"
           style={{ color, borderColor: `${color}66`, backgroundColor: `${color}14` }}
         >
-          {data.classification}
+          {classification}
         </span>
       </div>
       <svg
         viewBox="0 0 200 112"
         className="mx-auto w-full max-w-[260px]"
         role="img"
-        aria-label={`Fear and Greed Index: ${value} out of 100, ${data.classification}`}
+        aria-label={t('mk.fgAria').replace('{value}', String(value)).replace('{label}', classification)}
       >
         <path
           d="M 20 100 A 80 80 0 0 1 180 100"
@@ -221,7 +259,7 @@ const FearGreedGauge = ({ data }: { data: FearGreed }) => {
           100
         </text>
       </svg>
-      <p className="mt-1 text-center text-[11px] text-gray-500">Extreme fear = 0 · Extreme greed = 100</p>
+      <p className="mt-1 text-center text-[11px] text-gray-500">{t('mk.fgExtreme')}</p>
     </div>
   );
 };
@@ -265,22 +303,27 @@ const MoversCard = ({
   </div>
 );
 
-const LoadingState = () => (
+const LoadingState = () => {
+  const { t } = useLanguage();
+  return (
   <div className="space-y-4" role="status" aria-live="polite">
-    <span className="sr-only">Loading live market data…</span>
+    <span className="sr-only">{t('mk.loading')}</span>
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
       <div className="h-64 animate-pulse border border-af-border-hairline bg-af-surface/10 xl:col-span-2" />
       <div className="h-64 animate-pulse border border-af-border-hairline bg-af-surface/10" />
     </div>
     <div className="h-40 animate-pulse border border-af-border-hairline bg-af-surface/10" />
   </div>
-);
+  );
+};
 
-const EmptyState = ({ onRetry, refreshing }: { onRetry: () => void; refreshing: boolean }) => (
+const EmptyState = ({ onRetry, refreshing }: { onRetry: () => void; refreshing: boolean }) => {
+  const { t } = useLanguage();
+  return (
   <div className="border border-af-border-hairline p-6 text-center" role="alert">
     <AlertTriangle className="mx-auto mb-3 h-8 w-8 text-amber-400" aria-hidden="true" />
-    <p className="text-sm text-gray-300">Live market data could not be loaded right now.</p>
-    <p className="mt-1 text-xs text-gray-500">Check your connection or try again in a moment.</p>
+    <p className="text-sm text-gray-300">{t('mk.empty')}</p>
+    <p className="mt-1 text-xs text-gray-500">{t('mk.emptyHint')}</p>
     <button
       type="button"
       onClick={onRetry}
@@ -288,10 +331,11 @@ const EmptyState = ({ onRetry, refreshing }: { onRetry: () => void; refreshing: 
       className="mt-4 inline-flex items-center gap-2 border border-af-border bg-af-surface/40 px-4 py-2 text-xs font-nasalization text-alien-gold transition-colors hover:bg-af-surface/70 disabled:opacity-50"
     >
       <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-      Try again
+      {t('mk.retry')}
     </button>
   </div>
-);
+  );
+};
 
 const GlobalStatCard = ({
   label,
@@ -317,6 +361,8 @@ const GlobalStatCard = ({
 );
 
 const MarketDashboard: React.FC = () => {
+  const { t, lang } = useLanguage();
+  const [consent, setConsent] = useState<ConsentState>(() => readConsent());
   const [snapshot, setSnapshot] = useState<MarketSnapshot | null>(() => readMarketCache());
   const [loading, setLoading] = useState<boolean>(() => readMarketCache() === null);
   const [refreshing, setRefreshing] = useState(false);
@@ -325,7 +371,10 @@ const MarketDashboard: React.FC = () => {
   const inFlightRef = useRef(false);
   const lastFetchRef = useRef(0);
 
+  useEffect(() => onConsentChange(setConsent), []);
+
   const refresh = useCallback(async (manual = false) => {
+    if (readConsent() !== 'accepted') return;
     if (inFlightRef.current) return;
     inFlightRef.current = true;
     const controller = new AbortController();
@@ -333,7 +382,7 @@ const MarketDashboard: React.FC = () => {
     if (manual) setRefreshing(true);
 
     try {
-      const next = await loadMarketSnapshot(controller.signal);
+      const next = await loadMarketSnapshot(controller.signal, { force: manual });
       if (controller.signal.aborted) return;
 
       const hasAnyData =
@@ -344,7 +393,7 @@ const MarketDashboard: React.FC = () => {
         next.currencies.length > 0;
 
       if (!hasAnyData) {
-        setError('Market data is unavailable right now. Try again in a moment.');
+        setError(t('mk.errors.unavailable'));
         return;
       }
 
@@ -353,12 +402,12 @@ const MarketDashboard: React.FC = () => {
       lastFetchRef.current = Date.now();
       setError(
         next.errors.length > 0
-          ? `Some sources are unavailable: ${next.errors.join(', ')}. Showing the available data.`
+          ? t('mk.errors.partial').replace('{list}', next.errors.join(', '))
           : null,
       );
     } catch {
       if (!controller.signal.aborted) {
-        setError('Could not update market data. Showing the last available snapshot.');
+        setError(t('mk.errors.update'));
       }
     } finally {
       if (abortRef.current === controller) {
@@ -367,9 +416,17 @@ const MarketDashboard: React.FC = () => {
         setRefreshing(false);
       }
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
+    if (consent !== 'accepted') {
+      abortRef.current?.abort();
+      abortRef.current = null;
+      inFlightRef.current = false;
+      setRefreshing(false);
+      setLoading(false);
+      return;
+    }
     refresh();
     const interval = window.setInterval(() => {
       if (document.visibilityState === 'visible') refresh();
@@ -387,7 +444,7 @@ const MarketDashboard: React.FC = () => {
       abortRef.current = null;
       inFlightRef.current = false;
     };
-  }, [refresh]);
+  }, [consent, refresh]);
 
   const data = snapshot;
   const bitcoin = data?.assets.find((asset) => asset.id === 'bitcoin') ?? null;
@@ -410,6 +467,42 @@ const MarketDashboard: React.FC = () => {
         data.currencies.length > 0),
   );
 
+  if (consent !== 'accepted') {
+    return (
+      <section aria-labelledby="market-dashboard-title" className="mb-12">
+        <div
+          role="status"
+          aria-live="polite"
+          className="border border-af-border bg-af-surface/20 p-5 md:p-8"
+        >
+          <div className="flex items-start gap-3">
+            <div className="border border-af-border p-2">
+              <Activity className="h-6 w-6 text-alien-gold" aria-hidden="true" />
+            </div>
+            <div className="flex-1">
+              <h2
+                id="market-dashboard-title"
+                className="font-nasalization text-lg text-alien-green md:text-xl"
+              >
+                {t('cookie.marketTitle')}
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-300">
+                {t('cookie.marketOff')}
+              </p>
+              <button
+                type="button"
+                onClick={openCookieSettings}
+                className="mt-4 inline-flex items-center gap-2 border border-alien-gold/50 bg-alien-gold/10 px-3 py-2 font-[Exo] text-xs font-semibold text-alien-gold transition-colors hover:bg-alien-gold/20"
+              >
+                {t('cookie.settings')}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section aria-labelledby="market-dashboard-title" className="mb-12">
       <div className="border border-af-border bg-af-surface/20 p-5 md:p-8">
@@ -424,32 +517,32 @@ const MarketDashboard: React.FC = () => {
                   id="market-dashboard-title"
                   className="font-nasalization text-lg text-alien-green md:text-xl"
                 >
-                  Bitcoin Rank Real-Time Price | Market Cap &amp; Volume
+                  {t('mk.title')}
                 </h2>
                 <span className="inline-flex items-center gap-1 border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-emerald-400">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
-                  Live
+                  {t('mk.live')}
                 </span>
               </div>
               <p className="mt-1 text-xs text-gray-400">
-                Crypto, global market, metals, currencies and sentiment. Auto-refreshes every 90 seconds.
+                {t('mk.subtitle')}
               </p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-[11px] text-gray-400">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              Updated {data ? formatTime(data.fetchedAt) : '—'}
+              {t('mk.updated').replace('{time}', data ? formatTime(data.fetchedAt) : '—')}
             </span>
             <button
               type="button"
               onClick={() => refresh(true)}
               disabled={refreshing || loading}
               className="inline-flex items-center gap-2 border border-af-border bg-af-surface/40 px-3 py-2 text-xs font-nasalization text-alien-gold transition-colors hover:bg-af-surface/70 disabled:opacity-50"
-              aria-label="Refresh market data"
+              aria-label={t('mk.refreshAria')}
             >
               <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-              {refreshing ? 'Refreshing' : 'Refresh'}
+              {refreshing ? t('mk.refreshing') : t('mk.refresh')}
             </button>
           </div>
         </div>
@@ -480,11 +573,11 @@ const MarketDashboard: React.FC = () => {
                             <h3 className="font-nasalization text-xl text-alien-gold">Bitcoin</h3>
                             <span className="text-xs text-gray-400">BTC</span>
                             <span className="border border-alien-gold/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-alien-gold">
-                              Rank #{bitcoin.market_cap_rank ?? '—'}
+                              {t('mk.rank').replace('{n}', String(bitcoin.market_cap_rank ?? '—'))}
                             </span>
                           </div>
                           <p className="mt-0.5 text-xs text-gray-400">
-                            Real-time price, market cap and 24h volume
+                            {t('mk.btcSub')}
                           </p>
                         </div>
                       </div>
@@ -502,7 +595,7 @@ const MarketDashboard: React.FC = () => {
                     <div className="mb-5 border border-af-border-hairline bg-af-bg/30 p-3">
                       <div className="mb-2 flex items-center justify-between">
                         <span className="text-[11px] uppercase tracking-wider text-af-text-muted">
-                          7-day price
+                          {t('mk.price7d')}
                         </span>
                         <span className="text-[11px] text-gray-500">USD</span>
                       </div>
@@ -514,7 +607,7 @@ const MarketDashboard: React.FC = () => {
                         />
                       ) : (
                         <div className="flex h-16 items-center justify-between gap-3">
-                          <span className="text-xs text-gray-400">7-day change</span>
+                          <span className="text-xs text-gray-400">{t('mk.change7d')}</span>
                           <ChangeBadge value={bitcoin.price_change_percentage_7d} />
                         </div>
                       )}
@@ -522,15 +615,15 @@ const MarketDashboard: React.FC = () => {
 
                     <dl className="grid grid-cols-2 gap-0 border-l border-t border-af-border-hairline md:grid-cols-3">
                       {[
-                        { label: 'Market cap', value: formatCompactUsd(bitcoin.market_cap) },
-                        { label: '24h volume', value: formatCompactUsd(bitcoin.total_volume) },
-                        { label: '24h high', value: formatPrice(bitcoin.high_24h) },
-                        { label: '24h low', value: formatPrice(bitcoin.low_24h) },
+                        { label: t('mk.mcap'), value: formatCompactUsd(bitcoin.market_cap) },
+                        { label: t('mk.vol24'), value: formatCompactUsd(bitcoin.total_volume) },
+                        { label: t('mk.high24'), value: formatPrice(bitcoin.high_24h) },
+                        { label: t('mk.low24'), value: formatPrice(bitcoin.low_24h) },
                         {
-                          label: 'Circulating supply',
+                          label: t('mk.supply'),
                           value: `${formatCompactNumber(bitcoin.circulating_supply)} BTC`,
                         },
-                        { label: 'All-time high', value: formatPrice(bitcoin.ath) },
+                        { label: t('mk.ath'), value: formatPrice(bitcoin.ath) },
                       ].map((item) => (
                         <div
                           key={item.label}
@@ -549,8 +642,8 @@ const MarketDashboard: React.FC = () => {
                 ) : (
                   <div className="flex h-full min-h-[220px] flex-col items-center justify-center text-center">
                     <AlertTriangle className="mb-2 h-6 w-6 text-amber-400" aria-hidden="true" />
-                    <p className="text-sm text-gray-300">Bitcoin data is unavailable right now.</p>
-                    <p className="mt-1 text-xs text-gray-500">The rest of the market panel still works.</p>
+                    <p className="text-sm text-gray-300">{t('mk.btcUnavailable')}</p>
+                    <p className="mt-1 text-xs text-gray-500">{t('mk.restWorks')}</p>
                   </div>
                 )}
               </div>
@@ -561,7 +654,7 @@ const MarketDashboard: React.FC = () => {
                 ) : (
                   <div className="flex h-full min-h-[220px] flex-col items-center justify-center border border-af-border-hairline bg-af-surface/10 p-4 text-center">
                     <AlertTriangle className="mb-2 h-6 w-6 text-amber-400" aria-hidden="true" />
-                    <p className="text-sm text-gray-300">Fear &amp; Greed is unavailable right now.</p>
+                    <p className="text-sm text-gray-300">{t('mk.fgUnavailable')}</p>
                   </div>
                 )}
               </div>
@@ -571,31 +664,31 @@ const MarketDashboard: React.FC = () => {
               <div className="mb-6">
                 <div className="mb-3 flex items-center gap-2">
                   <Globe className="h-5 w-5 text-alien-gold" aria-hidden="true" />
-                  <h3 className="font-nasalization text-base text-alien-green">Global Crypto Market</h3>
+                  <h3 className="font-nasalization text-base text-alien-green">{t('mk.global')}</h3>
                 </div>
                 <div className="grid grid-cols-2 gap-0 border-l border-t border-af-border-hairline lg:grid-cols-3 xl:grid-cols-6">
                   <GlobalStatCard
-                    label="Total market cap"
+                    label={t('mk.totalMcap')}
                     value={formatCompactUsd(data.global.totalMarketCap)}
                     icon={Globe}
                   />
                   <GlobalStatCard
-                    label="24h volume"
+                    label={t('mk.vol24')}
                     value={formatCompactUsd(data.global.totalVolume)}
                     icon={BarChart3}
                   />
                   <GlobalStatCard
-                    label="BTC dominance"
+                    label={t('mk.btcDom')}
                     value={`${data.global.btcDominance.toFixed(1)}%`}
                     icon={PieChart}
                   />
                   <GlobalStatCard
-                    label="ETH dominance"
+                    label={t('mk.ethDom')}
                     value={`${data.global.ethDominance.toFixed(1)}%`}
                     icon={PieChart}
                   />
                   <GlobalStatCard
-                    label="24h market cap change"
+                    label={t('mk.mcapChange')}
                     value={formatPercent(data.global.marketCapChange24h)}
                     icon={Activity}
                     valueClassName={
@@ -603,7 +696,7 @@ const MarketDashboard: React.FC = () => {
                     }
                   />
                   <GlobalStatCard
-                    label="Active coins / markets"
+                    label={t('mk.active')}
                     value={`${formatCompactNumber(data.global.activeCryptocurrencies)} / ${formatCompactNumber(data.global.markets)}`}
                     icon={Layers}
                   />
@@ -616,35 +709,32 @@ const MarketDashboard: React.FC = () => {
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <BarChart3 className="h-5 w-5 text-alien-gold" aria-hidden="true" />
-                    <h3 className="font-nasalization text-base text-alien-green">Top Crypto Assets</h3>
+                    <h3 className="font-nasalization text-base text-alien-green">{t('mk.top')}</h3>
                   </div>
-                  <span className="text-[11px] text-gray-500">Top 10 by market cap · 7-day trend</span>
+                  <span className="text-[11px] text-gray-500">{t('mk.topHint')}</span>
                 </div>
                 <div className="overflow-x-auto border border-af-border-hairline">
                   <table className="w-full min-w-[760px] text-left text-sm">
-                    <caption className="sr-only">
-                      Top 10 cryptocurrencies by market capitalization with live price, 24-hour change,
-                      market cap, 24-hour volume and 7-day sparkline
-                    </caption>
+                    <caption className="sr-only">{t('mk.topCaption')}</caption>
                     <thead className="bg-af-surface/40 text-[10px] uppercase tracking-wider text-af-text-muted">
                       <tr>
                         <th scope="col" className="px-3 py-2 font-medium">
                           #
                         </th>
                         <th scope="col" className="px-3 py-2 font-medium">
-                          Asset
+                          {t('mk.asset')}
                         </th>
                         <th scope="col" className="px-3 py-2 text-right font-medium">
-                          Price
+                          {t('mk.price')}
                         </th>
                         <th scope="col" className="px-3 py-2 text-right font-medium">
                           24h
                         </th>
                         <th scope="col" className="px-3 py-2 text-right font-medium">
-                          Market cap
+                          {t('mk.mcap')}
                         </th>
                         <th scope="col" className="px-3 py-2 text-right font-medium">
-                          Volume 24h
+                          {t('mk.volume24h')}
                         </th>
                         <th scope="col" className="px-3 py-2 text-right font-medium">
                           7d
@@ -717,8 +807,8 @@ const MarketDashboard: React.FC = () => {
 
             {gainers.length > 0 && losers.length > 0 && (
               <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-                <MoversCard title="Top Gainers (24h)" assets={gainers} positive />
-                <MoversCard title="Top Losers (24h)" assets={losers} positive={false} />
+                <MoversCard title={t('mk.gainers')} assets={gainers} positive />
+                <MoversCard title={t('mk.losers')} assets={losers} positive={false} />
               </div>
             )}
 
@@ -727,7 +817,7 @@ const MarketDashboard: React.FC = () => {
                 <div className="mb-3 flex items-center gap-2">
                   <Landmark className="h-5 w-5 text-alien-gold" aria-hidden="true" />
                   <h3 className="font-nasalization text-base text-alien-green">
-                    Metals &amp; Traditional Markets
+                    {t('mk.intl')}
                   </h3>
                 </div>
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -736,19 +826,19 @@ const MarketDashboard: React.FC = () => {
                       <div className="mb-3 flex items-center gap-2">
                         <Gem className="h-4 w-4 text-alien-gold" aria-hidden="true" />
                         <h4 className="font-nasalization text-sm text-alien-gold">
-                          Precious Metals · Spot
+                          {t('mk.metals')}
                         </h4>
                       </div>
                       <div className="grid grid-cols-2 gap-3">
                         {data.metals.map((metal: MetalPrice) => (
                           <div key={metal.symbol} className="border border-af-border-hairline p-3">
                             <p className="text-[10px] uppercase tracking-wider text-af-text-muted">
-                              {metal.name} ({metal.symbol})
+                              {t(`mk.metal.${metal.symbol}`)} ({metal.symbol})
                             </p>
                             <p className="mt-1 font-nasalization text-xl tabular-nums text-gray-100">
                               {formatPrice(metal.price)}
                             </p>
-                            <p className="mt-1 text-[10px] text-gray-500">USD per troy ounce</p>
+                            <p className="mt-1 text-[10px] text-gray-500">{t('mk.troy')}</p>
                           </div>
                         ))}
                       </div>
@@ -760,7 +850,7 @@ const MarketDashboard: React.FC = () => {
                       <div className="mb-3 flex items-center gap-2">
                         <DollarSign className="h-4 w-4 text-alien-green" aria-hidden="true" />
                         <h4 className="font-nasalization text-sm text-alien-green">
-                          Foreign Exchange · Daily Reference
+                          {t('mk.fx')}
                         </h4>
                       </div>
                       <div className="grid grid-cols-2 gap-3">
@@ -789,13 +879,12 @@ const MarketDashboard: React.FC = () => {
 
             <div className="flex flex-col gap-2 border-t border-af-border-hairline pt-4 text-[11px] text-gray-500 md:flex-row md:items-center md:justify-between">
               <p>
-                Sources: CoinGecko / CoinLore, Alternative.me, Gold-API, ExchangeRate-API. For information only,
-                not financial advice.
+                {t('mk.sources')}
               </p>
               <p className="flex items-center gap-1.5">
                 <Clock className="h-3 w-3" aria-hidden="true" />
-                Last update:{' '}
-                {new Date(data.fetchedAt).toLocaleString('en-US', {
+                {t('mk.lastUpdate')}{' '}
+                {new Date(data.fetchedAt).toLocaleString(lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja-JP' : lang === 'hi' ? 'hi-IN' : lang, {
                   dateStyle: 'medium',
                   timeStyle: 'short',
                 })}

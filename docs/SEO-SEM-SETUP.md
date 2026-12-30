@@ -1,6 +1,6 @@
 # SEO & SEM Setup Guide — AlienFlowSpace DAO
 
-This guide covers every manual step needed to complete the professional SEO/SEM setup. The code-level work (meta tags, structured data, sitemap, single English routing and Academy platform profiles) is already implemented in the codebase.
+This guide covers every manual step needed to complete the professional SEO/SEM setup. The code-level work (meta tags, structured data, sitemap, single canonical routing with English URLs and Academy platform profiles) is already implemented in the codebase.
 
 ---
 
@@ -15,7 +15,7 @@ This guide covers every manual step needed to complete the professional SEO/SEM 
 5. Verify ownership using one of:
    - **HTML meta tag**: Add the provided `<meta name="google-site-verification" ...>` tag to `index.html` inside `<head>`
    - **DNS TXT record**: Add the TXT record to your domain's DNS (recommended — verifies all subdomains)
-6. There is one canonical property: `https://alienflow.space/`. The old language prefixes (`/es`, `/pt`, `/fr`, `/zh`, `/hi`, `/ja`, `/en`) return 301 to the clean English route and should not be submitted separately.
+6. There is one canonical property: `https://alienflow.space/`. The old language prefixes (`/es`, `/pt`, `/fr`, `/zh`, `/hi`, `/ja`, `/en`) return 301 to the clean canonical route and should not be submitted separately. The restored language selector is interface-only: it stores the choice in the browser (`af-lang`), updates `<html lang>` and translates the interface in place. It never creates or changes URL prefixes; every route stays on its canonical English path and the sitemap contains no language URLs.
 
 ### Submit your sitemap
 
@@ -95,7 +95,7 @@ Mark these as conversions in GA4: Admin > Events > toggle "Mark as conversion"
 
 ### Targeting
 
-- **Languages**: English, Spanish, Portuguese, French
+- **Languages**: English, Spanish, Portuguese, French, Chinese, Hindi, Japanese (interface selector; ads can start with the languages that have real translated content and budget)
 - **Locations**: Global (with separate ad groups for LATAM, Europe, and international)
 - **Budget**: Start with $10-20/day per campaign, scale based on ROAS
 
@@ -169,7 +169,7 @@ The eco products (hats, earrings) are defined in `src/data/merch.ts`. To list th
 
 - The `useSeo` hook automatically updates meta tags on page navigation
 - If you add a new page, add its metadata to `src/lib/seo.ts` in the `SEO_PAGES` object
-- The site is published in English only; the language selector was retired instead of shipping untranslated pages. Do not add a language prefix without real translated content, metadata and a sitemap entry.
+- The site uses canonical English URLs and publishes English entries in `index.html` and `public/sitemap.xml`. The restored language selector is an interface control without URL prefixes: it stores the choice in the browser (`af-lang`), updates `<html lang>` and translates the menu, footer, shared components and the main pages (Home, About, Contact, AlienTrip, Academy, Clubs, CoNetWorKing, Sponsors and legal pages). `useSeo` may update the document title, description and `og.locale` for the chosen language while the canonical URL stays in English. Partner profile pages without translated content show a clear “only available in English” note. Do not add a language prefix or a sitemap entry for a language until real translated page content and metadata exist.
 - Update `public/sitemap.xml` with new pages and platform profiles (`/academy/<slug>`)
 - Submit the updated sitemap in Google Search Console
 
@@ -184,7 +184,8 @@ The eco products (hats, earrings) are defined in `src/data/merch.ts`. To list th
 | JSON-LD structured data | `src/lib/structuredData.ts` | Done |
 | Organization schema in HTML | `index.html` | Done |
 | Legacy language redirects (301) | `vercel.json` + `src/App.tsx` | Done |
-| English-only interface strings | `src/i18n/LanguageContext.tsx` | Done |
+| Interface language selector (no URL prefixes; stores `af-lang`, updates `<html lang>`) | `src/i18n/LanguageContext.tsx` + header selector | Done |
+| English-only page notice for languages without translated content | `src/components/Layout.tsx` | Done |
 | Canonical + `og:locale` (no hreflang alternates) | `index.html` + `src/hooks/useSeo.ts` | Done |
 | Sitemap with lastmod, English pages and Academy profiles | `public/sitemap.xml` | Done |
 | Vercel redirects for old language routes + rewrite for `/academy/<slug>` | `vercel.json` | Done |

@@ -9,7 +9,7 @@ import {
   hasShopLinks,
   STORE_LABEL,
 } from '@/data/merch';
-import { isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
+import { hostLabel, isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
 import { trackEvent } from '@/lib/analytics';
 
 /**
@@ -47,10 +47,16 @@ const EcoProductCarousel = () => {
     setCurrentIndex((prev) => (prev + delta + merchProducts.length) % merchProducts.length);
 
   const onBuy = () => {
-    trackEvent('merch_click', { product: product.id, store: product.store ?? 'unknown' });
-    if (isAffiliateUrl(href)) {
-      trackEvent('affiliate_click', { partner: product.store ?? 'unknown', product: product.id, club: 'Δ EcoFlow', source: 'merch' });
-    }
+    const partner = product.store ?? 'unknown';
+    const clickEvent = isAffiliateUrl(href) ? 'affiliate_click' : 'outbound_click';
+    trackEvent('merch_click', { product: product.id, store: partner, club: 'Δ EcoFlow', source: 'merch' });
+    trackEvent(clickEvent, {
+      partner,
+      host: hostLabel(href),
+      product: product.id,
+      club: 'Δ EcoFlow',
+      source: 'merch',
+    });
   };
 
   return (
@@ -165,10 +171,15 @@ const EcoProductCarousel = () => {
                   target="_blank"
                   rel={isAffiliateUrl(url) ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
                   onClick={() => {
-                    trackEvent('merch_click', { collection: collection.id });
-                    if (isAffiliateUrl(url)) {
-                      trackEvent('affiliate_click', { partner: collection.id, collection: collection.id, club: 'Δ EcoFlow', source: 'merch' });
-                    }
+                    const clickEvent = isAffiliateUrl(url) ? 'affiliate_click' : 'outbound_click';
+                    trackEvent('merch_click', { collection: collection.id, club: 'Δ EcoFlow', source: 'merch' });
+                    trackEvent(clickEvent, {
+                      partner: collection.id,
+                      host: hostLabel(url),
+                      collection: collection.id,
+                      club: 'Δ EcoFlow',
+                      source: 'merch',
+                    });
                   }}
                   className="text-alien-green hover:text-alien-gold transition-colors"
                 >

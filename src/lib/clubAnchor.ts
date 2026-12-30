@@ -68,6 +68,27 @@ const MAX_WAIT_FRAMES = 60;
 let jumpSequence = 0;
 
 /**
+ * La cabecera encoge con una transición de ~280 ms al hacer scroll. El primer
+ * salto puede medirla todavía alta, así que se repite la medición durante unos
+ * fotogramas hasta que la barra sticky y el título quedan a 8 px, igual que al
+ * pulsar una categoría.
+ */
+const SETTLE_FRAMES = 120;
+const SETTLE_MS = 450;
+
+const settleScroll = (
+  id: string,
+  sequence: number,
+  framesLeft: number,
+  startedAt: number = Date.now(),
+): void => {
+  if (sequence !== jumpSequence) return;
+  scrollToClubTitle(id);
+  if (framesLeft <= 0 || Date.now() - startedAt >= SETTLE_MS) return;
+  requestAnimationFrame(() => settleScroll(id, sequence, framesLeft - 1, startedAt));
+};
+
+/**
  * Salta cuando el club ya está en la página.
  *
  * Al pulsar la píldora de un club oculto por un filtro, el clic limpia el
@@ -84,12 +105,9 @@ const waitAndScrollToClub = (
 ): void => {
   if (sequence !== jumpSequence) return;
   if (document.getElementById(id)) {
-    scrollToClubTitle(id);
-    // Un fotograma después el diseño ya está asentado (tarjeta abierta,
-    // animaciones de entrada): se corrige cualquier desplazamiento mínimo.
-    requestAnimationFrame(() => {
-      if (sequence === jumpSequence) scrollToClubTitle(id);
-    });
+    // Se sigue midiendo mientras la cabecera pasa a su estado encogido; un
+    // único fotograma de corrección se quedaba corto y el título caía ~16 px.
+    settleScroll(id, sequence, SETTLE_FRAMES);
     return;
   }
   if (attempt >= MAX_WAIT_FRAMES) {
@@ -129,7 +147,10 @@ export const jumpToClubById = (
  */
 export const jumpToClubFromHash = (onOpen?: (id: string) => void): boolean => {
   const id = window.location.hash.replace(/^#/, '');
-  if (!id || !document.getElementById(id)) return false;
+  if (!id) return false;
+  // Con `onOpen` el clic puede limpiar un filtro y abrir la tarjeta en el
+  // siguiente render; por eso se espera al DOM en vez de exigirlo ya montado.
+  if (!document.getElementById(id) && !onOpen) return false;
   const sequence = ++jumpSequence;
   onOpen?.(id);
   requestAnimationFrame(() => waitAndScrollToClub(id, sequence, 0));

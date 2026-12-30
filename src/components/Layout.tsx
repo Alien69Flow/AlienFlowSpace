@@ -17,11 +17,17 @@ import { attachGlobalSfx, sfx } from '@/lib/sound';
 import { useSeo } from '@/hooks/useSeo';
 import { useLanguage } from '@/i18n/LanguageContext';
 
+// Páginas que todavía no tienen su contenido traducido. Con otro idioma
+// elegido, muestran una nota clara en vez de fingir que están traducidas.
+const ENGLISH_ONLY_PAGES = new Set<string>([]);
+
 const Layout: React.FC = () => {
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
-  const { t, lang, cleanPath } = useLanguage();
-  const path = cleanPath(location.pathname);
+  const { t, lang } = useLanguage();
+  const path = location.pathname;
+  const isEnglishOnlyPage =
+    ENGLISH_ONLY_PAGES.has(path) || path.startsWith('/academy/') || path.startsWith('/clubs/partners/');
 
   // URLs stay canonical in English; metadata follows the selected interface language.
   useSeo({ lang });
@@ -61,7 +67,7 @@ const Layout: React.FC = () => {
     '/conetworking': "/lovable-uploads/CoNetWorKingBG.webp",
   };
 
-  const bgImage = bgMap[path] || "/lovable-uploads/EMWBack.webp";
+  const bgImage = path.startsWith('/clubs/') ? "/lovable-uploads/ClubsBG.webp" : bgMap[path] || "/lovable-uploads/EMWBack.webp";
 
   // En Clubs y CoNetWorKing el header fijo crece con la franja del ticker. La
   // clase reserva barra + regla + la altura medida del widget (--af-ticker-h).
@@ -124,6 +130,16 @@ const Layout: React.FC = () => {
         style={{ outline: 'none' }}
         className={`flex-1 relative z-10 ${hasPriceTicker ? 'af-main--ticker' : 'pt-20 lg:pt-24'}`}
       >
+        {lang !== 'en' && isEnglishOnlyPage && (
+          <div className="container mx-auto px-4 pt-4">
+            <p
+              role="note"
+              className="border border-alien-gold/30 bg-af-surface/40 px-4 py-2 text-xs text-alien-gold"
+            >
+              {t('page.englishOnly')}
+            </p>
+          </div>
+        )}
         {/* Page transition. mode="wait" lets the outgoing scene finish before the
             next one arrives, so navigating reads as travelling rather than a cut.
             Motion is dropped (not merely shortened) when the visitor asked for
@@ -183,7 +199,14 @@ const Layout: React.FC = () => {
       <ScrollToTop />
       <GlobalSearch />
       <AIChatbot />
-      <Toaster theme="dark" position="bottom-center" richColors closeButton />
+      <Toaster
+        theme="dark"
+        position="top-center"
+        offset={{ top: '7.5rem' }}
+        mobileOffset={{ top: '7rem' }}
+        richColors
+        closeButton
+      />
     </div>
   );
 };

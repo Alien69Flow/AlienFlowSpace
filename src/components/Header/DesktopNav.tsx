@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import SoundToggle from '@/components/SoundToggle';
-import { spacesByAlpha } from '@/data/spaces';
+import { spaceDescription, spacesByAlpha } from '@/data/spaces';
 import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
 
 /**
@@ -20,7 +20,7 @@ import { useLanguage, LANGUAGES } from '@/i18n/LanguageContext';
  */
 const DesktopNav = () => {
   const location = useLocation();
-  const { lang, setLang, t, cleanPath } = useLanguage();
+  const { lang, setLang, t } = useLanguage();
   const currentLanguage = LANGUAGES.find((option) => option.lang === lang) ?? LANGUAGES[0];
 
   const navLinks = [
@@ -32,11 +32,11 @@ const DesktopNav = () => {
   const spaceLinks = spacesByAlpha.map((s) => ({
     to: s.link,
     label: t(`nav.${s.id}`),
-    desc: t(`space.${s.id}.short`),
+    desc: spaceDescription(s, t),
     icon: s.icon,
   }));
 
-  const here = cleanPath(location.pathname);
+  const here = location.pathname;
   const inSpaces = spaceLinks.some((link) => link.to === here);
 
   return (
@@ -126,7 +126,7 @@ const DesktopNav = () => {
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            className="af-nav-cell af-nav-cell--icon"
+            className="af-nav-cell af-nav-cell--icon !w-auto !px-2 gap-1.5"
             aria-label={`${t('menu.selectLanguage')}: ${currentLanguage.name}`}
             title={`${t('menu.selectLanguage')}: ${currentLanguage.name}`}
             data-testid="planet-language-button"
@@ -137,6 +137,9 @@ const DesktopNav = () => {
               aria-hidden="true"
               className="h-5 w-5 rounded-full object-cover"
             />
+            <span className="text-[10px] font-nasalization leading-none text-alien-gold" aria-hidden="true">
+              {currentLanguage.short}
+            </span>
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -147,6 +150,9 @@ const DesktopNav = () => {
         >
           <p className="px-4 pt-3 pb-2 text-[10px] font-nasalization tracking-[0.24em] uppercase text-af-text-muted border-b border-af-border-hairline">
             {t('menu.language')}
+          </p>
+          <p className="px-4 py-2.5 text-[10px] leading-relaxed text-af-text-muted border-b border-af-border-hairline">
+            {t('menu.languageNote')}
           </p>
           {LANGUAGES.map((option) => (
             <DropdownMenuItem

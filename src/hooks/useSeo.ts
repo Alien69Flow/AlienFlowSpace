@@ -14,7 +14,7 @@ export interface SeoOverride {
   canonicalPath: string;
   ogImage?: string;
   robots?: string;
-  jsonLdType?: 'organization' | 'website' | 'course' | 'product' | 'breadcrumb' | 'faq' | 'none';
+  jsonLdType?: 'organization' | 'website' | 'course' | 'product' | 'breadcrumb' | 'club' | 'faq' | 'none';
 }
 
 interface UseSeoOptions {
@@ -117,7 +117,7 @@ export function useSeo({ lang = 'en', override }: UseSeoOptions = {}): void {
       const data = generateJsonLd({
         path,
         lang,
-        type: jsonLdType as 'organization' | 'website' | 'course' | 'product' | 'breadcrumb' | 'faq' | 'none',
+        type: jsonLdType as 'organization' | 'website' | 'course' | 'product' | 'breadcrumb' | 'club' | 'faq' | 'none',
       });
       if (data) upsertJsonLd('af-jsonld-page', data);
     }

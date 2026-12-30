@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Users, Globe, Vote } from 'lucide-react';
+import { Globe, Vote } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
 import { spotlightMove } from '@/lib/spotlight';
 import { useLanguage } from '@/i18n/LanguageContext';
@@ -41,7 +41,6 @@ const AnimatedCounter = ({ value, suffix = '', prefix = '' }: { value: number; s
 };
 
 const daoStats = [
-  { icon: Users, value: 314159, labelKey: 'home.stats.members', suffix: '+', color: 'text-alien-green', dotColor: 'bg-alien-green' },
   { icon: Globe, value: 195, labelKey: 'home.stats.countries', suffix: '', color: 'text-alien-gold', dotColor: 'bg-alien-gold' },
   { icon: Vote, value: 127, labelKey: 'home.stats.proposals', suffix: '', color: 'text-alien-gold', dotColor: 'bg-alien-gold' },
 ];
@@ -88,7 +87,7 @@ const StatsSection = () => {
         </motion.div>
 
         {/* DAO Stats — flat modules */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 border-l border-t border-af-border-hairline">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border-l border-t border-af-border-hairline">
           {daoStats.map((stat, index) => (
             <motion.div
               key={stat.labelKey}

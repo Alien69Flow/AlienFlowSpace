@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useRef } from 'react';
+import { useLanguage } from '@/i18n/LanguageContext';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Rocket, Star, Clock, ScrollText, BookOpen, PieChart, Coins, Globe, Network } from 'lucide-react';
 import AlienTag from '@/components/alien/AlienTag';
@@ -11,16 +12,17 @@ import { trackEvent } from '@/lib/analytics';
 const NFTGallery = lazy(() => import('@/components/NFTGallery'));
 
 const AlienTrip: React.FC = () => {
+  const { t, tr } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
 
   const roadmapEvents = [
-    { quarter: 'March 2021', title: 'First NFT Collection', description: 'The journey begins on-chain with our genesis digital collectibles.', details: ['Alien69Flow, the first NFT collection, released on OpenSea', 'First holders community and collectible perks born'], completed: true, icon: <Coins className="h-5 w-5" /> },
-    { quarter: 'September 2022', title: 'Second NFT Collection', description: 'The collectibles line expands with new utilities for holders.', details: ['Second NFT collection released on OpenSea', 'Governance boost, holder drops and partner perks for collectors'], completed: true, icon: <Star className="h-5 w-5" /> },
-    { quarter: 'December 2023', title: 'First DAO — Aragon', description: 'The community becomes a DAO with on-chain governance on Aragon.', details: ['alienflow.space domain established as the home of the ecosystem', 'Aragon DAO deployed: proposals, treasury and voting'], completed: true, icon: <Globe className="h-5 w-5" /> },
-    { quarter: 'January 2025', title: 'Second DAO — Tron', description: 'Governance goes multi-chain with a second DAO on Tron.', details: ['Tron DAO deployed', 'A₿TC conceived as the single token unifying both DAOs'], completed: true, icon: <Network className="h-5 w-5" /> },
-    { quarter: '2025', title: 'Web Presence & Web3 Domains', description: 'The ecosystem consolidates its home across web2 and web3.', details: ['Subdomains live: aitor, ace, adex and atrip.alienflow.space', 'Web3 domain for the DAO on name services', 'Official GitBook documentation published'], completed: true, icon: <Globe className="h-5 w-5" /> },
-    { quarter: '2026', title: 'Ecosystem Integration', description: 'All four dApps interconnect with partners across BioFi, DeFi, DePin, DeSci, IPFS, ReFi, RWA and SocialFi.', details: ['ACE GameFi & eSports tournaments with token rewards', 'ATrip travel card plus all kinds of partners combined with our AI', 'ADeX swaps and liquidity pools for the community'], completed: false, icon: <Star className="h-5 w-5" /> },
-    { quarter: '2027+', title: 'Interplanetary Expansion', description: 'Cross-chain governance and expansion to additional ecosystems.', details: ['Unified cross-chain governance across both DAOs', 'Airdrops of valuable CrypTokens and exclusive NFTs', 'Quantum-resistant infrastructure deployment'], completed: false, icon: <Rocket className="h-5 w-5" /> }
+    { quarter: tr("March 2021"), title: tr("First NFT Collection"), description: tr("The journey begins on-chain with our genesis digital collectibles."), details: [tr("Alien69Flow, the first NFT collection, released on OpenSea"), tr("First holders community and collectible perks born")], completed: true, icon: <Coins className="h-5 w-5" /> },
+    { quarter: tr("September 2022"), title: tr("Second NFT Collection"), description: tr("The collectibles line expands with new utilities for holders."), details: [tr("Second NFT collection released on OpenSea"), tr("Governance boost, holder drops and partner perks for collectors")], completed: true, icon: <Star className="h-5 w-5" /> },
+    { quarter: tr("December 2023"), title: tr("First DAO — Aragon"), description: tr("The community becomes a DAO with on-chain governance on Aragon."), details: [tr("alienflow.space domain established as the home of the ecosystem"), tr("Aragon DAO deployed: proposals, treasury and voting")], completed: true, icon: <Globe className="h-5 w-5" /> },
+    { quarter: tr("January 2025"), title: tr("Second DAO — Tron"), description: tr("Governance goes multi-chain with a second DAO on Tron."), details: [tr("Tron DAO deployed"), tr("A₿TC conceived as the single token unifying both DAOs")], completed: true, icon: <Network className="h-5 w-5" /> },
+    { quarter: tr("2025"), title: tr("Web Presence & Web3 Domains"), description: tr("The ecosystem consolidates its home across web2 and web3."), details: [tr("Subdomains live: aitor, ace, adex and atrip.alienflow.space"), tr("Web3 domain for the DAO on name services"), tr("Official GitBook documentation published")], completed: true, icon: <Globe className="h-5 w-5" /> },
+    { quarter: tr("2026"), title: tr("Ecosystem Integration"), description: tr("All four dApps interconnect with partners across BioFi, DeFi, DePin, DeSci, IPFS, ReFi, RWA and SocialFi."), details: [tr("ACE GameFi & eSports tournaments with token rewards"), tr("ATrip travel card plus all kinds of partners combined with our AI"), tr("ADeX swaps and liquidity pools for the community")], completed: false, icon: <Star className="h-5 w-5" /> },
+    { quarter: tr("2027+"), title: tr("Interplanetary Expansion"), description: tr("Cross-chain governance and expansion to additional ecosystems."), details: [tr("Unified cross-chain governance across both DAOs"), tr("Airdrops of valuable CrypTokens and exclusive NFTs"), tr("Quantum-resistant infrastructure deployment")], completed: false, icon: <Rocket className="h-5 w-5" /> }
   ];
 
   // La nave recorre la línea temporal con el scroll del visitante.
@@ -42,52 +44,47 @@ const AlienTrip: React.FC = () => {
           {/* Hero */}
           <div className="text-center mb-12 py-8">
             <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
-              <AlienTag color="green">ALIENTRIP</AlienTag>
-              <AlienTag color="muted">MANIFESTO</AlienTag>
+              <AlienTag color="green">{tr("ALIENTRIP")}</AlienTag>
+              <AlienTag color="muted">{tr("MANIFESTO")}</AlienTag>
             </div>
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-nasalization text-alien-green af-heading-underline inline-block">
-              AlienTrip
-            </h1>
+              {tr("AlienTrip")}{' '}</h1>
           </div>
 
           {/* Intro */}
           <div className="border border-af-border bg-af-surface/20 p-6 md:p-8 mb-10 text-center">
             <p className="text-lg md:text-xl leading-relaxed text-gray-300 mb-4">
-              Explore our cosmic journey through the knowledge skills multiverse as we build the next generation of decentralized collaboration together.
-            </p>
+              {tr("Explore our cosmic journey through the knowledge skills multiverse as we build the next generation of decentralized collaboration together.")}{' '}</p>
             <p className="af-prose text-alien-green text-base mb-6">
-              Join us to enjoy the advantages, benefits and profits of the ecosystem.
-            </p>
+              {tr("Join us to enjoy the advantages, benefits and profits of the ecosystem.")}{' '}</p>
             <AlienButton
               variant="primary"
               to="/contact"
               onClick={() => trackEvent('cta_click', { cta: 'alientrip_join_journey', page: 'alien-trip' })}
               className="!px-8 !py-3 !text-sm"
             >
-              <Rocket className="h-4 w-4" /> Join the Journey
-            </AlienButton>
+              <Rocket className="h-4 w-4" /> {tr("Join the Journey")}{' '}</AlienButton>
           </div>
 
           {/* Crypto Mint NFT */}
           <div className="border border-af-border bg-af-surface/20 p-6 md:p-8 mb-10">
             <div className="flex items-center gap-3 mb-4">
-              <AlienTag color="green">NFT MINT</AlienTag>
+              <AlienTag color="green">{tr("NFT MINT")}</AlienTag>
             </div>
-            <h2 className="text-3xl font-bold text-alien-green font-nasalization mb-4 text-center">Crypto Mint NFT</h2>
+            <h2 className="text-3xl font-bold text-alien-green font-nasalization mb-4 text-center">{tr("Crypto Mint NFT")}</h2>
             <p className="text-alien-gold text-center text-lg mb-6">
-              Secure your place in our cosmic ecosystem by minting an ΔlieπFlΦw $pac€ DAO Passport, granting you early access to all present and future features and governance rights.
-            </p>
+              {tr("Secure your place in our cosmic ecosystem by minting an ΔlieπFlΦw $pac€ DAO Passport, granting you early access to all present and future features and governance rights.")}{' '}</p>
             <div className="border border-af-border-hairline p-6 max-w-md mx-auto mb-6">
               <div className="flex justify-between items-center mb-3">
-                <span className="text-alien-gold font-nasalization text-sm">Mint Price</span>
-                <span className="text-alien-green font-semibold font-nasalization text-sm">0.08 ₿TC</span>
+                <span className="text-alien-gold font-nasalization text-sm">{tr("Mint Price")}</span>
+                <span className="text-alien-green font-semibold font-nasalization text-sm">{tr("0.08 ₿TC")}</span>
               </div>
               <div className="flex justify-between items-center mb-3">
-                <span className="text-alien-gold font-nasalization text-sm">Total Supply</span>
+                <span className="text-alien-gold font-nasalization text-sm">{tr("Total Supply")}</span>
                 <span className="text-alien-green font-semibold font-nasalization text-sm">1,618.033</span>
               </div>
               <div className="flex justify-between items-center mb-4">
-                <span className="text-alien-gold font-nasalization text-sm">Minted</span>
+                <span className="text-alien-gold font-nasalization text-sm">{tr("Minted")}</span>
                 <span className="text-alien-green font-semibold font-nasalization text-sm">314.159 / 1,618.033</span>
               </div>
               <div className="w-full bg-af-surface-2/30 h-2 mb-4">
@@ -95,9 +92,8 @@ const AlienTrip: React.FC = () => {
               </div>
             </div>
             <div className="flex justify-center">
-              <AlienButton href="https://opensea.io/es/AlienFlowSpace" variant="primary" className="!px-8 !py-3 !text-sm">
-                Mint Passport on OpenSea
-              </AlienButton>
+              <AlienButton href="https://opensea.io/es/AlienFlowSpace" variant="primary" onClick={() => trackEvent('cta_click', { cta: 'alientrip_mint_passport', page: 'alien-trip' })} className="!px-8 !py-3 !text-sm">
+                {tr("Mint Passport on OpenSea")}{' '}</AlienButton>
             </div>
           </div>
 
@@ -105,29 +101,27 @@ const AlienTrip: React.FC = () => {
           <div className="border border-af-border bg-af-surface/20 p-6 md:p-8 mb-10 text-center">
             <div className="flex items-center justify-center gap-3 mb-4">
               <BookOpen className="h-7 w-7 text-alien-gold" />
-              <h3 className="text-2xl font-semibold text-alien-gold font-nasalization">Official Documentation</h3>
+              <h3 className="text-2xl font-semibold text-alien-gold font-nasalization">{tr("Official Documentation")}</h3>
             </div>
             <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Access our comprehensive documentation to learn about tokenomics, roadmap, and technical specifications of the ΔlieπFlΦw $pac€ DAO ecosystem.
-            </p>
-            <AlienButton href="https://alienflowspace.gitbook.io/DAO" variant="outline" className="!px-8 !py-3 !text-sm">
-              <ScrollText className="h-4 w-4" /> Visit GitBook
-            </AlienButton>
+              {tr("Access our comprehensive documentation to learn about tokenomics, roadmap, and technical specifications of the ΔlieπFlΦw $pac€ DAO ecosystem.")}{' '}</p>
+            <AlienButton href="https://alienflowspace.gitbook.io/DAO" variant="outline" onClick={() => trackEvent('cta_click', { cta: 'alientrip_gitbook', page: 'alien-trip' })} className="!px-8 !py-3 !text-sm">
+              <ScrollText className="h-4 w-4" /> {tr("Visit GitBook")}{' '}</AlienButton>
           </div>
 
           {/* Tokenomics */}
           <div className="mb-12">
             <div className="border border-af-border bg-af-surface/20 p-6 md:p-8">
               <div className="flex items-center gap-3 mb-4">
-                <AlienTag color="gold">TOKENOMICS</AlienTag>
+                <AlienTag color="gold">{tr("TOKENOMICS")}</AlienTag>
               </div>
-              <h2 className="text-3xl font-bold text-alien-gold font-nasalization mb-2">Tokenomics</h2>
-              <p className="text-gray-300 mb-8">The A₿TC token distribution is designed to ensure sustainable ecosystem growth and balanced governance.</p>
+              <h2 className="text-3xl font-bold text-alien-gold font-nasalization mb-2">{tr("Tokenomics")}</h2>
+              <p className="text-gray-300 mb-8">{tr("The A₿TC token distribution is designed to ensure sustainable ecosystem growth and balanced governance.")}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-l border-t border-af-border-hairline mb-8">
-                {token.utilities.map((u, i) => (
+                {Array.from({ length: token.utilityCount }, (_, i) => (
                   <div key={i} className="border-r border-b border-af-border-hairline p-5 bg-af-surface/10">
-                    <h3 className="font-semibold mb-1 text-base font-nasalization text-alien-gold">{u.title}</h3>
-                    <p className="text-gray-300 leading-relaxed text-sm">{u.description}</p>
+                    <h3 className="font-semibold mb-1 text-base font-nasalization text-alien-gold">{t(`own.tu.${i}.t`)}</h3>
+                    <p className="text-gray-300 leading-relaxed text-sm">{t(`own.tu.${i}.d`)}</p>
                   </div>
                 ))}
               </div>
@@ -161,7 +155,7 @@ const AlienTrip: React.FC = () => {
                     <div key={index} className="flex items-center">
                       <div className="w-3 h-3 mr-2" style={{ backgroundColor: item.color }} />
                       <div>
-                        <span className="text-gray-300 text-sm">{item.name}</span>
+                        <span className="text-gray-300 text-sm">{t(`own.tok.${index}`)}</span>
                         <span className="ml-2 text-alien-gold font-bold font-nasalization text-sm">{item.value}%</span>
                       </div>
                     </div>
@@ -169,8 +163,8 @@ const AlienTrip: React.FC = () => {
                 </div>
               </div>
               <div className="text-center mt-8">
-                <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer" className="text-alien-green hover:text-alien-green-light inline-flex items-center text-sm">
-                  View detailed tokenomics <Rocket className="ml-2 h-4 w-4" />
+                <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('cta_click', { cta: 'alientrip_tokenomics_docs', page: 'alien-trip' })} className="text-alien-green hover:text-alien-green-light inline-flex items-center text-sm">
+                  {tr("View detailed tokenomics")}{' '}<Rocket className="ml-2 h-4 w-4" />
                 </a>
               </div>
             </div>
@@ -180,10 +174,10 @@ const AlienTrip: React.FC = () => {
           <div className="mb-12">
             <div className="border border-af-border bg-af-surface/20 p-6 md:p-8">
               <div className="flex items-center gap-3 mb-4">
-                <AlienTag color="gold">DIGITAL COLLECTIBLES</AlienTag>
+                <AlienTag color="gold">{tr("DIGITAL COLLECTIBLES")}</AlienTag>
               </div>
-              <h2 className="text-3xl font-bold text-alien-gold font-nasalization mb-2">Digital Collectibles</h2>
-              <p className="text-gray-300 mb-6">Explore our exclusive NFT collections on OpenSea. Own a piece of the AlienFlowSpace universe.</p>
+              <h2 className="text-3xl font-bold text-alien-gold font-nasalization mb-2">{tr("Digital Collectibles")}</h2>
+              <p className="text-gray-300 mb-6">{tr("Explore our exclusive NFT collections on OpenSea. Own a piece of the AlienFlowSpace universe.")}</p>
               <Suspense fallback={<LoadingScreen />}>
                 <NFTGallery />
               </Suspense>
@@ -197,22 +191,22 @@ const AlienTrip: React.FC = () => {
           <div className="mb-12">
             <div className="border border-af-border bg-af-surface/20 p-6 md:p-8 mb-6">
               <div className="flex items-center gap-3 mb-4">
-                <AlienTag color="green">ROADMAP</AlienTag>
+                <AlienTag color="green">{tr("ROADMAP")}</AlienTag>
               </div>
-              <h2 className="text-3xl font-bold text-alien-gold font-nasalization mb-2">Roadmap</h2>
-              <p className="text-gray-300">Our mission to combine and unify the blockchain (web 3), neural intelligence networks (web 4) and quantum computation (web 5) follows this strategic path through interstellar space time.</p>
+              <h2 className="text-3xl font-bold text-alien-gold font-nasalization mb-2">{tr("Roadmap")}</h2>
+              <p className="text-gray-300">{tr("Our mission to combine and unify the blockchain (web 3), neural intelligence networks (web 4) and quantum computation (web 5) follows this strategic path through interstellar space time.")}</p>
             </div>
 
             <div ref={timelineRef} className="relative">
               <div className="absolute left-1/2 -translate-x-1/2 h-full w-px bg-af-border" />
               {prefersReducedMotion ? (
                 <div className="absolute left-1/2 -translate-x-1/2 top-0 -mt-8">
-                  <img src="/lovable-uploads/VC.webp" alt="AlienFlowSpace DAO UFO mascot on the cosmic roadmap timeline" className="w-14 h-14 object-contain" />
+                  <img src="/lovable-uploads/VC.webp" alt={tr("AlienFlowSpace DAO UFO mascot on the cosmic roadmap timeline")} className="w-14 h-14 object-contain" />
                 </div>
               ) : (
                 <motion.img
                   src="/lovable-uploads/VC.webp"
-                  alt="AlienFlowSpace DAO UFO travelling along the roadmap timeline"
+                  alt={tr("AlienFlowSpace DAO UFO travelling along the roadmap timeline")}
                   className="absolute left-1/2 z-10 w-14 h-14 object-contain -ml-7 -mt-7 drop-shadow-[0_0_12px_rgba(34,197,94,0.45)]"
                   style={{ top: shipTop, x: shipX, rotate: shipRotate }}
                 />
@@ -253,26 +247,24 @@ const AlienTrip: React.FC = () => {
             </div>
 
             <div className="text-center mt-6">
-              <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer" className="text-alien-green hover:text-alien-green-light inline-flex items-center text-sm">
-                View complete roadmap <Rocket className="ml-2 h-4 w-4" />
+              <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('cta_click', { cta: 'alientrip_roadmap_docs', page: 'alien-trip' })} className="text-alien-green hover:text-alien-green-light inline-flex items-center text-sm">
+                {tr("View complete roadmap")}{' '}<Rocket className="ml-2 h-4 w-4" />
               </a>
             </div>
           </div>
 
           {/* Join */}
           <div className="border border-af-border bg-af-surface/20 p-6 md:p-8 text-center">
-            <h2 className="text-3xl font-bold text-alien-gold mb-4 font-nasalization">Join Our Cosmic Journey</h2>
+            <h2 className="text-3xl font-bold text-alien-gold mb-4 font-nasalization">{tr("Join Our Cosmic Journey")}</h2>
             <p className="text-gray-300 mb-8 max-w-3xl mx-auto">
-              The AlienFlowSpace DAO is more than a project—it's a movement to transform blockchain collaboration across the multiverse. Be part of this revolutionary journey.
-            </p>
+              {tr("The AlienFlowSpace DAO is more than a project—it's a movement to transform blockchain collaboration across the multiverse. Be part of this revolutionary journey.")}{' '}</p>
             <AlienButton
               variant="primary"
               to="/contact"
               onClick={() => trackEvent('cta_click', { cta: 'alientrip_join_dao', page: 'alien-trip' })}
               className="!px-8 !py-3 !text-sm"
             >
-              <Rocket className="h-4 w-4" /> Join AlienFlowSpace
-            </AlienButton>
+              <Rocket className="h-4 w-4" /> {tr("Join AlienFlowSpace")}{' '}</AlienButton>
           </div>
         </div>
       </div>

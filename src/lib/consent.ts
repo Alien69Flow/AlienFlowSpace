@@ -1,3 +1,4 @@
+/// <reference lib="dom" />
 /**
  * Cookie/ads consent — one source of truth for the whole app.
  *
@@ -11,6 +12,7 @@ export type ConsentState = 'accepted' | 'declined' | 'unset';
 
 const STORAGE_KEY = 'cookie-consent';
 const EVENT = 'af:consent-change';
+const OPEN_EVENT = 'af:open-cookie-settings';
 
 export const readConsent = (): ConsentState => {
   try {
@@ -39,3 +41,20 @@ export const onConsentChange = (listener: (state: ConsentState) => void): (() =>
 
 /** True only for an explicit "accept": ads must never load on silence. */
 export const hasAdsConsent = (): boolean => readConsent() === 'accepted';
+
+/** Explicit accept is required for every third-party script, API and embed. */
+export const hasThirdPartyConsent = (): boolean => readConsent() === 'accepted';
+
+/** Reopens the cookie banner from the footer or a disabled third-party block. */
+export const openCookieSettings = (): void => {
+  try {
+    window.dispatchEvent(new Event(OPEN_EVENT));
+  } catch {
+    /* no window: nothing to reopen */
+  }
+};
+
+export const onOpenCookieSettings = (listener: () => void): (() => void) => {
+  window.addEventListener(OPEN_EVENT, listener);
+  return () => window.removeEventListener(OPEN_EVENT, listener);
+};

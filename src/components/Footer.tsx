@@ -6,6 +6,7 @@ import { getHinduYear, getHebrewYear } from '@/lib/multiCalendar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
 import PartnerLogo from './PartnerLogo';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { openCookieSettings } from '@/lib/consent';
 
 const cnyDates: Record<number, string> = {
   2025: '2025-01-29', 2026: '2026-02-17', 2027: '2027-02-06',
@@ -13,7 +14,7 @@ const cnyDates: Record<number, string> = {
 };
 
 const Footer = () => {
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
   const [chineseYear, setChineseYear] = useState(getCurrentChineseYear());
   const currentYear = new Date().getFullYear();
   const hinduYear = getHinduYear();
@@ -89,7 +90,7 @@ const Footer = () => {
           {/* Brand + social */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <div className="flex items-center gap-2">
-              <img src="/lovable-uploads/ALogo.png" alt="Logo" className="h-10 w-auto object-contain" />
+              <img src="/lovable-uploads/ALogo.png" alt={tr("AlienFlowSpace DAO logo")} className="h-10 w-auto object-contain" />
               <span className="text-xl font-bold font-nasalization text-alien-green">AlienFlowSpace DAO</span>
             </div>
             <p className="af-prose text-alien-green/80 text-sm leading-relaxed max-w-md">
@@ -138,8 +139,10 @@ const Footer = () => {
             <h4 className="text-alien-gold font-nasalization font-bold mb-4 text-xs tracking-[0.2em] uppercase">{t('footer.resources')}</h4>
             <ul className="space-y-2">
               <li><a href="https://alienflowspace.gitbook.io/DAO" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">{t('footer.documentation')}</a></li>
+              <li><Link to="/sponsors" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">{t('footer.sponsors')}</Link></li>
               <li><Link to="/privacy-policy" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">{t('footer.privacy')}</Link></li>
               <li><Link to="/terms-of-service" className="text-sm text-alien-green/70 hover:text-alien-gold transition-colors">{t('footer.terms')}</Link></li>
+              <li><button type="button" onClick={openCookieSettings} className="text-sm text-left text-alien-green/70 hover:text-alien-gold transition-colors">{t('cookie.settings')}</button></li>
             </ul>
           </div>
         </div>
@@ -181,7 +184,7 @@ const Footer = () => {
               <span className="text-2xl animate-pulse" style={{ filter: `drop-shadow(0 0 8px ${chineseYear.color})` }}>{chineseYear.icon}</span>
               <div className="text-left leading-none">
                 <p className="af-prose text-alien-gold font-bold text-xs">{currentYear} / {chineseYear.year}</p>
-                <p className="font-nasalization text-[11px] uppercase tracking-tighter" style={{ color: chineseYear.color }}>{chineseYear.element} {chineseYear.animal}</p>
+                <p className="font-nasalization text-[11px] uppercase tracking-tighter" style={{ color: chineseYear.color }}>{tr(chineseYear.element)} {tr(chineseYear.animal)}</p>
               </div>
             </div>
 
@@ -200,7 +203,7 @@ const Footer = () => {
               <span className="text-xl" style={{ filter: 'drop-shadow(0 0 6px #4A90D9)' }}>✡</span>
               <div className="text-left leading-none">
                 <p className="af-prose text-alien-gold font-bold text-[11px]">{hebrewYear.yearRange} AM</p>
-                <p className="font-nasalization text-[11px]" style={{ color: '#4A90D9' }}>{hebrewYear.month}</p>
+                <p className="font-nasalization text-[11px]" style={{ color: '#4A90D9' }}>{tr(hebrewYear.month)}</p>
               </div>
             </div>
           </div>

@@ -19,7 +19,7 @@ export const academyPartnerCategories: PartnerCategory[] = [
   { label: 'GAMEFLOW', summary: 'Game engines, stores and services for developers and players.', partners: academyPartnerGroups.game },
   { label: 'HEALTHFLOW', summary: 'Fitness, sleep, mindfulness and health tracking.', partners: academyPartnerGroups.health },
   { label: 'PRIVACYFLOW', summary: 'Encrypted messaging, VPNs, password managers and privacy tools.', partners: academyPartnerGroups.privacy },
-  { label: 'RWAFLOW', summary: 'Tokenized real-world assets, credit and real estate.', partners: academyPartnerGroups.rwa },
+  { label: 'RWA Flow', summary: 'Tokenized real-world assets, credit, real estate, gold and commodities.', partners: academyPartnerGroups.rwa },
   { label: 'SPACEFLOW', summary: 'Space research, astronomy and exploration.', partners: academyPartnerGroups.space },
 ];
 

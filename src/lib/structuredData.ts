@@ -1,10 +1,11 @@
 import { SITE_URL, type SupportedLang } from './seo';
 import { academyPartnerCount } from '@/data/partners';
+import { clubPath, findClubBySlug } from '@/data/clubs';
 
 interface JsonLdParams {
   path: string;
   lang: SupportedLang;
-  type: 'organization' | 'website' | 'course' | 'product' | 'breadcrumb' | 'faq' | 'none';
+  type: 'organization' | 'website' | 'course' | 'product' | 'breadcrumb' | 'club' | 'faq' | 'none';
 }
 
 const orgData = {
@@ -111,6 +112,61 @@ const productData = (lang: SupportedLang) => ({
   ],
 });
 
+const clubData = (path: string, lang: SupportedLang) => {
+  const slug = path
+    .replace(/^\/(en|es|pt|fr|zh|hi|ja)(?=\/|$)/, '')
+    .replace(/^\/clubs\/?/, '')
+    .replace(/\/$/, '');
+  const club = findClubBySlug(slug);
+  if (!club) return null;
+
+  const url = `${SITE_URL}${clubPath(club)}`;
+  const clubsUrl = `${SITE_URL}/clubs`;
+  const homeUrl = lang === 'en' ? SITE_URL : `${SITE_URL}/${lang}`;
+  const partners = club.sections.flatMap((section) => section.platforms);
+
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Clubs', item: clubsUrl },
+      { '@type': 'ListItem', position: 3, name: club.name, item: url },
+    ],
+  };
+
+  const collectionPage = {
+    '@type': 'CollectionPage',
+    name: `${club.name} — ${club.category} Club`,
+    description: club.description,
+    url,
+    inLanguage: lang,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'AlienFlowSpace DAO',
+      url: SITE_URL,
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      name: `${club.name} partners`,
+      numberOfItems: club.partnerCount,
+      itemListElement: partners.map((partner, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Thing',
+          name: partner.name,
+          ...(partner.url ? { url: partner.url } : {}),
+        },
+      })),
+    },
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [breadcrumb, collectionPage],
+  };
+};
+
 const breadcrumbData = (path: string, lang: SupportedLang) => {
   const clean = path.replace(/^\/(en|es|pt|fr|zh|hi|ja)\//, '/') || '/';
   const labels: Record<string, Record<SupportedLang, string>> = {
@@ -121,6 +177,7 @@ const breadcrumbData = (path: string, lang: SupportedLang) => {
     '/conetworking': { en: 'CoNetWorKing', es: 'CoNetWorKing', pt: 'CoNetWorKing', fr: 'CoNetWorKing', zh: 'CoNetWorKing', hi: 'CoNetWorKing', ja: 'CoNetWorKing' },
     '/alien-trip': { en: 'AlienTrip', es: 'AlienTrip', pt: 'AlienTrip', fr: 'AlienTrip', zh: 'AlienTrip', hi: 'AlienTrip', ja: 'AlienTrip' },
     '/contact': { en: 'Contact', es: 'Contacto', pt: 'Contato', fr: 'Contact', zh: '联系我们', hi: 'संपर्क', ja: 'お問い合わせ' },
+    '/sponsors': { en: 'Sponsors', es: 'Patrocinios', pt: 'Patrocinios', fr: 'Sponsoring', zh: '赞助', hi: 'प्रायोजन', ja: 'スポンサー' },
     '/privacy-policy': { en: 'Privacy Policy', es: 'Privacidad', pt: 'Privacidade', fr: 'Confidentialite', zh: '隐私政策', hi: 'गोपनीयता नीति', ja: 'プライバシーポリシー' },
     '/terms-of-service': { en: 'Terms of Service', es: 'Terminos', pt: 'Termos', fr: 'Conditions', zh: '服务条款', hi: 'सेवा की शर्तें', ja: '利用規約' },
   };
@@ -163,6 +220,8 @@ export function generateJsonLd({ path, lang, type }: JsonLdParams): Record<strin
       return productData(lang);
     case 'breadcrumb':
       return breadcrumbData(path, lang);
+    case 'club':
+      return clubData(path, lang);
     default:
       return null;
   }

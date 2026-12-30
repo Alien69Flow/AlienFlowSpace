@@ -1,9 +1,4 @@
-import type { CSSProperties } from 'react';
-import {
-  FAVICON_SPRITE_COLS,
-  FAVICON_SPRITE_ORDER,
-  FAVICON_SPRITE_PATH,
-} from '@/data/faviconSprite';
+import { FAVICON_ICON_PATH, FAVICON_SPRITE_ORDER } from '@/data/faviconSprite';
 
 /** Dominio (sin www) que identifica el icono cacheado de un socio. */
 export const faviconDomainFor = (url?: string, override?: string): string | null => {
@@ -20,24 +15,13 @@ export const faviconDomainFor = (url?: string, override?: string): string | null
 };
 
 /**
- * Posición del icono dentro de /favicons/sprite.webp. Devuelve null si el
- * dominio no está cacheado (la tarjeta pinta entonces el monograma).
+ * URL del icono local del dominio (`/favicons/icons/<dominio>.webp`).
+ * Devuelve null si el dominio no está cacheado; la tarjeta pinta entonces el
+ * monograma. Los iconos se cargan con `loading="lazy"` en el componente.
  */
-export const faviconSpriteStyle = (url?: string, override?: string): CSSProperties | null => {
+export const faviconIconUrl = (url?: string, override?: string): string | null => {
   const domain = faviconDomainFor(url, override);
   if (!domain) return null;
-  const index = (FAVICON_SPRITE_ORDER as readonly string[]).indexOf(domain);
-  if (index < 0) return null;
-  const cols = FAVICON_SPRITE_COLS;
-  const rows = Math.ceil(FAVICON_SPRITE_ORDER.length / cols);
-  const col = index % cols;
-  const row = Math.floor(index / cols);
-  const x = cols > 1 ? (col / (cols - 1)) * 100 : 0;
-  const y = rows > 1 ? (row / (rows - 1)) * 100 : 0;
-  return {
-    backgroundImage: `url(${FAVICON_SPRITE_PATH})`,
-    backgroundSize: `${cols * 100}% ${rows * 100}%`,
-    backgroundPosition: `${x}% ${y}%`,
-    backgroundRepeat: 'no-repeat',
-  };
+  if (!(FAVICON_SPRITE_ORDER as readonly string[]).includes(domain)) return null;
+  return `${FAVICON_ICON_PATH}/${domain}.webp`;
 };

@@ -1,4 +1,5 @@
-import { academyPartnerCount } from '@/data/partners';
+import { academyPartnerCount, conetworkingPartnerCount } from '@/data/partners';
+import { clubCount } from '@/data/clubs';
 
 export type SupportedLang = 'en' | 'es' | 'pt' | 'fr' | 'zh' | 'hi' | 'ja';
 
@@ -55,7 +56,7 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
     },
     description: {
       en: 'Innovative Web3 solutions with blockchain, AI neural networks and quantum computing. Energy efficiency and environmental sustainability.',
-      es: 'Soluciones Web3 innovadoras con blockchain, redes neuronales de IA y computacion cuantica. Eficiencia energetica y sostenibilidad.',
+      es: 'Soluciones Web3 innovadoras con blockchain, redes neuronales de IA y computación cuántica. Eficiencia energética y sostenibilidad.',
       pt: 'Solucoes Web3 inovadoras com blockchain, redes neurais de IA e computacao quantica. Eficiencia energetica e sustentabilidade.',
       fr: 'Solutions Web3 innovantes avec blockchain, reseaux de neurones IA et informatique quantique. Efficacite energetique et durabilite.',
       zh: '基于区块链、AI神经网络和量子计算的创新Web3解决方案。节能环保与可持续发展。',
@@ -100,13 +101,13 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
       ja: 'クラブ | 暗号通貨、ゲームなどのDAOコミュニティ | AlienFlowSpace',
     },
     description: {
-      en: 'Join 19+ DAO clubs: crypto trading, gaming, NFT art, wellness and more. Connect with wallets, exchanges and Web3 platforms.',
-      es: 'Unete a mas de 19 clubs DAO: trading cripto, gaming, arte NFT, bienestar y mas. Conecta con wallets, exchanges y plataformas Web3.',
-      pt: 'Junte-se a mais de 19 clubs DAO: trading cripto, gaming, arte NFT, bem-estar e mais. Conecte-se com wallets, exchanges e plataformas Web3.',
-      fr: 'Rejoignez plus de 19 clubs DAO: trading crypto, gaming, art NFT, bien-etre et plus. Connectez-vous avec wallets, exchanges et plateformes Web3.',
-      zh: '加入19+个DAO俱乐部：加密交易、游戏、NFT艺术、健康等。连接钱包、交易所和Web3平台。',
-      hi: '19+ DAO क्लब्स में शामिल हों: क्रिप्टो ट्रेडिंग, गेमिंग, NFT कला, स्वास्थ्य और बहुत कुछ।वॉलेट, एक्सचेंज और Web3 प्लेटफॉर्म से जुड़ें।',
-      ja: '19以上のDAOクラブに参加：暗号取引、ゲーム、NFTアート、ウェルネスなど。ウォレット、取引所、Web3プラットフォームに接続。',
+      en: `Join ${clubCount} DAO clubs: crypto trading, gaming, NFT art, wellness and more. Connect with wallets, exchanges and Web3 platforms.`,
+      es: `Unete a ${clubCount} clubs DAO: trading cripto, gaming, arte NFT, bienestar y mas. Conecta con wallets, exchanges y plataformas Web3.`,
+      pt: `Junte-se a ${clubCount} clubs DAO: trading cripto, gaming, arte NFT, bem-estar e mais. Conecte-se com wallets, exchanges e plataformas Web3.`,
+      fr: `Rejoignez ${clubCount} clubs DAO : trading crypto, gaming, art NFT, bien-etre et plus. Connectez-vous avec wallets, exchanges et plateformes Web3.`,
+      zh: `加入${clubCount}个DAO俱乐部：加密交易、游戏、NFT艺术、健康等。连接钱包、交易所和Web3平台。`,
+      hi: `${clubCount} DAO क्लब्स में शामिल हों: क्रिप्टो ट्रेडिंग, गेमिंग, NFT कला, स्वास्थ्य और बहुत कुछ।वॉलेट, एक्सचेंज और Web3 प्लेटफॉर्म से जुड़ें।`,
+      ja: `${clubCount}のDAOクラブに参加：暗号取引、ゲーム、NFTアート、ウェルネスなど。ウォレット、取引所、Web3プラットフォームに接続。`,
     },
     keywords: ['dao clubs', 'crypto community', 'nft club', 'gaming dao', 'web3 community', 'crypto trading', 'wallets'],
     jsonLdType: 'none',
@@ -123,13 +124,13 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
       ja: 'CoNetWorKing | DeFiサービスとDEX | AlienFlowSpace DAO',
     },
     description: {
-      en: 'Decentralized finance services: AMM, staking, farming, DeFi, DeSci, ReFi, RWA, GameFi and SocialFi. Connect with the future of DeFi.',
-      es: 'Servicios de finanzas descentralizadas: AMM, staking, farming, DeFi, DeSci, ReFi, RWA, GameFi y SocialFi. Conecta con el futuro de DeFi.',
-      pt: 'Servicos de financas descentralizadas: AMM, staking, farming, DeFi, DeSci, ReFi, RWA, GameFi e SocialFi. Conecte-se com o futuro do DeFi.',
-      fr: 'Services de finance decentralisee: AMM, staking, farming, DeFi, DeSci, ReFi, RWA, GameFi et SocialFi. Connectez-vous avec le futur de la DeFi.',
-      zh: '去中心化金融服务：AMM、质押、挖矿、DeFi、DeSci、ReFi、RWA、GameFi和SocialFi。连接DeFi的未来。',
-      hi: 'विकेंद्रीकृत वित्त सेवाएं: AMM, स्टेकिंग, फार्मिंग, DeFi, DeSci, ReFi, RWA, GameFi और SocialFi।DeFi के भविष्य से जुड़ें।',
-      ja: '分散型金融サービス：AMM、ステーキング、ファーミング、DeFi、DeSci、ReFi、RWA、GameFi、SocialFi。DeFiの未来に接続。',
+      en: `Decentralized finance services: AMM, staking, farming, DeFi, DeSci, ReFi, RWA, GameFi and SocialFi. Connect with ${conetworkingPartnerCount} partners and the future of DeFi.`,
+      es: `Servicios de finanzas descentralizadas: AMM, staking, farming, DeFi, DeSci, ReFi, RWA, GameFi y SocialFi. Conecta con ${conetworkingPartnerCount} socios y el futuro de DeFi.`,
+      pt: `Servicos de financas descentralizadas: AMM, staking, farming, DeFi, DeSci, ReFi, RWA, GameFi e SocialFi. Conecte-se com ${conetworkingPartnerCount} parceiros e o futuro do DeFi.`,
+      fr: `Services de finance decentralisee: AMM, staking, farming, DeFi, DeSci, ReFi, RWA, GameFi et SocialFi. Connectez-vous avec ${conetworkingPartnerCount} partenaires et le futur de la DeFi.`,
+      zh: `去中心化金融服务：AMM、质押、挖矿、DeFi、DeSci、ReFi、RWA、GameFi和SocialFi。连接${conetworkingPartnerCount}位合作伙伴和DeFi的未来。`,
+      hi: `विकेंद्रीकृत वित्त सेवाएं: AMM, स्टेकिंग, फार्मिंग, DeFi, DeSci, ReFi, RWA, GameFi और SocialFi।${conetworkingPartnerCount} साझेदारों और DeFi के भविष्य से जुड़ें।`,
+      ja: `分散型金融サービス：AMM、ステーキング、ファーミング、DeFi、DeSci、ReFi、RWA、GameFi、SocialFi。${conetworkingPartnerCount}のパートナーとDeFiの未来に接続。`,
     },
     keywords: ['defi services', 'dex', 'amm', 'staking', 'farming', 'refi', 'rwa', 'blockchain finance', 'dex exchange'],
     jsonLdType: 'none',
@@ -138,7 +139,7 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
     path: '/alien-trip',
     title: {
       en: 'AlienTrip | Roadmap, Tokenomics & NFT Mint | AlienFlowSpace DAO',
-      es: 'AlienTrip | Roadmap, Tokenomia y NFT Mint | AlienFlowSpace DAO',
+      es: 'AlienTrip | Roadmap, Tokenomía y NFT Mint | AlienFlowSpace DAO',
       pt: 'AlienTrip | Roadmap, Tokenomia e NFT Mint | AlienFlowSpace DAO',
       fr: 'AlienTrip | Roadmap, Tokenomie et NFT Mint | AlienFlowSpace DAO',
       zh: 'AlienTrip | 路线图、代币经济学与NFT铸造 | AlienFlowSpace DAO',
@@ -147,7 +148,7 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
     },
     description: {
       en: 'Explore our cosmic roadmap, tokenomics and NFT passport mint. Join the journey from Web3 to quantum computing and interplanetary expansion.',
-      es: 'Explora nuestra hoja de ruta cosmica, tokenomia y mint de pasaporte NFT. Unete al viaje de Web3 a computacion cuantica y expansion interplanetaria.',
+      es: 'Explora nuestra hoja de ruta cósmica, tokenomía y mint de pasaporte NFT. Únete al viaje de Web3 a computación cuántica y expansión interplanetaria.',
       pt: 'Explore nosso roadmap cosmico, tokenomia e mint de passaporte NFT. Junte-se a viagem de Web3 a computacao quantica e expansao interplanetaria.',
       fr: 'Explorez notre roadmap cosmique, tokenomie et mint de passeport NFT. Rejoignez le voyage de Web3 a linformatique quantique et lexpansion interplanetaire.',
       zh: '探索我们的宇宙路线图、代币经济学和NFT护照铸造。加入从Web3到量子计算和星际扩张的旅程。',
@@ -170,7 +171,7 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
     },
     description: {
       en: 'Get in touch with AlienFlowSpace DAO through Discord, Telegram, GitHub, X and more. Join our cosmic community of Web3 innovators.',
-      es: 'Ponte en contacto con AlienFlowSpace DAO a traves de Discord, Telegram, GitHub, X y mas. Unete a nuestra comunidad cosmica de innovadores Web3.',
+      es: 'Ponte en contacto con AlienFlowSpace DAO a través de Discord, Telegram, GitHub, X y más. Únete a nuestra comunidad cósmica de innovadores Web3.',
       pt: 'Entre em contato com AlienFlowSpace DAO atraves de Discord, Telegram, GitHub, X e mais. Junte-se a nossa comunidade cosmica de inovadores Web3.',
       fr: 'Contactez AlienFlowSpace DAO via Discord, Telegram, GitHub, X et plus. Rejoignez notre communaute cosmique dinnovateurs Web3.',
       zh: '通过Discord、Telegram、GitHub、X等联系AlienFlowSpace DAO。加入我们的Web3创新者宇宙社区。',
@@ -180,11 +181,34 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
     keywords: ['contact dao', 'join dao', 'web3 community', 'discord crypto', 'telegram dao'],
     jsonLdType: 'none',
   },
+  '/sponsors': {
+    path: '/sponsors',
+    title: {
+      en: 'Sponsor Slots & Rates | AlienFlowSpace DAO',
+      es: 'Espacios Patrocinados y Tarifas | AlienFlowSpace DAO',
+      pt: 'Espacos Patrocinados e Precos | AlienFlowSpace DAO',
+      fr: 'Espaces Sponsorses et Tarifs | AlienFlowSpace DAO',
+      zh: '赞助位与价格 | AlienFlowSpace DAO',
+      hi: 'प्रायोजन स्लॉट और दरें | AlienFlowSpace DAO',
+      ja: 'スポンサー枠と料金 | AlienFlowSpace DAO',
+    },
+    description: {
+      en: 'Sponsor card slots on AlienFlowSpace: 22 club slots inside /clubs plus page slots on Clubs and CoNetWorKing. Monthly launch rates in EUR. No third-party scripts or cookies.',
+      es: 'Huecos de tarjeta patrocinada en AlienFlowSpace: 22 huecos de club en /clubs y huecos de pagina en Clubs y CoNetWorKing. Tarifas mensuales de lanzamiento en EUR. Sin scripts de terceros ni cookies.',
+      pt: 'Espacos de cartao patrocinado no AlienFlowSpace: 22 espacos de clube em /clubs e espacos de pagina em Clubs e CoNetWorKing. Precos mensais de lancamento em EUR. Sem scripts de terceiros nem cookies.',
+      fr: 'Emplacements de carte sponsorisee sur AlienFlowSpace : 22 emplacements de club dans /clubs et des emplacements de page sur Clubs et CoNetWorKing. Tarifs mensuels de lancement en EUR. Sans scripts tiers ni cookies.',
+      zh: 'AlienFlowSpace 赞助卡片位：/clubs 内 22 个俱乐部卡位，以及 Clubs 和 CoNetWorKing 页面卡位。欧元月度启动价。无第三方脚本或 Cookie。',
+      hi: 'AlienFlowSpace पर प्रायोजित कार्ड स्लॉट: /clubs में 22 क्लब स्लॉट और Clubs तथा CoNetWorKing पर पेज स्लॉट। EUR में मासिक लॉन्च दरें। कोई तृतीय-पक्ष स्क्रिप्ट या कुकी नहीं।',
+      ja: 'AlienFlowSpace のスポンサーカード枠：/clubs 内の22クラブ枠と、Clubs・CoNetWorKing のページ枠。EUR の月額ローンチ料金。第三者スクリプトや Cookie はありません。',
+    },
+    keywords: ['sponsor slots', 'advertise', 'sponsorship rates', 'media kit', 'web3 sponsorship', 'crypto advertising', 'patrocinio'],
+    jsonLdType: 'none',
+  },
   '/privacy-policy': {
     path: '/privacy-policy',
     title: {
       en: 'Privacy Policy | AlienFlowSpace DAO',
-      es: 'Politica de Privacidad | AlienFlowSpace DAO',
+      es: 'Política de Privacidad | AlienFlowSpace DAO',
       pt: 'Politica de Privacidade | AlienFlowSpace DAO',
       fr: 'Politique de Confidentialite | AlienFlowSpace DAO',
       zh: '隐私政策 | AlienFlowSpace DAO',
@@ -193,7 +217,7 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
     },
     description: {
       en: 'Privacy and cookie policy for AlienFlowSpace DAO. How we collect, use and protect your data on our Web3 platform.',
-      es: 'Politica de privacidad y cookies para AlienFlowSpace DAO. Como recopilamos, usamos y protegemos tus datos en nuestra plataforma Web3.',
+      es: 'Política de privacidad y cookies para AlienFlowSpace DAO. Cómo recopilamos, usamos y protegemos tus datos en nuestra plataforma Web3.',
       pt: 'Politica de privacidade e cookies para AlienFlowSpace DAO. Como coletamos, usamos e protegemos seus dados em nossa plataforma Web3.',
       fr: 'Politique de confidentialite et de cookies pour AlienFlowSpace DAO. Comment nous collectons, utilisons et protegeons vos donnees.',
       zh: 'AlienFlowSpace DAO的隐私和Cookie政策。我们如何在我们Web3平台上收集、使用和保护您的数据。',
@@ -207,7 +231,7 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
     path: '/terms-of-service',
     title: {
       en: 'Terms of Service | AlienFlowSpace DAO',
-      es: 'Terminos de Servicio | AlienFlowSpace DAO',
+      es: 'Términos de Servicio | AlienFlowSpace DAO',
       pt: 'Termos de Servico | AlienFlowSpace DAO',
       fr: 'Conditions dUtilisation | AlienFlowSpace DAO',
       zh: '服务条款 | AlienFlowSpace DAO',
@@ -216,7 +240,7 @@ export const SEO_PAGES: Record<string, SeoPageMeta> = {
     },
     description: {
       en: 'Terms of service for AlienFlowSpace DAO. Rules for participating in our decentralized governance and Web3 ecosystem.',
-      es: 'Terminos de servicio para AlienFlowSpace DAO. Reglas para participar en nuestra gobernanza descentralizada y ecosistema Web3.',
+      es: 'Términos de servicio para AlienFlowSpace DAO. Reglas para participar en nuestra gobernanza descentralizada y ecosistema Web3.',
       pt: 'Termos de servico para AlienFlowSpace DAO. Regras para participar em nossa governanca descentralizada e ecossistema Web3.',
       fr: 'Conditions dutilisation pour AlienFlowSpace DAO. Regles pour participer a notre gouvernance decentralisee et ecosysteme Web3.',
       zh: 'AlienFlowSpace DAO的服务条款。参与我们去中心化治理和Web3生态系统的规则。',
@@ -238,8 +262,8 @@ const cleanLangPath = (path: string): string => {
 export const getSeoMeta = (path: string): SeoPageMeta | undefined => {
   const clean = cleanLangPath(path);
   if (SEO_PAGES[clean]) return SEO_PAGES[clean];
-  // Platform detail pages build their metadata from the partner record.
-  if (/^\/academy\/[^/]+\/?$/.test(clean)) return undefined;
+  // Detail pages build their metadata from the partner or club record.
+  if (/^\/(academy|clubs)\/[^/]+\/?$/.test(clean)) return undefined;
   return SEO_PAGES['/'];
 };
 

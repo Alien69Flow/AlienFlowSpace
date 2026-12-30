@@ -7,18 +7,23 @@ import DAODashboard from '@/components/DAODashboard';
 import MarketDashboard from '@/components/MarketDashboard';
 import AlienTag from '@/components/alien/AlienTag';
 import AlienButton from '@/components/alien/AlienButton';
-import { Partner, academyPartners, aiFlow, adsFlow, artFlow, cashExchanges, coldWallets, hotWallets, cashData, dataFlow, ecoEdu, ecoReFi, gameFlow, gameFi, healthFlow, metaFlow, quantumComputing, rwaFlow, spaceFlow, weedFlow, xFlow } from '@/data/partners';
+import { conetworkingPartnerCategories } from '@/data/conetworking';
+import { conetworkingPartnerCount } from '@/data/partners';
 import OwnEcosystemSection from '@/components/OwnEcosystemSection';
-import PartnerWall, { PartnerCategory } from '@/components/PartnerWall';
+import PartnerWall from '@/components/PartnerWall';
 import PartnerLogo from '@/components/PartnerLogo';
+import ReportBrokenLink from '@/components/ReportBrokenLink';
 import CommunityProfiles from '@/components/CommunityProfiles';
 import { communityPlatforms } from '@/data/communityPlatforms';
-import { clubAnchorId, jumpToClubFromHash } from '@/lib/clubAnchor';
+import { jumpToClubFromHash } from '@/lib/clubAnchor';
 import { hostLabel, isAffiliateUrl, withAffiliate } from '@/lib/affiliate';
 import { trackEvent } from '@/lib/analytics';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { formatNumber } from '@/lib/format';
 
 type ServiceProps = { title: string; description: string; icon: React.ReactNode };
+
+const ARAGON_DAO_URL = 'https://app.aragon.org/dao/polygon-mainnet/0xCA497d631DB260ebFFF4bA71AEAc3201ae972a77/dashboard';
 
 const ServiceCard = ({ service, index }: { service: ServiceProps; index: number }) => (
   <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.4, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
@@ -30,7 +35,7 @@ const ServiceCard = ({ service, index }: { service: ServiceProps; index: number 
 );
 
 const CoNetWorKing: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, lang, tr } = useLanguage();
   // Llegar con #categoria (enlace compartido, botón atrás) deja el título
   // justo debajo de la barra del índice, igual que al pulsar el índice.
   useEffect(() => {
@@ -60,47 +65,6 @@ const CoNetWorKing: React.FC = () => {
     { title: t('cw.s.tradfi.t'), description: t('cw.s.tradfi.d'), icon: <Landmark className="h-6 w-6 text-alien-gold" /> }
   ];
 
-  const clubsPartners: Record<string, Partner[]> = {
-    academy: academyPartners,
-    aiFlow,
-    adsFlow,
-    artFlow,
-    cashFlow: [...cashExchanges, ...coldWallets, ...hotWallets, ...cashData],
-    dataFlow,
-    ecoFlow: [...ecoEdu, ...ecoReFi],
-    gameFlow,
-    gameFiFlow: gameFi,
-    healthFlow,
-    metaFlow,
-    quantumComputing,
-    rwaFlow,
-    spaceFlow,
-    weedFlow,
-    xFlow,
-  };
-
-  // El muro de socios recibe una categoría por club, igual que la Academy.
-  const partnerCategories: PartnerCategory[] = [
-    { label: 'Academy', summary: 'Courses, universities, coding schools and learning platforms.', partners: academyPartners },
-    { label: 'AIFlow', summary: 'AI assistants, image and video generators, and audio tools.', partners: clubsPartners.aiFlow },
-    { label: 'AdsFlow', summary: 'Ad networks, traffic sources and monetisation tools.', partners: clubsPartners.adsFlow },
-    { label: 'ArtFlow', summary: 'Art, music and NFT marketplaces, plus creative tools.', partners: clubsPartners.artFlow },
-    { label: 'CashFlow', summary: 'Exchanges, wallets, chains and payment services.', partners: clubsPartners.cashFlow },
-    { label: 'DataFlow', summary: 'Data analytics, research and market intelligence.', partners: clubsPartners.dataFlow },
-    { label: 'EcoFlow', summary: 'Sustainable living, eco commerce and climate projects.', partners: clubsPartners.ecoFlow },
-    { label: 'GameFlow', summary: 'Game engines, stores and services for developers and players.', partners: clubsPartners.gameFlow },
-    { label: 'GameFi', summary: 'Play-to-earn games, esports and tournaments.', partners: clubsPartners.gameFiFlow },
-    { label: 'HealthFlow', summary: 'Fitness, sleep, mindfulness and health tracking.', partners: clubsPartners.healthFlow },
-    { label: 'MetaFlow', summary: 'Virtual worlds, avatars and metaverse platforms.', partners: clubsPartners.metaFlow },
-    { label: 'QuantumFlow', summary: 'Quantum computing and post-quantum security.', partners: clubsPartners.quantumComputing },
-    { label: 'RWAFlow', summary: 'Tokenized real-world assets, credit and real estate.', partners: clubsPartners.rwaFlow },
-    { label: 'SpaceFlow', summary: 'Space research, astronomy and exploration.', partners: clubsPartners.spaceFlow },
-    { label: 'WeedFlow', summary: 'Cannabis education, strain data and legal resources.', partners: clubsPartners.weedFlow },
-    { label: 'XFlow', summary: 'Adult content platforms and creator sites.', partners: clubsPartners.xFlow },
-  ];
-
-  const partnerCount = partnerCategories.reduce((count, category) => count + category.partners.length, 0);
-
   const communityRoles = [
     { icon: <Layers className="h-5 w-5 text-alien-green" />, title: t('cw.r1.t'), text: t('cw.r1.x') },
     { icon: <Zap className="h-5 w-5 text-alien-green" />, title: t('cw.r2.t'), text: t('cw.r2.x') },
@@ -110,11 +74,13 @@ const CoNetWorKing: React.FC = () => {
     { icon: <Building className="h-5 w-5 text-alien-green" />, title: t('cw.r6.t'), text: t('cw.r6.x') }
   ];
 
+  // Fila de datos de la red. Las tres primeras cifras son editables; actualízalas
+  // cuando tengas métricas reales. La última sale del catálogo de socios.
   const networkStats = [
-    { label: t('cw.stat.countries'), value: "195", change: t('cw.stat.members'), icon: Globe, isPlanet: true },
-    { label: t('cw.stat.storage'), value: "161 YB", change: t('cw.stat.available'), icon: Database },
-    { label: t('cw.stat.nodes'), value: "47,293", change: "+2.8%", icon: Network },
-    { label: t('cw.stat.platforms'), value: partnerCount.toLocaleString(), change: t('cw.stat.categories').replace('{count}', String(partnerCategories.length)), icon: Layers }
+    { label: t('cw.stat.countries'), value: '195', change: t('cw.stat.members'), icon: Globe, isPlanet: true },
+    { label: t('cw.stat.storage'), value: '161 YB', change: t('cw.stat.available'), icon: Database },
+    { label: t('cw.stat.nodes'), value: formatNumber(47293, lang), change: '+2.8%', icon: Network },
+    { label: t('cw.stat.platforms'), value: formatNumber(conetworkingPartnerCount, lang), change: t('cw.stat.categories').replace('{count}', String(conetworkingPartnerCategories.length)), icon: Layers }
   ];
 
   const governanceItems = [
@@ -139,7 +105,7 @@ const CoNetWorKing: React.FC = () => {
           {/* Hero */}
           <div className="text-center mb-12">
             <div className="inline-flex items-center justify-center w-20 h-20 border border-alien-gold/40 mb-6">
-              <img src="/lovable-uploads/CoNetWorKingLogo.png" alt="CoNetWorKing logo — DeFi services, DEX and blockchain finance platform" className="h-14 w-14 object-contain" />
+              <img src="/lovable-uploads/CoNetWorKingLogo.png" alt={tr("CoNetWorKing — DeFi services and DEX platform")} className="h-14 w-14 object-contain" />
             </div>
             <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
               <AlienTag color="green">{t('cw.connect')}</AlienTag>
@@ -160,7 +126,7 @@ const CoNetWorKing: React.FC = () => {
                   <div key={index} className="border-r border-b border-af-border-hairline p-6 text-center bg-af-surface/20 hover:bg-af-surface/40 transition-colors">
                     {stat.isPlanet ? (
                       <div className="relative w-20 h-20 mx-auto mb-4">
-                        <img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=150&h=150&fit=crop" alt="Planet Earth" className="w-full h-full object-cover rounded-full" />
+                        <img src="/lovable-uploads/planet-earth.jpg" alt={t('pd.planetEarth')} className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" />
                       </div>
                     ) : (
                       <IconComponent className="h-7 w-7 text-alien-green mx-auto mb-4" />
@@ -231,35 +197,41 @@ const CoNetWorKing: React.FC = () => {
                 </div>
                 <div className="mt-5 space-y-2">
                   <div className="flex flex-col lg:flex-row gap-2">
-                    {/* There is no proposal page yet: the two buttons say so
-                        instead of doing nothing when pressed. En pantallas
-                        medianas se apilan para que el texto quepa en una
-                        línea; si aun así parte, crecen en alto en vez de
-                        quedarse con la altura fija y el texto pegado al borde. */}
+                    {/* Governance lives on Aragon: both buttons open the real DAO
+                        app instead of being disabled. En pantallas medianas se
+                        apilan para que el texto quepa en una línea; si aun así
+                        parte, crecen en alto en vez de quedarse con la altura
+                        fija y el texto pegado al borde. */}
                     <Button
-                      disabled
+                      asChild
                       title={t('cw.viewProposalsTip')}
-                      className="flex-1 bg-alien-gold text-af-bg font-nasalization text-xs h-auto min-h-9 py-2 leading-snug [white-space:normal] opacity-60"
+                      className="flex-1 bg-alien-gold text-af-bg font-nasalization text-xs h-auto min-h-9 py-2 leading-snug [white-space:normal]"
                       style={{ borderRadius: 0 }}
                     >
-                      {t('cw.viewProposals')}
+                      <a href={ARAGON_DAO_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('cta_click', { cta: 'conetworking_view_proposals', page: 'conetworking' })} className="inline-flex items-center justify-center gap-1.5">
+                        {t('cw.viewProposals')}
+                        <ExternalLink className="h-3 w-3 flex-shrink-0" aria-hidden="true" />
+                      </a>
                     </Button>
                     <Button
+                      asChild
                       variant="outline"
-                      disabled
                       title={t('cw.createProposalTip')}
-                      className="flex-1 border-af-border text-alien-green font-nasalization text-xs h-auto min-h-9 py-2 leading-snug [white-space:normal] opacity-60"
+                      className="flex-1 border-af-border text-alien-green font-nasalization text-xs h-auto min-h-9 py-2 leading-snug [white-space:normal]"
                       style={{ borderRadius: 0 }}
                     >
-                      {t('cw.createProposal')}
+                      <a href={ARAGON_DAO_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('cta_click', { cta: 'conetworking_create_proposal', page: 'conetworking' })} className="inline-flex items-center justify-center gap-1.5">
+                        {t('cw.createProposal')}
+                        <ExternalLink className="h-3 w-3 flex-shrink-0" aria-hidden="true" />
+                      </a>
                     </Button>
                   </div>
                   <div className="flex flex-col lg:flex-row gap-2">
                     <Button asChild className="w-full flex-1 bg-af-surface/40 border border-af-border text-alien-gold hover:bg-af-surface/60 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>
-                      <Link to="/alien-trip">{t('cw.viewAlienTrip')}</Link>
+                      <Link to="/alien-trip" onClick={() => trackEvent('cta_click', { cta: 'conetworking_view_alientrip', page: 'conetworking' })}>{t('cw.viewAlienTrip')}</Link>
                     </Button>
                     <Button asChild className="w-full flex-1 bg-af-surface/40 border border-af-border text-alien-green hover:bg-af-surface/60 font-nasalization text-xs h-9" style={{ borderRadius: 0 }}>
-                      <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer">{t('cw.readDocs')}</a>
+                      <a href="https://alienflowspace.gitbook.io/DAO" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('cta_click', { cta: 'conetworking_read_docs', page: 'conetworking' })}>{t('cw.readDocs')}</a>
                     </Button>
                   </div>
                 </div>
@@ -284,11 +256,11 @@ const CoNetWorKing: React.FC = () => {
             <h2 className="text-3xl font-bold text-alien-gold mb-2 font-nasalization af-heading-underline inline-block">{t('cw.partnerTitle')}</h2>
             <p className="text-gray-300 mb-8 max-w-3xl">{t('cw.partnerDesc')}</p>
 
-            <PartnerWall categories={partnerCategories} page="conetworking" collapsible />
+            <PartnerWall categories={conetworkingPartnerCategories} page="conetworking" collapsible />
           </div>
 
           {/* Global Community */}
-          <motion.div className="mb-12" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+          <motion.div id="community-platforms" className="mb-12" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
             <div className="flex items-center gap-3 mb-4">
               <AlienTag color="green">{t('cw.communityTag')}</AlienTag>
             </div>
@@ -308,13 +280,13 @@ const CoNetWorKing: React.FC = () => {
                     source: 'partner',
                   });
                 return (
-                  <li key={platform.name}>
+                  <li key={platform.name} className="flex items-stretch bg-af-surface/10 hover:bg-af-surface/30 transition-colors">
                     <a
                       href={href}
                       target="_blank"
                       rel={affiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
                       onClick={onClick}
-                      className="group flex items-center gap-4 p-4 bg-af-surface/10 hover:bg-af-surface/30 transition-colors"
+                      className="group flex flex-1 min-w-0 items-center gap-4 p-4 transition-colors"
                     >
                       <PartnerLogo
                         name={platform.name}
@@ -329,6 +301,7 @@ const CoNetWorKing: React.FC = () => {
                       </span>
                       <ExternalLink className="w-4 h-4 flex-shrink-0 text-af-text-muted group-hover:text-alien-green transition-colors" aria-hidden="true" />
                     </a>
+                    <ReportBrokenLink partnerName={platform.name} partnerUrl={platform.url} compact />
                   </li>
                 );
               })}
@@ -353,7 +326,7 @@ const CoNetWorKing: React.FC = () => {
               ))}
             </div>
             <div className="flex justify-center mb-8">
-              <AlienButton variant="outline" href="https://t.me/AlienFlow" className="!text-xs">{t('cw.joinCommunity')}</AlienButton>
+              <AlienButton variant="outline" href="https://t.me/AlienFlow" onClick={() => trackEvent('cta_click', { cta: 'conetworking_join_community', page: 'conetworking' })} className="!text-xs">{t('cw.joinCommunity')}</AlienButton>
             </div>
 
           </motion.div>
@@ -364,8 +337,8 @@ const CoNetWorKing: React.FC = () => {
             <h2 className="text-3xl font-bold text-alien-gold mb-3 font-nasalization">{t('cw.ctaTitle')}</h2>
             <p className="text-gray-200 max-w-2xl mx-auto mb-6">{t('cw.ctaDesc')}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <AlienButton variant="primary" to="/alien-trip" className="!px-8 !py-3 !text-sm">{t('cta.getStarted')}</AlienButton>
-              <AlienButton variant="outline" to="/about" className="!px-8 !py-3 !text-sm">{t('cw.ctaMore')}</AlienButton>
+              <AlienButton variant="primary" to="/alien-trip" onClick={() => trackEvent('cta_click', { cta: 'conetworking_get_started', page: 'conetworking' })} className="!px-8 !py-3 !text-sm">{t('cta.getStarted')}</AlienButton>
+              <AlienButton variant="outline" to="/about" onClick={() => trackEvent('cta_click', { cta: 'conetworking_learn_more', page: 'conetworking' })} className="!px-8 !py-3 !text-sm">{t('cw.ctaMore')}</AlienButton>
             </div>
           </div>
         </div>

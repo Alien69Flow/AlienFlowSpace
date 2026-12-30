@@ -91,6 +91,7 @@ cl.searchPlaceholder|Buscar clubs...
 cl.searchAria|Buscar clubs o plataformas
 cl.clearSearch|Borrar búsqueda
 cl.clearFilters|Borrar filtros
+cl.clearSearchFilters|Borrar búsqueda y filtros
 cl.openAll|Abrir todos
 cl.closeAll|Cerrar todos
 cl.openAllAria|Abrir todos los clubs visibles
@@ -100,7 +101,7 @@ cl.featuredTag|DESTACADOS
 cl.featuredTitle|Clubs Destacados
 cl.otherTag|OTROS CLUBS
 cl.otherTitle|Otros Clubs
-cl.noClubs|Ningún club coincide con tu búsqueda
+cl.noClubs|Ningún club coincide con tu búsqueda y filtros
 cl.jumpNotice|No se pudo abrir {name}: está oculto por los filtros actuales.
 cl.cat.academy|Academia
 cl.cat.ai|IA
@@ -124,7 +125,7 @@ cl.cat.quantum|Cuántica
 cl.cat.sustainability|Sostenibilidad
 cl.cat.rwa|RWA
 cl.cat.privacy|Privacidad
-cl.academy.d|Plataforma de aprendizaje descentralizado sobre economía digital, blockchain, física unificada y vida consciente, con cursos, certificaciones y {count} socios educativos globales seleccionados.
+cl.academy.d|Cursos gratuitos, certificaciones y plataformas educativas de {count} socios globales.
 cl.academy.s1.t|Socios educativos
 cl.academy.s1.d|Universidades, cursos abiertos y plataformas de aprendizaje en línea que impulsan el plan de estudios de la Academia
 cl.ai.d|Impulsar la inteligencia artificial mediante computación descentralizada, redes neuronales y desarrollo colaborativo de modelos con las herramientas y asistentes de IA más potentes.
@@ -136,7 +137,7 @@ cl.ads.s1.d|Redes de anuncios y marketing para campañas segmentadas, anuncios p
 cl.art.d|Armonizar el multiverso con creación musical descentralizada, lanzamientos NFT y experiencias de audio impulsadas por la comunidad.
 cl.art.s1.t|Música, audio y arte NFT
 cl.art.s1.d|Streaming musical descentralizado, lanzamientos NFT, mercados de arte y plataformas para que artistas ganen
-cl.cash.d|Estrategias avanzadas de ingresos y análisis ganador para activos interplanetarios con agentes de IA, AMM, BioFi, DeFi, DePIN, DeSci, minería, ReFi, RWA, SocialFi, staking, farming y gestión de carteras.
+cl.cash.d|Tarjetas de débito cripto, carteras hardware, herramientas de trading y estrategias de ingresos para el día a día.
 cl.cash.s1.t|Tarjetas wallet (MasterCard y VISA)
 cl.cash.s1.d|Tarjetas de débito cripto para el día a día con recompensas y funciones bancarias
 cl.cash.s2.t|Carteras frías
@@ -145,13 +146,15 @@ cl.cash.s3.t|Carteras calientes
 cl.cash.s3.d|Carteras móviles y de navegador sencillas para operar rápido y acceder a DeFi
 cl.cash.s4.t|Cadenas y protocolos
 cl.cash.s4.d|Cadenas base y protocolos DeFi que impulsan las estrategias de ingresos del club
-cl.eco.d|Dar forma al presente del planeta con decisiones colaborativas, presupuestos, propuestas y mecanismos de gobernanza sostenible para el impacto ambiental.
+cl.eco.d|Cursos de sostenibilidad, productos orgánicos, proyectos de reforestación y compras verdes.
 cl.eco.s1.t|Educación y Academia
 cl.eco.s1.d|Cursos de sostenibilidad, certificaciones verdes y formación en acción climática
 cl.eco.s2.t|Catálogo de productos ecológicos
 cl.eco.s2.d|Ropa orgánica, productos de cáñamo y accesorios sostenibles con envío neutro en carbono
 cl.eco.s3.t|ReFi y mercados de carbono
 cl.eco.s3.d|Protocolos de finanzas regenerativas y créditos de carbono en cadena para el clima
+cl.eco.s4.t|Tiendas eco y print on demand
+cl.eco.s4.d|Compra nuestro merch y tiendas asociadas en Amazon, Shopify, Temu, SHEIN, Printify, Printful, Etsy y más
 cl.game.d|Descubrir y crear experiencias de juego digital en plataformas GameFi y de eSports competitivos con blockchain y mecánicas play-to-earn.
 cl.game.s1.t|Plataformas GameFi
 cl.game.s1.d|Juegos blockchain play-to-earn con activos NFT, economías internas y recompensas en tokens
@@ -202,11 +205,28 @@ cl.rwa.s1.d|Plataformas que emiten y negocian bonos, crédito, inmuebles y mater
 cl.privacy.d|Defender la soberanía digital con cifrado, navegación anónima, comunicación privada y alternativas autoalojadas.
 cl.privacy.s1.t|Herramientas de privacidad y soberanía digital
 cl.privacy.s1.d|Mensajería cifrada, redes de anonimato, VPNs, gestores de contraseñas y colaboración segura
+cd.clubs|Clubs
+report.body|Hola, el enlace de {partner} parece estar roto. Socio: {partner}. URL del socio: {url}. Página: {page}. Revisadlo, por favor. Gracias.
+report.subject|Reporte de enlace roto: {partner}
+report.aria|Reportar enlace roto de {partner}
+report.broken|Reportar enlace roto
+cd.home|Inicio
+cd.notFoundDesc|El club que buscas no está en el catálogo.
+cd.notFoundTitle|Club no encontrado
+cd.viewClub|Ver club
+cd.otherDesc|Abre otra ficha de club del catálogo.
+cd.otherTitle|Explora otros clubs
+cd.partnersDesc|Plataformas listadas para este club. Los enlaces abren los sitios oficiales.
+cd.partnersTitle|Socios de este club
+cd.partnersTag|SOCIOS
+cd.about|Sobre este club
+cd.back|Volver a Clubs
 fc.join|Unirse al club
 fc.members|miembros
 fc.platform|plataforma
 fc.platforms|plataformas
-fc.matchingSearch|que coinciden con tu búsqueda
+fc.platformMatching|plataforma que coincide con tu búsqueda
+fc.platformsMatching|plataformas que coinciden con tu búsqueda
 fc.clubMatches|El club coincide con tu búsqueda
 fc.matchingPlatform|Plataforma coincidente:
 fc.matchingPlatforms|Plataformas coincidentes:
@@ -214,6 +234,17 @@ fc.hidePlatforms|Ocultar plataformas
 fc.showPlatforms|Mostrar plataformas
 fc.match|Coincide
 fc.fallbackDesc|Socio de plataforma cripto
+start.here|Empieza aquí
+fc.searchListPlaceholder|Buscar en esta lista...
+fc.searchListAria|Buscar plataformas en {club}
+fc.clearListSearch|Borrar búsqueda de la lista
+fc.noPlatformMatches|Ninguna plataforma coincide con tu búsqueda.
+link.ok|Enlace OK
+link.blocked|Bloqueado a bots
+link.failed|Enlace fallido
+link.suspicious|Enlace sospechoso
+link.unchecked|Sin comprobar
+link.checkedOn|Último chequeo: {date}
 pw.searchPlaceholder|Buscar socios...
 pw.searchAria|Buscar socios
 pw.clearSearch|Borrar búsqueda
@@ -249,32 +280,48 @@ cat.gamefi.s|Juegos play-to-earn, esports y torneos.
 cat.health.s|Fitness, sueño, mindfulness y seguimiento de salud.
 cat.meta.s|Mundos virtuales, avatares y plataformas del metaverso.
 cat.quantum.s|Computación cuántica y seguridad postcuántica.
-cat.rwa.s|Activos del mundo real tokenizados, crédito e inmuebles.
+cat.rwa.s|Activos del mundo real tokenizados, crédito, inmuebles, oro y materias primas.
 cat.space.s|Investigación espacial, astronomía y exploración.
 cat.weed.s|Educación sobre cannabis, datos de variedades y recursos legales.
 cat.x.s|Plataformas de contenido para adultos y sitios de creadores.
 cat.privacy.s|Mensajería cifrada, VPNs, gestores de contraseñas y herramientas de privacidad.
-own.dapps|4 dApps
-own.nft|UTILIDADES NFT
+own.dapps|4 apps
 own.visit|Visitar {name}
-own.academy.title|Impulsamos tu aprendizaje: nuestras dApps
-own.academy.intro|El mismo ecosistema que estudias es el que puedes usar: certificaciones, trading e IA, todo propio.
-own.clubs.title|Ventajas de miembro: nuestras dApps
-own.clubs.intro|Tu membresía rinde: las utilidades del token y los NFT se aplican en cada club y socio.
-own.conetworking.title|Construye con nosotros: nuestras dApps
-own.conetworking.intro|Las herramientas de la red: úsalas para colaborar, operar y construir con otros miembros.
+own.academy.title|Impulsamos tu aprendizaje: nuestras apps
+own.academy.intro|El mismo ecosistema que estudias es el que puedes usar: AiTor, ACE, ADeX y ATrip, todos propios de AlienFlowSpace.
+own.clubs.title|Nuestras apps
+own.clubs.intro|Las apps creadas por AlienFlowSpace: AiTor, ACE, ADeX y ATrip.
+own.conetworking.title|Construye con nosotros: nuestras apps
+own.conetworking.intro|AiTor, ACE, ADeX y ATrip son propios de AlienFlowSpace.
 own.dapp.aitor.type|IA propia
-own.dapp.aitor.desc|El terminal de IA propio de la DAO, con seis módulos: panel de agentes, monitor UAP, sistema solar, globo táctico, mercados y arcade.
-own.dapp.aitor.utility|Pregunta en el chat, mira mercados en vivo y capas OSINT, o juega al arcade en la web y en la mini app de Telegram.
+own.dapp.aitor.desc|El terminal de IA propio de AlienFlowSpace, con seis módulos públicos: Agents, Alien, Cosmos, Globe, Markets y Games.
+own.dapp.aitor.utility|Usa el chat multimodelo, los mercados en vivo, las capas OSINT y el arcade en la web o en Telegram.
 own.dapp.ace.type|Mini app de Telegram
-own.dapp.ace.desc|La mini app de GameFi y eSports en Telegram: torneos, recompensas y juego competitivo dentro de la DAO.
-own.dapp.ace.utility|Juega, compite y gana recompensas en tokens desde Telegram, estés donde estés.
+own.dapp.ace.desc|Mini app A Cash Energy en Telegram: minería de Energía Punto Cero y una arena de seis minijuegos.
+own.dapp.ace.utility|Extrae Energía Punto Cero y juega minijuegos desde Telegram.
 own.dapp.adex.type|DEX
-own.dapp.adex.desc|El exchange descentralizado del ecosistema: intercambia, aporta liquidez y gana comisiones.
-own.dapp.adex.utility|Opera con tokens, NFT y activos de socios sin perder la custodia.
+own.dapp.adex.desc|Alien DEX & Play: exchange descentralizado y centro de juegos.
+own.dapp.adex.utility|Intercambia tokens, consulta mercados y gana recompensas.
 own.dapp.atrip.type|Viajes e IA
-own.dapp.atrip.desc|Todo lo que necesita un viajero en un lugar: tarjeta de viaje, todo tipo de socios y nuestra IA.
-own.dapp.atrip.utility|Planifica, reserva y viaja con la tarjeta y las ventajas de socios seleccionadas por IA.
+own.dapp.atrip.desc|Superapp de viajes que compara precios en vivo de más de 18 proveedores para vuelos, alojamientos, trenes, actividades y más, con Aitor AI.
+own.dapp.atrip.utility|Compara ofertas de viaje y planifica con Aitor, tu compañero de IA.
+own.tokens.title|Token A₿TC y tokenomics
+own.tokens.note|Un solo token para gobernanza, acceso a dApps, ventajas de clubes y recompensas. La asignación está fijada en la tokenomics.
+own.nfts.title|Colecciones NFT y utilidades
+own.merch.title|Merch oficial
+own.merch.cta|Ver tienda de EcoFlow
+own.domains.title|Dominios Web3
+own.domains.note|Puntos de entrada activos de AiTor, ACE, ADeX y ATrip.
+own.plans.title|Planes de acceso
+own.plans.note|Explora las apps públicas gratis, mantén A₿TC para la utilidad del token o mantén un NFT DAO Passport para acceso anticipado y ventajas de socios.
+own.plan.public|Acceso público
+own.plan.public.d|Abre las cuatro dApps y consulta el catálogo público de clubes.
+own.plan.token|Tenedor de A₿TC
+own.plan.token.d|Voto de gobernanza, acceso a dApps, ventajas de clubes y recompensas en tokens.
+own.plan.passport|DAO Passport
+own.plan.passport.d|Acceso anticipado a nuevas dApps y clubes, derechos de gobernanza y ventajas de socios.
+own.contracts.title|Smart contracts y capa onchain
+own.contracts.note|A₿TC, la gobernanza del DAO y las utilidades NFT funcionan en redes blockchain públicas. Usa solo enlaces de contratos publicados dentro de las apps oficiales.
 cw.connect|CONECTA
 cw.subtitle|Conecta con el futuro de las finanzas descentralizadas mediante nuestra completa gama de servicios blockchain
 cw.stat.countries|195 países
@@ -284,37 +331,38 @@ cw.stat.available|Disponible
 cw.stat.nodes|Nodos activos
 cw.stat.platforms|Plataformas asociadas
 cw.stat.categories|{count} categorías
+cw.profilesEmpty|Todavía no hay perfiles publicados. Aquí aparecerán los miembros que den su permiso.
 cw.services|SERVICIOS
 cw.s.amm.t|AMM (Creador Automático de Mercado)
-cw.s.amm.d|¡Compra y vende criptomonedas de forma automática y sencilla! Facilita el intercambio sin intermediarios con contratos inteligentes automáticos y redes de inteligencia neuronal.
+cw.s.amm.d|Intercambia tokens mediante pools de liquidez y contratos inteligentes automáticos. El precio depende de los saldos del pool, la oferta y la demanda; no hace falta un intermediario central.
 cw.s.biofi.t|BioFi
-cw.s.biofi.d|Revoluciona la financiación biotecnológica con finanzas descentralizadas. Apoya e invierte en investigación biológica e innovación médica de vanguardia.
+cw.s.biofi.d|Herramientas de finanzas descentralizadas para biotecnología e investigación en salud. Explora modelos transparentes de financiación y colaboración; no se prometen rendimientos.
 cw.s.defi.t|DeFi (Finanzas Descentralizadas)
-cw.s.defi.d|Descubre un nuevo enfoque financiero. Accede a servicios sin instituciones tradicionales, con tus claves privadas y sin exponer datos sensibles.
+cw.s.defi.d|Usa servicios financieros basados en contratos inteligentes y carteras de autocustodia. Conservas tus claves privadas y sigues siendo responsable de su seguridad.
 cw.s.desci.t|DeSci (Ciencia Descentralizada)
-cw.s.desci.d|Transforma la investigación científica con blockchain. Permite descubrimientos transparentes, colaborativos e incentivados.
+cw.s.desci.d|Herramientas blockchain para investigación científica abierta, transparente y colaborativa, con financiación e incentivos trazables.
 cw.s.dual.t|Inversión dual
-cw.s.dual.d|Maximiza tus ganancias participando a la vez en distintas oportunidades de inversión.
+cw.s.dual.d|Productos estructurados que combinan dos activos o resultados. Los rendimientos son variables y no están garantizados; revisa las condiciones y los riesgos antes de participar.
 cw.s.farming.t|Farming
-cw.s.farming.d|Siembra y cosecha tus recompensas. Nuestro sistema de permacultura te permite ganar más criptomonedas participando en la red.
+cw.s.farming.d|Aporta liquidez o haz staking en protocolos DeFi que reparten recompensas. Los rendimientos varían, no están garantizados y existen riesgos de contrato inteligente o pérdida impermanente.
 cw.s.gamefi.t|GameFi
-cw.s.gamefi.d|Juega y gana en la nueva economía del gaming. Combina entretenimiento y recompensas financieras en plataformas con blockchain.
+cw.s.gamefi.d|Juegos y plataformas basados en blockchain en los que jugar puede incluir recompensas en tokens. Las recompensas varían y no están garantizadas.
 cw.s.ipfs.t|IPFS
-cw.s.ipfs.d|Almacena y comparte datos en un sistema de archivos distribuido. Usa almacenamiento descentralizado con permanencia y resistencia a la censura.
+cw.s.ipfs.d|Almacena y comparte archivos mediante una red distribuida como IPFS. El direccionamiento por contenido ayuda a la disponibilidad y resistencia a la censura; el pinning mantiene los datos en línea.
 cw.s.mining.t|Minería
-cw.s.mining.d|Participa en la seguridad de la red y gana recompensas con minería de prueba de trabajo y de participación.
+cw.s.mining.d|Las redes de prueba de trabajo aseguran transacciones mediante minería. Las de prueba de participación usan validadores. Las recompensas dependen de las reglas de la red, los costes y el mercado.
 cw.s.qfs.t|QFS (Sistema Financiero Cuántico)
-cw.s.qfs.d|Prueba transacciones financieras de nueva generación protegidas por cuántica, con criptografía resistente y procesamiento ultrarrápido.
+cw.s.qfs.d|Un concepto emergente sobre seguridad resistente a la cuántica para las finanzas. Se presenta con fines educativos; en esta página no se ofrece un servicio de transacciones QFS.
 cw.s.refi.t|ReFi (Finanzas Regenerativas)
-cw.s.refi.d|Finanzas que sanan el planeta. Invierte en proyectos con impacto ambiental y social positivo y retornos sostenibles.
+cw.s.refi.d|Las finanzas regenerativas financian proyectos con objetivos ambientales o sociales. El impacto y los rendimientos no están garantizados; evalúa cada proyecto y sus riesgos.
 cw.s.rwa.t|RWA (Activos del Mundo Real)
-cw.s.rwa.d|Tokeniza activos del mundo real en blockchain. Une activos tradicionales con finanzas digitales para más liquidez y acceso.
+cw.s.rwa.d|Representa activos del mundo real como tokens en blockchain. La tokenización puede mejorar la liquidez y el acceso, pero los derechos legales y riesgos dependen del emisor.
 cw.s.socialfi.t|SocialFi
-cw.s.socialfi.d|Monetiza tus interacciones sociales y tu contenido. Gana recompensas por participar en comunidades y crear conexiones valiosas.
+cw.s.socialfi.d|Plataformas sociales donde creadores y comunidades pueden ganar recompensas por contenido e interacción. Las recompensas varían y no están garantizadas.
 cw.s.staking.t|Staking
-cw.s.staking.d|¡Gana manteniéndote activo! Nuestro sistema de staking te da recompensas por mantener tus criptomonedas con CoNetWorKing.
+cw.s.staking.d|Bloquea tokens en una red de prueba de participación para ayudar a asegurarla y recibir recompensas. Los rendimientos varían, los fondos pueden quedar bloqueados y existe riesgo de slashing o de mercado. CoNetWorKing no custodia tus activos.
 cw.s.tradfi.t|TradFi
-cw.s.tradfi.d|Une las finanzas tradicionales con sistemas descentralizados. Integra servicios financieros convencionales con blockchain para más eficiencia.
+cw.s.tradfi.d|Herramientas que conectan servicios financieros tradicionales con sistemas blockchain. La disponibilidad depende de cada proveedor y de las normas locales.
 cw.govTag|GOBERNANZA
 cw.daoTitle|Organización Autónoma Descentralizada
 cw.govTitle|Gobernanza
@@ -337,10 +385,10 @@ cw.p3.t|Propuestas de alianza
 cw.p3.x|Sugiere alianzas estratégicas e integraciones del ecosistema
 cw.p4.t|Iniciativas comunitarias
 cw.p4.x|Lanza programas educativos y campañas de difusión
-cw.viewProposals|Ver propuestas · Próximamente
-cw.createProposal|Crear nueva · Próximamente
-cw.viewProposalsTip|Las propuestas se abren en la app DAO. La votación aún no está activa en esta página.
-cw.createProposalTip|Crear una propuesta se abre con la app DAO. Aún no está activo en esta página.
+cw.viewProposals|Ver propuestas en Aragon
+cw.createProposal|Crear propuesta en Aragon
+cw.viewProposalsTip|Se abre la DAO AlienFlowSpace en Aragon en una pestaña nueva. La votación se hace en Aragon.
+cw.createProposalTip|Se abre la DAO en Aragon en una pestaña nueva. Conecta tu cartera allí para crear una propuesta.
 cw.viewAlienTrip|Ver en AlienTrip
 cw.readDocs|Leer docs en Gitbook
 cw.tokenBanner|Un token en varias cadenas: {token} unifica gobernanza y valor entre Aragon DAO y Tron DAO: tenlo una vez y participa en todas partes.
@@ -353,6 +401,11 @@ cw.plat.fiverr.d|Plataforma de servicios freelance por encargo.
 cw.plat.upwork.d|Plataforma de trabajo freelance y remoto.
 cw.plat.wework.d|Red de espacios de coworking y oficinas flexibles.
 cw.plat.workana.d|Plataforma de trabajo freelance en Latinoamérica.
+cw.plat.freelancer.d|Mercado global de proyectos freelance y concursos.
+cw.plat.toptal.d|Red verificada de talento freelance de élite.
+cw.plat.peopleperhour.d|Mercado freelance para proyectos por horas o cerrados.
+cw.plat.ninedesigns.d|Mercado de diseño para logos, marca y web.
+cw.plat.contra.d|Plataforma sin comisiones para creativos y desarrolladores independientes.
 cw.platformsNote|Los logos y las marcas pertenecen a sus dueños. Se muestran como referencia, no como socios.
 cw.profilesTitle|Perfiles de la comunidad
 cw.profilesDesc|Personas reales que participan en la red. Se muestran solo con su permiso.
@@ -375,27 +428,164 @@ cw.joinCommunity|Únete a la comunidad
 cw.ctaTitle|¿Listo para unirte a la red?
 cw.ctaDesc|Empieza tu camino en las finanzas descentralizadas y conecta con una red global de innovadores e inversores.
 cw.ctaMore|Saber más
-search.dialog|Búsqueda global
-search.placeholder|Buscar socios, clubs o páginas...
-search.aria|Buscar socios, clubs o páginas
-search.close|Cerrar búsqueda
-search.empty|Sin resultados. Prueba "RWA", "privacidad", "IA" o "academia".
-search.results|Resultados de búsqueda
-search.help|↑ ↓ para navegar · Enter para abrir · Esc para cerrar
-search.kind.page|Página
-search.kind.club|Club
-search.kind.partner|Plataforma
-search.result|resultado
-search.resultsWord|resultados
-search.quickLinks|Enlaces rápidos
-search.clubWord|club
-search.sub.home|DAO AlienFlowSpace
-search.sub.about|Misión de la DAO, Web 3/4/5 y gobernanza
-search.sub.academy|Módulos de aprendizaje y catálogo de plataformas
-search.sub.clubs|Comunidades especializadas
-search.sub.conetworking|Servicios DeFi, DEX y red de socios
-search.sub.alientrip|Experiencias y herramientas del ecosistema
-search.sub.contact|Soporte, canales y patrocinios
-search.sub.privacy|Protección de datos y cookies
-search.sub.terms|Términos de uso del sitio y servicios de la DAO
+own.token.desc|El único token que impulsa todo el ecosistema: es la llave de membresía de la DAO, el voto de gobernanza y el método de pago en las cuatro dApps.
+own.tu.0.t|Gobernanza
+own.tu.0.d|Vota propuestas y gasto de tesorería en toda la DAO.
+own.tu.1.t|Acceso a dApps
+own.tu.1.d|Usa A₿TC en ACE, ADeX y ATrip.
+own.tu.2.t|Ventajas de clubs y NFT
+own.tu.2.d|Ten A₿TC para desbloquear ventajas de clubs, lanzamientos y descuentos de socios.
+own.tu.3.t|Recompensas
+own.tu.3.d|Gana A₿TC en torneos ACE, misiones de ATrip y contribuciones a la comunidad.
+own.tok.0|Recompensas de comunidad
+own.tok.1|Reserva de desarrollo
+own.tok.2|Pools de liquidez
+own.tok.3|Equipos fundadores
+own.tok.4|Socios
+own.tok.5|Marketing
+own.nft.alt|Colección NFT {name}
+own.nft.alien69flow.desc|Colección principal con arte digital y coleccionables de temática alienígena.
+own.nft.alien69flow.u0.t|Impulso de gobernanza
+own.nft.alien69flow.u0.d|Peso de voto extra en propuestas de la DAO.
+own.nft.alien69flow.u1.t|Lanzamientos para holders
+own.nft.alien69flow.u1.d|Airdrops de futuras colecciones para holders.
+own.nft.passport.desc|Tokens exclusivos de membresía DAO que dan acceso anticipado a todas las funciones.
+own.nft.passport.u0.t|Acceso anticipado
+own.nft.passport.u0.d|Primer acceso a nuevas dApps, clubs y funciones.
+own.nft.passport.u1.t|Derechos de gobernanza
+own.nft.passport.u1.d|Vota propuestas desde el primer día.
+own.nft.passport.u2.t|Ventajas de socios
+own.nft.passport.u2.d|Descuentos y acceso prioritario en socios de clubs.
+dao.title|Panel de la DAO
+dao.live|Los datos de gobernanza en vivo se muestran en Aragon.
+dao.docs|Documentación
+dao.refresh|Actualizar
+dao.stat.daos|DAOs en Aragon
+dao.stat.tokens|Tokens de gobernanza
+dao.stat.oneToken|Un token por DAO
+dao.stat.proposals|Propuestas y votos
+dao.stat.liveApp|En vivo en la app de la DAO
+dao.stat.network|Red
+dao.stat.networkNote|Contratos de DAO en Polygon
+dao.treasury|Saldo de tesorería
+dao.treasuryNote|Cada DAO gestiona su tesorería en cadena. Abre una DAO en Aragon para ver los saldos y transacciones actuales.
+dao.voting|Actividad de voto
+dao.votingNote|La actividad de propuestas y votos se registra en cadena. Abre una DAO en Aragon para ver propuestas, votantes y resultados en vivo.
+dao.proposals|Propuestas
+dao.proposalsNote|Esta página no muestra propuestas de ejemplo. Abre la DAO en Aragon para ver las propuestas actuales o lee la documentación antes de enviar una.
+dao.viewProposals|Ver propuestas en Aragon
+dao.readDocs|Leer la documentación de la DAO
+mk.errors.unavailable|Los datos de mercado no están disponibles ahora. Inténtalo de nuevo en un momento.
+mk.errors.partial|Algunas fuentes no están disponibles: {list}. Se muestran los datos disponibles.
+mk.errors.update|No se pudieron actualizar los datos de mercado. Se muestra la última instantánea disponible.
+mk.title|Ranking de Bitcoin · Precio en vivo, capitalización y volumen
+mk.live|En vivo
+mk.subtitle|Cripto, mercado global, metales, divisas y sentimiento. Se actualiza cada 90 segundos.
+mk.updated|Actualizado {time}
+mk.refreshAria|Actualizar datos de mercado
+mk.refreshing|Actualizando
+mk.refresh|Actualizar
+mk.rank|Puesto #{n}
+mk.btcSub|Precio en vivo, capitalización y volumen de 24 h
+mk.price7d|Precio de 7 días
+mk.change7d|Variación de 7 días
+mk.mcap|Capitalización
+mk.vol24|Volumen 24 h
+mk.high24|Máximo 24 h
+mk.low24|Mínimo 24 h
+mk.supply|Oferta circulante
+mk.ath|Máximo histórico
+mk.btcUnavailable|Los datos de Bitcoin no están disponibles ahora.
+mk.restWorks|El resto del panel de mercado sigue funcionando.
+mk.fgTitle|Índice de Miedo y Codicia
+mk.fgAria|Índice de Miedo y Codicia: {value} de 100, {label}
+mk.fgExtreme|Miedo extremo = 0 · Codicia extrema = 100
+mk.fgUnavailable|Miedo y Codicia no está disponible ahora.
+mk.fg.extremeFear|Miedo extremo
+mk.fg.fear|Miedo
+mk.fg.neutral|Neutral
+mk.fg.greed|Codicia
+mk.fg.extremeGreed|Codicia extrema
+mk.loading|Cargando datos de mercado en vivo…
+mk.empty|No se pudieron cargar los datos de mercado en vivo ahora.
+mk.emptyHint|Revisa tu conexión o inténtalo de nuevo en un momento.
+mk.retry|Reintentar
+mk.global|Mercado cripto global
+mk.totalMcap|Capitalización total
+mk.btcDom|Dominancia BTC
+mk.ethDom|Dominancia ETH
+mk.mcapChange|Cambio de capitalización 24 h
+mk.active|Monedas / mercados activos
+mk.top|Principales criptoactivos
+mk.topHint|10 principales por capitalización · Tendencia de 7 días
+mk.topCaption|Top 10 criptomonedas por capitalización con precio en vivo, cambio de 24 h, capitalización, volumen de 24 h y minigráfico de 7 días
+mk.asset|Activo
+mk.price|Precio
+mk.volume24h|Volumen 24 h
+mk.gainers|Mayores subidas (24 h)
+mk.losers|Mayores bajadas (24 h)
+mk.intl|Metales y mercados tradicionales
+mk.metals|Metales preciosos · Spot
+mk.troy|USD por onza troy
+mk.fx|Divisas · Referencia diaria
+mk.sources|Fuentes: CoinGecko (principal) · CoinLore (respaldo) · Alternative.me · Gold-API · ExchangeRate-API. Solo información, no asesoramiento financiero.
+mk.lastUpdate|Última actualización:
+mk.metal.XAU|Oro
+mk.metal.XAG|Plata
+own.about.title|Nuestros propios productos
+own.about.intro|AlienFlowSpace crea sus propias apps: AiTor, ACE, ADeX y ATrip.
+own.alien-trip.title|Construido en el viaje: nuestras apps
+own.alien-trip.intro|Cuatro apps creadas por AlienFlowSpace: AiTor, ACE, ADeX y ATrip.
+pd.backAcademy|Volver a Academia
+pd.backClubs|Volver a Clubs
+pd.backToClub|Volver a {club}
+pd.startHere|EMPIEZA AQUÍ
+pd.free|Gratis
+pd.paid|De pago
+pd.notListed|No indicado
+pd.visit|Visitar sitio oficial
+pd.affiliate|Enlace de afiliado: AlienFlowSpace puede ganar una comisión si te registras, sin coste adicional para ti.
+pd.overview|Resumen
+pd.pricing|Precios
+pd.category|Categoría
+pd.alternatives|ALTERNATIVAS
+pd.comparison|Comparación
+pd.field|Campo
+pd.description|Descripción
+pd.access|Acceso
+pd.language|Idioma
+pd.tags|Etiquetas
+pd.officialSite|Sitio oficial
+pd.thisPlatform|Esta plataforma
+pd.yes|Sí
+pd.noDesc|No hay descripción indicada.
+pd.caption|Comparación de {names}
+pd.compare|Comparar {name}
+pd.moreIn|Más en {category}
+pd.moreClubPlatforms|Más plataformas del club
+pd.moreInClub|MÁS EN {club}
+pd.selectCompare|Selecciona hasta 3 para comparar · {selected}/3 seleccionados
+pd.compareIntro|Elige alternativas para comparar categoría, descripción, acceso indicado, idioma y enlaces oficiales. La tabla solo usa los datos disponibles del catálogo.
+pd.providerNote|Las funciones, la disponibilidad y las condiciones las fija el proveedor.
+pd.starterNote|Está marcada como punto de partida recomendado en esta categoría.
+pd.listedAcademy|{name} figura en la colección {category} de AlienFlowSpace Academy.
+pd.listedAcademyCat|{name} figura en la categoría {category} de AlienFlowSpace Academy.
+pd.listedClub|{name} figura en el club {club} de AlienFlowSpace.
+pd.listedClubCat|{name} figura en el club {club}, en la categoría {category}.
+pd.priceListed|Esta plataforma figura como {pricing} en el catálogo. Consulta los planes, límites y condiciones actuales en el sitio oficial.
+pd.priceNone|Aquí no se indica un precio fijo. Consulta los planes actuales y si hay una versión gratuita en el sitio oficial.
+pd.sponsoredCompare|Los enlaces patrocinados pueden dar a AlienFlowSpace una comisión si te registras, sin coste adicional para ti.
+pd.officialLink|Enlace oficial
+pd.openOfficial|Abre el sitio oficial para consultar los planes, el acceso y las condiciones actuales.
+pd.noLink|No hay enlace oficial indicado para esta plataforma.
+pd.notFound|Plataforma no encontrada
+pd.notFoundAcademy|El perfil que buscas no está en el catálogo de Academy.
+pd.notFoundClubs|El perfil que buscas no está en el catálogo de clubes.
+pd.planetEarth|Planeta Tierra
+pd.breadcrumb|Ruta de navegación
+pd.platformsCategory|{count} plataformas en esta categoría.
+pd.platformsClub|{count} plataformas en este club.
+pd.catData|{count} plataformas · solo datos del catálogo
+pd.metaSee|Consulta su categoría, su descripción y el enlace oficial
+own.dapp.alt|{name} — {type}
 `;
