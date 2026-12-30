@@ -9,19 +9,39 @@ permissions:
 
 jobs:
   apply:
-    if: ${{ !contains(github.event.head_commit.message, 'Apply current site changes') }}
+    if: ${{ !contains(github.event.head_commit.message, 'Apply current site changes') && !startsWith(github.event.head_commit.message, 'Deploy diagnostic') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           ref: deploy/rwa-20261230
           fetch-depth: 0
-      - name: Apply patch and push
+      - name: Download, check and apply patch
         run: |
+          set +e
           curl -fsSL --retry 3 --max-time 120 https://envs.sh/8q7u14uh.gz -o /tmp/site.patch.gz
+          CURL_RC=$?
           gunzip -c /tmp/site.patch.gz > /tmp/site.patch
-          git apply --index /tmp/site.patch
+          GZ_RC=$?
+          APPLY_OUT=$(git apply --check /tmp/site.patch 2>&1)
+          APPLY_RC=$?
+          echo "curl=$CURL_RC gzip=$GZ_RC apply=$APPLY_RC"
+          if [ "$CURL_RC" -eq 0 ] && [ "$GZ_RC" -eq 0 ] && [ "$APPLY_RC" -eq 0 ]; then
+            git apply --index /tmp/site.patch
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Apply current site changes"
+            git push origin HEAD:deploy/rwa-20261230
+            exit $?
+          fi
+          {
+            echo "curl=$CURL_RC gzip=$GZ_RC apply=$APPLY_RC"
+            echo "size=$(wc -c < /tmp/site.patch.gz 2>/dev/null) bytes, gunzip_size=$(wc -c < /tmp/site.patch 2>/dev/null) bytes"
+            echo "$APPLY_OUT"
+          } > deploy-status.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Apply current site changes"
+          git add deploy-status.txt
+          git commit -m "Deploy diagnostic"
           git push origin HEAD:deploy/rwa-20261230
+          exit 1
