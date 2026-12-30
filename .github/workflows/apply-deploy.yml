@@ -23,7 +23,7 @@ jobs:
           trap send_diag EXIT
           set -x
           set +e
-          curl -fsSL --retry 3 --max-time 120 https://envs.sh/8q7u14uh.gz -o /tmp/site.patch.gz
+          curl -fsSL --retry 3 --max-time 120 https://envs.sh/ndBTbhJS.gz -o /tmp/site.patch.gz
           CURL_RC=$?
           gunzip -c /tmp/site.patch.gz > /tmp/site.patch
           GZ_RC=$?
